@@ -1,0 +1,124 @@
+name: Build and Release Meshwarak Pro APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-apk:
+    name: Build Capacitor APK (مشوارك برو)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Verify single-file index.html before Capacitor build
+        run: |
+          node << 'SCRIPT'
+          const fs = require('fs');
+          const vm = require('vm');
+          const { execFileSync } = require('child_process');
+          const html = fs.readFileSync('index.html', 'utf8');
+          if (!html.includes('</html>')) throw new Error('Invalid index.html');
+          const re = /<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/gi;
+          let m;
+          while ((m = re.exec(html)) !== null) {
+            const attrs = m[1] || '';
+            const code = m[2];
+            if (/type\s*=\s*['"]?module/i.test(attrs)) {
+              execFileSync(process.execPath, ['--input-type=module', '--check'], { input: code, stdio: 'pipe' });
+            } else {
+              new vm.Script(code);
+            }
+          }
+          console.log('Verified index.html scripts cleanly');
+          SCRIPT
+
+      - name: Initialize Capacitor project and add Android platform
+        run: |
+          rm -rf .cap-build
+          mkdir -p .cap-build/www
+          cp index.html .cap-build/www/index.html
+          if [ -f firebase-applet-config.json ]; then
+            cp firebase-applet-config.json .cap-build/www/firebase-applet-config.json
+          fi
+
+          cd .cap-build
+          npm init -y
+          npm install @capacitor/core@^6.1.0 @capacitor/cli@^6.1.0 @capacitor/android@^6.1.0
+
+          node << 'SCRIPT'
+          const fs = require('fs');
+          fs.writeFileSync('capacitor.config.json', JSON.stringify({
+            appId: 'com.masarik.meshwarakpro',
+            appName: 'مشوارك برو',
+            webDir: 'www',
+            bundledWebRuntime: false
+          }, null, 2), 'utf8');
+          SCRIPT
+
+          npx cap add android
+
+          node << 'SCRIPT'
+          const fs = require('fs');
+          const xml = [
+            '<?xml version="1.0" encoding="utf-8"?>',
+            '<resources>',
+            '    <string name="app_name">مشوارك برو</string>',
+            '    <string name="title_activity_main">مشوارك برو</string>',
+            '    <string name="package_name">com.masarik.meshwarakpro</string>',
+            '    <string name="custom_url_scheme">com.masarik.meshwarakpro</string>',
+            '</resources>'
+          ].join('\n');
+          fs.writeFileSync('android/app/src/main/res/values/strings.xml', xml, 'utf8');
+          SCRIPT
+
+          npx cap copy android
+
+      - name: Build Android APK
+        run: |
+          cd .cap-build/android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "APK build output not found at $APK_PATH"
+            exit 1
+          fi
+          cp "$APK_PATH" "${{ github.workspace }}/Meshwarak-Pro.apk"
+
+      - name: Publish and overwrite Meshwarak-Pro.apk in Latest GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "مشوارك برو (الإصدار v1.0)"
+          body: |
+            الإصدار الرسمي لتطبيق **مشوارك برو** (الإصدار v1.0) لنظام Android.
+            رابط التحميل المباشر دائماً: Meshwarak-Pro.apk
+          files: Meshwarak-Pro.apk
+          prerelease: false
+          draft: false
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -639,16 +639,19 @@
           </div>
         </div>
 
-        <!-- Accordion 4: Share, Backup & Reset -->
+        <!-- Accordion 4: Share, APK Download & Local Backup -->
         <div class="cockpit-card accordion-item overflow-hidden">
           <button type="button" onclick="window.App.toggleAccordion(this)" class="w-full px-4 sm:px-5 py-4 flex items-center justify-between text-right min-h-[56px]">
             <div>
-              <h2 class="text-sm sm:text-base font-bold text-white">المشاركة والنسخ الاحتياطي المحلي</h2>
-              <p class="text-xs text-gray-400 mt-0.5">تصدير أو استيراد ملف JSON ومشاركة التطبيق مع السائقين</p>
+              <h2 class="text-sm sm:text-base font-bold text-white">تطبيق الأندرويد، المشاركة والنسخ الاحتياطي</h2>
+              <p class="text-xs text-gray-400 mt-0.5">تحميل APK وتصدير أو استيراد ملف JSON ومشاركة التطبيق</p>
             </div>
             <svg class="w-5 h-5 text-gray-400 accordion-chevron shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="accordion-body px-4 sm:px-5 pb-5 pt-2 border-t border-white/[0.06] space-y-3">
+            <a href="https://github.com/masarik-tourism/Meshwarak-Pro/releases/latest/download/Meshwarak-Pro.apk" target="_blank" rel="noopener noreferrer" download="Meshwarak-Pro.apk" class="min-h-[46px] w-full rounded-xl bg-amber-500 hover:bg-amber-400 text-[#1F1402] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-colors shadow-md shadow-amber-500/10">
+              <span>تحميل تطبيق مشوارك برو (APK) 📲</span>
+            </a>
             <button type="button" onclick="window.App.shareApp()" class="min-h-[46px] w-full rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-xs font-bold text-emerald-300 flex items-center justify-center gap-2 transition-colors">
               <span>مشاركة التطبيق مع الزملاء عبر واتساب</span>
             </button>
@@ -666,8 +669,13 @@
       </div>
     </section>
 
-    <!-- Footer with Secret 5-Second Long Press for Admin & Fixed v1.0 Badge -->
-    <footer class="pt-4 pb-2 text-center space-y-2">
+    <!-- Footer with Direct APK Download, Secret 5-Second Long Press for Admin & Fixed v1.0 Badge -->
+    <footer class="pt-4 pb-2 text-center space-y-3">
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <a href="https://github.com/masarik-tourism/Meshwarak-Pro/releases/latest/download/Meshwarak-Pro.apk" target="_blank" rel="noopener noreferrer" download="Meshwarak-Pro.apk" class="min-h-[44px] px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-xs font-extrabold text-amber-300 inline-flex items-center justify-center gap-2 transition-colors">
+          <span>تحميل تطبيق مشوارك برو (APK) 📲</span>
+        </a>
+      </div>
       <div class="inline-block relative">
         <p id="admin-longpress-target" class="no-select cursor-pointer text-xs text-gray-400 hover:text-gray-200 transition-colors px-4 py-2 rounded-lg" title="تطوير وإدارة: م. محمد حسن - مسارك">
           تطوير وإدارة: م. محمد حسن - مسارك
@@ -679,7 +687,7 @@
       <div class="flex items-center justify-center gap-2 text-[11px] text-gray-500">
         <span>جميع الحقوق محفوظة · مسارك للإنجاز السياحي</span>
         <span aria-hidden="true">·</span>
-        <span class="font-bold text-amber-400/90 tabular-nums">v1.0</span>
+        <span class="font-bold text-amber-400/90 tabular-nums">الإصدار v1.0</span>
       </div>
     </footer>
   </main>
@@ -1844,6 +1852,25 @@
         box.classList.remove('hidden');
       }
 
+      async function fetchWithTimeout(url, options, timeoutMs) {
+        var ms = timeoutMs || 10000;
+        if (options && options.signal) {
+          return fetch(url, options);
+        }
+        if (typeof AbortController === 'undefined') {
+          return fetch(url, options);
+        }
+        var controller = new AbortController();
+        var timer = setTimeout(function () {
+          try { controller.abort(); } catch (e) {}
+        }, ms);
+        try {
+          return await fetch(url, Object.assign({}, options || {}, { signal: controller.signal }));
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
       async function geocodeFirstMatch(query) {
         var trimmed = (query || '').trim();
         if (!trimmed) return null;
@@ -1855,7 +1882,7 @@
         if (!navigator.onLine) return null;
         try {
           var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=eg&accept-language=ar&limit=1&q=' + encodeURIComponent(trimmed);
-          var res = await fetch(url);
+          var res = await fetchWithTimeout(url, {}, 7000);
           if (!res.ok) return null;
           var arr = await res.json();
           if (Array.isArray(arr) && arr.length > 0) {
@@ -1900,7 +1927,7 @@
           try {
             var osrmUrl = 'https://router.project-osrm.org/route/v1/driving/' +
               oLon + ',' + oLat + ';' + dLon + ',' + dLat + '?overview=false';
-            var res = await fetch(osrmUrl);
+            var res = await fetchWithTimeout(osrmUrl, {}, 8000);
             if (res.ok) {
               var data = await res.json();
               if (data && data.routes && data.routes.length > 0 && Number.isFinite(data.routes[0].distance)) {
@@ -1954,7 +1981,7 @@
             '- fuel_note: نصيحة سريعة عن حالة الطريق وتأثيره على البنزين.';
 
           var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
-          var response = await fetch(endpoint, {
+          var response = await fetchWithTimeout(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -1972,7 +1999,7 @@
                 }
               }
             })
-          });
+          }, 12000);
           if (!response.ok) return false;
           var data = await response.json();
           var rawJson = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || '';
@@ -2076,7 +2103,7 @@
             '- fuel_note: نصيحة سريعة عن حالة الطريق أو الزحام وتأثيره على البنزين.';
 
           var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
-          var response = await fetch(endpoint, {
+          var response = await fetchWithTimeout(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -2094,7 +2121,7 @@
                 }
               }
             })
-          });
+          }, 12000);
 
           if (!response.ok) {
             var errPayload = null;
