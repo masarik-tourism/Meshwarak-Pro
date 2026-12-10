@@ -2096,6 +2096,84 @@
         return Boolean(window.google && window.google.accounts && window.google.accounts.oauth2);
       }
 
+      async function applyGoogleLoginTokens(opts) {
+        var accessToken = (opts && opts.accessToken) || '';
+        var idToken = (opts && opts.idToken) || '';
+        var clientId = (opts && opts.clientId) || GOOGLE_CLIENT_ID;
+        var email = (opts && opts.email) || '';
+        var displayName = (opts && opts.name) || '';
+        var picture = (opts && opts.picture) || '';
+        var expiresInSec = Number(opts && opts.expiresInSec) || 3500;
+
+        state.isConnectingGoogle = true;
+        try {
+          if (accessToken) {
+            var expAt = Date.now() + (expiresInSec * 1000);
+            saveDriveTokenToStorage(accessToken, expAt);
+            state.session.driveLinked = true;
+          }
+
+          if ((!email || !displayName || !picture) && accessToken) {
+            try {
+              var userRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                headers: { Authorization: 'Bearer ' + accessToken }
+              });
+              if (userRes.ok) {
+                var info = await userRes.json();
+                if (info) {
+                  if (!email && info.email) email = info.email;
+                  if (!displayName && info.name) displayName = info.name;
+                  if (!picture && info.picture) picture = info.picture;
+                }
+              }
+            } catch (uiErr) {}
+          }
+
+          if (email) {
+            var prevLocalDb = state.db;
+            state.session.mode = 'google';
+            state.session.email = email;
+            state.session.name = displayName || email.split('@')[0];
+            if (picture) {
+              state.session.photoURL = sanitizePhotoUrl(picture);
+            }
+            state.session.driveFileId = '';
+
+            var nextKey = getUserDbKey();
+            var existingProfileDb = safeReadStorage(nextKey, null);
+            if (existingProfileDb) {
+              state.db = normalizeDb(existingProfileDb);
+            } else if (prevLocalDb) {
+              state.db = normalizeDb(prevLocalDb);
+            }
+            state.db.ownerEmail = email;
+            state.db.settings.googleClientId = clientId;
+            safeWriteStorage(nextKey, state.db);
+
+            if (isUserAdmin(email)) {
+              state.isAdminUnlocked = true;
+              showToast('مرحباً بك أيها المدير العام — تم تفعيل صلاحيات الإدارة', 'success');
+            }
+          }
+
+          // Sign into Firebase natively using idToken and/or accessToken (zero redirect / zero APK white screen)
+          if (window.CloudBridge && typeof window.CloudBridge.signInWithAccessToken === 'function') {
+            await window.CloudBridge.signInWithAccessToken(accessToken, idToken);
+          }
+
+          saveSessionMeta();
+          closeModal('profile-modal');
+          closeModal('client-id-modal');
+          renderAll();
+          await syncAllCloudTargets(true);
+        } catch (innerErr) {
+          setSyncStatus(window.CloudBridge && window.CloudBridge.isSignedIn() ? 'synced_cloud' : 'local');
+          showToast('حدث خطأ أثناء مزامنة حساب جوجل، تم حفظ بياناتك محلياً', 'warn');
+        } finally {
+          state.isConnectingGoogle = false;
+        }
+      }
+
       async function connectUnifiedGoogleAndDrive() {
         if (!navigator.onLine) {
           showToast('أنت غير متصل بالإنترنت حالياً. يعمل التطبيق محلياً.', 'warn');
@@ -2111,6 +2189,57 @@
           return;
         }
 
+        // 1. Native Android APK Path: System Google Account Picker (@codetrix-studio/capacitor-google-auth)
+        var isNativeApk = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+        var nativeGoogleAuth = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.GoogleAuth;
+        if (isNativeApk && nativeGoogleAuth && typeof nativeGoogleAuth.signIn === 'function') {
+          try {
+            setSyncStatus('syncing');
+            if (typeof nativeGoogleAuth.initialize === 'function') {
+              await nativeGoogleAuth.initialize({
+                clientId: clientId,
+                scopes: ['profile', 'email', 'https://www.googleapis.com/auth/drive.file'],
+                grantOfflineAccess: true
+              });
+            }
+            var googleUser = await nativeGoogleAuth.signIn();
+            var authData = (googleUser && googleUser.authentication) || {};
+            var nativeAccessToken = authData.accessToken || '';
+            var nativeIdToken = authData.idToken || '';
+
+            if (!nativeAccessToken && !nativeIdToken) {
+              setSyncStatus(window.CloudBridge && window.CloudBridge.isSignedIn() ? 'synced_cloud' : 'local');
+              showToast('لم يكتمل تسجيل الدخول بحساب جوجل', 'warn');
+              return;
+            }
+
+            await applyGoogleLoginTokens({
+              accessToken: nativeAccessToken,
+              idToken: nativeIdToken,
+              email: (googleUser && googleUser.email) || '',
+              name: (googleUser && (googleUser.name || googleUser.displayName)) || '',
+              picture: (googleUser && (googleUser.imageUrl || googleUser.photoUrl)) || '',
+              expiresInSec: 3500,
+              clientId: clientId
+            });
+            return;
+          } catch (nativeErr) {
+            setSyncStatus(window.CloudBridge && window.CloudBridge.isSignedIn() ? 'synced_cloud' : 'local');
+            var errMsg = String((nativeErr && (nativeErr.message || nativeErr.error || nativeErr.code)) || nativeErr || '');
+            if (/12501|cancel|abort|dismiss/i.test(errMsg)) {
+              showToast('تم إلغاء نافذة تسجيل الدخول بحساب جوجل', 'warn');
+              return;
+            }
+            if (/\b10\b|developer/i.test(errMsg)) {
+              showToast('تعذر التوثيق الأصلي (تحقق من تسجيل بصمة SHA-1 في Google Cloud Console)', 'warn');
+              return;
+            }
+            showToast('تعذر فتح منتقي حسابات جوجل في الهاتف — حاول مجدداً', 'warn');
+            return;
+          }
+        }
+
+        // 2. Web Browser Fallback Path: Google Identity Services (initTokenClient)
         var gisReady = await waitForGoogleGisLibrary(2500);
         if (!gisReady) {
           showToast('جاري تحميل خدمة جوجل... تأكد من الإنترنت وحاول مجدداً', 'warn');
@@ -2129,63 +2258,12 @@
                 showToast('لم يكتمل تسجيل الدخول بحساب جوجل', 'warn');
                 return;
               }
-
-              state.isConnectingGoogle = true;
-              try {
-                var expAt = Date.now() + ((Number(resp.expires_in) || 3500) * 1000);
-                saveDriveTokenToStorage(resp.access_token, expAt);
-                state.session.driveLinked = true;
-
-                // 1. Fetch user profile from Google UserInfo API
-                var userRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-                  headers: { Authorization: 'Bearer ' + resp.access_token }
-                });
-                if (userRes.ok) {
-                  var info = await userRes.json();
-                  if (info && info.email) {
-                    var prevLocalDb = state.db;
-                    state.session.mode = 'google';
-                    state.session.email = info.email;
-                    state.session.name = info.name || info.email.split('@')[0];
-                    if (info.picture) {
-                      state.session.photoURL = sanitizePhotoUrl(info.picture);
-                    }
-                    state.session.driveFileId = '';
-
-                    var nextKey = getUserDbKey();
-                    var existingProfileDb = safeReadStorage(nextKey, null);
-                    if (existingProfileDb) {
-                      state.db = normalizeDb(existingProfileDb);
-                    } else if (prevLocalDb) {
-                      state.db = normalizeDb(prevLocalDb);
-                    }
-                    state.db.ownerEmail = info.email;
-                    state.db.settings.googleClientId = clientId;
-                    safeWriteStorage(nextKey, state.db);
-
-                    if (isUserAdmin(info.email)) {
-                      state.isAdminUnlocked = true;
-                      showToast('مرحباً بك أيها المدير العام — تم تفعيل صلاحيات الإدارة', 'success');
-                    }
-                  }
-                }
-
-                // 2. Sign into Firebase natively with signInWithCredential (zero redirect / zero APK white screen)
-                if (window.CloudBridge && typeof window.CloudBridge.signInWithAccessToken === 'function') {
-                  await window.CloudBridge.signInWithAccessToken(resp.access_token);
-                }
-
-                saveSessionMeta();
-                closeModal('profile-modal');
-                closeModal('client-id-modal');
-                renderAll();
-                await syncAllCloudTargets(true);
-              } catch (innerErr) {
-                setSyncStatus(window.CloudBridge && window.CloudBridge.isSignedIn() ? 'synced_cloud' : 'local');
-                showToast('حدث خطأ أثناء مزامنة حساب جوجل، تم حفظ بياناتك محلياً', 'warn');
-              } finally {
-                state.isConnectingGoogle = false;
-              }
+              await applyGoogleLoginTokens({
+                accessToken: resp.access_token,
+                idToken: '',
+                expiresInSec: Number(resp.expires_in) || 3500,
+                clientId: clientId
+              });
             },
             error_callback: function () {
               setSyncStatus(window.CloudBridge && window.CloudBridge.isSignedIn() ? 'synced_cloud' : 'local');
@@ -5578,6 +5656,9 @@
         switchToLocalAccount: async function () {
           clearDriveTokenStorage();
           state.hadFirebaseUserThisSession = false;
+          if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.GoogleAuth && typeof window.Capacitor.Plugins.GoogleAuth.signOut === 'function') {
+            try { await window.Capacitor.Plugins.GoogleAuth.signOut(); } catch (capSignOutErr) {}
+          }
           if (window.CloudBridge && window.CloudBridge.isSignedIn()) {
             try { await window.CloudBridge.signOutUser(); } catch (e) {}
           }
@@ -6555,10 +6636,10 @@
         currentUser.emailVerified &&
         isFbAdmin(currentUser.email)
       ),
-      signInWithAccessToken: async (accessToken) => {
-        if (!firebaseReady || !auth || !accessToken) return false;
+      signInWithAccessToken: async (accessToken, idToken) => {
+        if (!firebaseReady || !auth || (!accessToken && !idToken)) return false;
         try {
-          const credential = GoogleAuthProvider.credential(null, accessToken);
+          const credential = GoogleAuthProvider.credential(idToken || null, accessToken || null);
           const result = await signInWithCredential(auth, credential);
           currentUser = (result && result.user) ? result.user : auth.currentUser;
           return Boolean(currentUser);

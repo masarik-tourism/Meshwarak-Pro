@@ -11,5 +11,16 @@
       "*.googleapis.com",
       "masarik-tourism.github.io"
     ]
+  },
+  "plugins": {
+    "GoogleAuth": {
+      "scopes": [
+        "profile",
+        "email",
+        "https://www.googleapis.com/auth/drive.file"
+      ],
+      "serverClientId": "1067641096242-hoo9li9ph3v5s2daa1ash7atil62ha1m.apps.googleusercontent.com",
+      "forceCodeForRefreshToken": true
+    }
   }
 }

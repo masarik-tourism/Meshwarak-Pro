@@ -57,7 +57,7 @@ jobs:
 
           cd "$CAP_DIR"
           npm init -y
-          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets @capacitor/filesystem@6 @capacitor/share@6
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets @capacitor/filesystem@6 @capacitor/share@6 @codetrix-studio/capacitor-google-auth
           npx cap init "مشوارك برو" "com.masarik.meshwarakpro" --web-dir www
           if [ -f "$WORK_DIR/capacitor.config.json" ]; then
             cp "$WORK_DIR/capacitor.config.json" "$CAP_DIR/capacitor.config.json"
@@ -69,6 +69,8 @@ jobs:
           npx @capacitor/assets generate --android --iconBackgroundColor '#090D16' --iconBackgroundColorDark '#090D16' --splashBackgroundColor '#090D16' --splashBackgroundColorDark '#090D16'
 
           node -e 'const fs=require("fs"); const p="android/app/src/main/AndroidManifest.xml"; let xml=fs.readFileSync(p,"utf8"); const perms=["<uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\" />","<uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" />","<uses-feature android:name=\"android.hardware.location.gps\" android:required=\"false\" />","<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" android:maxSdkVersion=\"29\" />","<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\" android:maxSdkVersion=\"32\" />"]; const missing=perms.filter(x=>!xml.includes(x)); if(missing.length){ xml=xml.replace(/<application\b/, missing.join("\n    ")+"\n\n    <application"); fs.writeFileSync(p,xml,"utf8"); } console.log("Injected GPS & Storage permissions into AndroidManifest.xml");'
+
+          node -e 'const fs=require("fs"); const p="android/app/src/main/res/values/strings.xml"; if(fs.existsSync(p)){ let xml=fs.readFileSync(p,"utf8"); const cid="1067641096242-hoo9li9ph3v5s2daa1ash7atil62ha1m.apps.googleusercontent.com"; if(!xml.includes("name=\"server_client_id\"")){ xml=xml.replace(/<\/resources>/, "    <string name=\"server_client_id\">"+cid+"</string>\n</resources>"); fs.writeFileSync(p,xml,"utf8"); console.log("Injected server_client_id into strings.xml"); } }'
 
           MAIN_ACT="$(find android/app/src/main/java -name 'MainActivity.java' | head -n 1)"
           if [ -n "$MAIN_ACT" ]; then
@@ -85,6 +87,8 @@ jobs:
           if [ ! -f "$WORK_DIR/meshwarak-release.keystore" ]; then
             keytool -genkeypair -v -keystore "$WORK_DIR/meshwarak-release.keystore" -alias meshwarak_key -keyalg RSA -keysize 2048 -validity 36500 -storepass Masarik271022 -keypass Masarik271022 -dname "CN=Masarik, O=Masarik, C=EG"
           fi
+          echo "=== Meshwarak Pro Release Keystore SHA1 Fingerprint ==="
+          keytool -list -v -keystore "$WORK_DIR/meshwarak-release.keystore" -alias meshwarak_key -storepass Masarik271022
 
           cd android
           chmod +x gradlew
