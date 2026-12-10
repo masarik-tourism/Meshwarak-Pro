@@ -101,6 +101,8 @@ jobs:
 
           node << 'SCRIPT'
           const fs = require('fs');
+          const path = require('path');
+
           const xml = [
             '<?xml version="1.0" encoding="utf-8"?>',
             '<resources>',
@@ -112,6 +114,118 @@ jobs:
           ].join('\n');
           fs.writeFileSync('android/app/src/main/res/values/strings.xml', xml, 'utf8');
           fs.writeFileSync('android/local.properties', 'sdk.dir=' + process.env.ANDROID_HOME + '\n', 'utf8');
+
+          // 1. Inject geo: (inDrive), Google Maps, and Share text intent-filters into MainActivity
+          const manifestPath = 'android/app/src/main/AndroidManifest.xml';
+          let manifest = fs.readFileSync(manifestPath, 'utf8');
+          if (!manifest.includes('android:scheme="geo"')) {
+            const intentFilters = [
+              '            <!-- Direct inDrive & Navigation geo: Intent Handler -->',
+              '            <intent-filter>',
+              '                <action android:name="android.intent.action.VIEW" />',
+              '                <category android:name="android.intent.category.DEFAULT" />',
+              '                <category android:name="android.intent.category.BROWSABLE" />',
+              '                <data android:scheme="geo" />',
+              '            </intent-filter>',
+              '            <!-- Google Maps Links Intent Handler -->',
+              '            <intent-filter>',
+              '                <action android:name="android.intent.action.VIEW" />',
+              '                <category android:name="android.intent.category.DEFAULT" />',
+              '                <category android:name="android.intent.category.BROWSABLE" />',
+              '                <data android:scheme="https" android:host="maps.google.com" />',
+              '                <data android:scheme="http" android:host="maps.google.com" />',
+              '                <data android:scheme="https" android:host="maps.app.goo.gl" />',
+              '                <data android:scheme="https" android:host="goo.gl" android:pathPrefix="/maps" />',
+              '                <data android:scheme="https" android:host="www.google.com" android:pathPrefix="/maps" />',
+              '            </intent-filter>',
+              '            <!-- WhatsApp / Maps Share Target (text/plain) -->',
+              '            <intent-filter>',
+              '                <action android:name="android.intent.action.SEND" />',
+              '                <category android:name="android.intent.category.DEFAULT" />',
+              '                <data android:mimeType="text/plain" />',
+              '            </intent-filter>'
+            ].join('\n');
+
+            const activityMatch = manifest.match(/<activity\b[^>]*android:name="[^"]*MainActivity"[\s\S]*?<\/activity>/);
+            if (!activityMatch) {
+              throw new Error('Could not locate MainActivity block in AndroidManifest.xml');
+            }
+            const originalBlock = activityMatch[0];
+            const updatedBlock = originalBlock.replace(/<\/activity>\s*$/, intentFilters + '\n        </activity>');
+            manifest = manifest.replace(originalBlock, updatedBlock);
+            fs.writeFileSync(manifestPath, manifest, 'utf8');
+          }
+
+          // 2. Write MainActivity.java bridge to pass incoming geo: / Map / Share intents into the web app
+          const mainActivityDir = 'android/app/src/main/java/com/masarik/meshwarakpro';
+          fs.mkdirSync(mainActivityDir, { recursive: true });
+          const mainActivityJava = [
+            'package com.masarik.meshwarakpro;',
+            '',
+            'import android.content.Intent;',
+            'import android.net.Uri;',
+            'import android.os.Bundle;',
+            'import android.webkit.WebView;',
+            'import com.getcapacitor.BridgeActivity;',
+            'import org.json.JSONObject;',
+            '',
+            'public class MainActivity extends BridgeActivity {',
+            '    private String pendingGeoIntentUrl = null;',
+            '',
+            '    @Override',
+            '    protected void onCreate(Bundle savedInstanceState) {',
+            '        super.onCreate(savedInstanceState);',
+            '        captureMapIntent(getIntent());',
+            '    }',
+            '',
+            '    @Override',
+            '    protected void onNewIntent(Intent intent) {',
+            '        super.onNewIntent(intent);',
+            '        setIntent(intent);',
+            '        captureMapIntent(intent);',
+            '    }',
+            '',
+            '    @Override',
+            '    public void onResume() {',
+            '        super.onResume();',
+            '        dispatchPendingGeoIntent();',
+            '    }',
+            '',
+            '    private void captureMapIntent(Intent intent) {',
+            '        if (intent == null) return;',
+            '        String action = intent.getAction();',
+            '        Uri data = intent.getData();',
+            '        String extraText = intent.getStringExtra(Intent.EXTRA_TEXT);',
+            '        String candidate = null;',
+            '        if (data != null && (Intent.ACTION_VIEW.equals(action) || Intent.ACTION_SEND.equals(action))) {',
+            '            candidate = data.toString();',
+            '        } else if (Intent.ACTION_SEND.equals(action) && extraText != null && !extraText.trim().isEmpty()) {',
+            '            candidate = extraText.trim();',
+            '        }',
+            '        if (candidate != null && !candidate.isEmpty()) {',
+            '            pendingGeoIntentUrl = candidate;',
+            '            dispatchPendingGeoIntent();',
+            '        }',
+            '    }',
+            '',
+            '    private void dispatchPendingGeoIntent() {',
+            '        if (pendingGeoIntentUrl == null || getBridge() == null) return;',
+            '        final WebView webView = getBridge().getWebView();',
+            '        if (webView == null) return;',
+            '        final String safeLiteral = JSONObject.quote(pendingGeoIntentUrl);',
+            '        final String js = "(function(u){"',
+            '            + "window.__MESHWARAK_PENDING_INTENT__=u;"',
+            '            + "try{window.dispatchEvent(new CustomEvent(\'appUrlOpen\',{detail:{url:u}}));}catch(e){}"',
+            '            + "if(window.App&&typeof window.App.handleIncomingMapIntent===\'function\'){window.App.handleIncomingMapIntent(u);}"',
+            '            + "})(" + safeLiteral + ");";',
+            '        webView.post(() -> webView.evaluateJavascript(js, null));',
+            '        webView.postDelayed(() -> webView.evaluateJavascript(js, null), 900);',
+            '        webView.postDelayed(() -> webView.evaluateJavascript(js, null), 2200);',
+            '        pendingGeoIntentUrl = null;',
+            '    }',
+            '}'
+          ].join('\n');
+          fs.writeFileSync(path.join(mainActivityDir, 'MainActivity.java'), mainActivityJava, 'utf8');
           SCRIPT
 
           # Ensure required compileSdk/buildTools from Capacitor variables.gradle are installed
