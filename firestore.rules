@@ -54,6 +54,7 @@ service cloud.firestore {
           'oilLastChangeOdometer', 'oilInterval', 'posterCarInfo',
           'posterPhones', 'posterServiceArea', 'posterCairoPrice',
           'posterSphinxPrice', 'posterBorgPrice', 'posterUpdatedAt',
+          'maneuveringBufferPct', 'depreciationPerKm',
           'clientUpdatedAt', 'createdAt', 'updatedAt'
         ])
         && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
@@ -77,6 +78,8 @@ service cloud.firestore {
         && (!('posterSphinxPrice' in data) || (data.posterSphinxPrice is number && data.posterSphinxPrice >= 0 && data.posterSphinxPrice <= 1000000))
         && (!('posterBorgPrice' in data) || (data.posterBorgPrice is number && data.posterBorgPrice >= 0 && data.posterBorgPrice <= 1000000))
         && (!('posterUpdatedAt' in data) || (data.posterUpdatedAt is number && data.posterUpdatedAt >= 0))
+        && (!('maneuveringBufferPct' in data) || (data.maneuveringBufferPct is number && data.maneuveringBufferPct >= 0 && data.maneuveringBufferPct <= 100))
+        && (!('depreciationPerKm' in data) || (data.depreciationPerKm is number && data.depreciationPerKm >= 0 && data.depreciationPerKm <= 1000))
         && data.clientUpdatedAt is number && data.clientUpdatedAt > 0
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
@@ -136,7 +139,8 @@ service cloud.firestore {
         ])
         && data.keys().hasOnly([
           'baseRate', 'fixedFee', 'fuelPrice', 'consumption',
-          'waitingRate', 'defaultOrigin', 'annActive', 'annTitle',
+          'waitingRate', 'defaultOrigin', 'maneuveringBufferPct',
+          'depreciationPerKm', 'annActive', 'annTitle',
           'annBody', 'updatedAt'
         ])
         && data.baseRate is number && data.baseRate >= 0 && data.baseRate <= 10000
@@ -145,6 +149,8 @@ service cloud.firestore {
         && data.consumption is number && data.consumption >= 0 && data.consumption <= 200
         && data.waitingRate is number && data.waitingRate >= 0 && data.waitingRate <= 10000
         && data.defaultOrigin is string && data.defaultOrigin.size() <= 200
+        && (!('maneuveringBufferPct' in data) || (data.maneuveringBufferPct is number && data.maneuveringBufferPct >= 0 && data.maneuveringBufferPct <= 100))
+        && (!('depreciationPerKm' in data) || (data.depreciationPerKm is number && data.depreciationPerKm >= 0 && data.depreciationPerKm <= 1000))
         && data.annActive is bool
         && (!('annTitle' in data) || (data.annTitle is string && data.annTitle.size() <= 200))
         && (!('annBody' in data) || (data.annBody is string && data.annBody.size() <= 1000))
@@ -199,6 +205,7 @@ service cloud.firestore {
               'oilLastChangeOdometer', 'oilInterval', 'posterCarInfo',
               'posterPhones', 'posterServiceArea', 'posterCairoPrice',
               'posterSphinxPrice', 'posterBorgPrice', 'posterUpdatedAt',
+              'maneuveringBufferPct', 'depreciationPerKm',
               'clientUpdatedAt', 'updatedAt'
             ])
           )

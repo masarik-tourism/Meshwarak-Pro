@@ -556,38 +556,41 @@
             <!-- 3 Tier Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <!-- Tier 1: Minimum -->
-              <button type="button" id="tier-card-min" onclick="window.App.selectTier('min')" class="text-right p-3.5 rounded-xl border border-white/10 bg-[#0C121E] hover:border-white/25 transition-all flex flex-col justify-between gap-2 min-h-[116px]">
+              <button type="button" id="tier-card-min" onclick="window.App.selectTier('min')" class="text-right p-3.5 rounded-xl border border-white/10 bg-[#0C121E] hover:border-white/25 transition-all flex flex-col justify-between gap-2 min-h-[128px]">
                 <div>
                   <span class="text-xs font-bold text-gray-400 block">الحد الأدنى</span>
                   <span class="text-[11px] text-gray-500">أقل سعر مقبول</span>
                 </div>
-                <div>
+                <div class="space-y-0.5">
                   <div id="price-min" class="text-xl font-extrabold text-gray-100 tabular-nums">— <span class="text-xs font-normal text-gray-400">ج.م</span></div>
-                  <div id="net-min" class="text-[11px] text-gray-400 tabular-nums mt-0.5">الصافي: —</div>
+                  <div id="expenses-min" class="text-[10px] text-gray-400 tabular-nums">بنزين: — ج • إهلاك: — ج</div>
+                  <div id="net-min" class="text-[11px] font-bold text-gray-300 tabular-nums">صافي الربح النهائي في جيبك: —</div>
                 </div>
               </button>
 
               <!-- Tier 2: Fair / Recommended -->
-              <button type="button" id="tier-card-fair" onclick="window.App.selectTier('fair')" class="text-right p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-950/25 transition-all flex flex-col justify-between gap-2 min-h-[116px] shadow-md shadow-emerald-500/10">
+              <button type="button" id="tier-card-fair" onclick="window.App.selectTier('fair')" class="text-right p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-950/25 transition-all flex flex-col justify-between gap-2 min-h-[128px] shadow-md shadow-emerald-500/10">
                 <div>
                   <span class="text-xs font-extrabold text-emerald-400 block">السعر المعقول ✓</span>
                   <span class="text-[11px] text-emerald-200/80">التسعيرة العادلة الأساسية</span>
                 </div>
-                <div>
+                <div class="space-y-0.5">
                   <div id="price-fair" class="text-2xl font-extrabold text-white tabular-nums">— <span class="text-xs font-normal text-emerald-300">ج.م</span></div>
-                  <div id="net-fair" class="text-[11px] text-emerald-300/90 tabular-nums mt-0.5">الصافي: —</div>
+                  <div id="expenses-fair" class="text-[10px] text-emerald-300/80 tabular-nums">بنزين: — ج • إهلاك: — ج</div>
+                  <div id="net-fair" class="text-[11px] font-extrabold text-emerald-300 tabular-nums">صافي الربح النهائي في جيبك: —</div>
                 </div>
               </button>
 
               <!-- Tier 3: Max -->
-              <button type="button" id="tier-card-max" onclick="window.App.selectTier('max')" class="text-right p-3.5 rounded-xl border border-white/10 bg-[#0C121E] hover:border-amber-500/40 transition-all flex flex-col justify-between gap-2 min-h-[116px]">
+              <button type="button" id="tier-card-max" onclick="window.App.selectTier('max')" class="text-right p-3.5 rounded-xl border border-white/10 bg-[#0C121E] hover:border-amber-500/40 transition-all flex flex-col justify-between gap-2 min-h-[128px]">
                 <div>
                   <span class="text-xs font-bold text-amber-400 block">الحد الأقصى</span>
                   <span class="text-[11px] text-gray-500">ذروة / زحمة / انتظار</span>
                 </div>
-                <div>
+                <div class="space-y-0.5">
                   <div id="price-max" class="text-xl font-extrabold text-amber-300 tabular-nums">— <span class="text-xs font-normal text-amber-400/70">ج.م</span></div>
-                  <div id="net-max" class="text-[11px] text-gray-400 tabular-nums mt-0.5">الصافي: —</div>
+                  <div id="expenses-max" class="text-[10px] text-amber-300/80 tabular-nums">بنزين: — ج • إهلاك: — ج</div>
+                  <div id="net-max" class="text-[11px] font-bold text-amber-300 tabular-nums">صافي الربح النهائي في جيبك: —</div>
                 </div>
               </button>
             </div>
@@ -808,7 +811,7 @@
             <svg class="w-5 h-5 text-gray-400 accordion-chevron shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="accordion-body px-4 sm:px-5 pb-5 pt-2 border-t border-white/[0.06] space-y-3">
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
                 <label for="set-base-rate" class="block text-xs text-gray-300 mb-1">سعر الكم (ج.م)</label>
                 <input id="set-base-rate" type="number" step="0.1" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
@@ -826,6 +829,14 @@
                 <input id="set-consumption" type="number" step="0.1" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
               </div>
               <div>
+                <label for="set-maneuver-pct" class="block text-xs text-amber-300 font-bold mb-1">نسبة هالك الدوران والزحمة الإضافية (%)</label>
+                <input id="set-maneuver-pct" type="number" step="0.5" min="0" max="50" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums border-amber-500/35" placeholder="5" />
+              </div>
+              <div>
+                <label for="set-depreciation-km" class="block text-xs text-amber-300 font-bold mb-1">معدل إهلاك السيارة والصيانة (ج.م/كم)</label>
+                <input id="set-depreciation-km" type="number" step="0.05" min="0" max="50" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums border-amber-500/35" placeholder="1.35" />
+              </div>
+              <div>
                 <label for="set-waiting-rate" class="block text-xs text-gray-300 mb-1">ساعة الانتظار (ج.م)</label>
                 <input id="set-waiting-rate" type="number" step="10" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
               </div>
@@ -834,6 +845,7 @@
                 <input id="set-default-origin" type="text" class="cockpit-input w-full px-3 text-xs font-semibold" />
               </div>
             </div>
+            <p class="text-[11px] text-gray-400 leading-relaxed bg-[#0C121E] p-2.5 rounded-lg border border-white/[0.06]"><span class="text-amber-300 font-bold">💡 حساب صافي الربح الحقيقي:</span> يتم احتساب مسافة الذهاب والعودة مضافاً إليها هالك دوران وزحمة (افتراضياً 5%) لتغطية المناورة والتحويلات، وخصم تكلفة استهلاك البنزين الفعلية + معدل إهلاك وصيانة السيارة (زيوت وفلاتر وكاوتش وفرامل وعفشة بمعدل 1.35 ج.م/كم) لترى ما يتبقى في جيبك بالضبط.</p>
             <button type="button" onclick="window.App.saveFormulaSettings()" class="min-h-[46px] w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#062016] font-extrabold text-sm transition-colors">
               حفظ المعادلات ومزامنتها فوراً
             </button>
@@ -1178,6 +1190,14 @@
             <input id="adm-waiting-rate" type="number" step="10" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
           </div>
           <div>
+            <label for="adm-maneuver-pct" class="block text-xs text-amber-300 mb-1">نسبة هالك الدوران والزحمة الإضافية (%)</label>
+            <input id="adm-maneuver-pct" type="number" step="0.5" min="0" max="50" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" placeholder="5" />
+          </div>
+          <div>
+            <label for="adm-depreciation-km" class="block text-xs text-amber-300 mb-1">معدل إهلاك السيارة والصيانة (ج.م/كم)</label>
+            <input id="adm-depreciation-km" type="number" step="0.05" min="0" max="50" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" placeholder="1.35" />
+          </div>
+          <div>
             <label for="adm-origin" class="block text-xs text-gray-400 mb-1">نقطة الانطلاق الافتراضية</label>
             <input id="adm-origin" type="text" class="cockpit-input w-full px-3 text-xs font-semibold" />
           </div>
@@ -1293,7 +1313,9 @@
         waitingRate: 100,
         defaultOrigin: 'الحجايزة - السنبلاوين',
         defaultOriginLat: 30.8485,
-        defaultOriginLon: 31.6915
+        defaultOriginLon: 31.6915,
+        maneuveringBufferPct: 5,
+        depreciationPerKm: 1.35
       };
 
       var DEFAULT_POSTER_SETTINGS = {
@@ -1395,6 +1417,8 @@
           selectedTier: 'fair',
           prices: { min: 0, fair: 0, max: 0 },
           fuelCost: 0,
+          depreciationCost: 0,
+          effectiveRoundTripKm: 0,
           routesComparison: [],
           selectedRouteIndex: 0,
           selectedRouteLabel: '',
@@ -1587,6 +1611,8 @@
             defaultOrigin: defs.defaultOrigin || 'الحجايزة - السنبلاوين',
             defaultOriginLat: Number(defs.defaultOriginLat) || 30.8485,
             defaultOriginLon: Number(defs.defaultOriginLon) || 31.6915,
+            maneuveringBufferPct: Number.isFinite(Number(defs.maneuveringBufferPct)) ? Number(defs.maneuveringBufferPct) : 5,
+            depreciationPerKm: Number.isFinite(Number(defs.depreciationPerKm)) ? Number(defs.depreciationPerKm) : 1.35,
             geminiApiKey: DEFAULT_GEMINI_API_KEY,
             googleClientId: state.globalConfig.googleClientId || GOOGLE_CLIENT_ID,
             lastUpdated: Date.now()
@@ -1611,6 +1637,8 @@
         base.ownerEmail = raw.ownerEmail || base.ownerEmail;
         if (raw.settings && typeof raw.settings === 'object') {
           base.settings = Object.assign({}, base.settings, raw.settings);
+          base.settings.maneuveringBufferPct = Number.isFinite(Number(base.settings.maneuveringBufferPct)) ? Number(base.settings.maneuveringBufferPct) : 5;
+          base.settings.depreciationPerKm = Number.isFinite(Number(base.settings.depreciationPerKm)) ? Number(base.settings.depreciationPerKm) : 1.35;
           if (Number(base.settings.consumption) === 8.9) {
             base.settings.consumption = 9.5;
           }
@@ -3350,11 +3378,15 @@
         var isHighway = quality === 'highway';
         var fuelPenaltyPct = isHighway ? 0 : 15;
         var effectiveConsumption = isHighway ? baseCons : Math.round(baseCons * 1.1579 * 10) / 10;
-        var roundTripFuelCost = Math.round(((km * 2) / 100) * effectiveConsumption * fuelP);
+        var bufferPct = Number.isFinite(Number(s.maneuveringBufferPct)) ? Number(s.maneuveringBufferPct) : 5;
+        var depRate = Number.isFinite(Number(s.depreciationPerKm)) ? Number(s.depreciationPerKm) : 1.35;
+        var effectiveRoundTripKm = (km * 2) * (1 + (bufferPct / 100));
+        var roundTripFuelCost = Math.round((effectiveRoundTripKm / 100) * effectiveConsumption * fuelP);
+        var roundTripDepreciationCost = Math.round(effectiveRoundTripKm * depRate);
         var oneWayFuelCost = Math.round((km / 100) * effectiveConsumption * fuelP);
 
         var clientPriceFair = Math.round((km * baseRate) + fixedFee);
-        var netProfit = clientPriceFair - roundTripFuelCost;
+        var netProfit = clientPriceFair - (roundTripFuelCost + roundTripDepreciationCost);
 
         var hrs = Math.floor(durMin / 60);
         var mins = durMin % 60;
@@ -3386,8 +3418,10 @@
           nightAdvisor: nightAdvisor,
           fuelPenaltyPct: fuelPenaltyPct,
           effectiveConsumption: effectiveConsumption,
+          effectiveRoundTripKm: Math.round(effectiveRoundTripKm * 10) / 10,
           oneWayFuelCost: oneWayFuelCost,
           roundTripFuelCost: roundTripFuelCost,
+          roundTripDepreciationCost: roundTripDepreciationCost,
           clientPriceFair: clientPriceFair,
           netProfit: netProfit,
           isBestOverall: false
@@ -3694,18 +3728,25 @@
         var cons = Number(s.consumption) || 9.5;
         var penalty = Number(fuelPenaltyPct !== undefined ? fuelPenaltyPct : state.calc.fuelPenaltyPct) || 0;
         var effCons = penalty > 0 ? Math.round(cons * (penalty === 15 ? 1.1579 : (1 + (penalty / 100))) * 10) / 10 : cons;
+        var bufferPct = Number.isFinite(Number(s.maneuveringBufferPct)) ? Number(s.maneuveringBufferPct) : 5;
+        var depRate = Number.isFinite(Number(s.depreciationPerKm)) ? Number(s.depreciationPerKm) : 1.35;
 
         if (d <= 0) {
           state.calc.prices = { min: 0, fair: 0, max: 0 };
           state.calc.fuelCost = 0;
+          state.calc.depreciationCost = 0;
+          state.calc.effectiveRoundTripKm = 0;
         } else {
           state.calc.prices = {
             min: Math.round((d * (base - 1)) + (fixed - 20)),
             fair: Math.round((d * base) + fixed),
             max: Math.round((d * (base + 1.5)) + (fixed + 50))
           };
-          // Round-trip fuel cost used for driver net profit accuracy
-          state.calc.fuelCost = Math.round(((d * 2) / 100) * effCons * fuelP);
+          // Effective round-trip distance with smart 5% maneuvering/wear buffer
+          var effRoundKm = (d * 2) * (1 + (bufferPct / 100));
+          state.calc.effectiveRoundTripKm = Math.round(effRoundKm * 10) / 10;
+          state.calc.fuelCost = Math.round((effRoundKm / 100) * effCons * fuelP);
+          state.calc.depreciationCost = Math.round(effRoundKm * depRate);
         }
         renderPricingCards();
       }
@@ -4204,22 +4245,28 @@
         var km = Number(state.calc.distanceKm) || 0;
         var p = state.calc.prices;
         var fc = state.calc.fuelCost || 0;
+        var dep = state.calc.depreciationCost || 0;
+        var effKm = state.calc.effectiveRoundTripKm || (km * 2);
 
         document.getElementById('est-fuel-cost-label').textContent =
-          km > 0 ? 'بنزين ذهاب وعودة: ' + formatNum(fc) + ' ج.م' : 'بنزين ذهاب وعودة: —';
+          km > 0 ? ('بنزين وإهلاك (' + formatNum(effKm, 1) + ' كم): ' + formatNum(fc + dep) + ' ج.م') : 'تكلفة البنزين والإهلاك: —';
 
         ['min', 'fair', 'max'].forEach(function (tier) {
           var val = p[tier] || 0;
           var priceEl = document.getElementById('price-' + tier);
           var netEl = document.getElementById('net-' + tier);
+          var expEl = document.getElementById('expenses-' + tier);
           var cardEl = document.getElementById('tier-card-' + tier);
 
           if (km > 0 && val > 0) {
+            var netProfit = val - (fc + dep);
             priceEl.innerHTML = formatNum(val) + ' <span class="text-xs font-normal text-gray-400">ج.م</span>';
-            netEl.textContent = 'الصافي بعد البنزين: ' + formatNum(val - fc) + ' ج.م';
+            if (expEl) expEl.textContent = 'بنزين: ' + formatNum(fc) + ' ج • إهلاك: ' + formatNum(dep) + ' ج';
+            netEl.textContent = 'صافي الربح النهائي في جيبك: ' + formatNum(netProfit) + ' ج.م';
           } else {
             priceEl.innerHTML = '— <span class="text-xs font-normal text-gray-400">ج.م</span>';
-            netEl.textContent = 'الصافي: —';
+            if (expEl) expEl.textContent = 'بنزين: — ج • إهلاك: — ج';
+            netEl.textContent = 'صافي الربح النهائي في جيبك: —';
           }
 
           cardEl.classList.remove('border-2', 'border-emerald-500', 'border-amber-400', 'bg-emerald-950/25', 'bg-amber-950/20', 'shadow-md');
@@ -4251,6 +4298,7 @@
         var km = Number(state.calc.distanceKm) || 0;
         var p = state.calc.prices || { min: 0, fair: 0, max: 0 };
         var fc = Number(state.calc.fuelCost) || 0;
+        var dep = Number(state.calc.depreciationCost) || 0;
 
         document.getElementById('indrive-dest-label').textContent = 'الوجهة: ' + (state.intentPreview.destLabel || state.calc.destination || 'موقع وارد');
         document.getElementById('indrive-distance-badge').textContent = km > 0 ? (formatNum(km, 1) + ' كم') : 'جاري الحساب...';
@@ -4261,7 +4309,7 @@
           var pEl = document.getElementById('indrive-price-' + tier);
           var nEl = document.getElementById('indrive-net-' + tier);
           if (pEl) pEl.textContent = (km > 0 && val > 0) ? (formatNum(val) + ' ج.م') : '—';
-          if (nEl) nEl.textContent = (km > 0 && val > 0) ? ('الصافي: ' + formatNum(val - fc) + ' ج.م') : 'الصافي: —';
+          if (nEl) nEl.textContent = (km > 0 && val > 0) ? ('صافي جيبك: ' + formatNum(val - (fc + dep)) + ' ج.م') : 'الصافي: —';
         });
       }
 
@@ -4332,9 +4380,9 @@
             '</div>' +
             '<div class="pt-2.5 border-t border-white/[0.08] grid grid-cols-3 gap-2 w-full text-right">' +
               '<div>' +
-                '<span class="block text-[10px] text-gray-400">بنزينك (ذهاب وعودة)</span>' +
-                '<span class="text-sm font-extrabold text-amber-300 tabular-nums">' + formatNum(r.roundTripFuelCost) + ' ج.م</span>' +
-                '<span class="block text-[10px] text-gray-500 tabular-nums">' + formatNum(r.effectiveConsumption, 1) + ' ل/100كم · ' + formatNum(fuelP, 2) + ' ج/ل</span>' +
+                '<span class="block text-[10px] text-gray-400">بنزينك وإهلاكك</span>' +
+                '<span class="text-sm font-extrabold text-amber-300 tabular-nums">' + formatNum(r.roundTripFuelCost + (r.roundTripDepreciationCost || 0)) + ' ج.م</span>' +
+                '<span class="block text-[10px] text-gray-500 tabular-nums">بنزين ' + formatNum(r.roundTripFuelCost) + ' • إهلاك ' + formatNum(r.roundTripDepreciationCost || 0) + '</span>' +
               '</div>' +
               '<div>' +
                 '<span class="block text-[10px] text-gray-400">سعر العميل المقترح</span>' +
@@ -4342,7 +4390,7 @@
                 '<span class="block text-[10px] text-gray-500">السعر المعقول</span>' +
               '</div>' +
               '<div>' +
-                '<span class="block text-[10px] text-gray-400">صافي ربحك</span>' +
+                '<span class="block text-[10px] text-gray-400">صافي ربحك في جيبك</span>' +
                 '<span class="text-sm font-extrabold text-emerald-400 tabular-nums">' + formatNum(r.netProfit) + ' ج.م</span>' +
                 '<span class="block text-[10px] text-emerald-300/80">' + (isSelected ? 'محمّل بالواتساب ✓' : 'اختر للواتساب') + '</span>' +
               '</div>' +
@@ -4487,6 +4535,10 @@
         document.getElementById('set-consumption').value = s.consumption;
         document.getElementById('set-waiting-rate').value = s.waitingRate;
         document.getElementById('set-default-origin').value = s.defaultOrigin;
+        var manEl = document.getElementById('set-maneuver-pct');
+        if (manEl) manEl.value = Number.isFinite(Number(s.maneuveringBufferPct)) ? s.maneuveringBufferPct : 5;
+        var depEl = document.getElementById('set-depreciation-km');
+        if (depEl) depEl.value = Number.isFinite(Number(s.depreciationPerKm)) ? s.depreciationPerKm : 1.35;
         document.getElementById('set-gemini-key').value = s.geminiApiKey || '';
         document.getElementById('set-google-client-id').value = s.googleClientId || state.globalConfig.googleClientId || '';
       }
@@ -5856,6 +5908,10 @@
           s.consumption = Number(document.getElementById('set-consumption').value) || 9.5;
           s.waitingRate = Number(document.getElementById('set-waiting-rate').value) || 100;
           s.defaultOrigin = (document.getElementById('set-default-origin').value || '').trim() || DEFAULT_RATES.defaultOrigin;
+          var manInp = Number(document.getElementById('set-maneuver-pct').value);
+          s.maneuveringBufferPct = (Number.isFinite(manInp) && manInp >= 0) ? manInp : 5;
+          var depInp = Number(document.getElementById('set-depreciation-km').value);
+          s.depreciationPerKm = (Number.isFinite(depInp) && depInp >= 0) ? depInp : 1.35;
           s.lastUpdated = Date.now();
           var calcOriginEl = document.getElementById('calc-origin');
           if (calcOriginEl) calcOriginEl.value = s.defaultOrigin;
@@ -5994,6 +6050,10 @@
           document.getElementById('adm-fuel-price').value = defs.fuelPrice;
           document.getElementById('adm-consumption').value = defs.consumption || 9.5;
           document.getElementById('adm-waiting-rate').value = defs.waitingRate;
+          var admManEl = document.getElementById('adm-maneuver-pct');
+          if (admManEl) admManEl.value = Number.isFinite(Number(defs.maneuveringBufferPct)) ? defs.maneuveringBufferPct : 5;
+          var admDepEl = document.getElementById('adm-depreciation-km');
+          if (admDepEl) admDepEl.value = Number.isFinite(Number(defs.depreciationPerKm)) ? defs.depreciationPerKm : 1.35;
           document.getElementById('adm-origin').value = defs.defaultOrigin;
           document.getElementById('adm-ann-active').checked = !!ann.active;
           document.getElementById('adm-ann-title').value = ann.title || '';
@@ -6009,6 +6069,8 @@
             fuelPrice: Number(document.getElementById('adm-fuel-price').value) || 24.5,
             consumption: Number(document.getElementById('adm-consumption').value) || 9.5,
             waitingRate: Number(document.getElementById('adm-waiting-rate').value) || 100,
+            maneuveringBufferPct: (Number.isFinite(Number(document.getElementById('adm-maneuver-pct').value)) && Number(document.getElementById('adm-maneuver-pct').value) >= 0) ? Number(document.getElementById('adm-maneuver-pct').value) : 5,
+            depreciationPerKm: (Number.isFinite(Number(document.getElementById('adm-depreciation-km').value)) && Number(document.getElementById('adm-depreciation-km').value) >= 0) ? Number(document.getElementById('adm-depreciation-km').value) : 1.35,
             defaultOrigin: (document.getElementById('adm-origin').value || '').trim() || DEFAULT_RATES.defaultOrigin
           };
           state.globalConfig.defaults = newDefs;
@@ -6281,6 +6343,8 @@
                 fuelPrice: Number(cfg.fuelPrice) || DEFAULT_RATES.fuelPrice,
                 consumption: Number(cfg.consumption) || DEFAULT_RATES.consumption,
                 waitingRate: Number(cfg.waitingRate) || DEFAULT_RATES.waitingRate,
+                maneuveringBufferPct: Number.isFinite(Number(cfg.maneuveringBufferPct)) ? Number(cfg.maneuveringBufferPct) : DEFAULT_RATES.maneuveringBufferPct,
+                depreciationPerKm: Number.isFinite(Number(cfg.depreciationPerKm)) ? Number(cfg.depreciationPerKm) : DEFAULT_RATES.depreciationPerKm,
                 defaultOrigin: cfg.defaultOrigin || DEFAULT_RATES.defaultOrigin,
                 defaultOriginLat: DEFAULT_RATES.defaultOriginLat,
                 defaultOriginLon: DEFAULT_RATES.defaultOriginLon
@@ -6599,6 +6663,8 @@
             fuelPrice: Number(remoteProfile.fuelPrice) || 24.5,
             consumption: Number(remoteProfile.consumption) || 9.5,
             waitingRate: Number(remoteProfile.waitingRate) || 100,
+            maneuveringBufferPct: Number.isFinite(Number(remoteProfile.maneuveringBufferPct)) ? Number(remoteProfile.maneuveringBufferPct) : 5,
+            depreciationPerKm: Number.isFinite(Number(remoteProfile.depreciationPerKm)) ? Number(remoteProfile.depreciationPerKm) : 1.35,
             defaultOrigin: remoteProfile.defaultOrigin || 'الحجايزة - السنبلاوين',
             defaultOriginLat: Number(remoteProfile.defaultOriginLat) || 30.8485,
             defaultOriginLon: Number(remoteProfile.defaultOriginLon) || 31.6915,
@@ -6640,6 +6706,8 @@
               fuelPrice: clampNum(s.fuelPrice, 0, 1000, 24.5),
               consumption: clampNum(s.consumption, 0, 200, 9.5),
               waitingRate: clampNum(s.waitingRate, 0, 10000, 100),
+              maneuveringBufferPct: clampNum(s.maneuveringBufferPct, 0, 100, 5),
+              depreciationPerKm: clampNum(s.depreciationPerKm, 0, 1000, 1.35),
               defaultOrigin: clampStr(s.defaultOrigin, 200, 'الحجايزة - السنبلاوين'),
               defaultOriginLat: Number(s.defaultOriginLat) || 30.8485,
               defaultOriginLon: Number(s.defaultOriginLon) || 31.6915,
@@ -6777,6 +6845,8 @@
               fuelPrice: clampNum(mergedSettings.fuelPrice, 0, 1000, 24.5),
               consumption: clampNum(mergedSettings.consumption, 0, 200, 9.5),
               waitingRate: clampNum(mergedSettings.waitingRate, 0, 10000, 100),
+              maneuveringBufferPct: clampNum(mergedSettings.maneuveringBufferPct, 0, 100, 5),
+              depreciationPerKm: clampNum(mergedSettings.depreciationPerKm, 0, 1000, 1.35),
               defaultOrigin: clampStr(mergedSettings.defaultOrigin, 200, 'الحجايزة - السنبلاوين'),
               defaultOriginLat: Number(mergedSettings.defaultOriginLat) || 30.8485,
               defaultOriginLon: Number(mergedSettings.defaultOriginLon) || 31.6915,

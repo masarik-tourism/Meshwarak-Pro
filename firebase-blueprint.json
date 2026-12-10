@@ -26,6 +26,8 @@
         "posterSphinxPrice": { "type": "number" },
         "posterBorgPrice": { "type": "number" },
         "posterUpdatedAt": { "type": "number" },
+        "maneuveringBufferPct": { "type": "number" },
+        "depreciationPerKm": { "type": "number" },
         "clientUpdatedAt": { "type": "number" },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
@@ -118,6 +120,8 @@
         "consumption": { "type": "number" },
         "waitingRate": { "type": "number" },
         "defaultOrigin": { "type": "string", "maxLength": 200 },
+        "maneuveringBufferPct": { "type": "number" },
+        "depreciationPerKm": { "type": "number" },
         "annActive": { "type": "boolean" },
         "annTitle": { "type": "string", "maxLength": 200 },
         "annBody": { "type": "string", "maxLength": 1000 },
