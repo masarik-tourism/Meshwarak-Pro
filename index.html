@@ -1183,13 +1183,14 @@
 
       var APP_URL = 'https://masarik-tourism.github.io/Meshwarak-Pro/';
       var DRIVE_DB_FILENAME = 'Meshwarak_Pro_LiveSync_DB.json';
-      var DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile';
+      var DRIVE_SCOPE = 'openid email profile https://www.googleapis.com/auth/drive.file';
       var GOOGLE_CLIENT_ID = '1067641096242-hoo9li9ph3v5s2daa1ash7atil62ha1m.apps.googleusercontent.com';
       var DEFAULT_GEMINI_API_KEY = ''; // [ضع هنا مفتاح Gemini API اختيارياً أو اتركه فارغاً وسيعمل التطبيق بالوضع الذكي التلقائي]
       var ADMIN_EMAILS = ['angel.science0@gmail.com', 'sabeeluk.lilssafar@gmail.com'];
       var ADMIN_PIN = '271022';
       var GLOBAL_CONFIG_KEY = 'meshwarak_pro_v1_global_config';
       var SESSION_KEY = 'meshwarak_pro_v1_session';
+      var DRIVE_TOKEN_KEY = 'meshwarak_pro_v1_drive_token';
       var POSTER_PHOTO_KEY = 'meshwarak_pro_v1_poster_photo';
 
       function isUserAdmin(email) {
@@ -1263,7 +1264,7 @@
         { label: 'أسوان', lat: 24.0889, lon: 32.8998 }
       ];
 
-      // OAuth access token lives STRICTLY in memory (never written to localStorage/sessionStorage)
+      // Cached Google OAuth access token (persisted cleanly in localStorage until expiry for silent reload without popups)
       var memoryDriveAuth = {
         accessToken: '',
         tokenExpiresAt: 0
@@ -1332,6 +1333,8 @@
         syncTimer: null,
         isSyncingNow: false,
         pendingResync: false,
+        isConnectingGoogle: false,
+        hadFirebaseUserThisSession: false,
         deferredInstallPrompt: null,
         isAdminUnlocked: false
       };
@@ -1413,6 +1416,38 @@
           driveFileId: state.session.driveFileId || ''
         };
         safeWriteStorage(SESSION_KEY, safeMeta);
+      }
+
+      function saveDriveTokenToStorage(accessToken, tokenExpiresAt) {
+        if (!accessToken || !tokenExpiresAt) return;
+        memoryDriveAuth.accessToken = String(accessToken);
+        memoryDriveAuth.tokenExpiresAt = Number(tokenExpiresAt) || 0;
+        safeWriteStorage(DRIVE_TOKEN_KEY, {
+          accessToken: memoryDriveAuth.accessToken,
+          tokenExpiresAt: memoryDriveAuth.tokenExpiresAt
+        });
+      }
+
+      function loadDriveTokenFromStorage() {
+        var saved = safeReadStorage(DRIVE_TOKEN_KEY, null);
+        if (saved && saved.accessToken && Number(saved.tokenExpiresAt) > Date.now() + 30000) {
+          memoryDriveAuth.accessToken = String(saved.accessToken);
+          memoryDriveAuth.tokenExpiresAt = Number(saved.tokenExpiresAt);
+          return true;
+        }
+        memoryDriveAuth.accessToken = '';
+        memoryDriveAuth.tokenExpiresAt = 0;
+        return false;
+      }
+
+      function clearDriveTokenStorage() {
+        memoryDriveAuth.accessToken = '';
+        memoryDriveAuth.tokenExpiresAt = 0;
+        try { localStorage.removeItem(DRIVE_TOKEN_KEY); } catch (e) {}
+      }
+
+      function hasValidMemoryDriveToken() {
+        return Boolean(memoryDriveAuth.accessToken && Number(memoryDriveAuth.tokenExpiresAt) > Date.now() + 30000);
       }
 
       function getUserDbKey() {
@@ -1630,15 +1665,16 @@
 
         if (skipSync) return;
 
-        var hasCloud = (window.CloudBridge && window.CloudBridge.isSignedIn()) || state.session.driveLinked;
-        if (hasCloud && navigator.onLine) {
+        var hasFirebase = Boolean(window.CloudBridge && window.CloudBridge.isSignedIn());
+        var hasDriveToken = Boolean(state.session.driveLinked && hasValidMemoryDriveToken());
+        if ((hasFirebase || hasDriveToken) && navigator.onLine) {
           setSyncStatus('syncing');
           if (state.syncTimer) clearTimeout(state.syncTimer);
           state.syncTimer = setTimeout(function () {
             syncAllCloudTargets(false);
           }, 1500);
         } else {
-          setSyncStatus('local');
+          setSyncStatus(hasFirebase ? 'synced_cloud' : 'local');
         }
       }
 
@@ -1819,11 +1855,14 @@
       }
 
       async function ensureValidToken(interactive) {
-        var now = Date.now();
-        if (memoryDriveAuth.accessToken && memoryDriveAuth.tokenExpiresAt > now + 30000) {
+        if (hasValidMemoryDriveToken()) {
           return true;
         }
-        var clientId = (state.db && state.db.settings && state.db.settings.googleClientId) || state.globalConfig.googleClientId;
+        // CRITICAL: Never auto-trigger Google popups in background or on page load
+        if (!interactive) {
+          return false;
+        }
+        var clientId = ((state.db && state.db.settings && state.db.settings.googleClientId) || state.globalConfig.googleClientId || GOOGLE_CLIENT_ID).trim();
         if (!clientId || !window.google || !window.google.accounts || !window.google.accounts.oauth2) {
           return false;
         }
@@ -1832,11 +1871,10 @@
             var tokenConfig = {
               client_id: clientId,
               scope: DRIVE_SCOPE,
-              prompt: interactive ? 'consent' : 'none',
               callback: function (resp) {
                 if (resp && resp.access_token) {
-                  memoryDriveAuth.accessToken = resp.access_token;
-                  memoryDriveAuth.tokenExpiresAt = Date.now() + ((Number(resp.expires_in) || 3500) * 1000);
+                  var expAt = Date.now() + ((Number(resp.expires_in) || 3500) * 1000);
+                  saveDriveTokenToStorage(resp.access_token, expAt);
                   state.session.driveLinked = true;
                   saveSessionMeta();
                   resolve(true);
@@ -1852,7 +1890,7 @@
               tokenConfig.hint = state.session.email;
             }
             var tokenClient = window.google.accounts.oauth2.initTokenClient(tokenConfig);
-            tokenClient.requestAccessToken({ prompt: interactive ? 'select_account' : '' });
+            tokenClient.requestAccessToken({ prompt: 'select_account' });
           } catch (err) {
             resolve(false);
           }
@@ -1885,7 +1923,7 @@
               setSyncStatus('local');
             }
             if (manualTrigger) {
-              showToast('اضغط "ربط جوجل درايف" لتحديث صلاحية الوصول إلى الملف', 'warn');
+              showToast('اضغط "ربط جوجل درايف" لتجديد جلسة المزامنة مع جوجل', 'warn');
             }
             return false;
           }
@@ -1923,8 +1961,7 @@
           return true;
         } catch (err) {
           if (err && err.message === 'TOKEN_EXPIRED') {
-            memoryDriveAuth.accessToken = '';
-            memoryDriveAuth.tokenExpiresAt = 0;
+            clearDriveTokenStorage();
           }
           if (window.CloudBridge && window.CloudBridge.isSignedIn()) {
             setSyncStatus('synced_cloud');
@@ -1939,7 +1976,9 @@
           state.isSyncingNow = false;
           if (state.pendingResync) {
             state.pendingResync = false;
-            syncAllCloudTargets(false);
+            if (hasValidMemoryDriveToken() || (window.CloudBridge && window.CloudBridge.isSignedIn())) {
+              syncAllCloudTargets(false);
+            }
           }
         }
       }
@@ -1962,9 +2001,8 @@
           }
         }
 
-        if (state.session.driveLinked) {
+        if (state.session.driveLinked && hasValidMemoryDriveToken()) {
           driveOk = await syncWithDriveNow(!!manualTrigger);
-          // If Drive merge brought newer records while Firebase is active, mirror merged state to Firestore too
           if (driveOk && window.CloudBridge && window.CloudBridge.isSignedIn()) {
             try {
               await window.CloudBridge.syncUserToFirestore(state.db, false);
@@ -1977,40 +2015,31 @@
         } else if (cloudOk) {
           setSyncStatus('synced_cloud');
           if (manualTrigger) showToast('تمت مزامنة السحابة لحسابك بنجاح ✓', 'success');
+        } else if (state.session.mode === 'google' && state.session.driveLinked && !hasValidMemoryDriveToken()) {
+          setSyncStatus('local');
         } else {
           setSyncStatus('local');
         }
       }
 
-      async function signInWithGoogleAccount() {
-        if (!navigator.onLine) {
-          showToast('أنت غير متصل بالإنترنت حالياً. يعمل التطبيق محلياً.', 'warn');
-          return;
-        }
-        if (window.CloudBridge && window.CloudBridge.isReady()) {
-          setSyncStatus('syncing');
-          var ok = await window.CloudBridge.signInWithGoogle();
-          if (!ok && !window.CloudBridge.isSignedIn()) {
-            setSyncStatus('local');
+      async function waitForGoogleGisLibrary(maxWaitMs) {
+        var deadline = Date.now() + (maxWaitMs || 2500);
+        while (Date.now() < deadline) {
+          if (window.google && window.google.accounts && window.google.accounts.oauth2) {
+            return true;
           }
-          return;
+          await new Promise(function (r) { setTimeout(r, 120); });
         }
-        // Fallback to direct GIS if Firebase module hasn't finished initializing
-        await connectGoogleDrive(true);
+        return Boolean(window.google && window.google.accounts && window.google.accounts.oauth2);
       }
 
-      async function connectGoogleDrive(interactive) {
+      async function connectUnifiedGoogleAndDrive() {
         if (!navigator.onLine) {
           showToast('أنت غير متصل بالإنترنت حالياً. يعمل التطبيق محلياً.', 'warn');
           return;
         }
-        // If user is not signed into Firebase yet, use unified Firebase Google Sign-In + drive.file scope first
-        if (window.CloudBridge && window.CloudBridge.isReady() && !window.CloudBridge.isSignedIn() && interactive) {
-          await signInWithGoogleAccount();
-          return;
-        }
 
-        var clientId = ((state.db && state.db.settings && state.db.settings.googleClientId) || state.globalConfig.googleClientId || '').trim();
+        var clientId = ((state.db && state.db.settings && state.db.settings.googleClientId) || state.globalConfig.googleClientId || GOOGLE_CLIENT_ID).trim();
         if (!clientId) {
           var quickInput = document.getElementById('quick-client-id-input');
           if (quickInput) quickInput.value = '';
@@ -2018,8 +2047,10 @@
           openModal('client-id-modal');
           return;
         }
-        if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
-          showToast('جاري تحميل خدمة جوجل... حاول مرة أخرى بعد ثوانٍ', 'warn');
+
+        var gisReady = await waitForGoogleGisLibrary(2500);
+        if (!gisReady) {
+          showToast('جاري تحميل خدمة جوجل... تأكد من الإنترنت وحاول مجدداً', 'warn');
           return;
         }
 
@@ -2031,46 +2062,55 @@
             callback: async function (resp) {
               if (!resp || !resp.access_token) {
                 setSyncStatus(window.CloudBridge && window.CloudBridge.isSignedIn() ? 'synced_cloud' : 'local');
-                showToast('لم يكتمل ربط جوجل درايف', 'warn');
+                showToast('لم يكتمل تسجيل الدخول بحساب جوجل', 'warn');
                 return;
               }
+
+              state.isConnectingGoogle = true;
               try {
-                memoryDriveAuth.accessToken = resp.access_token;
-                memoryDriveAuth.tokenExpiresAt = Date.now() + ((Number(resp.expires_in) || 3500) * 1000);
+                var expAt = Date.now() + ((Number(resp.expires_in) || 3500) * 1000);
+                saveDriveTokenToStorage(resp.access_token, expAt);
                 state.session.driveLinked = true;
 
-                // If not already signed in via Firebase Auth, populate GIS email fallback
-                if (!(window.CloudBridge && window.CloudBridge.isSignedIn())) {
-                  var userRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-                    headers: { Authorization: 'Bearer ' + resp.access_token }
-                  });
-                  if (userRes.ok) {
-                    var info = await userRes.json();
-                    if (info && info.email) {
-                      state.session.mode = 'google';
-                      state.session.email = info.email;
-                      state.session.name = info.name || info.email.split('@')[0];
-                      if (info.picture) {
-                        state.session.photoURL = sanitizePhotoUrl(info.picture);
-                      }
-                      state.session.driveFileId = '';
+                // 1. Fetch user profile from Google UserInfo API
+                var userRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                  headers: { Authorization: 'Bearer ' + resp.access_token }
+                });
+                if (userRes.ok) {
+                  var info = await userRes.json();
+                  if (info && info.email) {
+                    var prevLocalDb = state.db;
+                    state.session.mode = 'google';
+                    state.session.email = info.email;
+                    state.session.name = info.name || info.email.split('@')[0];
+                    if (info.picture) {
+                      state.session.photoURL = sanitizePhotoUrl(info.picture);
+                    }
+                    state.session.driveFileId = '';
 
-                      var nextKey = getUserDbKey();
-                      var existingProfileDb = safeReadStorage(nextKey, null);
-                      if (existingProfileDb) {
-                        state.db = normalizeDb(existingProfileDb);
-                      }
-                      state.db.ownerEmail = info.email;
-                      state.db.settings.googleClientId = clientId;
-                      safeWriteStorage(nextKey, state.db);
+                    var nextKey = getUserDbKey();
+                    var existingProfileDb = safeReadStorage(nextKey, null);
+                    if (existingProfileDb) {
+                      state.db = normalizeDb(existingProfileDb);
+                    } else if (prevLocalDb) {
+                      state.db = normalizeDb(prevLocalDb);
+                    }
+                    state.db.ownerEmail = info.email;
+                    state.db.settings.googleClientId = clientId;
+                    safeWriteStorage(nextKey, state.db);
 
-                      if (isUserAdmin(info.email)) {
-                        state.isAdminUnlocked = true;
-                        showToast('مرحباً بك أيها المدير العام — تم تفعيل صلاحيات الإدارة', 'success');
-                      }
+                    if (isUserAdmin(info.email)) {
+                      state.isAdminUnlocked = true;
+                      showToast('مرحباً بك أيها المدير العام — تم تفعيل صلاحيات الإدارة', 'success');
                     }
                   }
                 }
+
+                // 2. Sign into Firebase natively with signInWithCredential (zero redirect / zero APK white screen)
+                if (window.CloudBridge && typeof window.CloudBridge.signInWithAccessToken === 'function') {
+                  await window.CloudBridge.signInWithAccessToken(resp.access_token);
+                }
+
                 saveSessionMeta();
                 closeModal('profile-modal');
                 closeModal('client-id-modal');
@@ -2078,23 +2118,34 @@
                 await syncAllCloudTargets(true);
               } catch (innerErr) {
                 setSyncStatus(window.CloudBridge && window.CloudBridge.isSignedIn() ? 'synced_cloud' : 'local');
-                showToast('حدث خطأ أثناء جلب ملف السائق، تم الحفظ محلياً', 'warn');
+                showToast('حدث خطأ أثناء مزامنة حساب جوجل، تم حفظ بياناتك محلياً', 'warn');
+              } finally {
+                state.isConnectingGoogle = false;
               }
             },
             error_callback: function () {
               setSyncStatus(window.CloudBridge && window.CloudBridge.isSignedIn() ? 'synced_cloud' : 'local');
-              showToast('تم إلغاء نافذة الربط مع جوجل', 'warn');
+              showToast('تم إلغاء نافذة تسجيل الدخول بحساب جوجل', 'warn');
             }
           };
           if (state.session.email) {
             tokenConfig.hint = state.session.email;
           }
           var tokenClient = window.google.accounts.oauth2.initTokenClient(tokenConfig);
-          tokenClient.requestAccessToken({ prompt: interactive ? 'select_account' : '' });
+          tokenClient.requestAccessToken({ prompt: 'select_account' });
         } catch (err) {
           setSyncStatus(window.CloudBridge && window.CloudBridge.isSignedIn() ? 'synced_cloud' : 'local');
-          showToast('تعذر بدء مصادقة جوجل: تأكد من صحة Client ID', 'error');
+          showToast('تعذر بدء مصادقة جوجل: تأكد من الاتصال بالإنترنت', 'error');
         }
+      }
+
+      async function signInWithGoogleAccount() {
+        await connectUnifiedGoogleAndDrive();
+      }
+
+      async function connectGoogleDrive(interactive) {
+        if (!interactive) return;
+        await connectUnifiedGoogleAndDrive();
       }
 
       /* -------------------- Supercharged Places Autocomplete, Maps Parser & OSRM Routing -------------------- */
@@ -2626,17 +2677,15 @@
       }
 
       function isCairoGizaOrAirportDestination(destName, oLat, dLat, dLon) {
-        // Apply 4-corridor Sharqia/Dakahlia -> Cairo/Giza/Airports matrix only when departing from Dakahlia/Sharqia (oLat >= 30.65)
         if (Number(oLat) < 30.65) return false;
         var t = (destName || '').toLowerCase();
-        // Exclude non-Cairo coastal/Upper Egypt destinations even if containing 'مطار' (like Borg El Arab / Hurghada / Sharm)
         if (/برج العرب|اسكندرية|إسكندرية|شرم|غردقة|الأقصر|الاقصر|أسوان|اسوان|مرسى علم|العلمين|مطروح|بورسعيد|دمياط|السويس|العين السخنة|إسماعيلية|اسماعيلية|المنيا|أسيوط|سوهاج|قنا/i.test(t)) {
           return false;
         }
-        if (/قاهرة|جيزة|مطار القاهرة|مطار سفنكس|سفنكس|رمسيس|أكتوبر|اكتوبر|زايد|تجمع|معادي|هرم|عاصمة|شروق|عبور|مدينتي|رحاب|سلام|مصر الجديدة|مدينة نصر|مهندسين|دقي|زمالك/i.test(t)) {
+        if (/قاهرة|جيزة|مطار القاهرة|مطار سفنكس|سفنكس|رمسيس|أكتوبر|اكتوبر|زايد|تجمع|معادي|هرم|عاصمة|شروق|عبور|مدينتي|رحاب|سلام|مصر الجديدة|مدينة نصر|مهندسين|دقي|زمالك|حلوان|شبرا|قليوب|مرج|عين شمس|فيصل|مقطم|قطامية|بدر|الفيوم|بني سويف/i.test(t)) {
           return true;
         }
-        if (dLat >= 29.7 && dLat <= 30.35 && dLon >= 30.7 && dLon <= 31.85) return true;
+        if (dLat >= 28.8 && dLat <= 30.48 && dLon >= 30.7 && dLon <= 31.85) return true;
         return false;
       }
 
@@ -2675,12 +2724,13 @@
       }
 
       var EGYPT_MAJOR_ROUTE_HUBS = [
-        { name: 'الحجايزة', lat: 30.8485, lon: 31.6915, r: 7 },
+        { name: 'الحجايزة', lat: 30.8485, lon: 31.6915, r: 6 },
+        { name: 'أبو شقرة', lat: 30.8240, lon: 31.6920, r: 5 },
         { name: 'كفر صقر', lat: 30.7935, lon: 31.7895, r: 9 },
         { name: 'أبو كبير', lat: 30.7190, lon: 31.6680, r: 9 },
         { name: 'ههيا', lat: 30.6685, lon: 31.5910, r: 8 },
         { name: 'السنبلاوين', lat: 30.8780, lon: 31.4720, r: 9 },
-        { name: 'المحور الدولي الحر', lat: 30.7310, lon: 31.4950, r: 8 },
+        { name: 'الطريق الدولي الحر', lat: 30.7310, lon: 31.4950, r: 8 },
         { name: 'أبو حماد', lat: 30.5335, lon: 31.6710, r: 9 },
         { name: 'التل الكبير', lat: 30.5440, lon: 31.7850, r: 10 },
         { name: 'فاقوس', lat: 30.7295, lon: 31.7975, r: 10 },
@@ -2691,7 +2741,7 @@
         { name: 'بنها', lat: 30.4610, lon: 31.1890, r: 10 },
         { name: 'طوخ', lat: 30.3540, lon: 31.2010, r: 8 },
         { name: 'قليوب', lat: 30.1790, lon: 31.2060, r: 8 },
-        { name: 'شبرا الخيمة', lat: 30.1286, lon: 31.2422, r: 8 },
+        { name: 'شبرا', lat: 30.1286, lon: 31.2422, r: 8 },
         { name: 'العبور', lat: 30.2280, lon: 31.4780, r: 9 },
         { name: 'الشروق', lat: 30.1210, lon: 31.6280, r: 10 },
         { name: 'السلام', lat: 30.1720, lon: 31.4120, r: 7 },
@@ -2710,15 +2760,25 @@
         { name: 'ميت غمر', lat: 30.7160, lon: 31.2602, r: 9 },
         { name: 'أجا', lat: 30.9416, lon: 31.2904, r: 8 },
         { name: 'دكرنس', lat: 31.0886, lon: 31.5946, r: 9 },
+        { name: 'شربين', lat: 31.1965, lon: 31.5240, r: 9 },
+        { name: 'بلقاس', lat: 31.2140, lon: 31.3580, r: 9 },
+        { name: 'المنزلة', lat: 31.1580, lon: 31.9360, r: 10 },
         { name: 'دمياط', lat: 31.4165, lon: 31.8133, r: 12 },
         { name: 'بورسعيد', lat: 31.2653, lon: 32.3019, r: 14 },
+        { name: 'القنطرة', lat: 30.8520, lon: 32.3130, r: 12 },
+        { name: 'فايد', lat: 30.3260, lon: 32.3000, r: 12 },
         { name: 'الإسماعيلية', lat: 30.5965, lon: 32.2715, r: 14 },
         { name: 'السويس', lat: 29.9668, lon: 32.5498, r: 14 },
         { name: 'العين السخنة', lat: 29.6001, lon: 32.3167, r: 16 },
+        { name: 'المحلة الكبرى', lat: 30.9706, lon: 31.1669, r: 10 },
+        { name: 'زفتى', lat: 30.7140, lon: 31.2450, r: 8 },
         { name: 'طنطا', lat: 30.7865, lon: 31.0004, r: 11 },
         { name: 'كفر الشيخ', lat: 31.1107, lon: 30.9388, r: 11 },
+        { name: 'بلطيم', lat: 31.5520, lon: 31.0890, r: 12 },
         { name: 'شبين الكوم', lat: 30.5503, lon: 31.0106, r: 10 },
+        { name: 'إيتاي البارود', lat: 30.8860, lon: 30.6630, r: 10 },
         { name: 'دمنهور', lat: 31.0341, lon: 30.4682, r: 11 },
+        { name: 'كفر الدوار', lat: 31.1330, lon: 30.1290, r: 10 },
         { name: 'وادي النطرون', lat: 30.3820, lon: 30.3590, r: 16 },
         { name: 'مدينة السادات', lat: 30.3800, lon: 30.5260, r: 14 },
         { name: 'الإسكندرية', lat: 31.2001, lon: 29.9187, r: 14 },
@@ -2743,16 +2803,35 @@
         return s.split('،')[0].split('-')[0].trim();
       }
 
+      async function fetchOsrmWithFallback(coordsStr, queryParams, timeoutMs) {
+        var qs = queryParams || 'overview=full&geometries=geojson';
+        var servers = [
+          'https://router.project-osrm.org/route/v1/driving/' + coordsStr + '?' + qs,
+          'https://routing.openstreetmap.de/routed-car/route/v1/driving/' + coordsStr + '?' + qs
+        ];
+        for (var i = 0; i < servers.length; i++) {
+          try {
+            var res = await fetchWithTimeout(servers[i], {}, i === 0 ? (timeoutMs || 6500) : ((timeoutMs || 6500) + 1500));
+            if (!res.ok) continue;
+            var data = await res.json();
+            if (data && Array.isArray(data.routes) && data.routes.length > 0) {
+              return data;
+            }
+          } catch (e) {}
+        }
+        return null;
+      }
+
       function summarizeMajorCitiesFromGeoJson(geometry, originName, destName) {
         var oLabel = cleanHubShortLabel(originName) || 'نقطة الانطلاق';
         var dLabel = cleanHubShortLabel(destName) || 'الوجهة';
         var coords = (geometry && Array.isArray(geometry.coordinates)) ? geometry.coordinates : [];
         if (coords.length < 2) {
-          return { chain: oLabel + ' ← ' + dLabel, hubsCount: 0, sampleCoords: [] };
+          return { chain: oLabel + ' ← ' + dLabel, hubs: [], hubsCount: 0, sampleCoords: [] };
         }
 
         var found = [];
-        var samples = 44;
+        var samples = 48;
         for (var i = 1; i < samples; i++) {
           var pt = coords[Math.floor((i * (coords.length - 1)) / samples)];
           if (!pt || pt.length < 2) continue;
@@ -2777,16 +2856,16 @@
         }
 
         var selected = [];
-        if (found.length <= 4) {
+        if (found.length <= 5) {
           selected = found;
         } else {
-          for (var k = 0; k < 4; k++) {
-            var pickIdx = Math.min(found.length - 1, Math.round((k * (found.length - 1)) / 3));
+          for (var k = 0; k < 5; k++) {
+            var pickIdx = Math.min(found.length - 1, Math.round((k * (found.length - 1)) / 4));
             if (selected.indexOf(found[pickIdx]) === -1) selected.push(found[pickIdx]);
           }
         }
 
-        var sampleCoords = [0.25, 0.5, 0.75].map(function (frac) {
+        var sampleCoords = [0.22, 0.5, 0.78].map(function (frac) {
           var pt = coords[Math.floor(frac * (coords.length - 1))];
           return pt ? { lat: Number(pt[1]), lon: Number(pt[0]) } : null;
         }).filter(Boolean);
@@ -2794,7 +2873,29 @@
         var chain = selected.length > 0
           ? (oLabel + ' ← ' + selected.join(' ← ') + ' ← ' + dLabel)
           : (oLabel + ' ← ' + dLabel);
-        return { chain: chain, hubsCount: selected.length, sampleCoords: sampleCoords };
+        return { chain: chain, hubs: selected, hubsCount: selected.length, sampleCoords: sampleCoords };
+      }
+
+      function formatCorridorCityChain(geoSummary, milestoneCities, originName, destName) {
+        var oLabel = cleanHubShortLabel(originName) || 'نقطة الانطلاق';
+        var dLabel = cleanHubShortLabel(destName) || 'الوجهة';
+        var parts = [oLabel];
+        (milestoneCities || []).forEach(function (city) {
+          if (city && oLabel.indexOf(city) === -1 && dLabel.indexOf(city) === -1 && parts.indexOf(city) === -1) {
+            parts.push(city);
+          }
+        });
+        var extraDestinationHubs = (geoSummary && Array.isArray(geoSummary.hubs)) ? geoSummary.hubs : [];
+        extraDestinationHubs.forEach(function (h) {
+          if (h && oLabel.indexOf(h) === -1 && dLabel.indexOf(h) === -1 && parts.indexOf(h) === -1 && parts.length < 8) {
+            // Only append destination-side hubs (south/west of Bilbeis/Banha) to keep corridor progression clean
+            if (/العبور|الشروق|السلام|مصر الجديدة|مدينة نصر|التجمع الخامس|العاصمة الإدارية|رمسيس|المعادي|الهرم|6 أكتوبر|الشيخ زايد|مطار سفنكس/.test(h)) {
+              parts.push(h);
+            }
+          }
+        });
+        parts.push(dLabel);
+        return parts.join(' ← ');
       }
 
       async function enrichRouteMajorCitiesWithNominatim(builtRoutes, originName, destName) {
@@ -2823,7 +2924,7 @@
             } catch (e) {}
           }
           if (resolvedCities.length > 0) {
-            item.pathChain = oLabel + ' ← ' + resolvedCities.slice(0, 4).join(' ← ') + ' ← ' + dLabel;
+            item.pathChain = oLabel + ' ← ' + resolvedCities.slice(0, 5).join(' ← ') + ' ← ' + dLabel;
             item.majorHubsCount = resolvedCities.length;
             updatedAny = true;
           }
@@ -2834,83 +2935,114 @@
       }
 
       async function fetchCorridorAlternatives(oLat, oLon, dLat, dLon, originName, destName) {
+        var senbellaweinWaypoints = (oLon < 31.56)
+          ? [[30.8780, 31.4720], [30.7310, 31.4950], [30.5750, 31.5150], [30.4080, 31.5580]]
+          : [[30.7850, 31.5450], [30.7310, 31.4950], [30.5750, 31.5150], [30.4080, 31.5580]];
+
         var corridors = [
           {
-            name: 'مسار أبو حماد السريع (أبو حماد - بلبيس - السلام)',
+            key: 'c1',
+            name: 'المسار الأول (خط كفر صقر – أبو كبير – ههيا – الزقازيق – بلبيس)',
+            useDirectOsrm: true,
             waypoints: [
-              [30.5335, 31.6710], // Abu Hammad
-              [30.4080, 31.5580]  // Bilbeis
-            ],
-            quality: 'highway',
-            desc: 'طريق أبو حماد وبلبيس السريع — أسفلت مزدوج مباشر واستهلاك وقود مثالي (9.5 ل/100كم)'
-          },
-          {
-            name: 'مسار كفر صقر وههيا السريع (أبو كبير - ههيا - الزقازيق - بلبيس)',
-            waypoints: [
-              [30.7935, 31.7895], // Kafr Saqr
               [30.7190, 31.6680], // Abu Kabir
               [30.6685, 31.5910], // Hehia
               [30.5750, 31.5150], // Zagazig Ring
               [30.4080, 31.5580]  // Bilbeis
             ],
+            milestones: ['أبو شقرة', 'كفر صقر', 'أبو كبير', 'ههيا', 'الزقازيق', 'بلبيس'],
+            ratioFallback: 1.0,
             quality: 'highway',
-            desc: 'طريق كفر صقر وههيا والزقازيق وبلبيس — أسفلت واسع سريع بدون مطبات زراعية'
+            desc: 'أقصر خط سير سريع ومباشر عبر أبو كبير وههيا والزقازيق وبلبيس — استهلاك مثالي (9.5 ل/100كم)'
           },
           {
-            name: 'مسار السنبلاوين الدولي الحر (السنبلاوين - الدولي الحر - بلبيس)',
-            waypoints: [
-              [30.8780, 31.4720], // El Senbellawein
-              [30.7310, 31.4950], // New International Highway
-              [30.5750, 31.5150], // Zagazig Ring
-              [30.4080, 31.5580]  // Bilbeis
-            ],
+            key: 'c2',
+            name: 'المسار الثاني (خط السنبلاوين – الطريق الدولي الحر – الزقازيق – بلبيس)',
+            useDirectOsrm: false,
+            waypoints: senbellaweinWaypoints,
+            milestones: ['السنبلاوين', 'الطريق الدولي الحر', 'الزقازيق', 'بلبيس'],
+            ratioFallback: 1.138,
             quality: 'highway',
-            desc: 'المحور الدولي الحر الجديد عبر السنبلاوين والزقازيق وبلبيس — طريق سريع ومُضاء'
+            desc: 'محور السنبلاوين والطريق الدولي الحر عبر الزقازيق وبلبيس — أسفلت مزدوج واسع ومُضاء ليلاً'
           },
           {
-            name: 'مسار بنها (الزقازيق - منيا القمح - بنها - شبرا)',
+            key: 'c3',
+            name: 'المسار الثالث (خط الزقازيق – منيا القمح – بنها – شبرا)',
+            useDirectOsrm: false,
             waypoints: [
               [30.5750, 31.5150], // Zagazig Ring
               [30.5110, 31.3450], // Minya Al Qamh
               [30.4610, 31.1890]  // Banha
             ],
+            milestones: ['الزقازيق', 'منيا القمح', 'بنها', 'شبرا'],
+            ratioFallback: 1.29,
             quality: 'local',
-            desc: 'خط منيا القمح وبنها وشبرا — يشمل مناطق زراعية ومطبات محلية (استهلاك 11.0 ل/100كم)'
+            desc: 'خط الزقازيق ومنيا القمح وبنها وشبرا — يخدم غرب القاهرة أو كبديل عند زحام بلبيس (11.0 ل/100كم)'
           }
         ];
 
-        var promises = corridors.map(function (c) {
-          var allPts = [[oLon, oLat]].concat(c.waypoints.map(function (w) { return [w[1], w[0]]; })).concat([[dLon, dLat]]);
-          var coordsStr = allPts.map(function (w) { return w[0] + ',' + w[1]; }).join(';');
-          var url = 'https://router.project-osrm.org/route/v1/driving/' + coordsStr + '?overview=full&geometries=geojson';
-          return fetchWithTimeout(url, {}, 7500).then(function (res) {
-            if (!res.ok) throw new Error('OSRM non-200');
-            return res.json();
-          }).then(function (data) {
-            if (!data || !Array.isArray(data.routes) || data.routes.length === 0) throw new Error('No route');
-            var rt = data.routes[0];
-            var rawKm = Number(rt.distance) / 1000;
-            var directKm = Math.round(rawKm * 10) / 10;
-            var durMin = Math.max(1, Math.round((Number(rt.duration) || 0) / 60));
-            var geoSummary = summarizeMajorCitiesFromGeoJson(rt.geometry, originName, destName);
-            return {
+        var promises = corridors.map(async function (c) {
+          var pts = c.useDirectOsrm
+            ? [[oLon, oLat], [dLon, dLat]]
+            : [[oLon, oLat]].concat(c.waypoints.map(function (w) { return [w[1], w[0]]; })).concat([[dLon, dLat]]);
+          var coordsStr = pts.map(function (w) { return w[0] + ',' + w[1]; }).join(';');
+          var data = await fetchOsrmWithFallback(coordsStr, 'overview=full&geometries=geojson', 7000);
+          if (!data || !Array.isArray(data.routes) || data.routes.length === 0) {
+            return { ok: false, corridor: c };
+          }
+          var rt = data.routes[0];
+          var rawKm = Number(rt.distance) / 1000;
+          var directKm = Math.round(rawKm * 10) / 10;
+          var durMin = Math.max(1, Math.round((Number(rt.duration) || 0) / 60));
+          var geoSummary = summarizeMajorCitiesFromGeoJson(rt.geometry, originName, destName);
+          var fullChain = formatCorridorCityChain(geoSummary, c.milestones, originName, destName);
+
+          return {
+            ok: true,
+            route: {
               distanceKm: directKm,
               durationMin: durMin,
               roadName: c.name,
               roadDesc: c.desc,
               roadQuality: c.quality,
-              pathChain: geoSummary.chain,
-              majorHubsCount: geoSummary.hubsCount,
+              pathChain: fullChain,
+              majorHubsCount: Math.max(c.milestones.length, geoSummary.hubsCount),
               sampleCoords: geoSummary.sampleCoords,
               waypoints: c.waypoints
-            };
-          }).catch(function () {
-            return null;
-          });
+            }
+          };
         });
 
         var settled = await Promise.all(promises);
-        return settled.filter(Boolean);
+        var valid = [];
+        var missing = [];
+        settled.forEach(function (res) {
+          if (res && res.ok && res.route) valid.push(res.route);
+          else if (res && res.corridor) missing.push(res.corridor);
+        });
+
+        // If at least 1 corridor resolved cleanly via OSRM and another had a transient failure, preserve all 3 cards cleanly
+        if (valid.length > 0 && missing.length > 0) {
+          var baseKm = Math.min.apply(null, valid.map(function (v) { return v.distanceKm; }));
+          missing.forEach(function (c) {
+            var estKm = Math.round(baseKm * (c.ratioFallback || 1.15) * 10) / 10;
+            var estMin = Math.max(15, Math.round((estKm / (c.quality === 'highway' ? 62 : 54)) * 60));
+            valid.push({
+              distanceKm: estKm,
+              durationMin: estMin,
+              roadName: c.name,
+              roadDesc: c.desc,
+              roadQuality: c.quality,
+              pathChain: formatCorridorCityChain(null, c.milestones, originName, destName),
+              majorHubsCount: c.milestones.length,
+              sampleCoords: [],
+              waypoints: c.waypoints
+            });
+          });
+        }
+
+        valid.sort(function (a, b) { return a.distanceKm - b.distanceKm; });
+        return valid;
       }
 
       function buildRouteComparisonEntry(rawRoute, idx, totalRoutes, otherRoute, aiMeta) {
@@ -3059,85 +3191,102 @@
         var isCorridorTrip = isCairoGizaOrAirportDestination(destName, oLat, dLat, dLon);
 
         if (navigator.onLine) {
-          // 1. Fetch Pure Direct OSRM Route (overview=full&geometries=geojson&alternatives=true, 1.0x raw distance)
-          var directCandidates = [];
-          try {
-            var osrmUrl = 'https://router.project-osrm.org/route/v1/driving/' +
-              oLon + ',' + oLat + ';' + dLon + ',' + dLat + '?overview=full&geometries=geojson&alternatives=true';
-            var res = await fetchWithTimeout(osrmUrl, {}, 8500);
-            if (res.ok) {
-              var data = await res.json();
-              if (data && Array.isArray(data.routes) && data.routes.length > 0) {
-                directCandidates = data.routes.map(function (rt, rIdx) {
-                  var rawKm = Number(rt.distance) / 1000;
-                  var directKm = Math.round(rawKm * 10) / 10;
-                  var durMin = Math.max(1, Math.round((Number(rt.duration) || 0) / 60));
-                  var geoSummary = summarizeMajorCitiesFromGeoJson(rt.geometry, originName, destName);
-                  var avgSpd = Math.round((directKm / (durMin / 60)) * 10) / 10;
-                  var q = avgSpd >= 52 ? 'highway' : 'local';
-                  return {
-                    rawKm: rawKm,
-                    distanceKm: directKm,
-                    durationMin: durMin,
-                    roadQuality: q,
-                    roadName: rIdx === 0 ? 'المسار المباشر السريع (الأقصر)' : (q === 'highway' ? ('المسار السريع البديل #' + rIdx) : ('المسار البديل الداخلي #' + rIdx)),
-                    roadDesc: q === 'highway' ? 'أقصر طريق مباشر — أسفلت واسع سريع واستهلاك وقود مثالي (9.5 ل/100كم)' : 'طريق بديل محلي — قد يتضمن مناطق زراعية ومطبات (11.0 ل/100كم)',
-                    pathChain: geoSummary.chain,
-                    majorHubsCount: geoSummary.hubsCount,
-                    sampleCoords: geoSummary.sampleCoords,
-                    waypoints: []
-                  };
-                });
-              }
-            }
-          } catch (e) {
-            directCandidates = [];
-          }
-
-          var directMinKm = directCandidates.length > 0
-            ? Math.min.apply(null, directCandidates.map(function (c) { return c.distanceKm; }))
-            : 0;
-
           if (isCorridorTrip) {
-            var combined = directCandidates.slice(0, 2);
             try {
               var corridors = await fetchCorridorAlternatives(oLat, oLon, dLat, dLon, originName, destName);
               if (Array.isArray(corridors) && corridors.length > 0) {
-                var filtered = directMinKm > 0
-                  ? corridors.filter(function (c) { return c.distanceKm <= directMinKm * 1.35; })
-                  : corridors;
-                combined = combined.concat(filtered);
+                rawRoutes = corridors;
+                gotOsrm = Number.isFinite(rawRoutes[0].distanceKm);
               }
             } catch (e) {}
-            if (combined.length > 0) {
-              combined.sort(function (a, b) { return a.distanceKm - b.distanceKm; });
-              rawRoutes = combined;
-              gotOsrm = Number.isFinite(rawRoutes[0].distanceKm);
+          }
+
+          if (!gotOsrm) {
+            var directData = await fetchOsrmWithFallback(oLon + ',' + oLat + ';' + dLon + ',' + dLat, 'overview=full&geometries=geojson&alternatives=3', 8000);
+            if (directData && Array.isArray(directData.routes) && directData.routes.length > 0) {
+              var directCandidates = directData.routes.map(function (rt, rIdx) {
+                var rawKm = Number(rt.distance) / 1000;
+                var directKm = Math.round(rawKm * 10) / 10;
+                var durMin = Math.max(1, Math.round((Number(rt.duration) || 0) / 60));
+                var geoSummary = summarizeMajorCitiesFromGeoJson(rt.geometry, originName, destName);
+                var avgSpd = Math.round((directKm / (durMin / 60)) * 10) / 10;
+                var q = avgSpd >= 52 ? 'highway' : 'local';
+                return {
+                  rawKm: rawKm,
+                  distanceKm: directKm,
+                  durationMin: durMin,
+                  roadQuality: q,
+                  roadName: rIdx === 0 ? 'المسار المباشر السريع (الأقصر)' : (q === 'highway' ? ('المسار السريع البديل #' + rIdx) : ('المسار البديل الداخلي #' + rIdx)),
+                  roadDesc: q === 'highway' ? 'أقصر طريق مباشر — أسفلت واسع سريع واستهلاك وقود مثالي (9.5 ل/100كم)' : 'طريق بديل محلي — قد يتضمن مناطق زراعية ومطبات (11.0 ل/100كم)',
+                  pathChain: geoSummary.chain,
+                  majorHubsCount: geoSummary.hubsCount,
+                  sampleCoords: geoSummary.sampleCoords,
+                  waypoints: []
+                };
+              });
+              var directMinKm = Math.min.apply(null, directCandidates.map(function (c) { return c.distanceKm; }));
+              rawRoutes = directCandidates.filter(function (c, idx) {
+                return idx === 0 || c.distanceKm <= directMinKm * 1.55;
+              }).sort(function (a, b) {
+                return a.distanceKm - b.distanceKm;
+              }).slice(0, 3);
+              gotOsrm = rawRoutes.length > 0 && Number.isFinite(rawRoutes[0].distanceKm);
             }
-          } else if (directCandidates.length > 0) {
-            rawRoutes = directCandidates.filter(function (c, idx) {
-              return idx === 0 || c.distanceKm <= directMinKm * 1.35;
-            }).sort(function (a, b) {
-              return a.distanceKm - b.distanceKm;
-            }).slice(0, 3);
-            gotOsrm = rawRoutes.length > 0 && Number.isFinite(rawRoutes[0].distanceKm);
           }
         }
 
         if (!gotOsrm) {
           var estKm = haversineRoadEstimateKm(oLat, oLon, dLat, dLon);
           var directEst = Math.round(estKm * 10) / 10;
-          rawRoutes = [{
-            distanceKm: directEst,
-            durationMin: Math.max(10, Math.round((directEst / 58) * 60)),
-            roadQuality: 'highway',
-            roadName: 'المسار المباشر (تقدير ذكي)',
-            roadDesc: 'حساب تقديري مباشر للمسار الأقرب',
-            pathChain: cleanHubShortLabel(originName) + ' ← ' + cleanHubShortLabel(destName),
-            majorHubsCount: 0,
-            sampleCoords: [],
-            waypoints: []
-          }];
+          if (isCorridorTrip) {
+            rawRoutes = [
+              {
+                distanceKm: directEst,
+                durationMin: Math.max(15, Math.round((directEst / 62) * 60)),
+                roadQuality: 'highway',
+                roadName: 'المسار الأول (خط كفر صقر – أبو كبير – ههيا – الزقازيق – بلبيس)',
+                roadDesc: 'أقصر خط سير سريع ومباشر عبر أبو كبير وههيا والزقازيق وبلبيس (وضع عدم الاتصال)',
+                pathChain: formatCorridorCityChain(null, ['أبو شقرة', 'كفر صقر', 'أبو كبير', 'ههيا', 'الزقازيق', 'بلبيس'], originName, destName),
+                majorHubsCount: 6,
+                sampleCoords: [],
+                waypoints: [[30.7190, 31.6680], [30.6685, 31.5910], [30.5750, 31.5150], [30.4080, 31.5580]]
+              },
+              {
+                distanceKm: Math.round(directEst * 1.138 * 10) / 10,
+                durationMin: Math.max(18, Math.round(((directEst * 1.138) / 58) * 60)),
+                roadQuality: 'highway',
+                roadName: 'المسار الثاني (خط السنبلاوين – الطريق الدولي الحر – الزقازيق – بلبيس)',
+                roadDesc: 'محور السنبلاوين والطريق الدولي الحر عبر الزقازيق وبلبيس (وضع عدم الاتصال)',
+                pathChain: formatCorridorCityChain(null, ['السنبلاوين', 'الطريق الدولي الحر', 'الزقازيق', 'بلبيس'], originName, destName),
+                majorHubsCount: 4,
+                sampleCoords: [],
+                waypoints: [[30.7850, 31.5450], [30.7310, 31.4950], [30.5750, 31.5150], [30.4080, 31.5580]]
+              },
+              {
+                distanceKm: Math.round(directEst * 1.29 * 10) / 10,
+                durationMin: Math.max(20, Math.round(((directEst * 1.29) / 54) * 60)),
+                roadQuality: 'local',
+                roadName: 'المسار الثالث (خط الزقازيق – منيا القمح – بنها – شبرا)',
+                roadDesc: 'خط الزقازيق ومنيا القمح وبنها وشبرا (وضع عدم الاتصال)',
+                pathChain: formatCorridorCityChain(null, ['الزقازيق', 'منيا القمح', 'بنها', 'شبرا'], originName, destName),
+                majorHubsCount: 4,
+                sampleCoords: [],
+                waypoints: [[30.5750, 31.5150], [30.5110, 31.3450], [30.4610, 31.1890]]
+              }
+            ];
+          } else {
+            rawRoutes = [{
+              distanceKm: directEst,
+              durationMin: Math.max(10, Math.round((directEst / 58) * 60)),
+              roadQuality: 'highway',
+              roadName: 'المسار المباشر (تقدير ذكي)',
+              roadDesc: 'حساب تقديري مباشر للمسار الأقرب عند انقطاع الاتصال بخوادم الخرائط',
+              pathChain: cleanHubShortLabel(originName) + ' ← ' + cleanHubShortLabel(destName),
+              majorHubsCount: 0,
+              sampleCoords: [],
+              waypoints: []
+            }];
+          }
         }
 
         // Select shortest direct route (index 0) by default
@@ -5193,9 +5342,12 @@
         syncWithDriveNow: function () { syncAllCloudTargets(true); },
 
         handleSyncStatusClick: function () {
-          if ((window.CloudBridge && window.CloudBridge.isSignedIn()) || state.session.driveLinked) {
+          var hasFirebase = Boolean(window.CloudBridge && window.CloudBridge.isSignedIn());
+          var hasDrive = Boolean(state.session.driveLinked && hasValidMemoryDriveToken());
+          if (hasFirebase || hasDrive) {
             syncAllCloudTargets(true);
           } else {
+            renderHeaderAndProfile();
             openModal('profile-modal');
           }
         },
@@ -5216,8 +5368,7 @@
 
         disconnectGoogleDrive: function () {
           state.session.driveLinked = false;
-          memoryDriveAuth.accessToken = '';
-          memoryDriveAuth.tokenExpiresAt = 0;
+          clearDriveTokenStorage();
           saveSessionMeta();
           setSyncStatus(window.CloudBridge && window.CloudBridge.isSignedIn() ? 'synced_cloud' : 'local');
           renderHeaderAndProfile();
@@ -5225,8 +5376,8 @@
         },
 
         switchToLocalAccount: async function () {
-          memoryDriveAuth.accessToken = '';
-          memoryDriveAuth.tokenExpiresAt = 0;
+          clearDriveTokenStorage();
+          state.hadFirebaseUserThisSession = false;
           if (window.CloudBridge && window.CloudBridge.isSignedIn()) {
             try { await window.CloudBridge.signOutUser(); } catch (e) {}
           }
@@ -5437,6 +5588,7 @@
             state.session = Object.assign({}, state.session, savedSession);
             state.session.photoURL = sanitizePhotoUrl(state.session.photoURL || '');
           }
+          loadDriveTokenFromStorage();
 
           if (isUserAdmin(state.session.email)) {
             state.isAdminUnlocked = true;
@@ -5515,7 +5667,7 @@
           }
 
           window.addEventListener('online', function () {
-            if ((window.CloudBridge && window.CloudBridge.isSignedIn()) || state.session.driveLinked) {
+            if ((window.CloudBridge && window.CloudBridge.isSignedIn()) || (state.session.driveLinked && hasValidMemoryDriveToken())) {
               syncAllCloudTargets(false);
             }
           });
@@ -5594,9 +5746,9 @@
             },
             onAuthUser: async function (user, driveAccessToken) {
               if (!user) {
-                memoryDriveAuth.accessToken = '';
-                memoryDriveAuth.tokenExpiresAt = 0;
-                if (state.session.mode === 'google' && state.session.uid) {
+                if (state.hadFirebaseUserThisSession && !state.isConnectingGoogle) {
+                  state.hadFirebaseUserThisSession = false;
+                  clearDriveTokenStorage();
                   state.session = {
                     mode: 'local',
                     uid: '',
@@ -5611,19 +5763,21 @@
                   state.db = normalizeDb(safeReadStorage(getUserDbKey(), null));
                   setSyncStatus('local');
                   renderAll();
+                } else if (state.session.mode === 'google' && hasValidMemoryDriveToken()) {
+                  setSyncStatus('synced_drive');
                 }
                 return;
               }
 
+              state.hadFirebaseUserThisSession = true;
               var prevLocalDb = state.db;
               state.session.mode = 'google';
               state.session.uid = user.uid;
-              state.session.email = user.email || '';
-              state.session.name = user.displayName || (user.email ? user.email.split('@')[0] : 'سائق مسجل');
-              state.session.photoURL = sanitizePhotoUrl(user.photoURL || '');
+              state.session.email = user.email || state.session.email || '';
+              state.session.name = user.displayName || state.session.name || (user.email ? user.email.split('@')[0] : 'سائق مسجل');
+              state.session.photoURL = sanitizePhotoUrl(user.photoURL || state.session.photoURL || '');
               if (driveAccessToken) {
-                memoryDriveAuth.accessToken = driveAccessToken;
-                memoryDriveAuth.tokenExpiresAt = Date.now() + 3500 * 1000;
+                saveDriveTokenToStorage(driveAccessToken, Date.now() + 3500 * 1000);
                 state.session.driveLinked = true;
               }
 
@@ -5636,7 +5790,6 @@
               if (existingUidDb) {
                 state.db = normalizeDb(existingUidDb);
               } else {
-                // Migrate legacy email-keyed profile if present, otherwise seed cleanly
                 var legacyEmailKey = user.email
                   ? ('meshwarak_pro_v1_db_' + user.email.toLowerCase().replace(/[^a-z0-9@._-]/g, '_'))
                   : '';
@@ -5661,12 +5814,13 @@
               closeModal('client-id-modal');
               renderAll();
 
-              await syncAllCloudTargets(false);
+              if (!state.isConnectingGoogle) {
+                await syncAllCloudTargets(false);
+              }
             },
             onDriveToken: async function (driveAccessToken) {
               if (!driveAccessToken) return;
-              memoryDriveAuth.accessToken = driveAccessToken;
-              memoryDriveAuth.tokenExpiresAt = Date.now() + 3500 * 1000;
+              saveDriveTokenToStorage(driveAccessToken, Date.now() + 3500 * 1000);
               state.session.driveLinked = true;
               saveSessionMeta();
               renderHeaderAndProfile();
@@ -5688,7 +5842,7 @@
             notifyToast: showToast
           };
 
-          if (state.session.driveLinked && navigator.onLine) {
+          if (state.session.driveLinked && hasValidMemoryDriveToken() && navigator.onLine) {
             setTimeout(function () {
               syncAllCloudTargets(false);
             }, 900);
@@ -5717,7 +5871,7 @@
       getAuth,
       GoogleAuthProvider,
       onAuthStateChanged,
-      signInWithPopup,
+      signInWithCredential,
       signOut
     } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
     import {
@@ -6193,8 +6347,6 @@
       }
     }
 
-    let pendingDriveTokenFromPopup = '';
-
     window.CloudBridge = {
       isReady: () => firebaseReady,
       isSignedIn: () => Boolean(currentUser),
@@ -6203,32 +6355,24 @@
         currentUser.emailVerified &&
         isFbAdmin(currentUser.email)
       ),
-      signInWithGoogle: async () => {
-        if (!firebaseReady || !auth) return false;
+      signInWithAccessToken: async (accessToken) => {
+        if (!firebaseReady || !auth || !accessToken) return false;
         try {
-          const provider = new GoogleAuthProvider();
-          provider.addScope('https://www.googleapis.com/auth/drive.file');
-          provider.setCustomParameters({ prompt: 'select_account' });
-          const result = await signInWithPopup(auth, provider);
-          const cred = GoogleAuthProvider.credentialFromResult(result);
-          const tok = (cred && cred.accessToken) ? cred.accessToken : '';
-          pendingDriveTokenFromPopup = tok;
-          if (tok && window.App && window.App._bridge) {
-            pendingDriveTokenFromPopup = '';
-            await window.App._bridge.onDriveToken(tok);
-          }
-          return true;
+          const credential = GoogleAuthProvider.credential(null, accessToken);
+          const result = await signInWithCredential(auth, credential);
+          currentUser = (result && result.user) ? result.user : auth.currentUser;
+          return Boolean(currentUser);
         } catch (err) {
-          if (window.App && window.App._bridge) {
-            const msg = (err && err.code === 'auth/popup-closed-by-user')
-              ? 'تم إغلاق نافذة تسجيل الدخول'
-              : ((err && err.code === 'auth/unauthorized-domain')
-                ? 'أضف النطاق الحالي في Firebase Authorized Domains لتفعيل الدخول'
-                : 'تعذر إتمام تسجيل الدخول بحساب جوجل، يعمل التطبيق محلياً');
-            window.App._bridge.notifyToast(msg, 'warn');
-          }
+          console.warn('Firebase signInWithCredential skipped:', err && err.code ? err.code : err);
           return false;
         }
+      },
+      signInWithGoogle: async () => {
+        if (window.App && typeof window.App.signInWithGoogleAccount === 'function') {
+          await window.App.signInWithGoogleAccount();
+          return Boolean(currentUser);
+        }
+        return false;
       },
       signOutUser: async () => {
         if (!auth) return;
@@ -6263,10 +6407,8 @@
 
         onAuthStateChanged(auth, async (user) => {
           currentUser = user || null;
-          const token = pendingDriveTokenFromPopup;
-          pendingDriveTokenFromPopup = '';
           if (window.App && window.App._bridge) {
-            await window.App._bridge.onAuthUser(currentUser, token);
+            await window.App._bridge.onAuthUser(currentUser, '');
           }
         });
       } catch (err) {
