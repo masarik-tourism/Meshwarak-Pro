@@ -916,6 +916,8 @@
       var APP_URL = 'https://masarik-tourism.github.io/Meshwarak-Pro/';
       var DRIVE_DB_FILENAME = 'Meshwarak_Pro_LiveSync_DB.json';
       var DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile';
+      var GOOGLE_CLIENT_ID = '1050815488072-shihfu6d5bvc73r1p6t7pj08b0ums3pu.apps.googleusercontent.com';
+      var DEFAULT_GEMINI_API_KEY = ''; // [ضع هنا مفتاح Gemini API اختيارياً أو اتركه فارغاً وسيعمل التطبيق بالوضع الذكي التلقائي]
       var ADMIN_EMAIL = 'angel.science0@gmail.com';
       var ADMIN_PIN = '271022';
       var GLOBAL_CONFIG_KEY = 'meshwarak_pro_v1_global_config';
@@ -977,7 +979,7 @@
             body: '',
             dismissedAt: 0
           },
-          googleClientId: '',
+          googleClientId: GOOGLE_CLIENT_ID,
           lastUpdated: 0
         },
         db: null,
@@ -1108,8 +1110,8 @@
             defaultOrigin: defs.defaultOrigin || 'الحجايزة - السنبلاوين',
             defaultOriginLat: Number(defs.defaultOriginLat) || 30.8925,
             defaultOriginLon: Number(defs.defaultOriginLon) || 31.5942,
-            geminiApiKey: '',
-            googleClientId: state.globalConfig.googleClientId || '',
+            geminiApiKey: DEFAULT_GEMINI_API_KEY,
+            googleClientId: state.globalConfig.googleClientId || GOOGLE_CLIENT_ID,
             lastUpdated: Date.now()
           },
           oilTracker: {
@@ -1811,8 +1813,8 @@
           try {
             var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
             state.autocomplete[abortKey] = controller;
-            var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=eg&accept-language=ar&limit=6&q=' + encodeURIComponent(trimmed);
-            var res = await fetch(url, controller ? { signal: controller.signal } : {});
+            var url = 'https://nominatim.openstreetmap.org/search?format=json&countrycodes=eg&accept-language=ar&limit=6&q=' + encodeURIComponent(trimmed);
+            var res = await fetchWithTimeout(url, controller ? { signal: controller.signal } : {}, 7000);
             if (res.ok) {
               var items = await res.json();
               if (Array.isArray(items)) {
@@ -1881,7 +1883,7 @@
         if (local) return { lat: local.lat, lon: local.lon, label: local.label };
         if (!navigator.onLine) return null;
         try {
-          var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=eg&accept-language=ar&limit=1&q=' + encodeURIComponent(trimmed);
+          var url = 'https://nominatim.openstreetmap.org/search?format=json&countrycodes=eg&accept-language=ar&limit=1&q=' + encodeURIComponent(trimmed);
           var res = await fetchWithTimeout(url, {}, 7000);
           if (!res.ok) return null;
           var arr = await res.json();
@@ -2748,7 +2750,7 @@
           var query = inputEl ? inputEl.value : '';
           state.autocomplete[timerKey] = setTimeout(function () {
             searchEgyptPlaces(query, kind);
-          }, 350);
+          }, 400);
         },
 
         selectSuggestion: function (kind, index) {
@@ -3198,6 +3200,10 @@
             state.globalConfig = Object.assign({}, state.globalConfig, savedGlobal);
           }
 
+          if (!state.globalConfig.googleClientId) {
+            state.globalConfig.googleClientId = GOOGLE_CLIENT_ID;
+          }
+
           var savedSession = safeReadStorage(SESSION_KEY, null);
           if (savedSession && typeof savedSession === 'object') {
             state.session = Object.assign({}, state.session, savedSession);
@@ -3209,6 +3215,12 @@
 
           state.db = normalizeDb(safeReadStorage(getUserDbKey(), null));
           if (state.db && state.db.settings) {
+            if (!state.db.settings.googleClientId) {
+              state.db.settings.googleClientId = state.globalConfig.googleClientId || GOOGLE_CLIENT_ID;
+            }
+            if (!state.db.settings.geminiApiKey && DEFAULT_GEMINI_API_KEY) {
+              state.db.settings.geminiApiKey = DEFAULT_GEMINI_API_KEY;
+            }
             state.calc.originCoords = {
               lat: Number(state.db.settings.defaultOriginLat) || 30.8925,
               lon: Number(state.db.settings.defaultOriginLon) || 31.5942
@@ -3451,15 +3463,13 @@
       serverTimestamp
     } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
 
-    const FALLBACK_FIREBASE_CONFIG = {
-      projectId: 'gen-lang-client-0987004722',
-      appId: '1:1067641096242:web:5a2ba7b2da2d8adaa5942b',
+    const firebaseConfig = {
       apiKey: 'AIzaSyCXCt-t6VGLWs6rJ8HF1GMcjISrOgwVi9c',
       authDomain: 'gen-lang-client-0987004722.firebaseapp.com',
-      firestoreDatabaseId: 'ai-studio-meshwarakpro-2ef79fe3-d79d-4d52-9af7-00e9b692886b',
+      projectId: 'gen-lang-client-0987004722',
       storageBucket: 'gen-lang-client-0987004722.firebasestorage.app',
       messagingSenderId: '1067641096242',
-      oAuthClientId: '1067641096242-hoo9li9ph3v5s2daa1ash7atil62ha1m.apps.googleusercontent.com'
+      appId: '1:1067641096242:web:ef2c574e778acc5da5942b'
     };
 
     const ADMIN_EMAIL = 'angel.science0@gmail.com';
@@ -3522,12 +3532,14 @@
           if (res.ok) {
             const parsed = await res.json();
             if (parsed && parsed.apiKey && parsed.projectId) {
-              return parsed;
+              return Object.assign({}, firebaseConfig, {
+                firestoreDatabaseId: parsed.firestoreDatabaseId || ''
+              });
             }
           }
         } catch (e) {}
       }
-      return FALLBACK_FIREBASE_CONFIG;
+      return firebaseConfig;
     }
 
     async function testConnection() {
