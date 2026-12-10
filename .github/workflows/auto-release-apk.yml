@@ -78,8 +78,8 @@ jobs:
         uses: actions/cache@v4
         id: keystore-cache
         with:
-          path: android/app/meshwarak-release.keystore
-          key: meshwarak-pro-permanent-keystore-v1
+          path: android/app/src/main/assets/meshwarak-release.keystore
+          key: meshwarak-pro-permanent-keystore-v2
 
       - name: Initialize Capacitor project and build Signed Release APK
         run: |
@@ -247,19 +247,30 @@ jobs:
 
           cd android
 
-          if [ ! -f "app/meshwarak-release.keystore" ]; then
-            echo "Generating brand new permanent release keystore..."
-            keytool -genkey -v -keystore app/meshwarak-release.keystore -alias meshwarak_key -keyalg RSA -keysize 2048 -validity 36500 -storepass Masarik271022 -keypass Masarik271022 -dname "CN=Masarik Tourism, OU=IT, O=Masarik, L=ElSenbellawein, S=Dakahlia, C=EG"
-          else
-            echo "Restored permanent release keystore from GitHub cache."
+          # Ensure app/src/main exists before restoring/generating keystore
+          mkdir -p app/src/main
+
+          if [ -f "${{ github.workspace }}/android/app/src/main/meshwarak-release.keystore" ]; then
+            cp "${{ github.workspace }}/android/app/src/main/meshwarak-release.keystore" app/src/main/meshwarak-release.keystore
           fi
+
+          if [ ! -f "app/src/main/meshwarak-release.keystore" ]; then
+            echo "Generating brand new permanent release keystore..."
+            keytool -genkey -v -keystore app/src/main/meshwarak-release.keystore -alias meshwarak_key -keyalg RSA -keysize 2048 -validity 36500 -storepass Masarik271022 -keypass Masarik271022 -dname "CN=Masarik Tourism, OU=IT, O=Masarik, L=ElSenbellawein, S=Dakahlia, C=EG"
+          else
+            echo "Restored permanent release keystore."
+          fi
+
+          # Copy keystore to workspace root so actions/cache path matches
+          mkdir -p "${{ github.workspace }}/android/app/src/main"
+          cp app/src/main/meshwarak-release.keystore "${{ github.workspace }}/android/app/src/main/meshwarak-release.keystore"
 
           BUILD_GRADLE="app/build.gradle"
           if ! grep -q "meshwarak_key" "$BUILD_GRADLE"; then
             node << 'GRADLE_SCRIPT'
             const fs = require('fs');
             let content = fs.readFileSync('app/build.gradle', 'utf8');
-            const signingConfigBlock = '    signingConfigs {\n        release {\n            storeFile file(\'meshwarak-release.keystore\')\n            storePassword \'Masarik271022\'\n            keyAlias \'meshwarak_key\'\n            keyPassword \'Masarik271022\'\n        }\n    }\n';
+            const signingConfigBlock = '    signingConfigs {\n        release {\n            storeFile file(\'src/main/meshwarak-release.keystore\')\n            storePassword \'Masarik271022\'\n            keyAlias \'meshwarak_key\'\n            keyPassword \'Masarik271022\'\n        }\n    }\n';
             content = content.replace(/android\s*\{/, 'android {\n' + signingConfigBlock);
             content = content.replace(/buildTypes\s*\{/, 'buildTypes {\n').replace(/release\s*\{/, 'release {\n        signingConfig signingConfigs.release\n');
             fs.writeFileSync('app/build.gradle', content, 'utf8');
