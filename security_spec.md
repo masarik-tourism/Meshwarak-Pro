@@ -6,7 +6,7 @@
 3. Every document ID (`userId`, `tripId`, `fuelId`, `configId`) must match `^[a-zA-Z0-9_\-]+$` and be at most 128 characters.
 4. Every string field enforces strict `.size()` bounds and every document enforces strict `hasAll` / `hasOnly` key allowlists to block shadow/ghost fields.
 5. Temporal integrity: `createdAt` and `updatedAt` must equal `request.time`, and `createdAt` and `ownerId` are immutable on updates.
-6. Only the verified General Manager (`angel.science0@gmail.com` with `email_verified == true` or `/admins/{uid}`) may write to `/appConfig/{configId}`.
+6. Only the verified General Managers (`angel.science0@gmail.com` or `sabeeluk.lilssafar@gmail.com` with `email_verified == true` or `/admins/{uid}`) may write to `/appConfig/{configId}`.
 
 ## 2. The "Dirty Dozen" Adversarial Payloads
 1. **Unauthenticated Write**: Creating `/users/u1` without `request.auth` -> `PERMISSION_DENIED`.

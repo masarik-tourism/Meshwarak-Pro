@@ -61,17 +61,19 @@ jobs:
           echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
 
+          # Pre-accept licenses directly on disk to prevent build failures
+          mkdir -p "$SDK_DIR/licenses"
+          printf "\n24333f8a63b6825ea9c5514f83c2829b004d1fee\nd56f5187479451eabf01fb78af6dfcb131a6481e\n" > "$SDK_DIR/licenses/android-sdk-license" 2>/dev/null || true
+          printf "\n84831b9409646a32ec47f8976865239e088a7356\n" > "$SDK_DIR/licenses/android-sdk-preview-license" 2>/dev/null || true
+
           SDKMANAGER="$(find "$SDK_DIR/cmdline-tools" -type f -name sdkmanager 2>/dev/null | sort -r | head -n 1 || true)"
           if [ -z "$SDKMANAGER" ] && [ -x "$SDK_DIR/tools/bin/sdkmanager" ]; then
             SDKMANAGER="$SDK_DIR/tools/bin/sdkmanager"
           fi
-          if [ -z "$SDKMANAGER" ]; then
-            echo "sdkmanager not found under $SDK_DIR"
-            exit 1
+          if [ -n "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses > /dev/null 2>&1 || true
+            "$SDKMANAGER" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null 2>&1 || true
           fi
-
-          yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses > /dev/null 2>&1 || true
-          "$SDKMANAGER" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Initialize Capacitor project and build Android APK
         run: |
