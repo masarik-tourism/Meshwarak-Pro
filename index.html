@@ -1197,8 +1197,8 @@
         consumption: 9.5,
         waitingRate: 100,
         defaultOrigin: 'الحجايزة - السنبلاوين',
-        defaultOriginLat: 30.8755,
-        defaultOriginLon: 31.6520
+        defaultOriginLat: 30.8925,
+        defaultOriginLon: 31.5942
       };
 
       var DEFAULT_POSTER_SETTINGS = {
@@ -1212,7 +1212,7 @@
       };
 
       var EGYPT_HUBS = [
-        { label: 'الحجايزة - السنبلاوين، الدقهلية', lat: 30.8755, lon: 31.6520 },
+        { label: 'الحجايزة - السنبلاوين، الدقهلية', lat: 30.8925, lon: 31.5942 },
         { label: 'السنبلاوين، الدقهلية', lat: 30.8780, lon: 31.4720 },
         { label: 'شبرا سندي - السنبلاوين، الدقهلية', lat: 30.9162, lon: 31.4547 },
         { label: 'المنصورة، الدقهلية', lat: 31.0409, lon: 31.3785 },
@@ -1291,7 +1291,7 @@
         db: null,
         calc: {
           destination: '',
-          originCoords: { lat: 30.8755, lon: 31.6520 },
+          originCoords: { lat: 30.8925, lon: 31.5942 },
           destCoords: null,
           distanceKm: 0,
           fuelPenaltyPct: 0,
@@ -1431,8 +1431,8 @@
             consumption: Number(defs.consumption) || 9.5,
             waitingRate: Number(defs.waitingRate) || 100,
             defaultOrigin: defs.defaultOrigin || 'الحجايزة - السنبلاوين',
-            defaultOriginLat: Number(defs.defaultOriginLat) || 30.8755,
-            defaultOriginLon: Number(defs.defaultOriginLon) || 31.6520,
+            defaultOriginLat: Number(defs.defaultOriginLat) || 30.8925,
+            defaultOriginLon: Number(defs.defaultOriginLon) || 31.5942,
             geminiApiKey: DEFAULT_GEMINI_API_KEY,
             googleClientId: state.globalConfig.googleClientId || GOOGLE_CLIENT_ID,
             lastUpdated: Date.now()
@@ -1461,10 +1461,10 @@
             base.settings.consumption = 9.5;
           }
           if (String(base.settings.defaultOrigin || '').indexOf('الحجايزة') !== -1 &&
-              Math.abs((Number(base.settings.defaultOriginLat) || 0) - 30.8925) < 0.001 &&
-              Math.abs((Number(base.settings.defaultOriginLon) || 0) - 31.5942) < 0.001) {
-            base.settings.defaultOriginLat = 30.8755;
-            base.settings.defaultOriginLon = 31.6520;
+              Math.abs((Number(base.settings.defaultOriginLat) || 0) - 30.8755) < 0.001 &&
+              Math.abs((Number(base.settings.defaultOriginLon) || 0) - 31.6520) < 0.001) {
+            base.settings.defaultOriginLat = 30.8925;
+            base.settings.defaultOriginLon = 31.5942;
           }
         }
         if (raw.oilTracker && typeof raw.oilTracker === 'object') {
@@ -2606,7 +2606,7 @@
           return { lat: parsedCoords.lat, lon: parsedCoords.lon, label: parsedCoords.label };
         }
         if (trimmed === 'الحجايزة - السنبلاوين' || trimmed === 'الحجايزة') {
-          return { lat: 30.8755, lon: 31.6520, label: trimmed };
+          return { lat: 30.8925, lon: 31.5942, label: trimmed };
         }
         var normQ = normalizeArabicForSearch(trimmed);
         var local = EGYPT_HUBS.find(function (h) {
@@ -2647,7 +2647,7 @@
           return state.calc.originCoords;
         }
         if (originText === 'الحجايزة - السنبلاوين' || originText === 'الحجايزة') {
-          state.calc.originCoords = { lat: 30.8755, lon: 31.6520 };
+          state.calc.originCoords = { lat: 30.8925, lon: 31.5942 };
           return state.calc.originCoords;
         }
         if (state.calc.originCoords && originText === state.db.settings.defaultOrigin) {
@@ -2658,7 +2658,7 @@
           state.calc.originCoords = { lat: geo.lat, lon: geo.lon };
           return state.calc.originCoords;
         }
-        return state.calc.originCoords || { lat: 30.8755, lon: 31.6520 };
+        return state.calc.originCoords || { lat: 30.8925, lon: 31.5942 };
       }
 
       function isCairoGizaOrAirportDestination(destName, oLat, dLat, dLon) {
@@ -2745,7 +2745,7 @@
       async function fetchFourCorridors(oLat, oLon, dLat, dLon, originName, destName) {
         var corridors = [
           {
-            name: 'مسار 1 (كفر صقر - أبو كبير - ههيا - الزقازيق - بلبيس - السلام)',
+            name: 'مسار 1 (كفر صقر - أبو كبير - ههيا - الزقازيق - بلبيس)',
             waypoints: [
               [oLon, oLat],
               [31.7895, 30.7935], // Kafr Saqr
@@ -2753,30 +2753,28 @@
               [31.5910, 30.6685], // Hehia
               [31.5150, 30.5750], // Zagazig Ring
               [31.5580, 30.4080], // Bilbeis
-              [31.4020, 30.1680], // El Salam / Cairo Ring
               [dLon, dLat]
             ],
-            pathChain: originName + ' ← كفر صقر ← أبو كبير ← ههيا ← الزقازيق ← بلبيس ← السلام ← ' + destName,
+            pathChain: originName + ' ← كفر صقر ← أبو كبير ← ههيا ← الزقازيق ← بلبيس ← ' + destName,
             quality: 'highway',
-            desc: 'طريق سريع ومريح عبر ههيا والزقازيق وبلبيس — أسفلت واسع مزدوج بدون مطبات زراعية'
+            desc: 'طريق مباشر عبر ههيا والزقازيق وبلبيس — أسفلت واسع مزدوج بدون التفافات إضافية'
           },
           {
-            name: 'مسار 2 (السنبلاوين - الطريق الدولي الحر الجديد - الزقازيق - بلبيس - السلام)',
+            name: 'مسار 2 (السنبلاوين - الطريق الدولي الحر - الزقازيق - بلبيس)',
             waypoints: [
               [oLon, oLat],
               [31.4720, 30.8780], // El Senbellawein
-              [31.4950, 30.7310], // New El Senbellawein–Zagazig International Highway
+              [31.4950, 30.7310], // New International Highway
               [31.5150, 30.5750], // Zagazig Ring
               [31.5580, 30.4080], // Bilbeis
-              [31.4020, 30.1680], // El Salam / Cairo Ring
               [dLon, dLat]
             ],
-            pathChain: originName + ' ← السنبلاوين ← الطريق الدولي الحر الجديد ← الزقازيق ← بلبيس ← السلام ← ' + destName,
+            pathChain: originName + ' ← السنبلاوين ← الطريق الدولي الحر ← الزقازيق ← بلبيس ← ' + destName,
             quality: 'highway',
-            desc: 'المحور الدولي الحر الجديد عبر السنبلاوين والزقازيق وبلبيس — أسرع طريق مباشر ومُضاء'
+            desc: 'المحور الدولي الحر المباشر عبر السنبلاوين والزقازيق وبلبيس — طريق سريع ومُضاء'
           },
           {
-            name: 'مسار 3 (كفر صقر - أبو كبير - ههيا - الزقازيق - منيا القمح - بنها - شبرا)',
+            name: 'مسار 3 (كفر صقر - أبو كبير - ههيا - الزقازيق - منيا القمح - بنها)',
             waypoints: [
               [oLon, oLat],
               [31.7895, 30.7935], // Kafr Saqr
@@ -2787,22 +2785,22 @@
               [31.1890, 30.4610], // Banha
               [dLon, dLat]
             ],
-            pathChain: originName + ' ← كفر صقر ← أبو كبير ← ههيا ← الزقازيق ← منيا القمح ← بنها ← شبرا ← ' + destName,
+            pathChain: originName + ' ← كفر صقر ← أبو كبير ← ههيا ← الزقازيق ← منيا القمح ← بنها ← ' + destName,
             quality: 'local',
-            desc: 'خط منيا القمح وبنها وشبرا — يشمل مناطق زراعية ومطبات محلية (استهلاك 11.0 ل/100كم)'
+            desc: 'خط منيا القمح وبنها المباشر — يشمل مناطق زراعية ومطبات محلية (استهلاك 11.0 ل/100كم)'
           },
           {
-            name: 'مسار 4 (السنبلاوين - الطريق الدولي الحر - الزقازيق - منيا القمح - بنها - شبرا)',
+            name: 'مسار 4 (السنبلاوين - الطريق الدولي الحر - الزقازيق - منيا القمح - بنها)',
             waypoints: [
               [oLon, oLat],
               [31.4720, 30.8780], // El Senbellawein
-              [31.4950, 30.7310], // New El Senbellawein–Zagazig International Highway
+              [31.4950, 30.7310], // New International Highway
               [31.5150, 30.5750], // Zagazig Ring
               [31.3450, 30.5110], // Minya Al Qamh
               [31.1890, 30.4610], // Banha
               [dLon, dLat]
             ],
-            pathChain: originName + ' ← السنبلاوين ← الطريق الدولي الحر ← الزقازيق ← منيا القمح ← بنها ← شبرا ← ' + destName,
+            pathChain: originName + ' ← السنبلاوين ← الطريق الدولي الحر ← الزقازيق ← منيا القمح ← بنها ← ' + destName,
             quality: 'local',
             desc: 'يمر بالدولي الحر ثم منيا القمح وبنها — مطبات وكثافة مرورية أعلى (استهلاك 11.0 ل/100كم)'
           }
@@ -2816,12 +2814,12 @@
             return res.json();
           }).then(function (data) {
             if (!data || !Array.isArray(data.routes) || data.routes.length === 0) throw new Error('No route');
+            // Pure 1.0x raw OSRM distance (no +4% inflation)
             var rawKm = Number(data.routes[0].distance) / 1000;
-            // +4% interchange calibration factor
-            var calibKm = Math.round((rawKm * 1.04) * 10) / 10;
+            var directKm = Math.round(rawKm * 10) / 10;
             var durMin = Math.max(1, Math.round((Number(data.routes[0].duration) || 0) / 60));
             return {
-              distanceKm: calibKm,
+              distanceKm: directKm,
               durationMin: durMin,
               roadName: c.name,
               roadDesc: c.desc,
@@ -2829,13 +2827,13 @@
               pathChain: c.pathChain
             };
           }).catch(function () {
-            // Heuristic fallback for corridor
+            // Heuristic fallback for corridor (1.0x direct estimate)
             var baseEst = haversineRoadEstimateKm(oLat, oLon, dLat, dLon);
-            var mult = c.quality === 'highway' ? 1.06 : 1.16;
-            var estCalib = Math.round((baseEst * mult * 1.04) * 10) / 10;
+            var mult = c.quality === 'highway' ? 1.04 : 1.12;
+            var estDirect = Math.round((baseEst * mult) * 10) / 10;
             return {
-              distanceKm: estCalib,
-              durationMin: Math.max(10, Math.round((estCalib / (c.quality === 'highway' ? 65 : 46)) * 60)),
+              distanceKm: estDirect,
+              durationMin: Math.max(10, Math.round((estDirect / (c.quality === 'highway' ? 65 : 46)) * 60)),
               roadName: c.name,
               roadDesc: c.desc,
               roadQuality: c.quality,
@@ -2845,6 +2843,10 @@
         });
 
         var results = await Promise.all(promises);
+        // Sort shortest distance to longest so the shortest direct corridor appears first by default
+        results.sort(function (a, b) {
+          return a.distanceKm - b.distanceKm;
+        });
         return results;
       }
 
@@ -2977,8 +2979,8 @@
       async function fetchOsrmDistanceAndUpdate(runGeminiAdvice) {
         if (!state.calc.destCoords) return false;
         var originCoords = await resolveOriginCoords();
-        var oLat = Number(originCoords.lat) || 30.8755;
-        var oLon = Number(originCoords.lon) || 31.6520;
+        var oLat = Number(originCoords.lat) || 30.8925;
+        var oLon = Number(originCoords.lon) || 31.5942;
         var dLat = Number(state.calc.destCoords.lat);
         var dLon = Number(state.calc.destCoords.lon);
 
@@ -3015,14 +3017,14 @@
                   var directRawKm = Number(data.routes[0].distance) / 1000;
                   var allCandidates = data.routes.map(function (rt, rIdx) {
                     var rawKm = Number(rt.distance) / 1000;
-                    var calibKm = Math.round((rawKm * 1.04) * 10) / 10;
+                    var directKm = Math.round(rawKm * 10) / 10;
                     var durMin = Math.max(1, Math.round((Number(rt.duration) || 0) / 60));
                     var chain = extractStepsChain(rt, originName, destName);
-                    var avgSpd = Math.round((calibKm / (durMin / 60)) * 10) / 10;
+                    var avgSpd = Math.round((directKm / (durMin / 60)) * 10) / 10;
                     var q = avgSpd >= 54 ? 'highway' : 'local';
                     return {
                       rawKm: rawKm,
-                      distanceKm: calibKm,
+                      distanceKm: directKm,
                       durationMin: durMin,
                       roadQuality: q,
                       roadName: q === 'highway' ? ('المسار السريع #' + (rIdx + 1)) : ('المسار الداخلي #' + (rIdx + 1)),
@@ -3034,6 +3036,8 @@
                   // Automatically discard any waypoint/alternative detour > 20% longer than the direct route
                   rawRoutes = allCandidates.filter(function (c, idx) {
                     return idx === 0 || c.rawKm <= minRawKm * 1.20;
+                  }).sort(function (a, b) {
+                    return a.distanceKm - b.distanceKm;
                   }).slice(0, 3);
                   gotOsrm = rawRoutes.length > 0 && Number.isFinite(rawRoutes[0].distanceKm);
                 }
@@ -3046,10 +3050,10 @@
 
         if (!gotOsrm) {
           var estKm = haversineRoadEstimateKm(oLat, oLon, dLat, dLon);
-          var calibEst = Math.round((estKm * 1.04) * 10) / 10;
+          var directEst = Math.round(estKm * 10) / 10;
           rawRoutes = [{
-            distanceKm: calibEst,
-            durationMin: Math.max(10, Math.round((calibEst / 58) * 60)),
+            distanceKm: directEst,
+            durationMin: Math.max(10, Math.round((directEst / 58) * 60)),
             roadQuality: 'highway',
             roadName: 'المسار المباشر (تقدير ذكي)',
             roadDesc: 'حساب تقديري مباشر للمسار الأقرب',
@@ -3057,10 +3061,9 @@
           }];
         }
 
-        // Build immediate heuristic comparison & select recommended route
+        // Build immediate heuristic comparison & select shortest direct corridor (index 0) by default
         var built = finalizeComparisonRoutes(rawRoutes, null);
-        var recIdx = built.findIndex(function (r) { return r.isBestOverall; });
-        if (recIdx < 0) recIdx = 0;
+        var recIdx = 0;
         var chosen = built[recIdx];
 
         state.calc.selectedRouteIndex = recIdx;
@@ -5292,8 +5295,8 @@
               state.db.settings.geminiApiKey = DEFAULT_GEMINI_API_KEY;
             }
             state.calc.originCoords = {
-              lat: Number(state.db.settings.defaultOriginLat) || 30.8755,
-              lon: Number(state.db.settings.defaultOriginLon) || 31.6520
+              lat: Number(state.db.settings.defaultOriginLat) || 30.8925,
+              lon: Number(state.db.settings.defaultOriginLon) || 31.5942
             };
           }
           loadStoredPosterPhoto();
@@ -5730,8 +5733,8 @@
             consumption: Number(remoteProfile.consumption) || 9.5,
             waitingRate: Number(remoteProfile.waitingRate) || 100,
             defaultOrigin: remoteProfile.defaultOrigin || 'الحجايزة - السنبلاوين',
-            defaultOriginLat: Number(remoteProfile.defaultOriginLat) || 30.8755,
-            defaultOriginLon: Number(remoteProfile.defaultOriginLon) || 31.6520,
+            defaultOriginLat: Number(remoteProfile.defaultOriginLat) || 30.8925,
+            defaultOriginLon: Number(remoteProfile.defaultOriginLon) || 31.5942,
             lastUpdated: Number(remoteProfile.clientUpdatedAt) || 0
           });
           Object.assign(remoteOil, {
@@ -5758,8 +5761,8 @@
               consumption: clampNum(s.consumption, 0, 200, 9.5),
               waitingRate: clampNum(s.waitingRate, 0, 10000, 100),
               defaultOrigin: clampStr(s.defaultOrigin, 200, 'الحجايزة - السنبلاوين'),
-              defaultOriginLat: Number(s.defaultOriginLat) || 30.8755,
-              defaultOriginLon: Number(s.defaultOriginLon) || 31.6520,
+              defaultOriginLat: Number(s.defaultOriginLat) || 30.8925,
+              defaultOriginLon: Number(s.defaultOriginLon) || 31.5942,
               oilCurrentOdometer: clampNum(o.currentOdometer, 0, 10000000, 58000),
               oilLastChangeOdometer: clampNum(o.lastOilChangeOdometer, 0, 10000000, 50000),
               oilInterval: clampNum(o.oilInterval, 500, 1000000, 10000),
@@ -5878,8 +5881,8 @@
               consumption: clampNum(mergedSettings.consumption, 0, 200, 9.5),
               waitingRate: clampNum(mergedSettings.waitingRate, 0, 10000, 100),
               defaultOrigin: clampStr(mergedSettings.defaultOrigin, 200, 'الحجايزة - السنبلاوين'),
-              defaultOriginLat: Number(mergedSettings.defaultOriginLat) || 30.8755,
-              defaultOriginLon: Number(mergedSettings.defaultOriginLon) || 31.6520,
+              defaultOriginLat: Number(mergedSettings.defaultOriginLat) || 30.8925,
+              defaultOriginLon: Number(mergedSettings.defaultOriginLon) || 31.5942,
               oilCurrentOdometer: clampNum(mergedOil.currentOdometer, 0, 10000000, 58000),
               oilLastChangeOdometer: clampNum(mergedOil.lastOilChangeOdometer, 0, 10000000, 50000),
               oilInterval: clampNum(mergedOil.oilInterval, 500, 1000000, 10000),
