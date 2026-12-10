@@ -75,7 +75,14 @@ jobs:
             "$SDKMANAGER" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null 2>&1 || true
           fi
 
-      - name: Initialize Capacitor project and build Android APK
+      - name: Cache Permanent Release Keystore
+        uses: actions/cache@v4
+        id: keystore-cache
+        with:
+          path: android/app/meshwarak-release.keystore
+          key: meshwarak-pro-permanent-keystore-v1
+
+      - name: Initialize Capacitor project and build Signed Release APK
         run: |
           CAP_DIR="${{ runner.temp }}/cap-build"
           rm -rf "$CAP_DIR"
@@ -117,7 +124,7 @@ jobs:
           fs.writeFileSync('android/app/src/main/res/values/strings.xml', xml, 'utf8');
           fs.writeFileSync('android/local.properties', 'sdk.dir=' + process.env.ANDROID_HOME + '\n', 'utf8');
 
-          // 1. Inject geo: (inDrive), Google Maps, and Share text intent-filters into MainActivity
+          // 1. Inject intent-filters for geo:, maps, and share
           const manifestPath = 'android/app/src/main/AndroidManifest.xml';
           let manifest = fs.readFileSync(manifestPath, 'utf8');
           if (!manifest.includes('android:scheme="geo"')) {
@@ -158,7 +165,7 @@ jobs:
             fs.writeFileSync(manifestPath, manifest, 'utf8');
           }
 
-          // 2. Write MainActivity.java bridge to pass incoming geo: / Map / Share intents into the web app
+          // 2. Write MainActivity.java bridge
           const mainActivityDir = 'android/app/src/main/java/com/masarik/meshwarakpro';
           fs.mkdirSync(mainActivityDir, { recursive: true });
           const mainActivityJava = [
@@ -230,7 +237,7 @@ jobs:
           fs.writeFileSync(path.join(mainActivityDir, 'MainActivity.java'), mainActivityJava, 'utf8');
           SCRIPT
 
-          # Ensure required compileSdk/buildTools from Capacitor variables.gradle are installed
+          # Ensure required compileSdk/buildTools are installed
           COMPILE_SDK="$(grep -oE 'compileSdkVersion[[:space:]]*=[[:space:]]*[0-9]+' android/variables.gradle | grep -oE '[0-9]+' | head -n 1 || echo 34)"
           if [ "$COMPILE_SDK" != "34" ]; then
             SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager 2>/dev/null | sort -r | head -n 1 || true)"
@@ -243,15 +250,52 @@ jobs:
           npx cap copy android
 
           cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
 
-          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
-          if [ ! -s "$APK_PATH" ]; then
-            echo "APK build output not found or empty at $APK_PATH"
+          # 3. Generate permanent keystore if not restored from cache
+          if [ ! -f "app/meshwarak-release.keystore" ]; then
+            echo "Generating brand new permanent release keystore..."
+            keytool -genkey -v -keystore app/meshwarak-release.keystore -alias meshwarak_key -keyalg RSA -keysize 2048 -validity 36500 -storepass Masarik271022 -keypass Masarik271022 -dname "CN=Masarik Tourism, OU=IT, O=Masarik, L=ElSenbellawein, S=Dakahlia, C=EG"
+          else
+            echo "Restored permanent release keystore from GitHub cache."
+          fi
+
+          # 4. Configure app/build.gradle signingConfigs
+          BUILD_GRADLE="app/build.gradle"
+          if ! grep -q "meshwarak_key" "$BUILD_GRADLE"; then
+            node << 'GRADLE_SCRIPT'
+            const fs = require('fs');
+            let content = fs.readFileSync('app/build.gradle', 'utf8');
+            const signingConfigBlock = `
+    signingConfigs {
+        release {
+            storeFile file('meshwarak-release.keystore')
+            storePassword 'Masarik271022'
+            keyAlias 'meshwarak_key'
+            keyPassword 'Masarik271022'
+        }
+    }
+            `;
+            content = content.replace(/android\s*\{/, 'android {\n' + signingConfigBlock);
+            content = content.replace(/buildTypes\s*\{/, 'buildTypes {\n').replace(/release\s*\{/, 'release {\n        signingConfig signingConfigs.release\n');
+            fs.writeFileSync('app/build.gradle', content, 'utf8');
+            console.log('Successfully injected signing config into app/build.gradle');
+            GRADLE_SCRIPT
+          fi
+
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+          # Locate signed release APK (either universal or standalone release APK)
+          RELEASE_APK="$(find app/build/outputs/apk/release -type f -name "*.apk" | head -n 1 || true)"
+          if [ -z "$RELEASE_APK" ] || [ ! -s "$RELEASE_APK" ]; then
+            RELEASE_APK="$(find app/build/outputs/apk -type f -name "app-release.apk" | head -n 1 || true)"
+          fi
+          if [ -z "$RELEASE_APK" ] || [ ! -s "$RELEASE_APK" ]; then
+            echo "Release APK not found under app/build/outputs/apk/release"
             exit 1
           fi
-          cp "$APK_PATH" "${{ github.workspace }}/Meshwarak-Pro.apk"
+
+          cp "$RELEASE_APK" "${{ github.workspace }}/Meshwarak-Pro.apk"
 
       - name: Publish and overwrite Meshwarak-Pro.apk in Latest GitHub Release
         env:
@@ -262,7 +306,7 @@ jobs:
             exit 1
           fi
 
-          NOTES="الإصدار الرسمي لتطبيق مشوارك برو (الإصدار v1.0) لنظام Android — رابط التحميل المباشر: Meshwarak-Pro.apk"
+          NOTES="الإصدار الرسمي لتطبيق مشوارك برو (الإصدار v1.0) لنظام Android — موقع محدد مسبقاً بمفتاح توقيع دائم للتثبيت المباشر والتحديث السلس دون إلغاء التثبيت. رابط التحميل: Meshwarak-Pro.apk"
 
           retry_gh() {
             local max_attempts=5
@@ -304,4 +348,3 @@ jobs:
           else
             retry_gh gh release create latest Meshwarak-Pro.apk --target "${{ github.sha }}" --title "مشوارك برو (الإصدار v1.0)" --notes "$NOTES" --latest
           fi
-
