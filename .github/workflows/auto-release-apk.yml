@@ -255,10 +255,51 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          NOTES="الإصدار الرسمي لتطبيق مشوارك برو (الإصدار v1.0) لنظام Android — رابط التحميل المباشر: Meshwarak-Pro.apk"
-          if gh release view latest >/dev/null 2>&1; then
-            gh release upload latest Meshwarak-Pro.apk --clobber
-            gh release edit latest --title "مشوارك برو (الإصدار v1.0)" --notes "$NOTES" --latest
-          else
-            gh release create latest Meshwarak-Pro.apk --target "${{ github.sha }}" --title "مشوارك برو (الإصدار v1.0)" --notes "$NOTES" --latest
+          if [ ! -s "Meshwarak-Pro.apk" ]; then
+            echo "Meshwarak-Pro.apk missing or empty"
+            exit 1
           fi
+
+          NOTES="الإصدار الرسمي لتطبيق مشوارك برو (الإصدار v1.0) لنظام Android — رابط التحميل المباشر: Meshwarak-Pro.apk"
+
+          retry_gh() {
+            local max_attempts=5
+            local attempt=1
+            local delay=6
+            while true; do
+              if "$@"; then
+                return 0
+              fi
+              if [ "$attempt" -ge "$max_attempts" ]; then
+                echo "Command failed after $max_attempts attempts: $*"
+                return 1
+              fi
+              echo "Transient GitHub API failure (attempt $attempt/$max_attempts). Retrying in ${delay}s..."
+              sleep "$delay"
+              attempt=$((attempt + 1))
+              delay=$((delay + 6))
+            done
+          }
+
+          RELEASE_EXISTS=0
+          for attempt in 1 2 3 4; do
+            VIEW_OUT=""
+            if VIEW_OUT="$(gh release view latest 2>&1)"; then
+              RELEASE_EXISTS=1
+              break
+            fi
+            if echo "$VIEW_OUT" | grep -qiE "release not found|HTTP 404"; then
+              RELEASE_EXISTS=0
+              break
+            fi
+            echo "Transient error checking latest release (attempt $attempt/4): $VIEW_OUT"
+            sleep 5
+          done
+
+          if [ "$RELEASE_EXISTS" -eq 1 ]; then
+            retry_gh gh release upload latest Meshwarak-Pro.apk --clobber
+            retry_gh gh release edit latest --title "مشوارك برو (الإصدار v1.0)" --notes "$NOTES" --latest
+          else
+            retry_gh gh release create latest Meshwarak-Pro.apk --target "${{ github.sha }}" --title "مشوارك برو (الإصدار v1.0)" --notes "$NOTES" --latest
+          fi
+

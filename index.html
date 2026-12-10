@@ -444,6 +444,20 @@
             </div>
           </div>
 
+          <!-- Side-by-Side Route Comparison Cards (Highway vs Local Shortcut) -->
+          <div id="route-comparison-card" class="hidden cockpit-card p-4 sm:p-5 space-y-3 border-white/10">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-white">مقارنة المسارات البديلة (سريع مقابل مختصر)</h3>
+                <p class="text-[11px] text-gray-400 mt-0.5">اضغط على أي مسار لاعتماد سعره في عرض الواتساب وحساب صافي الربح</p>
+              </div>
+              <span id="route-comp-fuel-rate" class="text-[11px] font-semibold text-amber-300 tabular-nums"></span>
+            </div>
+            <div id="route-comparison-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
           <!-- Synced Trip Log -->
           <div class="cockpit-card p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
@@ -1053,11 +1067,15 @@
           originCoords: { lat: 30.8925, lon: 31.5942 },
           destCoords: null,
           distanceKm: 0,
+          fuelPenaltyPct: 0,
           bestRoute: '',
           fuelNote: '',
           selectedTier: 'fair',
           prices: { min: 0, fair: 0, max: 0 },
-          fuelCost: 0
+          fuelCost: 0,
+          routesComparison: [],
+          selectedRouteIndex: 0,
+          selectedRouteLabel: ''
         },
         autocomplete: {
           originTimer: null,
@@ -2366,6 +2384,124 @@
         return state.calc.originCoords || { lat: 30.8925, lon: 31.5942 };
       }
 
+      function buildRouteComparisonEntry(rawRoute, idx, totalRoutes, otherRoute, aiMeta) {
+        var s = state.db.settings;
+        var baseCons = Number(s.consumption) || 8.9;
+        var fuelP = Number(s.fuelPrice) || 24.5;
+        var baseRate = Number(s.baseRate) || 12;
+        var fixedFee = Number(s.fixedFee) || 350;
+
+        var km = Math.round(Number(rawRoute.distanceKm) * 10) / 10;
+        var durMin = Math.max(1, Math.round(Number(rawRoute.durationMin) || 0));
+        var avgSpeed = Math.round((km / (durMin / 60)) * 10) / 10;
+
+        // Smart local speed/distance heuristic
+        var quality = 'highway';
+        if (aiMeta && (aiMeta.road_quality === 'highway' || aiMeta.road_quality === 'local')) {
+          quality = aiMeta.road_quality;
+        } else if (totalRoutes >= 2 && otherRoute) {
+          var otherKm = Number(otherRoute.distanceKm) || km;
+          var otherDur = Math.max(1, Number(otherRoute.durationMin) || durMin);
+          var otherSpeed = otherKm / (otherDur / 60);
+          if (avgSpeed + 3 < otherSpeed || (km < otherKm - 2 && avgSpeed <= otherSpeed)) {
+            quality = 'local';
+          } else if (idx === 1 && avgSpeed <= otherSpeed + 2) {
+            quality = 'local';
+          }
+        } else if (avgSpeed < 46 && km < 25) {
+          quality = 'local';
+        }
+
+        var isHighway = quality === 'highway';
+        var fuelPenaltyPct = isHighway ? 0 : 15;
+        var effectiveConsumption = Number((baseCons * (1 + fuelPenaltyPct / 100)).toFixed(2));
+        // Actual round-trip fuel cost on the driver (ذهاب وعودة)
+        var roundTripFuelCost = Math.round(((km * 2) / 100) * effectiveConsumption * fuelP);
+        var oneWayFuelCost = Math.round((km / 100) * effectiveConsumption * fuelP);
+
+        var clientPriceFair = Math.round((km * baseRate) + fixedFee);
+        var netProfit = clientPriceFair - roundTripFuelCost;
+
+        var hrs = Math.floor(durMin / 60);
+        var mins = durMin % 60;
+        var durText = hrs > 0 ? (hrs + ' س ' + mins + ' د') : (mins + ' دقيقة');
+
+        var defaultTitle = isHighway
+          ? ('الطريق السريع / المريح ' + (idx + 1))
+          : ('الطريق المختصر / الداخلي ' + (idx + 1));
+        var defaultDesc = isHighway
+          ? 'أسفلت واسع رايح جاي — سرعة ثابتة واستهلاك بنزين مثالي'
+          : 'أقصر مسافة لكنه يشمل مطبات وزحمة وتكاتك (+15% استهلاك بنزين)';
+
+        return {
+          index: idx,
+          distanceKm: km,
+          durationMin: durMin,
+          durationText: durText,
+          avgSpeedKmh: avgSpeed,
+          roadQuality: quality,
+          roadName: (aiMeta && aiMeta.road_name) ? aiMeta.road_name : defaultTitle,
+          roadDesc: (aiMeta && aiMeta.condition_note) ? aiMeta.condition_note : defaultDesc,
+          wearBadge: isHighway ? 'إهلاك منخفض - أسفلت ممتاز' : 'إهلاك مرتفع - مطبات وزحمة',
+          fuelPenaltyPct: fuelPenaltyPct,
+          effectiveConsumption: effectiveConsumption,
+          oneWayFuelCost: oneWayFuelCost,
+          roundTripFuelCost: roundTripFuelCost,
+          clientPriceFair: clientPriceFair,
+          netProfit: netProfit,
+          isBestOverall: false
+        };
+      }
+
+      function finalizeComparisonRoutes(rawRoutes, aiAnalysis) {
+        if (!Array.isArray(rawRoutes) || rawRoutes.length === 0) {
+          state.calc.routesComparison = [];
+          renderRouteComparison();
+          return [];
+        }
+
+        var aiRoutesMap = {};
+        if (aiAnalysis && Array.isArray(aiAnalysis.routes)) {
+          aiAnalysis.routes.forEach(function (ar) {
+            if (ar && typeof ar.route_index === 'number') {
+              aiRoutesMap[ar.route_index] = ar;
+            }
+          });
+        }
+
+        var built = rawRoutes.slice(0, 2).map(function (r, idx) {
+          var other = rawRoutes.length > 1 ? rawRoutes[idx === 0 ? 1 : 0] : null;
+          return buildRouteComparisonEntry(r, idx, rawRoutes.length, other, aiRoutesMap[idx]);
+        });
+
+        // Pick best overall route (highest net profit + highway vehicle preservation bonus)
+        var bestIdx = 0;
+        var bestScore = -Infinity;
+        built.forEach(function (item, idx) {
+          var score = item.netProfit + (item.roadQuality === 'highway' ? 120 : 0);
+          if (score > bestScore) {
+            bestScore = score;
+            bestIdx = idx;
+          }
+        });
+        if (aiAnalysis && typeof aiAnalysis.best_route_index === 'number' && built[aiAnalysis.best_route_index]) {
+          var aiPick = built[aiAnalysis.best_route_index];
+          if (aiPick.roadQuality === 'highway' || built.length === 1) {
+            bestIdx = aiAnalysis.best_route_index;
+          }
+        }
+        built.forEach(function (item, idx) {
+          item.isBestOverall = (idx === bestIdx);
+        });
+
+        state.calc.routesComparison = built;
+        if (state.calc.selectedRouteIndex >= built.length) {
+          state.calc.selectedRouteIndex = bestIdx;
+        }
+        renderRouteComparison();
+        return built;
+      }
+
       async function fetchOsrmDistanceAndUpdate(runGeminiAdvice) {
         if (!state.calc.destCoords) return false;
         var originCoords = await resolveOriginCoords();
@@ -2376,21 +2512,25 @@
 
         if (!Number.isFinite(dLat) || !Number.isFinite(dLon)) return false;
 
-        setOsrmStatusHint('جاري حساب المسافة...', true);
+        setOsrmStatusHint('جاري حساب المسارات البديلة...', true);
         var gotOsrm = false;
-        var durationMin = 0;
+        var rawRoutes = [];
 
         if (navigator.onLine) {
           try {
             var osrmUrl = 'https://router.project-osrm.org/route/v1/driving/' +
-              oLon + ',' + oLat + ';' + dLon + ',' + dLat + '?overview=false';
-            var res = await fetchWithTimeout(osrmUrl, {}, 8000);
+              oLon + ',' + oLat + ';' + dLon + ',' + dLat + '?overview=false&alternatives=true';
+            var res = await fetchWithTimeout(osrmUrl, {}, 8500);
             if (res.ok) {
               var data = await res.json();
-              if (data && data.routes && data.routes.length > 0 && Number.isFinite(data.routes[0].distance)) {
-                state.calc.distanceKm = Math.round((data.routes[0].distance / 1000) * 10) / 10;
-                durationMin = Math.round((Number(data.routes[0].duration) || 0) / 60);
-                gotOsrm = true;
+              if (data && Array.isArray(data.routes) && data.routes.length > 0) {
+                rawRoutes = data.routes.slice(0, 2).map(function (rt) {
+                  return {
+                    distanceKm: Math.round((Number(rt.distance) / 1000) * 10) / 10,
+                    durationMin: Math.max(1, Math.round((Number(rt.duration) || 0) / 60))
+                  };
+                });
+                gotOsrm = rawRoutes.length > 0 && Number.isFinite(rawRoutes[0].distanceKm);
               }
             }
           } catch (e) {
@@ -2399,14 +2539,33 @@
         }
 
         if (!gotOsrm) {
-          state.calc.distanceKm = haversineRoadEstimateKm(oLat, oLon, dLat, dLon);
+          var estKm = haversineRoadEstimateKm(oLat, oLon, dLat, dLon);
+          rawRoutes = [{
+            distanceKm: estKm,
+            durationMin: Math.max(10, Math.round((estKm / 58) * 60))
+          }];
         }
+
+        // Build immediate heuristic comparison & select recommended route
+        var built = finalizeComparisonRoutes(rawRoutes, null);
+        var recIdx = built.findIndex(function (r) { return r.isBestOverall; });
+        if (recIdx < 0) recIdx = 0;
+        var chosen = built[recIdx];
+
+        state.calc.selectedRouteIndex = recIdx;
+        state.calc.distanceKm = chosen.distanceKm;
+        state.calc.fuelPenaltyPct = chosen.fuelPenaltyPct;
+        state.calc.selectedRouteLabel = chosen.roadName;
 
         var manualInput = document.getElementById('calc-distance-manual');
         if (manualInput) manualInput.value = state.calc.distanceKm;
 
-        computePrices(state.calc.distanceKm);
-        var statusLabel = gotOsrm ? 'محسوبة عبر OSRM ✓' : 'تقدير تقريبي';
+        computePrices(state.calc.distanceKm, state.calc.fuelPenaltyPct);
+        renderRouteComparison();
+
+        var statusLabel = gotOsrm
+          ? (built.length > 1 ? 'تم تحليل مسارين عبر OSRM ✓' : 'محسوبة عبر OSRM ✓')
+          : 'تقدير تقريبي';
         setOsrmStatusHint(statusLabel, false);
         if (state.intentPreview && state.intentPreview.active) {
           state.intentPreview.statusText = statusLabel;
@@ -2416,31 +2575,33 @@
         var originName = (document.getElementById('calc-origin').value || '').trim() || 'الحجايزة - السنبلاوين';
         var destName = (document.getElementById('calc-destination').value || '').trim() || state.calc.destination;
 
-        if (durationMin > 0) {
-          var hrs = Math.floor(durationMin / 60);
-          var mins = durationMin % 60;
-          var durText = hrs > 0 ? (hrs + ' ساعة و' + mins + ' دقيقة') : (mins + ' دقيقة');
-          state.calc.bestRoute = 'المسار الأسرع من ' + originName + ' إلى ' + destName + ' عبر شبكة الطرق الرئيسية (الزمن المتوقع: نحو ' + durText + ').';
-          state.calc.fuelNote = 'تم حساب مسافة القيادة الفعلية (' + formatNum(state.calc.distanceKm, 1) + ' كم) تلقائياً. يمكنك تعديل المسافة يدوياً في أي وقت.';
-          renderRouteIntel();
-        }
+        state.calc.bestRoute = chosen.roadName + ' من ' + originName + ' إلى ' + destName + ' (' + chosen.durationText + ').';
+        state.calc.fuelNote = 'بنزين ذهاب وعودة: ' + formatNum(chosen.roundTripFuelCost) + ' ج.م (' + formatNum(chosen.effectiveConsumption, 1) + ' لتر/100كم) · ' + chosen.wearBadge;
+        renderRouteIntel();
 
         if (runGeminiAdvice && (state.db.settings.geminiApiKey || '').trim() && navigator.onLine) {
-          await fetchGeminiRouteAdviceOnly(originName, destName, state.calc.distanceKm);
+          await analyzeAlternativeRoutesWithAI(originName, destName, rawRoutes);
         }
 
         return true;
       }
 
-      async function fetchGeminiRouteAdviceOnly(origin, destination, knownKm) {
+      async function analyzeAlternativeRoutesWithAI(origin, destination, rawRoutes) {
         var apiKey = (state.db.settings.geminiApiKey || '').trim();
-        if (!apiKey || !navigator.onLine) return false;
+        if (!apiKey || !navigator.onLine || !Array.isArray(rawRoutes) || rawRoutes.length === 0) return false;
         try {
-          var promptText = 'أنت خبير طرق ومواصلات في مصر. المسافة الفعلية بالسيارة من "' + origin + '" إلى "' + destination + '" هي حوالي ' + knownKm + ' كم.\n' +
-            'أعد الإجابة بصيغة JSON فقط تحتوي على:\n' +
-            '- distance_km: الرقم ' + knownKm + ' (أو المسافة الأدق إن لزم).\n' +
-            '- best_route: وصف واضح ومختصر بالعربية لأفضل طريق سريع مفتوح لتجنب الزحام والمطبات.\n' +
-            '- fuel_note: نصيحة سريعة عن حالة الطريق وتأثيره على البنزين.';
+          var routesSummary = rawRoutes.map(function (r, idx) {
+            var spd = r.durationMin > 0 ? Math.round(r.distanceKm / (r.durationMin / 60)) : 60;
+            return 'المسار #' + idx + ': المسافة ' + r.distanceKm + ' كم، الزمن ' + r.durationMin + ' دقيقة (متوسط السرعة ' + spd + ' كم/س)';
+          }).join('\n');
+
+          var promptText = 'أنت خبير طرق ومواصلات في مصر تفهم حالة الطرق السريعة والزراعية والزحام.\n' +
+            'الرحلة من "' + origin + '" إلى "' + destination + '".\n' +
+            'إليك المسارات المتاحة من خرائط القيادة:\n' + routesSummary + '\n\n' +
+            'صنف كل مسار بذكاء إلى:\n' +
+            '- "highway": طريق سريع / دائري / حر مريح (أسفلت واسع رايح جاي، إهلاك منخفض، بدون زيادة في البنزين حتى لو أطول 10-15 كم).\n' +
+            '- "local": طريق مختصر / زراعي / داخلي (مطبات وزحمة وتكاتك، إهلاك مرتفع، استهلاك بنزين أعلى +15%).\n' +
+            'أعد النتيجة بصيغة JSON فقط.';
 
           var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
           var response = await fetchWithTimeout(endpoint, {
@@ -2453,11 +2614,24 @@
                 responseSchema: {
                   type: 'OBJECT',
                   properties: {
-                    distance_km: { type: 'NUMBER' },
-                    best_route: { type: 'STRING' },
-                    fuel_note: { type: 'STRING' }
+                    best_route_index: { type: 'INTEGER' },
+                    summary_advice: { type: 'STRING' },
+                    fuel_tip: { type: 'STRING' },
+                    routes: {
+                      type: 'ARRAY',
+                      items: {
+                        type: 'OBJECT',
+                        properties: {
+                          route_index: { type: 'INTEGER' },
+                          road_name: { type: 'STRING' },
+                          road_quality: { type: 'STRING' },
+                          condition_note: { type: 'STRING' }
+                        },
+                        required: ['route_index', 'road_name', 'road_quality', 'condition_note']
+                      }
+                    }
                   },
-                  required: ['distance_km', 'best_route', 'fuel_note']
+                  required: ['best_route_index', 'summary_advice', 'fuel_tip', 'routes']
                 }
               }
             })
@@ -2467,8 +2641,24 @@
           var rawJson = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || '';
           rawJson = rawJson.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
           var parsed = JSON.parse(rawJson);
-          if (parsed.best_route) state.calc.bestRoute = parsed.best_route;
-          if (parsed.fuel_note) state.calc.fuelNote = parsed.fuel_note;
+
+          var enriched = finalizeComparisonRoutes(rawRoutes, parsed);
+          var bestIdx = enriched.findIndex(function (r) { return r.isBestOverall; });
+          if (bestIdx < 0) bestIdx = 0;
+          var chosen = enriched[bestIdx];
+
+          state.calc.selectedRouteIndex = bestIdx;
+          state.calc.distanceKm = chosen.distanceKm;
+          state.calc.fuelPenaltyPct = chosen.fuelPenaltyPct;
+          state.calc.selectedRouteLabel = chosen.roadName;
+          var manualInputEl = document.getElementById('calc-distance-manual');
+          if (manualInputEl) manualInputEl.value = chosen.distanceKm;
+
+          if (parsed.summary_advice) state.calc.bestRoute = parsed.summary_advice;
+          if (parsed.fuel_tip) state.calc.fuelNote = parsed.fuel_tip;
+
+          computePrices(state.calc.distanceKm, state.calc.fuelPenaltyPct);
+          renderRouteComparison();
           renderRouteIntel();
           return true;
         } catch (e) {
@@ -2477,13 +2667,15 @@
       }
 
       /* -------------------- AI Trip & Dynamic 3-Tier Calculator -------------------- */
-      function computePrices(distanceKm) {
+      function computePrices(distanceKm, fuelPenaltyPct) {
         var s = state.db.settings;
         var d = Number(distanceKm) || 0;
         var base = Number(s.baseRate) || 12;
         var fixed = Number(s.fixedFee) || 350;
         var fuelP = Number(s.fuelPrice) || 24.5;
         var cons = Number(s.consumption) || 8.9;
+        var penalty = Number(fuelPenaltyPct !== undefined ? fuelPenaltyPct : state.calc.fuelPenaltyPct) || 0;
+        var effCons = cons * (1 + (penalty / 100));
 
         if (d <= 0) {
           state.calc.prices = { min: 0, fair: 0, max: 0 };
@@ -2494,7 +2686,8 @@
             fair: Math.round((d * base) + fixed),
             max: Math.round((d * (base + 1.5)) + (fixed + 50))
           };
-          state.calc.fuelCost = Math.round((d / 100) * cons * fuelP);
+          // Round-trip fuel cost used for driver net profit accuracy
+          state.calc.fuelCost = Math.round(((d * 2) / 100) * effCons * fuelP);
         }
         renderPricingCards();
       }
@@ -2527,34 +2720,46 @@
         state.calc.destination = destination;
         btn.disabled = true;
         btn.classList.add('opacity-70');
-        btnText.textContent = 'جاري تحليل المسار وحساب المسافة...';
+        btnText.textContent = 'جاري تحليل المسارات البديلة والتسعيرة...';
 
         try {
-          // 1. Try resolving destination coordinates & OSRM driving distance if not manually overridden
           if (destination && !state.calc.destCoords) {
             var geo = await geocodeFirstMatch(destination);
             if (geo) state.calc.destCoords = { lat: geo.lat, lon: geo.lon };
           }
-          if (state.calc.destCoords && !(Number.isFinite(manualKm) && manualKm > 0 && state.calc.distanceKm === manualKm)) {
+          if (state.calc.destCoords && !(Number.isFinite(manualKm) && manualKm > 0 && state.calc.distanceKm === manualKm && state.calc.routesComparison.length > 0)) {
             await fetchOsrmDistanceAndUpdate(false);
           }
 
           var apiKey = (state.db.settings.geminiApiKey || '').trim();
+          var currentRawRoutes = (state.calc.routesComparison || []).map(function (r) {
+            return { distanceKm: r.distanceKm, durationMin: r.durationMin };
+          });
+
           if (!apiKey || !navigator.onLine) {
             if (state.calc.distanceKm > 0) {
-              computePrices(state.calc.distanceKm);
+              computePrices(state.calc.distanceKm, state.calc.fuelPenaltyPct);
+              renderRouteComparison();
               if (!state.calc.bestRoute) {
                 state.calc.bestRoute = 'مسار مباشر من ' + origin + ' إلى ' + (destination || 'الوجهة المحددة') + ' لمسافة ' + formatNum(state.calc.distanceKm, 1) + ' كم.';
                 state.calc.fuelNote = !apiKey
-                  ? 'لتفعيل توجيهات الطرق بالذكاء الاصطناعي، أضف مفتاح Gemini API في "لوحة النسب".'
+                  ? 'تمت مقارنة المسارات بالمحرك الذكي المحلي. يمكنك إضافة مفتاح Gemini API في "لوحة النسب" لتحليل أسماء الطرق بالذكاء الاصطناعي.'
                   : 'تم الحساب محلياً دون إنترنت بناءً على المسافة المسجلة.';
               }
               renderRouteIntel();
-              showToast('تم حساب التسعيرة بنجاح ✓', 'success');
+              showToast('تم تحليل المسارات وحساب التسعيرة بنجاح ✓', 'success');
             } else {
               showToast(!navigator.onLine ? 'لا يوجد اتصال بالإنترنت — اكتب المسافة يدوياً في خانة الكيلومتر' : 'اختر وجهة من الاقتراحات أو أدخل المسافة يدوياً أو أضف مفتاح Gemini', 'warn');
             }
             return;
+          }
+
+          if (currentRawRoutes.length > 0) {
+            var aiMultiOk = await analyzeAlternativeRoutesWithAI(origin, destination, currentRawRoutes);
+            if (aiMultiOk) {
+              showToast('تمت مقارنة المسارات بالذكاء الاصطناعي وتحديث التسعيرة ✓', 'success');
+              return;
+            }
           }
 
           var promptText = 'أنت خبير طرق ومواصلات في مصر. احسب المسافة بالسيارة الملاكي في اتجاه واحد من "' + origin + '" إلى "' + destination + '" عبر أفضل طريق سريع مفتوح في مصر مع تجنب الزحام والمطبات قدر الإمكان.' +
@@ -2609,12 +2814,28 @@
           var manualInputEl = document.getElementById('calc-distance-manual');
           if (manualInputEl) manualInputEl.value = state.calc.distanceKm;
 
-          computePrices(state.calc.distanceKm);
+          if (!state.calc.routesComparison || state.calc.routesComparison.length === 0) {
+            finalizeComparisonRoutes([{
+              distanceKm: state.calc.distanceKm,
+              durationMin: Math.max(10, Math.round((state.calc.distanceKm / 65) * 60))
+            }], {
+              best_route_index: 0,
+              routes: [{
+                route_index: 0,
+                road_name: 'الطريق السريع المقترح',
+                road_quality: 'highway',
+                condition_note: state.calc.bestRoute
+              }]
+            });
+          }
+
+          computePrices(state.calc.distanceKm, state.calc.fuelPenaltyPct);
           renderRouteIntel();
           showToast('تم تحليل المسار وحساب التسعيرة بنجاح ✓', 'success');
         } catch (err) {
           if (state.calc.distanceKm > 0) {
-            computePrices(state.calc.distanceKm);
+            computePrices(state.calc.distanceKm, state.calc.fuelPenaltyPct);
+            renderRouteComparison();
             renderRouteIntel();
             showToast('تم حساب المسافة والتسعيرة عبر الخرائط (تعذر اتصال Gemini)', 'warn');
           } else {
@@ -2937,7 +3158,7 @@
         var fc = state.calc.fuelCost || 0;
 
         document.getElementById('est-fuel-cost-label').textContent =
-          km > 0 ? 'تكلفة البنزين التقديرية: ' + formatNum(fc) + ' ج.م' : 'تكلفة البنزين التقديرية: —';
+          km > 0 ? 'بنزين ذهاب وعودة: ' + formatNum(fc) + ' ج.م' : 'بنزين ذهاب وعودة: —';
 
         ['min', 'fair', 'max'].forEach(function (tier) {
           var val = p[tier] || 0;
@@ -3006,6 +3227,85 @@
         document.getElementById('route-best-text').textContent = state.calc.bestRoute;
         document.getElementById('route-fuel-note').textContent = state.calc.fuelNote;
         card.classList.remove('hidden');
+      }
+
+      function renderRouteComparison() {
+        var section = document.getElementById('route-comparison-card');
+        var grid = document.getElementById('route-comparison-grid');
+        var rateEl = document.getElementById('route-comp-fuel-rate');
+        if (!section || !grid) return;
+
+        var routes = state.calc.routesComparison || [];
+        if (routes.length === 0) {
+          section.classList.add('hidden');
+          grid.innerHTML = '';
+          return;
+        }
+
+        var s = state.db.settings;
+        var fuelP = Number(s.fuelPrice) || 24.5;
+        var baseRate = Number(s.baseRate) || 12;
+        var fixedFee = Number(s.fixedFee) || 350;
+        var baseCons = Number(s.consumption) || 8.9;
+        if (rateEl) {
+          rateEl.textContent = 'سعر اللتر: ' + formatNum(fuelP, 2) + ' ج.م';
+        }
+
+        grid.className = routes.length === 1
+          ? 'grid grid-cols-1 gap-3'
+          : 'grid grid-cols-1 md:grid-cols-2 gap-3';
+
+        grid.innerHTML = routes.map(function (r, idx) {
+          var effCons = Number((baseCons * (1 + (r.fuelPenaltyPct || 0) / 100)).toFixed(2));
+          var rtFuel = Math.round(((r.distanceKm * 2) / 100) * effCons * fuelP);
+          var clientPrice = Math.round((r.distanceKm * baseRate) + fixedFee);
+          var netProfit = clientPrice - rtFuel;
+
+          var isSelected = Number(state.calc.selectedRouteIndex) === idx;
+          var isHighway = r.roadQuality === 'highway';
+          var cardBorder = isSelected
+            ? 'border-2 border-emerald-400 bg-emerald-950/25 shadow-lg shadow-emerald-500/10'
+            : 'border border-white/10 bg-[#0C121E] hover:border-white/25';
+
+          var wearClasses = isHighway
+            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+            : 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+
+          return '<button type="button" onclick="window.App.selectRouteOption(' + idx + ')" class="text-right p-4 rounded-xl ' + cardBorder + ' transition-all flex flex-col justify-between gap-3 w-full">' +
+            '<div class="space-y-2 w-full">' +
+              '<div class="flex flex-wrap items-center justify-between gap-1.5">' +
+                '<span class="text-sm font-extrabold text-white">' + escapeHtml(r.roadName) + '</span>' +
+                (r.isBestOverall
+                  ? '<span class="px-2 py-0.5 rounded-md bg-amber-400 text-[#090D16] text-[10px] font-extrabold">الأنسب للعربية والربح ⭐</span>'
+                  : '<span class="text-[10px] font-bold text-gray-400">' + (isSelected ? 'محدد حالياً ✓' : 'اضغط للاختيار') + '</span>') +
+              '</div>' +
+              '<p class="text-xs text-gray-300 leading-relaxed">' + escapeHtml(r.roadDesc) + '</p>' +
+              '<div class="flex flex-wrap items-center gap-1.5">' +
+                '<span class="px-2 py-0.5 rounded-md border text-[11px] font-bold ' + wearClasses + '">' + escapeHtml(r.wearBadge) + '</span>' +
+                '<span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] font-bold text-gray-200 tabular-nums">' + formatNum(r.distanceKm, 1) + ' كم · ' + escapeHtml(r.durationText) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="pt-2.5 border-t border-white/[0.08] grid grid-cols-3 gap-2 w-full text-right">' +
+              '<div>' +
+                '<span class="block text-[10px] text-gray-400">بنزينك (ذهاب وعودة)</span>' +
+                '<span class="text-sm font-extrabold text-amber-300 tabular-nums">' + formatNum(rtFuel) + ' ج.م</span>' +
+                '<span class="block text-[10px] text-gray-500 tabular-nums">' + formatNum(effCons, 1) + ' ل/100كم</span>' +
+              '</div>' +
+              '<div>' +
+                '<span class="block text-[10px] text-gray-400">سعر العميل المقترح</span>' +
+                '<span class="text-sm font-extrabold text-white tabular-nums">' + formatNum(clientPrice) + ' ج.م</span>' +
+                '<span class="block text-[10px] text-gray-500">السعر المعقول</span>' +
+              '</div>' +
+              '<div>' +
+                '<span class="block text-[10px] text-gray-400">صافي ربحك</span>' +
+                '<span class="text-sm font-extrabold text-emerald-400 tabular-nums">' + formatNum(netProfit) + ' ج.م</span>' +
+                '<span class="block text-[10px] text-emerald-300/80">' + (isSelected ? 'محمّل بالواتساب ✓' : 'اختر للواتساب') + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</button>';
+        }).join('');
+
+        section.classList.remove('hidden');
       }
 
       function renderTripsList() {
@@ -3153,7 +3453,8 @@
         if (originEl && document.activeElement !== originEl) {
           originEl.value = state.db.settings.defaultOrigin || DEFAULT_RATES.defaultOrigin;
         }
-        computePrices(state.calc.distanceKm);
+        computePrices(state.calc.distanceKm, state.calc.fuelPenaltyPct);
+        renderRouteComparison();
         renderRouteIntel();
         renderTripsList();
         renderWalletView();
@@ -3280,6 +3581,8 @@
 
           if (kind === 'dest') {
             state.calc.destCoords = null;
+            state.calc.routesComparison = [];
+            renderRouteComparison();
             setOsrmStatusHint('', false);
           }
           if (state.autocomplete[timerKey]) clearTimeout(state.autocomplete[timerKey]);
@@ -3347,15 +3650,36 @@
           var rawVal = document.getElementById('calc-distance-manual').value;
           var val = Number(rawVal);
           state.calc.distanceKm = Number.isFinite(val) && val > 0 ? val : 0;
+          state.calc.fuelPenaltyPct = 0;
           if (rawVal !== '') {
             setOsrmStatusHint('تعديل يدوي', false);
           } else {
             setOsrmStatusHint('', false);
           }
-          computePrices(state.calc.distanceKm);
+          computePrices(state.calc.distanceKm, 0);
           if (showNotify && state.calc.distanceKm > 0) {
             showToast('تم حساب التسعيرة للمسافة ' + formatNum(state.calc.distanceKm, 1) + ' كم ✓', 'success');
           }
+        },
+
+        selectRouteOption: function (idx) {
+          var routes = state.calc.routesComparison || [];
+          var r = routes[idx];
+          if (!r) return;
+          state.calc.selectedRouteIndex = idx;
+          state.calc.distanceKm = r.distanceKm;
+          state.calc.fuelPenaltyPct = r.fuelPenaltyPct || 0;
+          state.calc.selectedRouteLabel = r.roadName;
+          state.calc.bestRoute = r.roadName + ': ' + r.roadDesc + ' (' + r.durationText + ').';
+          state.calc.fuelNote = 'بنزين ذهاب وعودة: ' + formatNum(r.roundTripFuelCost) + ' ج.م (' + formatNum(r.effectiveConsumption, 1) + ' لتر/100كم) · ' + r.wearBadge;
+
+          var manualInput = document.getElementById('calc-distance-manual');
+          if (manualInput) manualInput.value = r.distanceKm;
+
+          computePrices(r.distanceKm, r.fuelPenaltyPct);
+          renderRouteComparison();
+          renderRouteIntel();
+          showToast('تم اعتماد "' + r.roadName + '" وتحديث عرض سعر واتساب ✓', 'success');
         },
 
         selectTier: function (tier) {
