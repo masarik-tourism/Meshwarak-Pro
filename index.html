@@ -916,7 +916,7 @@
       var APP_URL = 'https://masarik-tourism.github.io/Meshwarak-Pro/';
       var DRIVE_DB_FILENAME = 'Meshwarak_Pro_LiveSync_DB.json';
       var DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile';
-      var GOOGLE_CLIENT_ID = '1050815488072-shihfu6d5bvc73r1p6t7pj08b0ums3pu.apps.googleusercontent.com';
+      var GOOGLE_CLIENT_ID = '1067641096242-hoo9li9ph3v5s2daa1ash7atil62ha1m.apps.googleusercontent.com';
       var DEFAULT_GEMINI_API_KEY = ''; // [ضع هنا مفتاح Gemini API اختيارياً أو اتركه فارغاً وسيعمل التطبيق بالوضع الذكي التلقائي]
       var ADMIN_EMAIL = 'angel.science0@gmail.com';
       var ADMIN_PIN = '271022';
@@ -3200,8 +3200,9 @@
             state.globalConfig = Object.assign({}, state.globalConfig, savedGlobal);
           }
 
-          if (!state.globalConfig.googleClientId) {
+          if (!state.globalConfig.googleClientId || state.globalConfig.googleClientId.indexOf('1050815488072-') === 0) {
             state.globalConfig.googleClientId = GOOGLE_CLIENT_ID;
+            safeWriteStorage(GLOBAL_CONFIG_KEY, state.globalConfig);
           }
 
           var savedSession = safeReadStorage(SESSION_KEY, null);
@@ -3215,8 +3216,9 @@
 
           state.db = normalizeDb(safeReadStorage(getUserDbKey(), null));
           if (state.db && state.db.settings) {
-            if (!state.db.settings.googleClientId) {
+            if (!state.db.settings.googleClientId || state.db.settings.googleClientId.indexOf('1050815488072-') === 0) {
               state.db.settings.googleClientId = state.globalConfig.googleClientId || GOOGLE_CLIENT_ID;
+              safeWriteStorage(getUserDbKey(), state.db);
             }
             if (!state.db.settings.geminiApiKey && DEFAULT_GEMINI_API_KEY) {
               state.db.settings.geminiApiKey = DEFAULT_GEMINI_API_KEY;
