@@ -1,0 +1,5 @@
+{
+  "name": "Meshwarak Pro",
+  "description": "Bootable web server for the imported Meshwarak-Pro repository.",
+  "requestFramePermissions": []
+}

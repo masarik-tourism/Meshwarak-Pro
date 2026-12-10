@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "DriverProfile": {
+      "title": "DriverProfile",
+      "description": "Isolated profile, pricing formula settings, and oil maintenance tracker for each driver.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "baseRate": { "type": "number" },
+        "fixedFee": { "type": "number" },
+        "fuelPrice": { "type": "number" },
+        "consumption": { "type": "number" },
+        "waitingRate": { "type": "number" },
+        "defaultOrigin": { "type": "string", "maxLength": 200 },
+        "defaultOriginLat": { "type": "number" },
+        "defaultOriginLon": { "type": "number" },
+        "oilCurrentOdometer": { "type": "number" },
+        "oilLastChangeOdometer": { "type": "number" },
+        "oilInterval": { "type": "number" },
+        "clientUpdatedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "email",
+        "displayName",
+        "baseRate",
+        "fixedFee",
+        "fuelPrice",
+        "consumption",
+        "waitingRate",
+        "defaultOrigin",
+        "clientUpdatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TripRecord": {
+      "title": "TripRecord",
+      "description": "Saved intercity trip quote and route record owned by a single driver.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "origin": { "type": "string", "maxLength": 250 },
+        "destination": { "type": "string", "maxLength": 250 },
+        "distanceKm": { "type": "number" },
+        "tier": { "type": "string", "enum": ["min", "fair", "max"] },
+        "price": { "type": "number" },
+        "fuelCost": { "type": "number" },
+        "routeNote": { "type": "string", "maxLength": 1000 },
+        "deleted": { "type": "boolean" },
+        "clientUpdatedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "origin",
+        "destination",
+        "distanceKm",
+        "tier",
+        "price",
+        "fuelCost",
+        "deleted",
+        "clientUpdatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FuelLogRecord": {
+      "title": "FuelLogRecord",
+      "description": "Refuel and odometer record owned by a single driver.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "odometer": { "type": "number" },
+        "amount": { "type": "number" },
+        "literPrice": { "type": "number" },
+        "note": { "type": "string", "maxLength": 300 },
+        "deleted": { "type": "boolean" },
+        "clientUpdatedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "odometer",
+        "amount",
+        "literPrice",
+        "deleted",
+        "clientUpdatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GlobalAppConfig": {
+      "title": "GlobalAppConfig",
+      "description": "Global default pricing rates and driver announcements managed by the General Manager.",
+      "type": "object",
+      "properties": {
+        "baseRate": { "type": "number" },
+        "fixedFee": { "type": "number" },
+        "fuelPrice": { "type": "number" },
+        "consumption": { "type": "number" },
+        "waitingRate": { "type": "number" },
+        "defaultOrigin": { "type": "string", "maxLength": 200 },
+        "annActive": { "type": "boolean" },
+        "annTitle": { "type": "string", "maxLength": 200 },
+        "annBody": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "baseRate",
+        "fixedFee",
+        "fuelPrice",
+        "consumption",
+        "waitingRate",
+        "defaultOrigin",
+        "annActive",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/DriverProfile" },
+      "description": "Private isolated driver profile, pricing formula settings, and oil tracker."
+    },
+    "/users/{userId}/trips/{tripId}": {
+      "schema": { "$ref": "#/entities/TripRecord" },
+      "description": "Driver trip records isolated under each user UID."
+    },
+    "/users/{userId}/fuelLogs/{fuelId}": {
+      "schema": { "$ref": "#/entities/FuelLogRecord" },
+      "description": "Driver fuel and odometer logs isolated under each user UID."
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/GlobalAppConfig" },
+      "description": "Global default rates and driver announcement configuration."
+    }
+  }
+}

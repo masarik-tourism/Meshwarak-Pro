@@ -1,0 +1,19 @@
+{
+  "name": "meshwarak-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "مِشوارَك برو - مسارك للإنجاز السياحي",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node -e \"const fs=require('fs'); const html=fs.readFileSync('index.html','utf8'); if(!html.includes('</html>')) process.exit(1); console.log('Static single-file index.html verified');\"",
+    "lint": "node -e \"const fs=require('fs'), vm=require('vm'), {execFileSync}=require('child_process'); const html=fs.readFileSync('index.html','utf8'); const re=/<script(?![^>]*\\bsrc=)([^>]*)>([\\s\\S]*?)<\\/script>/gi; let m; while((m=re.exec(html))!==null){const attrs=m[1]||''; const code=m[2]; if(/type\\s*=\\s*['\\\"]?module/i.test(attrs)){execFileSync(process.execPath,['--input-type=module','--check'],{input:code,stdio:'pipe'});}else{new vm.Script(code);}} console.log('All inline classic and module scripts verified');\" && npx eslint firestore.rules"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "eslint": "^10.16.0"
+  }
+}

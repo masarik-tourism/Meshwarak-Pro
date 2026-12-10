@@ -1,0 +1,3973 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090D16" />
+  <meta name="background-color" content="#090D16" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مِشوارَك برو" />
+  <meta name="description" content="مِشوارَك برو - المساعد الذكي لحساب تسعيرة المشاوير وإدارة الوقود والصيانة للسائقين المحترفين في مصر، بدعم من مسارك للإنجاز السياحي." />
+  <meta property="og:title" content="مِشوارَك برو | مسارك للإنجاز السياحي" />
+  <meta property="og:description" content="حاسبة مشاوير بالذكاء الاصطناعي، محفظة وقود وصيانة، ومزامنة لحظية مع جوجل درايف." />
+  <meta property="og:url" content="https://masarik-tourism.github.io/Meshwarak-Pro/" />
+  <title>مِشوارَك برو | مسارك للإنجاز السياحي</title>
+
+  <!-- Inline SVG Favicon -->
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23090D16'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='none' stroke='%2310B981' stroke-width='16'/%3E%3Cpath d='M132 336L196 176L256 264L316 176L380 336' fill='none' stroke='%2310B981' stroke-width='34' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='256' cy='140' r='22' fill='%23F59E0B'/%3E%3C/svg%3E" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23090D16'/%3E%3Cpath d='M132 336L196 176L256 264L316 176L380 336' fill='none' stroke='%2310B981' stroke-width='34' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='256' cy='140' r='22' fill='%23F59E0B'/%3E%3C/svg%3E" />
+
+  <!-- Embedded Data-URI PWA Manifest (upgraded dynamically with PNG icons on load) -->
+  <link id="pwa-manifest-link" rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22id%22%3A%22https%3A%2F%2Fmasarik-tourism.github.io%2FMeshwarak-Pro%2F%22%2C%22name%22%3A%22%D9%85%D9%90%D8%B4%D9%88%D8%A7%D8%B1%D9%8E%D9%83%20%D8%A8%D8%B1%D9%88%20-%20%D9%85%D8%B3%D8%A7%D8%B1%D9%83%22%2C%22short_name%22%3A%22%D9%85%D9%90%D8%B4%D9%88%D8%A7%D8%B1%D9%8E%D9%83%20%D8%A8%D8%B1%D9%88%22%2C%22description%22%3A%22%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9%20%D9%85%D8%B4%D8%A7%D9%88%D9%8A%D8%B1%20%D9%88%D9%85%D8%AD%D9%81%D8%B8%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%20%D9%84%D9%84%D8%B3%D8%A7%D8%A6%D9%82%D9%8A%D9%86%20%D9%81%D9%8A%20%D9%85%D8%B5%D8%B1%22%2C%22start_url%22%3A%22https%3A%2F%2Fmasarik-tourism.github.io%2FMeshwarak-Pro%2F%22%2C%22scope%22%3A%22https%3A%2F%2Fmasarik-tourism.github.io%2FMeshwarak-Pro%2F%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait-primary%22%2C%22dir%22%3A%22rtl%22%2C%22lang%22%3A%22ar%22%2C%22theme_color%22%3A%22%23090D16%22%2C%22background_color%22%3A%22%23090D16%22%7D' />
+
+  <!-- Cairo Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Cairo', 'system-ui', '-apple-system', 'sans-serif'],
+            },
+            colors: {
+              cockpit: {
+                bg: '#090D16',
+                surface: '#111827',
+                elevated: '#161F30',
+                border: 'rgba(255, 255, 255, 0.08)',
+              },
+              emeraldBrand: '#10B981',
+              goldBrand: '#F59E0B',
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --cockpit-bg: #090D16;
+      --cockpit-surface: #111827;
+      --cockpit-elevated: #161F30;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--cockpit-bg);
+      color: #F3F4F6;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      overscroll-behavior-y: contain;
+      min-height: 100dvh;
+    }
+
+    body {
+      background-image: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(16, 185, 129, 0.09), transparent 70%);
+      padding-top: var(--safe-top);
+      padding-bottom: calc(82px + var(--safe-bottom));
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cockpit-card {
+      background-color: var(--cockpit-surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1rem;
+    }
+
+    .cockpit-input {
+      background-color: #0C121E;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F9FAFB;
+      border-radius: 0.75rem;
+      min-height: 46px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cockpit-input:focus {
+      outline: none;
+      border-color: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+
+    .cockpit-input::placeholder {
+      color: #6B7280;
+    }
+
+    .header-safe {
+      top: 0;
+      padding-top: max(0.65rem, var(--safe-top));
+    }
+
+    .bottom-nav-safe {
+      padding-bottom: max(0.5rem, var(--safe-bottom));
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .spinner {
+      animation: spin 0.9s linear infinite;
+    }
+
+    .accordion-body {
+      display: none;
+    }
+
+    .accordion-item.open .accordion-body {
+      display: block;
+    }
+
+    .accordion-item.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-chevron {
+      transition: transform 0.2s ease;
+    }
+
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tab-panel, .spinner, .accordion-chevron {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090D16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1F2937;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Sticky Top Cockpit Header -->
+  <header class="sticky header-safe z-30 bg-[#090D16]/90 backdrop-blur-md border-b border-white/[0.08]">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand Zone -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/20 to-amber-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L4 20l8-5 8 5L12 2z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight truncate">مِشوارَك برو</h1>
+          <p class="text-[11px] text-amber-400/90 font-semibold leading-tight truncate">مسارك للإنجاز السياحي</p>
+        </div>
+      </div>
+
+      <!-- Live Sync Status & Profile Action -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Sync Status Indicator -->
+        <button id="sync-status-btn" type="button" onclick="window.App.handleSyncStatusClick()" class="flex items-center gap-1.5 px-2.5 py-1.5 min-h-[38px] rounded-xl text-xs font-semibold border border-white/10 bg-[#111827] hover:bg-[#161F30] transition-colors whitespace-nowrap shrink-0" title="حالة المزامنة السحابية">
+          <span id="sync-status-icon" class="flex items-center justify-center"></span>
+          <span id="sync-status-text" class="hidden sm:inline">محفوظ على الهاتف فقط</span>
+          <span id="sync-status-short" class="sm:hidden">على الهاتف</span>
+        </button>
+
+        <!-- Install PWA Button (hidden until installable or iOS) -->
+        <button id="pwa-install-btn" type="button" onclick="window.App.triggerPWAInstall()" class="hidden items-center gap-1 px-2.5 py-1.5 min-h-[38px] rounded-xl text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition-colors whitespace-nowrap shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+          <span>تثبيت</span>
+        </button>
+
+        <!-- Driver Profile / Google Sign-In -->
+        <button id="profile-btn" type="button" onclick="window.App.openProfileModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 min-h-[38px] rounded-xl bg-[#111827] border border-white/10 hover:border-emerald-500/40 text-xs font-semibold text-gray-200 transition-colors shrink-0">
+          <span id="profile-avatar" class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold">س</span>
+          <span id="profile-label" class="max-w-[78px] sm:max-w-[120px] truncate">حساب محلي</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Admin Announcement Banner (shown only if active) -->
+  <div id="announcement-banner" class="hidden max-w-5xl mx-auto px-4 pt-3">
+    <div id="announcement-card" class="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 flex items-start justify-between gap-3">
+      <div class="flex items-start gap-2.5 min-w-0">
+        <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+        <div class="min-w-0">
+          <p id="announcement-title" class="text-sm font-bold text-amber-300"></p>
+          <p id="announcement-body" class="text-xs text-gray-300 mt-0.5 leading-relaxed"></p>
+        </div>
+      </div>
+      <button type="button" onclick="window.App.dismissAnnouncement()" class="text-gray-400 hover:text-white p-1.5 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg" aria-label="إغلاق الإشعار">✕</button>
+    </div>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <main class="max-w-5xl mx-auto px-4 pt-4 pb-6 space-y-5">
+
+    <!-- ==================== TAB 1: حاسبة المشاوير ==================== -->
+    <section id="tab-calculator" class="tab-panel active space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Left/Start Column: Route Inputs & AI Intelligence -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="cockpit-card p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-white">حاسبة المشاوير الذكية</h2>
+                <p class="text-xs text-gray-400 mt-0.5">تقدير المسافة وأفضل طريق سريع والتسعيرة العادلة</p>
+              </div>
+              <button type="button" onclick="window.App.shareApp()" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-200 flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors">
+                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                <span>مشاركة التطبيق</span>
+              </button>
+            </div>
+
+            <div class="space-y-3">
+              <!-- Origin with Live Egyptian Autocomplete -->
+              <div id="origin-autocomplete-wrap" class="relative">
+                <label for="calc-origin" class="block text-xs font-semibold text-gray-300 mb-1.5">نقطة الانطلاق</label>
+                <input id="calc-origin" type="text" autocomplete="off" class="cockpit-input w-full px-3.5 text-sm font-semibold" value="الحجايزة - السنبلاوين" placeholder="مثال: الحجايزة - السنبلاوين" oninput="window.App.handlePlaceInput('origin')" />
+                <div id="origin-suggestions" class="hidden absolute left-0 right-0 top-full mt-1 z-30 rounded-xl bg-[#0C121E] border border-white/15 shadow-2xl max-h-56 overflow-y-auto divide-y divide-white/[0.06]"></div>
+              </div>
+
+              <!-- Destination with Live Egyptian Autocomplete -->
+              <div id="dest-autocomplete-wrap" class="relative">
+                <label for="calc-destination" class="block text-xs font-semibold text-gray-300 mb-1.5">الوجهة المطلوبة</label>
+                <input id="calc-destination" type="text" autocomplete="off" class="cockpit-input w-full px-3.5 text-sm font-semibold" placeholder="مثال: مطار القاهرة الدولي، الإسكندرية، المنصورة..." oninput="window.App.handlePlaceInput('dest')" />
+                <div id="dest-suggestions" class="hidden absolute left-0 right-0 top-full mt-1 z-30 rounded-xl bg-[#0C121E] border border-white/15 shadow-2xl max-h-56 overflow-y-auto divide-y divide-white/[0.06]"></div>
+              </div>
+
+              <!-- Optional Quick Manual Distance Input (Directly below Destination) -->
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <label for="calc-distance-manual" class="block text-xs font-semibold text-gray-300">المسافة بالكيلومتر (تُحسب تلقائياً أو اكتبها يدوياً)</label>
+                  <span id="osrm-status-hint" class="hidden text-[11px] font-semibold text-emerald-400"></span>
+                </div>
+                <div class="relative flex items-center">
+                  <input id="calc-distance-manual" type="number" min="0" step="0.5" class="cockpit-input w-full px-3.5 pl-12 text-sm font-bold tabular-nums" placeholder="مثال: 40 أو 115" oninput="window.App.recalculateFromDistanceInput()" />
+                  <span class="absolute left-3.5 text-xs font-semibold text-gray-400 pointer-events-none">كم</span>
+                </div>
+              </div>
+
+              <!-- Quick Destination Chips -->
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="window.App.setDestination('مطار القاهرة الدولي', 30.1219, 31.4056)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">مطار القاهرة</button>
+                <button type="button" onclick="window.App.setDestination('المنصورة', 31.0409, 31.3785)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">المنصورة</button>
+                <button type="button" onclick="window.App.setDestination('الإسكندرية', 31.2001, 29.9187)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">الإسكندرية</button>
+                <button type="button" onclick="window.App.setDestination('العاصمة الإدارية الجديدة', 30.0131, 31.7375)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">العاصمة الإدارية</button>
+                <button type="button" onclick="window.App.setDestination('العين السخنة', 29.6001, 32.3167)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">العين السخنة</button>
+              </div>
+
+              <div class="pt-1">
+                <button id="ai-calc-btn" type="button" onclick="window.App.calculateTripWithAI()" class="min-h-[48px] w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-[#062016] font-extrabold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-500/15">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                  <span id="ai-calc-btn-text">تحليل المسار وحساب التسعيرة بالذكاء الاصطناعي</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gemini Route Intelligence Result Box -->
+          <div id="route-intel-card" class="hidden cockpit-card p-4 sm:p-5 space-y-3 border-emerald-500/25">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-emerald-400">توجيهات المسار الذكي</h3>
+              <span id="route-distance-display" class="text-sm font-extrabold text-white tabular-nums">0 كم</span>
+            </div>
+            <p id="route-best-text" class="text-xs sm:text-sm text-gray-200 leading-relaxed"></p>
+            <div class="pt-2 border-t border-white/[0.06] flex items-start gap-2">
+              <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <p id="route-fuel-note" class="text-xs text-amber-300/90 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right/End Column: 3-Tier Dynamic Pricing Cards & Actions -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="cockpit-card p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-white">تسعيرة المشوار (3 مستويات)</h2>
+                <p id="pricing-formula-summary" class="text-xs text-gray-400 mt-0.5 tabular-nums">المعادلة: 12 ج.م/كم + 350 ج.م ثابت</p>
+              </div>
+              <span id="est-fuel-cost-label" class="text-xs font-semibold text-amber-300 tabular-nums">تكلفة البنزين التقديرية: —</span>
+            </div>
+
+            <!-- 3 Tier Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <!-- Tier 1: Minimum -->
+              <button type="button" id="tier-card-min" onclick="window.App.selectTier('min')" class="text-right p-3.5 rounded-xl border border-white/10 bg-[#0C121E] hover:border-white/25 transition-all flex flex-col justify-between gap-2 min-h-[116px]">
+                <div>
+                  <span class="text-xs font-bold text-gray-400 block">الحد الأدنى</span>
+                  <span class="text-[11px] text-gray-500">أقل سعر مقبول</span>
+                </div>
+                <div>
+                  <div id="price-min" class="text-xl font-extrabold text-gray-100 tabular-nums">— <span class="text-xs font-normal text-gray-400">ج.م</span></div>
+                  <div id="net-min" class="text-[11px] text-gray-400 tabular-nums mt-0.5">الصافي: —</div>
+                </div>
+              </button>
+
+              <!-- Tier 2: Fair / Recommended -->
+              <button type="button" id="tier-card-fair" onclick="window.App.selectTier('fair')" class="text-right p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-950/25 transition-all flex flex-col justify-between gap-2 min-h-[116px] shadow-md shadow-emerald-500/10">
+                <div>
+                  <span class="text-xs font-extrabold text-emerald-400 block">السعر المعقول ✓</span>
+                  <span class="text-[11px] text-emerald-200/80">التسعيرة العادلة الأساسية</span>
+                </div>
+                <div>
+                  <div id="price-fair" class="text-2xl font-extrabold text-white tabular-nums">— <span class="text-xs font-normal text-emerald-300">ج.م</span></div>
+                  <div id="net-fair" class="text-[11px] text-emerald-300/90 tabular-nums mt-0.5">الصافي: —</div>
+                </div>
+              </button>
+
+              <!-- Tier 3: Max -->
+              <button type="button" id="tier-card-max" onclick="window.App.selectTier('max')" class="text-right p-3.5 rounded-xl border border-white/10 bg-[#0C121E] hover:border-amber-500/40 transition-all flex flex-col justify-between gap-2 min-h-[116px]">
+                <div>
+                  <span class="text-xs font-bold text-amber-400 block">الحد الأقصى</span>
+                  <span class="text-[11px] text-gray-500">ذروة / زحمة / انتظار</span>
+                </div>
+                <div>
+                  <div id="price-max" class="text-xl font-extrabold text-amber-300 tabular-nums">— <span class="text-xs font-normal text-amber-400/70">ج.م</span></div>
+                  <div id="net-max" class="text-[11px] text-gray-400 tabular-nums mt-0.5">الصافي: —</div>
+                </div>
+              </button>
+            </div>
+
+            <!-- Waiting Policy & Quote Actions -->
+            <div class="pt-3 border-t border-white/[0.06] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
+                <span id="waiting-policy-text">سياسة الانتظار: الساعة الأولى مجاناً، ثم 100 ج.م / ساعة</span>
+                <span id="selected-tier-indicator" class="font-bold text-emerald-400">المختار: السعر المعقول</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <button type="button" onclick="window.App.copyWhatsAppQuote()" class="min-h-[46px] px-3.5 rounded-xl bg-[#161F30] hover:bg-[#1E293B] border border-white/10 text-xs font-bold text-white flex items-center justify-center gap-1.5 transition-colors">
+                  <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                  <span>نسخ عرض السعر</span>
+                </button>
+
+                <button type="button" onclick="window.App.sendWhatsAppQuote()" class="min-h-[46px] px-3.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-xs font-bold text-emerald-300 flex items-center justify-center gap-1.5 transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406 0 .594.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.094.188-.219.797-.922 1.016-1.234.219-.313.422-.266.719-.156.297.109 1.875.891 2.203 1.047.328.156.547.234.625.375.078.141.078.797-.172 1.5z"/></svg>
+                  <span>إرسال واتساب</span>
+                </button>
+
+                <button type="button" onclick="window.App.saveTripToLog()" class="min-h-[46px] px-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#1F1402] text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>حفظ المشوار في السجل</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Synced Trip Log -->
+          <div class="cockpit-card p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-white">سجل المشاوير المحفوظة</h3>
+              <span id="trips-count-label" class="text-xs text-gray-400 tabular-nums">0 مشوار</span>
+            </div>
+            <div id="trips-list" class="space-y-2.5 max-h-[360px] overflow-y-auto pl-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: محفظة السيارة ==================== -->
+    <section id="tab-wallet" class="tab-panel space-y-5">
+      <!-- Top Vehicle Efficiency KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="cockpit-card p-3.5">
+          <p class="text-xs text-gray-400">معدل الاستهلاك الفعلي</p>
+          <p id="kpi-consumption" class="text-xl font-extrabold text-emerald-400 tabular-nums mt-1">— <span class="text-xs font-normal text-gray-400">لتر/100كم</span></p>
+        </div>
+        <div class="cockpit-card p-3.5">
+          <p class="text-xs text-gray-400">صافي تكلفة الكيلومتر</p>
+          <p id="kpi-cost-per-km" class="text-xl font-extrabold text-amber-400 tabular-nums mt-1">— <span class="text-xs font-normal text-gray-400">ج.م/كم</span></p>
+        </div>
+        <div class="cockpit-card p-3.5">
+          <p class="text-xs text-gray-400">إجمالي مصروفات الوقود</p>
+          <p id="kpi-total-fuel" class="text-xl font-extrabold text-white tabular-nums mt-1">0 <span class="text-xs font-normal text-gray-400">ج.م</span></p>
+        </div>
+        <div class="cockpit-card p-3.5">
+          <p class="text-xs text-gray-400">أحدث قراءة عداد</p>
+          <p id="kpi-latest-odo" class="text-xl font-extrabold text-gray-100 tabular-nums mt-1">58,000 <span class="text-xs font-normal text-gray-400">كم</span></p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left Column: Oil Tracker + Add Fuel Log -->
+        <div class="lg:col-span-5 space-y-4">
+          <!-- Oil & Maintenance Tracker -->
+          <div class="cockpit-card p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-white">متابعة زيت المحرك والصيانة</h2>
+                <p class="text-xs text-gray-400 mt-0.5">تتبع عمر الزيت وتنبيه الصيانة الدورية</p>
+              </div>
+              <button type="button" onclick="window.App.resetOilChange()" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-bold text-emerald-300 whitespace-nowrap shrink-0 transition-colors">
+                تم غيار الزيت
+              </button>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span id="oil-used-label" class="text-gray-300 tabular-nums">المقطوع منذ آخر غيار: 8,000 كم</span>
+                <span id="oil-remaining-label" class="font-bold text-amber-400 tabular-nums">متبقي: 2,000 كم</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-[#0C121E] border border-white/10 overflow-hidden">
+                <div id="oil-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 80%"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <div>
+                <label for="oil-current-odo" class="block text-[11px] text-gray-400 mb-1">العداد الحالي</label>
+                <input id="oil-current-odo" type="number" class="cockpit-input w-full px-2.5 text-xs font-bold tabular-nums" onchange="window.App.updateOilSettings()" />
+              </div>
+              <div>
+                <label for="oil-last-odo" class="block text-[11px] text-gray-400 mb-1">عند غيار الزيت</label>
+                <input id="oil-last-odo" type="number" class="cockpit-input w-full px-2.5 text-xs font-bold tabular-nums" onchange="window.App.updateOilSettings()" />
+              </div>
+              <div>
+                <label for="oil-interval" class="block text-[11px] text-gray-400 mb-1">دورة الزيت (كم)</label>
+                <input id="oil-interval" type="number" class="cockpit-input w-full px-2.5 text-xs font-bold tabular-nums" onchange="window.App.updateOilSettings()" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Add/Edit Refuel Log Form -->
+          <div class="cockpit-card p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h2 id="fuel-form-title" class="text-base font-bold text-white">تسجيل تفويلة بنزين جديدة</h2>
+              <button id="fuel-cancel-edit-btn" type="button" onclick="window.App.cancelFuelEdit()" class="hidden text-xs text-gray-400 hover:text-white">إلغاء التعديل</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="fuel-odometer" class="block text-xs text-gray-300 mb-1">قراءة العداد (كم)</label>
+                <input id="fuel-odometer" type="number" min="0" step="1" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" placeholder="مثال: 58420" />
+              </div>
+              <div>
+                <label for="fuel-amount" class="block text-xs text-gray-300 mb-1">المبلغ المدفوع (ج.م)</label>
+                <input id="fuel-amount" type="number" min="1" step="0.5" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" placeholder="مثال: 980" />
+              </div>
+              <div>
+                <label for="fuel-price-input" class="block text-xs text-gray-300 mb-1">سعر اللتر (ج.م)</label>
+                <input id="fuel-price-input" type="number" min="1" step="0.05" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" value="24.50" />
+              </div>
+            </div>
+
+            <div>
+              <label for="fuel-note" class="block text-xs text-gray-300 mb-1">ملاحظة (اختياري - اسم المحطة أو نوع البنزين)</label>
+              <input id="fuel-note" type="text" class="cockpit-input w-full px-3 text-sm" placeholder="مثال: محطة وطنية - بنزين 92" />
+            </div>
+
+            <button id="fuel-submit-btn" type="button" onclick="window.App.saveFuelLog()" class="min-h-[46px] w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#062016] font-extrabold text-sm flex items-center justify-center gap-2 transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              <span id="fuel-submit-text">تسجيل التفويلة وحساب الكفاءة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Fuel Logs History -->
+        <div class="lg:col-span-7">
+          <div class="cockpit-card p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-white">سجل التفويلات واستهلاك الوقود</h3>
+              <span id="fuel-count-label" class="text-xs text-gray-400 tabular-nums">0 سجل</span>
+            </div>
+            <div id="fuel-logs-list" class="space-y-2.5 max-h-[540px] overflow-y-auto pl-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: لوحة النسب ==================== -->
+    <section id="tab-settings" class="tab-panel space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+
+        <!-- Accordion 1: Inflation Percentage Tool -->
+        <div class="cockpit-card accordion-item open overflow-hidden">
+          <button type="button" onclick="window.App.toggleAccordion(this)" class="w-full px-4 sm:px-5 py-4 flex items-center justify-between text-right min-h-[56px]">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-amber-400">أداة تعديل الأسعار بنسبة التضخم (%)</h2>
+              <p class="text-xs text-gray-400 mt-0.5">رفع تسعيرة الكيلومتر والرسوم الثابتة بنسبة مئوية فورية</p>
+            </div>
+            <svg class="w-5 h-5 text-gray-400 accordion-chevron shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="accordion-body px-4 sm:px-5 pb-5 pt-1 border-t border-white/[0.06] space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-end">
+              <div class="flex-1">
+                <label for="inflation-pct" class="block text-xs text-gray-300 mb-1">نسبة الزيادة في السوق (%)</label>
+                <input id="inflation-pct" type="number" step="0.5" min="-50" max="200" class="cockpit-input w-full px-3.5 text-sm font-bold tabular-nums" placeholder="مثال: 10 أو 12" oninput="window.App.previewInflation()" />
+              </div>
+              <button type="button" onclick="window.App.applyInflation()" class="min-h-[46px] px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#1F1402] font-extrabold text-xs sm:text-sm whitespace-nowrap transition-colors">
+                تطبيق الزيادة على المعادلات
+              </button>
+            </div>
+            <p id="inflation-preview" class="text-xs text-gray-400 tabular-nums">أدخل النسبة لمعاينة الأسعار الجديدة قبل التطبيق.</p>
+          </div>
+        </div>
+
+        <!-- Accordion 2: Manual Formula Controls -->
+        <div class="cockpit-card accordion-item open overflow-hidden">
+          <button type="button" onclick="window.App.toggleAccordion(this)" class="w-full px-4 sm:px-5 py-4 flex items-center justify-between text-right min-h-[56px]">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-white">المعادلات الأساسية للتسعير</h2>
+              <p class="text-xs text-gray-400 mt-0.5">تخصيص سعر الكيلومتر، الرسوم الثابتة، الوقود والانتظار</p>
+            </div>
+            <svg class="w-5 h-5 text-gray-400 accordion-chevron shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="accordion-body px-4 sm:px-5 pb-5 pt-2 border-t border-white/[0.06] space-y-3">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="set-base-rate" class="block text-xs text-gray-300 mb-1">سعر الكم (ج.م)</label>
+                <input id="set-base-rate" type="number" step="0.1" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
+              </div>
+              <div>
+                <label for="set-fixed-fee" class="block text-xs text-gray-300 mb-1">الرسوم الثابتة (ج.م)</label>
+                <input id="set-fixed-fee" type="number" step="5" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
+              </div>
+              <div>
+                <label for="set-fuel-price" class="block text-xs text-gray-300 mb-1">سعر البنزين (ج.م/لتر)</label>
+                <input id="set-fuel-price" type="number" step="0.05" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
+              </div>
+              <div>
+                <label for="set-consumption" class="block text-xs text-gray-300 mb-1">الاستهلاك (لتر/100كم)</label>
+                <input id="set-consumption" type="number" step="0.1" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
+              </div>
+              <div>
+                <label for="set-waiting-rate" class="block text-xs text-gray-300 mb-1">ساعة الانتظار (ج.م)</label>
+                <input id="set-waiting-rate" type="number" step="10" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
+              </div>
+              <div>
+                <label for="set-default-origin" class="block text-xs text-gray-300 mb-1">نقطة الانطلاق</label>
+                <input id="set-default-origin" type="text" class="cockpit-input w-full px-3 text-xs font-semibold" />
+              </div>
+            </div>
+            <button type="button" onclick="window.App.saveFormulaSettings()" class="min-h-[46px] w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#062016] font-extrabold text-sm transition-colors">
+              حفظ المعادلات ومزامنتها فوراً
+            </button>
+          </div>
+        </div>
+
+        <!-- Accordion 3: Gemini AI & Google Drive Sync Credentials -->
+        <div class="cockpit-card accordion-item overflow-hidden">
+          <button type="button" onclick="window.App.toggleAccordion(this)" class="w-full px-4 sm:px-5 py-4 flex items-center justify-between text-right min-h-[56px]">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-emerald-400">مفاتيح الذكاء الاصطناعي والمزامنة السحابية</h2>
+              <p class="text-xs text-gray-400 mt-0.5">إعداد Gemini API وربط جوجل درايف للمزامنة اللحظية</p>
+            </div>
+            <svg class="w-5 h-5 text-gray-400 accordion-chevron shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="accordion-body px-4 sm:px-5 pb-5 pt-2 border-t border-white/[0.06] space-y-3.5">
+            <div>
+              <label for="set-gemini-key" class="block text-xs text-gray-300 mb-1">مفتاح Gemini API (لتشغيل حاسبة المسار الذكي)</label>
+              <div class="flex gap-2">
+                <input id="set-gemini-key" type="password" class="cockpit-input flex-1 px-3 text-xs font-mono" dir="ltr" placeholder="AIzaSy..." />
+                <button type="button" onclick="window.App.toggleSecretVisibility('set-gemini-key')" class="min-h-[46px] px-3 rounded-xl bg-[#0C121E] border border-white/10 text-xs text-gray-300">إظهار</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="set-google-client-id" class="block text-xs text-gray-300 mb-1">معرّف عميل Google OAuth Client ID (للمزامنة مع درايف)</label>
+              <input id="set-google-client-id" type="text" class="cockpit-input w-full px-3 text-xs font-mono" dir="ltr" placeholder="1234567890-xxxx.apps.googleusercontent.com" />
+              <p class="text-[11px] text-gray-500 mt-1">تأكد من إضافة النطاق <span class="text-gray-300 font-mono" dir="ltr">https://masarik-tourism.github.io</span> في Authorized JavaScript Origins.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" onclick="window.App.saveApiSettings()" class="min-h-[44px] rounded-xl bg-[#161F30] hover:bg-[#1E293B] border border-white/10 text-xs font-bold text-white transition-colors">
+                حفظ المفاتيح
+              </button>
+              <button type="button" onclick="window.App.connectGoogleDrive(true)" class="min-h-[44px] rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-xs font-bold text-emerald-300 transition-colors">
+                ربط جوجل درايف للمزامنة اللحظية
+              </button>
+            </div>
+
+            <div id="drive-connected-controls" class="hidden pt-2 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs text-emerald-400">ملف قاعدة البيانات: <span class="font-mono" dir="ltr">Meshwarak_Pro_LiveSync_DB.json</span></span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="window.App.syncWithDriveNow()" class="px-3 py-1.5 min-h-[36px] rounded-lg bg-white/5 hover:bg-white/10 text-xs font-semibold text-white">مزامنة الآن</button>
+                <button type="button" onclick="window.App.disconnectGoogleDrive()" class="px-3 py-1.5 min-h-[36px] rounded-lg bg-red-500/10 hover:bg-red-500/20 text-xs font-semibold text-red-400">فصل درايف</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion 4: Share, Backup & Reset -->
+        <div class="cockpit-card accordion-item overflow-hidden">
+          <button type="button" onclick="window.App.toggleAccordion(this)" class="w-full px-4 sm:px-5 py-4 flex items-center justify-between text-right min-h-[56px]">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-white">المشاركة والنسخ الاحتياطي المحلي</h2>
+              <p class="text-xs text-gray-400 mt-0.5">تصدير أو استيراد ملف JSON ومشاركة التطبيق مع السائقين</p>
+            </div>
+            <svg class="w-5 h-5 text-gray-400 accordion-chevron shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="accordion-body px-4 sm:px-5 pb-5 pt-2 border-t border-white/[0.06] space-y-3">
+            <button type="button" onclick="window.App.shareApp()" class="min-h-[46px] w-full rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-xs font-bold text-emerald-300 flex items-center justify-center gap-2 transition-colors">
+              <span>مشاركة التطبيق مع الزملاء عبر واتساب</span>
+            </button>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="window.App.exportBackupJSON()" class="min-h-[44px] rounded-xl bg-[#0C121E] border border-white/10 hover:border-white/25 text-xs font-bold text-gray-200">
+                تصدير نسخة JSON
+              </button>
+              <label class="min-h-[44px] rounded-xl bg-[#0C121E] border border-white/10 hover:border-white/25 text-xs font-bold text-gray-200 flex items-center justify-center cursor-pointer">
+                <span>استيراد نسخة JSON</span>
+                <input type="file" accept=".json,application/json" class="hidden" onchange="window.App.importBackupJSON(event)" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer with Secret 5-Second Long Press for Admin & Fixed v1.0 Badge -->
+    <footer class="pt-4 pb-2 text-center space-y-2">
+      <div class="inline-block relative">
+        <p id="admin-longpress-target" class="no-select cursor-pointer text-xs text-gray-400 hover:text-gray-200 transition-colors px-4 py-2 rounded-lg" title="تطوير وإدارة: م. محمد حسن - مسارك">
+          تطوير وإدارة: م. محمد حسن - مسارك
+        </p>
+        <div id="longpress-progress-wrap" class="hidden w-full h-1 bg-white/10 rounded-full overflow-hidden mt-0.5">
+          <div id="longpress-progress-bar" class="h-full bg-amber-400 transition-none" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="flex items-center justify-center gap-2 text-[11px] text-gray-500">
+        <span>جميع الحقوق محفوظة · مسارك للإنجاز السياحي</span>
+        <span aria-hidden="true">·</span>
+        <span class="font-bold text-amber-400/90 tabular-nums">v1.0</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Fixed Bottom Navigation Bar (3 Tabs) -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#090D16]/95 backdrop-blur-md border-t border-white/[0.08] bottom-nav-safe">
+    <div class="max-w-5xl mx-auto grid grid-cols-3 items-center h-16 px-2">
+      <button type="button" data-tab="calculator" onclick="window.App.switchTab('calculator')" class="nav-tab-btn min-h-[48px] flex flex-col items-center justify-center gap-1 text-emerald-400 font-bold transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        <span class="text-[11px] whitespace-nowrap">حاسبة المشاوير</span>
+      </button>
+
+      <button type="button" data-tab="wallet" onclick="window.App.switchTab('wallet')" class="nav-tab-btn min-h-[48px] flex flex-col items-center justify-center gap-1 text-gray-400 hover:text-gray-200 font-semibold transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+        <span class="text-[11px] whitespace-nowrap">محفظة السيارة</span>
+      </button>
+
+      <button type="button" data-tab="settings" onclick="window.App.switchTab('settings')" class="nav-tab-btn min-h-[48px] flex flex-col items-center justify-center gap-1 text-gray-400 hover:text-gray-200 font-semibold transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+        <span class="text-[11px] whitespace-nowrap">لوحة النسب</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none space-y-2"></div>
+
+  <!-- Profile / Google Sign-In Modal -->
+  <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full sm:max-w-md bg-[#111827] border border-white/10 rounded-t-3xl sm:rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">حساب السائق والمزامنة السحابية</h3>
+        <button type="button" onclick="window.App.closeModal('profile-modal')" class="min-w-[40px] min-h-[40px] rounded-xl bg-white/5 text-gray-300 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+
+      <div id="profile-details-box" class="p-3.5 rounded-xl bg-[#0C121E] border border-white/10 space-y-1.5">
+        <p id="modal-user-name" class="text-sm font-bold text-white">وضع التشغيل المحلي (بدون إنترنت)</p>
+        <p id="modal-user-email" class="text-xs text-gray-400">يتم حفظ البيانات معزولة على هذا الهاتف</p>
+      </div>
+
+      <div class="space-y-2.5">
+        <button id="google-signin-btn" type="button" onclick="window.App.signInWithGoogleAccount()" class="min-h-[46px] w-full rounded-xl bg-white hover:bg-gray-100 text-[#111827] font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-sm transition-colors">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.37 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.37 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <span>تسجيل الدخول بحساب جوجل والمزامنة</span>
+        </button>
+
+        <button id="drive-link-modal-btn" type="button" onclick="window.App.connectGoogleDrive(true)" class="min-h-[44px] w-full rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+          <span>ربط جوجل درايف للمزامنة اللحظية (Meshwarak_Pro_LiveSync_DB.json)</span>
+        </button>
+
+        <button id="switch-local-btn" type="button" onclick="window.App.switchToLocalAccount()" class="hidden min-h-[44px] w-full rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-gray-200">
+          تسجيل الخروج والعودة للحساب المحلي
+        </button>
+
+        <button id="open-admin-from-profile-btn" type="button" onclick="window.App.openAdminPanel()" class="hidden min-h-[44px] w-full rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-xs font-bold text-amber-300">
+          فتح لوحة المدير العام (Admin)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick OAuth Client ID Prompt Modal -->
+  <div id="client-id-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#111827] border border-white/10 rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">إعداد ربط Google OAuth لمرة واحدة</h3>
+        <button type="button" onclick="window.App.closeModal('client-id-modal')" class="min-w-[40px] min-h-[40px] rounded-xl bg-white/5 text-gray-300 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+      <p class="text-xs text-gray-300 leading-relaxed">
+        لتفعيل المزامنة اللحظية مع جوجل درايف على GitHub Pages، أدخل معرّف <span class="font-mono text-emerald-400" dir="ltr">Google OAuth Client ID</span> الخاص بك مرة واحدة فقط:
+      </p>
+      <input id="quick-client-id-input" type="text" class="cockpit-input w-full px-3 text-xs font-mono" dir="ltr" placeholder="1234567890-xxxx.apps.googleusercontent.com" />
+      <button type="button" onclick="window.App.saveQuickClientIdAndConnect()" class="min-h-[46px] w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#062016] font-extrabold text-sm">
+        حفظ وبدء الربط مع جوجل درايف
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin PIN Modal (Backup Secret Unlock) -->
+  <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-[#111827] border border-amber-500/30 rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-amber-400">بوابة المدير العام</h3>
+        <button type="button" onclick="window.App.closeModal('admin-pin-modal')" class="min-w-[40px] min-h-[40px] rounded-xl bg-white/5 text-gray-300 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+      <p class="text-xs text-gray-300">أدخل رمز التحقق السري لفتح لوحة الإدارة:</p>
+      <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="10" class="cockpit-input w-full px-3.5 text-center text-lg font-extrabold tracking-widest tabular-nums" dir="ltr" placeholder="••••••" />
+      <button type="button" onclick="window.App.verifyAdminPin()" class="min-h-[46px] w-full rounded-xl bg-amber-500 hover:bg-amber-400 text-[#1F1402] font-extrabold text-sm">
+        تأكيد الدخول
+      </button>
+    </div>
+  </div>
+
+  <!-- General Manager (Admin) Panel Modal -->
+  <div id="admin-panel-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-[#111827] border border-amber-500/35 rounded-2xl p-5 space-y-5">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-amber-400">لوحة المدير العام (General Manager)</h3>
+          <p class="text-xs text-gray-400">إدارة التسعيرة الافتراضية وإعلانات التطبيق</p>
+        </div>
+        <button type="button" onclick="window.App.closeModal('admin-panel-modal')" class="min-w-[40px] min-h-[40px] rounded-xl bg-white/5 text-gray-300 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Global Default Rates -->
+      <div class="space-y-3">
+        <h4 class="text-sm font-bold text-white">المعدلات الافتراضية العامة</h4>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="adm-base-rate" class="block text-xs text-gray-400 mb-1">سعر الكم الافتراضي</label>
+            <input id="adm-base-rate" type="number" step="0.5" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
+          </div>
+          <div>
+            <label for="adm-fixed-fee" class="block text-xs text-gray-400 mb-1">الرسوم الثابتة الافتراضية</label>
+            <input id="adm-fixed-fee" type="number" step="10" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
+          </div>
+          <div>
+            <label for="adm-fuel-price" class="block text-xs text-gray-400 mb-1">سعر البنزين الافتراضي</label>
+            <input id="adm-fuel-price" type="number" step="0.05" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
+          </div>
+          <div>
+            <label for="adm-consumption" class="block text-xs text-gray-400 mb-1">الاستهلاك الافتراضي</label>
+            <input id="adm-consumption" type="number" step="0.1" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
+          </div>
+          <div>
+            <label for="adm-waiting-rate" class="block text-xs text-gray-400 mb-1">ساعة الانتظار الافتراضية</label>
+            <input id="adm-waiting-rate" type="number" step="10" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
+          </div>
+          <div>
+            <label for="adm-origin" class="block text-xs text-gray-400 mb-1">نقطة الانطلاق الافتراضية</label>
+            <input id="adm-origin" type="text" class="cockpit-input w-full px-3 text-xs font-semibold" />
+          </div>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <input id="adm-apply-current" type="checkbox" class="w-4 h-4 accent-amber-500" checked />
+          <label for="adm-apply-current" class="text-xs text-gray-300">تطبيق المعدلات الجديدة على الحساب الحالي فوراً</label>
+        </div>
+      </div>
+
+      <!-- Global Announcement -->
+      <div class="space-y-3 pt-3 border-t border-white/10">
+        <div class="flex items-center justify-between">
+          <h4 class="text-sm font-bold text-white">إعلان وتنبيهات السائقين</h4>
+          <label class="flex items-center gap-2 text-xs text-amber-300 cursor-pointer">
+            <input id="adm-ann-active" type="checkbox" class="w-4 h-4 accent-amber-500" />
+            <span>تفعيل الإعلان</span>
+          </label>
+        </div>
+        <input id="adm-ann-title" type="text" class="cockpit-input w-full px-3 text-sm font-bold" placeholder="عنوان الإعلان (مثال: تحديث تسعيرة البنزين الجديدة)" />
+        <textarea id="adm-ann-body" rows="2" class="cockpit-input w-full p-3 text-xs leading-relaxed" placeholder="نص التنبيه الذي يظهر للسائقين أعلى الشاشة..."></textarea>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+        <button type="button" onclick="window.App.saveAdminConfig()" class="min-h-[46px] rounded-xl bg-amber-500 hover:bg-amber-400 text-[#1F1402] font-extrabold text-sm">
+          حفظ إعدادات الإدارة العامة
+        </button>
+        <button type="button" onclick="window.App.closeModal('admin-panel-modal')" class="min-h-[46px] rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-gray-200">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Trip Modal -->
+  <div id="edit-trip-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#111827] border border-white/10 rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">تعديل بيانات المشوار</h3>
+        <button type="button" onclick="window.App.closeModal('edit-trip-modal')" class="min-w-[40px] min-h-[40px] rounded-xl bg-white/5 text-gray-300 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+      <input id="edit-trip-id" type="hidden" />
+      <div class="space-y-3">
+        <div>
+          <label for="edit-trip-origin" class="block text-xs text-gray-400 mb-1">نقطة الانطلاق</label>
+          <input id="edit-trip-origin" type="text" class="cockpit-input w-full px-3 text-sm" />
+        </div>
+        <div>
+          <label for="edit-trip-dest" class="block text-xs text-gray-400 mb-1">الوجهة</label>
+          <input id="edit-trip-dest" type="text" class="cockpit-input w-full px-3 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="edit-trip-dist" class="block text-xs text-gray-400 mb-1">المسافة (كم)</label>
+            <input id="edit-trip-dist" type="number" step="0.5" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
+          </div>
+          <div>
+            <label for="edit-trip-price" class="block text-xs text-gray-400 mb-1">السعر المتفق عليه (ج.م)</label>
+            <input id="edit-trip-price" type="number" step="10" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
+          </div>
+        </div>
+      </div>
+      <button type="button" onclick="window.App.saveEditedTrip()" class="min-h-[46px] w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#062016] font-extrabold text-sm">
+        حفظ التعديلات والمزامنة
+      </button>
+    </div>
+  </div>
+
+  <!-- iOS Safari Install Guide Modal -->
+  <div id="ios-install-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-[#111827] border border-white/10 rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">تثبيت التطبيق على الآيفون</h3>
+        <button type="button" onclick="window.App.closeModal('ios-install-modal')" class="min-w-[40px] min-h-[40px] rounded-xl bg-white/5 text-gray-300 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+      <ol class="text-xs text-gray-300 space-y-2 list-decimal list-inside leading-relaxed">
+        <li>اضغط على زر <strong class="text-white">المشاركة (Share)</strong> أسفل متصفح Safari.</li>
+        <li>اختر <strong class="text-white">إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.</li>
+        <li>اضغط <strong class="text-emerald-400">إضافة</strong> لتشغيل مِشوارَك برو كتطبيق مستقل.</li>
+      </ol>
+      <button type="button" onclick="window.App.closeModal('ios-install-modal')" class="min-h-[44px] w-full rounded-xl bg-white/10 text-xs font-bold text-white">حسناً</button>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      var APP_URL = 'https://masarik-tourism.github.io/Meshwarak-Pro/';
+      var DRIVE_DB_FILENAME = 'Meshwarak_Pro_LiveSync_DB.json';
+      var DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile';
+      var ADMIN_EMAIL = 'angel.science0@gmail.com';
+      var ADMIN_PIN = '271022';
+      var GLOBAL_CONFIG_KEY = 'meshwarak_pro_v1_global_config';
+      var SESSION_KEY = 'meshwarak_pro_v1_session';
+
+      var DEFAULT_RATES = {
+        baseRate: 12,
+        fixedFee: 350,
+        fuelPrice: 24.50,
+        consumption: 8.9,
+        waitingRate: 100,
+        defaultOrigin: 'الحجايزة - السنبلاوين',
+        defaultOriginLat: 30.8925,
+        defaultOriginLon: 31.5942
+      };
+
+      var EGYPT_HUBS = [
+        { label: 'الحجايزة - السنبلاوين، الدقهلية', lat: 30.8925, lon: 31.5942 },
+        { label: 'السنبلاوين، الدقهلية', lat: 30.8809, lon: 31.4667 },
+        { label: 'المنصورة، الدقهلية', lat: 31.0409, lon: 31.3785 },
+        { label: 'مطار القاهرة الدولي، القاهرة', lat: 30.1219, lon: 31.4056 },
+        { label: 'القاهرة - رمسيس / وسط البلد', lat: 30.0626, lon: 31.2469 },
+        { label: 'العاصمة الإدارية الجديدة', lat: 30.0131, lon: 31.7375 },
+        { label: 'التجمع الخامس / القاهرة الجديدة', lat: 30.0074, lon: 31.4913 },
+        { label: 'مدينة نصر، القاهرة', lat: 30.0511, lon: 31.3656 },
+        { label: 'الشيخ زايد / 6 أكتوبر، الجيزة', lat: 30.0285, lon: 30.9852 },
+        { label: 'الإسكندرية', lat: 31.2001, lon: 29.9187 },
+        { label: 'الزقازيق، الشرقية', lat: 30.5877, lon: 31.5020 },
+        { label: 'طنطا، الغربية', lat: 30.7865, lon: 31.0004 },
+        { label: 'دمياط الجديدة', lat: 31.4342, lon: 31.6626 },
+        { label: 'بورسعيد', lat: 31.2653, lon: 32.3019 },
+        { label: 'الإسماعيلية', lat: 30.5965, lon: 32.2715 },
+        { label: 'السويس / العين السخنة', lat: 29.6001, lon: 32.3167 },
+        { label: 'شرم الشيخ، جنوب سيناء', lat: 27.9158, lon: 34.3300 },
+        { label: 'الغردقة، البحر الأحمر', lat: 27.2579, lon: 33.8116 }
+      ];
+
+      // OAuth access token lives STRICTLY in memory (never written to localStorage/sessionStorage)
+      var memoryDriveAuth = {
+        accessToken: '',
+        tokenExpiresAt: 0
+      };
+
+      var state = {
+        activeTab: 'calculator',
+        session: {
+          mode: 'local', // 'local' | 'google'
+          uid: '',
+          email: '',
+          name: '',
+          driveLinked: false,
+          driveFileId: ''
+        },
+        globalConfig: {
+          defaults: Object.assign({}, DEFAULT_RATES),
+          announcement: {
+            active: false,
+            title: '',
+            body: '',
+            dismissedAt: 0
+          },
+          googleClientId: '',
+          lastUpdated: 0
+        },
+        db: null,
+        calc: {
+          destination: '',
+          originCoords: { lat: 30.8925, lon: 31.5942 },
+          destCoords: null,
+          distanceKm: 0,
+          bestRoute: '',
+          fuelNote: '',
+          selectedTier: 'fair',
+          prices: { min: 0, fair: 0, max: 0 },
+          fuelCost: 0
+        },
+        autocomplete: {
+          originTimer: null,
+          destTimer: null,
+          originAbort: null,
+          destAbort: null,
+          originResults: [],
+          destResults: []
+        },
+        editingFuelId: null,
+        syncStatus: 'local', // 'local' | 'syncing' | 'synced' | 'error'
+        syncTimer: null,
+        isSyncingNow: false,
+        pendingResync: false,
+        deferredInstallPrompt: null,
+        isAdminUnlocked: false
+      };
+
+      /* -------------------- Utilities -------------------- */
+      function generateId(prefix) {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return (prefix ? prefix + '_' : '') + window.crypto.randomUUID();
+        }
+        return (prefix ? prefix + '_' : '') + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 9);
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatNum(n, decimals) {
+        var num = Number(n);
+        if (!Number.isFinite(num)) return '0';
+        var fixed = decimals !== undefined ? num.toFixed(decimals) : Math.round(num).toString();
+        return Number(fixed).toLocaleString('en-US', {
+          minimumFractionDigits: decimals || 0,
+          maximumFractionDigits: decimals || 0
+        });
+      }
+
+      function formatDateAr(ts) {
+        try {
+          return new Date(ts).toLocaleDateString('ar-EG', {
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function safeReadStorage(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          return JSON.parse(raw);
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeWriteStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (e) {
+          showToast('تعذر الحفظ في ذاكرة الهاتف (قد تكون ممتلئة)', 'error');
+          return false;
+        }
+      }
+
+      function saveSessionMeta() {
+        var safeMeta = {
+          mode: state.session.mode || 'local',
+          uid: state.session.uid || '',
+          email: state.session.email || '',
+          name: state.session.name || '',
+          driveLinked: !!state.session.driveLinked,
+          driveFileId: state.session.driveFileId || ''
+        };
+        safeWriteStorage(SESSION_KEY, safeMeta);
+      }
+
+      function getUserDbKey() {
+        if (state.session.mode === 'google') {
+          if (state.session.uid) {
+            return 'meshwarak_pro_v1_db_uid_' + String(state.session.uid).replace(/[^a-zA-Z0-9_-]/g, '_');
+          }
+          if (state.session.email) {
+            return 'meshwarak_pro_v1_db_' + state.session.email.toLowerCase().replace(/[^a-z0-9@._-]/g, '_');
+          }
+        }
+        return 'meshwarak_pro_v1_db_local_driver';
+      }
+
+      function createEmptyDb() {
+        var defs = state.globalConfig.defaults || DEFAULT_RATES;
+        return {
+          schemaVersion: 1,
+          ownerEmail: state.session.email || 'local',
+          settings: {
+            baseRate: Number(defs.baseRate) || 12,
+            fixedFee: Number(defs.fixedFee) || 350,
+            fuelPrice: Number(defs.fuelPrice) || 24.50,
+            consumption: Number(defs.consumption) || 8.9,
+            waitingRate: Number(defs.waitingRate) || 100,
+            defaultOrigin: defs.defaultOrigin || 'الحجايزة - السنبلاوين',
+            defaultOriginLat: Number(defs.defaultOriginLat) || 30.8925,
+            defaultOriginLon: Number(defs.defaultOriginLon) || 31.5942,
+            geminiApiKey: '',
+            googleClientId: state.globalConfig.googleClientId || '',
+            lastUpdated: Date.now()
+          },
+          oilTracker: {
+            currentOdometer: 58000,
+            lastOilChangeOdometer: 50000,
+            oilInterval: 10000,
+            lastUpdated: Date.now()
+          },
+          trips: [],
+          fuelLogs: [],
+          deletedIds: {},
+          lastUpdated: Date.now()
+        };
+      }
+
+      function normalizeDb(raw) {
+        var base = createEmptyDb();
+        if (!raw || typeof raw !== 'object') return base;
+        base.ownerEmail = raw.ownerEmail || base.ownerEmail;
+        if (raw.settings && typeof raw.settings === 'object') {
+          base.settings = Object.assign({}, base.settings, raw.settings);
+        }
+        if (raw.oilTracker && typeof raw.oilTracker === 'object') {
+          base.oilTracker = Object.assign({}, base.oilTracker, raw.oilTracker);
+        }
+        base.trips = Array.isArray(raw.trips) ? raw.trips : [];
+        base.fuelLogs = Array.isArray(raw.fuelLogs) ? raw.fuelLogs : [];
+        base.deletedIds = (raw.deletedIds && typeof raw.deletedIds === 'object') ? raw.deletedIds : {};
+        base.lastUpdated = Number(raw.lastUpdated) || Date.now();
+        return base;
+      }
+
+      function showToast(message, type) {
+        var container = document.getElementById('toast-container');
+        if (!container) return;
+        var el = document.createElement('div');
+        var colorClass = 'border-emerald-500/40 bg-[#111827] text-emerald-300';
+        if (type === 'error') colorClass = 'border-red-500/40 bg-[#1A1116] text-red-300';
+        if (type === 'warn') colorClass = 'border-amber-500/40 bg-[#1A160E] text-amber-300';
+
+        el.className = 'pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs font-bold text-center transition-all ' + colorClass;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-6px)';
+          setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 220);
+        }, 3200);
+      }
+
+      /* -------------------- PWA Dynamic PNG Icon & Manifest Upgrade -------------------- */
+      function upgradePwaManifestWithPngIcons() {
+        try {
+          function drawIconPng(size, maskable) {
+            var canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            var ctx = canvas.getContext('2d');
+            if (!ctx) return null;
+
+            ctx.fillStyle = '#090D16';
+            ctx.fillRect(0, 0, size, size);
+
+            var pad = maskable ? size * 0.16 : size * 0.08;
+            var inner = size - pad * 2;
+            var cx = size / 2;
+
+            // Subtle ring
+            ctx.strokeStyle = 'rgba(16, 185, 129, 0.35)';
+            ctx.lineWidth = Math.max(4, size * 0.03);
+            ctx.beginPath();
+            ctx.arc(cx, cx, inner * 0.44, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // M road path
+            ctx.strokeStyle = '#10B981';
+            ctx.lineWidth = Math.max(8, size * 0.075);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(cx - inner * 0.28, cx + inner * 0.22);
+            ctx.lineTo(cx - inner * 0.14, cx - inner * 0.12);
+            ctx.lineTo(cx, cx + inner * 0.06);
+            ctx.lineTo(cx + inner * 0.14, cx - inner * 0.12);
+            ctx.lineTo(cx + inner * 0.28, cx + inner * 0.22);
+            ctx.stroke();
+
+            // Gold beacon dot
+            ctx.fillStyle = '#F59E0B';
+            ctx.beginPath();
+            ctx.arc(cx, cx - inner * 0.24, Math.max(5, size * 0.05), 0, Math.PI * 2);
+            ctx.fill();
+
+            return canvas.toDataURL('image/png');
+          }
+
+          var icon192 = drawIconPng(192, false);
+          var icon512 = drawIconPng(512, false);
+          var iconMask512 = drawIconPng(512, true);
+          var apple180 = drawIconPng(180, false);
+
+          if (apple180) {
+            var appleLink = document.getElementById('apple-touch-icon-link');
+            if (appleLink) appleLink.setAttribute('href', apple180);
+          }
+
+          if (icon192 && icon512 && iconMask512) {
+            var manifestObj = {
+              id: APP_URL,
+              name: 'مِشوارَك برو - مسارك للإنجاز السياحي',
+              short_name: 'مِشوارَك برو',
+              description: 'حاسبة مشاوير بالذكاء الاصطناعي ومحفظة وقود وصيانة للسائقين في مصر',
+              start_url: APP_URL,
+              scope: APP_URL,
+              display: 'standalone',
+              orientation: 'portrait-primary',
+              dir: 'rtl',
+              lang: 'ar',
+              theme_color: '#090D16',
+              background_color: '#090D16',
+              icons: [
+                { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+                { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' },
+                { src: iconMask512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+              ]
+            };
+            var blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            var blobUrl = URL.createObjectURL(blob);
+            var manifestLink = document.getElementById('pwa-manifest-link');
+            if (manifestLink) manifestLink.setAttribute('href', blobUrl);
+          }
+        } catch (e) {
+          // Non-critical fallback keeps inline SVG manifest
+        }
+      }
+
+      function setupPWAInstall() {
+        var btn = document.getElementById('pwa-install-btn');
+        var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (isStandalone) return;
+
+        var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+        if (isIOS && btn) {
+          btn.classList.remove('hidden');
+          btn.classList.add('flex');
+        }
+
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          state.deferredInstallPrompt = e;
+          if (btn) {
+            btn.classList.remove('hidden');
+            btn.classList.add('flex');
+          }
+        });
+
+        window.addEventListener('appinstalled', function () {
+          state.deferredInstallPrompt = null;
+          if (btn) {
+            btn.classList.add('hidden');
+            btn.classList.remove('flex');
+          }
+          showToast('تم تثبيت مِشوارَك برو على جهازك بنجاح ✓', 'success');
+        });
+      }
+
+      /* -------------------- Persistence & Dual Real-Time Cloud + Drive Sync Engine -------------------- */
+      function persistLocalAndScheduleSync(skipSync) {
+        state.db.lastUpdated = Date.now();
+        safeWriteStorage(getUserDbKey(), state.db);
+        saveSessionMeta();
+
+        if (skipSync) return;
+
+        var hasCloud = (window.CloudBridge && window.CloudBridge.isSignedIn()) || state.session.driveLinked;
+        if (hasCloud && navigator.onLine) {
+          setSyncStatus('syncing');
+          if (state.syncTimer) clearTimeout(state.syncTimer);
+          state.syncTimer = setTimeout(function () {
+            syncAllCloudTargets(false);
+          }, 1500);
+        } else {
+          setSyncStatus('local');
+        }
+      }
+
+      function setSyncStatus(status) {
+        state.syncStatus = status;
+        var iconEl = document.getElementById('sync-status-icon');
+        var textEl = document.getElementById('sync-status-text');
+        var shortEl = document.getElementById('sync-status-short');
+        var btnEl = document.getElementById('sync-status-btn');
+        if (!iconEl || !textEl || !shortEl || !btnEl) return;
+
+        btnEl.classList.remove('border-emerald-500/40', 'text-emerald-400', 'border-amber-500/40', 'text-amber-300', 'border-white/10', 'text-gray-300');
+
+        if (status === 'synced' || status === 'synced_drive') {
+          btnEl.classList.add('border-emerald-500/40', 'text-emerald-400');
+          iconEl.innerHTML = '<svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+          textEl.textContent = 'متزامن لحظياً مع درايف ✓';
+          shortEl.textContent = 'متزامن ✓';
+        } else if (status === 'synced_cloud') {
+          btnEl.classList.add('border-emerald-500/40', 'text-emerald-400');
+          iconEl.innerHTML = '<svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+          textEl.textContent = 'متزامن مع السحابة ✓';
+          shortEl.textContent = 'سحابي ✓';
+        } else if (status === 'syncing') {
+          btnEl.classList.add('border-amber-500/40', 'text-amber-300');
+          iconEl.innerHTML = '<svg class="w-3.5 h-3.5 text-amber-400 spinner" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path></svg>';
+          textEl.textContent = 'جاري المزامنة...';
+          shortEl.textContent = 'مزامنة...';
+        } else {
+          btnEl.classList.add('border-white/10', 'text-gray-300');
+          iconEl.innerHTML = '<svg class="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>';
+          textEl.textContent = 'محفوظ على الهاتف فقط';
+          shortEl.textContent = 'على الهاتف';
+        }
+      }
+
+      function mergeRecordsWithTombstones(localList, remoteList, mergedDeleted) {
+        var map = new Map();
+        var all = (localList || []).concat(remoteList || []);
+        for (var i = 0; i < all.length; i++) {
+          var item = all[i];
+          if (!item || !item.id) continue;
+          var itemUpdated = Number(item.lastUpdated) || 0;
+          var deletedAt = Number(mergedDeleted[item.id]) || 0;
+          if (deletedAt >= itemUpdated) {
+            continue;
+          }
+          var existing = map.get(item.id);
+          if (!existing || itemUpdated > (Number(existing.lastUpdated) || 0)) {
+            map.set(item.id, item);
+          }
+        }
+        return Array.from(map.values()).sort(function (a, b) {
+          return (Number(b.createdAt) || Number(b.lastUpdated) || 0) - (Number(a.createdAt) || Number(a.lastUpdated) || 0);
+        });
+      }
+
+      function mergeDatabases(localDb, remoteDb) {
+        if (!remoteDb || typeof remoteDb !== 'object') return { merged: localDb, changedRemote: true };
+        var remote = normalizeDb(remoteDb);
+        var local = normalizeDb(localDb);
+
+        // Merge deletion tombstones (keep newest delete timestamp per ID)
+        var mergedDeleted = {};
+        var delKeys = Object.keys(local.deletedIds).concat(Object.keys(remote.deletedIds));
+        for (var i = 0; i < delKeys.length; i++) {
+          var k = delKeys[i];
+          var lDel = Number(local.deletedIds[k]) || 0;
+          var rDel = Number(remote.deletedIds[k]) || 0;
+          mergedDeleted[k] = Math.max(lDel, rDel);
+        }
+
+        // Prune tombstones older than 90 days to keep DB compact
+        var cutoff = Date.now() - 90 * 24 * 60 * 60 * 1000;
+        Object.keys(mergedDeleted).forEach(function (k) {
+          if (mergedDeleted[k] < cutoff) delete mergedDeleted[k];
+        });
+
+        var mergedTrips = mergeRecordsWithTombstones(local.trips, remote.trips, mergedDeleted);
+        var mergedFuel = mergeRecordsWithTombstones(local.fuelLogs, remote.fuelLogs, mergedDeleted);
+
+        var mergedSettings = (Number(remote.settings.lastUpdated) || 0) > (Number(local.settings.lastUpdated) || 0)
+          ? Object.assign({}, local.settings, remote.settings)
+          : Object.assign({}, remote.settings, local.settings);
+
+        // Keep local Gemini key or Google Client ID if remote is empty
+        if (!mergedSettings.geminiApiKey && local.settings.geminiApiKey) mergedSettings.geminiApiKey = local.settings.geminiApiKey;
+        if (!mergedSettings.googleClientId && local.settings.googleClientId) mergedSettings.googleClientId = local.settings.googleClientId;
+
+        var mergedOil = (Number(remote.oilTracker.lastUpdated) || 0) > (Number(local.oilTracker.lastUpdated) || 0)
+          ? remote.oilTracker
+          : local.oilTracker;
+
+        var merged = {
+          schemaVersion: 1,
+          ownerEmail: local.ownerEmail || remote.ownerEmail,
+          settings: mergedSettings,
+          oilTracker: mergedOil,
+          trips: mergedTrips,
+          fuelLogs: mergedFuel,
+          deletedIds: mergedDeleted,
+          lastUpdated: Math.max(Number(local.lastUpdated) || 0, Number(remote.lastUpdated) || 0, Date.now())
+        };
+
+        var remoteSignature = JSON.stringify({ t: remote.trips, f: remote.fuelLogs, s: remote.settings, o: remote.oilTracker, d: remote.deletedIds });
+        var mergedSignature = JSON.stringify({ t: merged.trips, f: merged.fuelLogs, s: merged.settings, o: merged.oilTracker, d: merged.deletedIds });
+
+        return {
+          merged: merged,
+          changedRemote: remoteSignature !== mergedSignature
+        };
+      }
+
+      async function driveFetch(url, options) {
+        var headers = Object.assign({}, (options && options.headers) || {}, {
+          Authorization: 'Bearer ' + memoryDriveAuth.accessToken
+        });
+        var res = await fetch(url, Object.assign({}, options, { headers: headers }));
+        if (res.status === 401) {
+          throw new Error('TOKEN_EXPIRED');
+        }
+        return res;
+      }
+
+      async function findOrCreateDriveFile() {
+        if (state.session.driveFileId) {
+          try {
+            var checkRes = await driveFetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(state.session.driveFileId) + '?fields=id,trashed');
+            if (checkRes.ok) {
+              var checkData = await checkRes.json();
+              if (checkData && checkData.id && !checkData.trashed) return checkData.id;
+            }
+          } catch (e) {
+            if (e.message === 'TOKEN_EXPIRED') throw e;
+          }
+          state.session.driveFileId = '';
+        }
+
+        var query = encodeURIComponent("name='" + DRIVE_DB_FILENAME + "' and trashed=false");
+        var listRes = await driveFetch('https://www.googleapis.com/drive/v3/files?q=' + query + '&spaces=drive&fields=files(id,name,modifiedTime)&orderBy=modifiedTime desc');
+        if (!listRes.ok) throw new Error('DRIVE_SEARCH_FAILED');
+        var listData = await listRes.json();
+        if (listData.files && listData.files.length > 0) {
+          state.session.driveFileId = listData.files[0].id;
+          saveSessionMeta();
+          return state.session.driveFileId;
+        }
+
+        // Create dedicated Meshwarak_Pro_LiveSync_DB.json
+        var boundary = 'meshwarak_boundary_' + Date.now();
+        var metadata = {
+          name: DRIVE_DB_FILENAME,
+          mimeType: 'application/json'
+        };
+        var body = '--' + boundary + '\r\n' +
+          'Content-Type: application/json; charset=UTF-8\r\n\r\n' +
+          JSON.stringify(metadata) + '\r\n' +
+          '--' + boundary + '\r\n' +
+          'Content-Type: application/json; charset=UTF-8\r\n\r\n' +
+          JSON.stringify(state.db) + '\r\n' +
+          '--' + boundary + '--';
+
+        var createRes = await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', {
+          method: 'POST',
+          headers: { 'Content-Type': 'multipart/related; boundary=' + boundary },
+          body: body
+        });
+        if (!createRes.ok) throw new Error('DRIVE_CREATE_FAILED');
+        var created = await createRes.json();
+        state.session.driveFileId = created.id;
+        saveSessionMeta();
+        return created.id;
+      }
+
+      async function ensureValidToken(interactive) {
+        var now = Date.now();
+        if (memoryDriveAuth.accessToken && memoryDriveAuth.tokenExpiresAt > now + 30000) {
+          return true;
+        }
+        var clientId = (state.db && state.db.settings && state.db.settings.googleClientId) || state.globalConfig.googleClientId;
+        if (!clientId || !window.google || !window.google.accounts || !window.google.accounts.oauth2) {
+          return false;
+        }
+        return await new Promise(function (resolve) {
+          try {
+            var tokenConfig = {
+              client_id: clientId,
+              scope: DRIVE_SCOPE,
+              prompt: interactive ? 'consent' : 'none',
+              callback: function (resp) {
+                if (resp && resp.access_token) {
+                  memoryDriveAuth.accessToken = resp.access_token;
+                  memoryDriveAuth.tokenExpiresAt = Date.now() + ((Number(resp.expires_in) || 3500) * 1000);
+                  state.session.driveLinked = true;
+                  saveSessionMeta();
+                  resolve(true);
+                } else {
+                  resolve(false);
+                }
+              },
+              error_callback: function () {
+                resolve(false);
+              }
+            };
+            if (state.session.email) {
+              tokenConfig.hint = state.session.email;
+            }
+            var tokenClient = window.google.accounts.oauth2.initTokenClient(tokenConfig);
+            tokenClient.requestAccessToken({ prompt: interactive ? 'select_account' : '' });
+          } catch (err) {
+            resolve(false);
+          }
+        });
+      }
+
+      async function syncWithDriveNow(manualTrigger) {
+        if (!state.session.driveLinked || !navigator.onLine) {
+          if (window.CloudBridge && window.CloudBridge.isSignedIn() && state.syncStatus !== 'syncing') {
+            setSyncStatus('synced_cloud');
+          } else {
+            setSyncStatus('local');
+          }
+          return false;
+        }
+        if (state.isSyncingNow) {
+          state.pendingResync = true;
+          return false;
+        }
+
+        state.isSyncingNow = true;
+        setSyncStatus('syncing');
+
+        try {
+          var hasToken = await ensureValidToken(false);
+          if (!hasToken) {
+            if (window.CloudBridge && window.CloudBridge.isSignedIn()) {
+              setSyncStatus('synced_cloud');
+            } else {
+              setSyncStatus('local');
+            }
+            if (manualTrigger) {
+              showToast('اضغط "ربط جوجل درايف" لتحديث صلاحية الوصول إلى الملف', 'warn');
+            }
+            return false;
+          }
+
+          var fileId = await findOrCreateDriveFile();
+          var readRes = await driveFetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(fileId) + '?alt=media');
+          var remoteDb = null;
+          if (readRes.ok) {
+            var rawText = await readRes.text();
+            if (rawText && rawText.trim().length > 0) {
+              try {
+                remoteDb = JSON.parse(rawText);
+              } catch (parseErr) {
+                remoteDb = null;
+              }
+            }
+          }
+
+          var mergeResult = mergeDatabases(state.db, remoteDb);
+          state.db = mergeResult.merged;
+          safeWriteStorage(getUserDbKey(), state.db);
+
+          if (mergeResult.changedRemote || !remoteDb) {
+            var updateRes = await driveFetch('https://www.googleapis.com/upload/drive/v3/files/' + encodeURIComponent(fileId) + '?uploadType=media', {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+              body: JSON.stringify(state.db)
+            });
+            if (!updateRes.ok) throw new Error('DRIVE_UPDATE_FAILED');
+          }
+
+          renderAll();
+          setSyncStatus('synced_drive');
+          if (manualTrigger) showToast('تمت المزامنة اللحظية مع جوجل درايف بنجاح ✓', 'success');
+          return true;
+        } catch (err) {
+          if (err && err.message === 'TOKEN_EXPIRED') {
+            memoryDriveAuth.accessToken = '';
+            memoryDriveAuth.tokenExpiresAt = 0;
+          }
+          if (window.CloudBridge && window.CloudBridge.isSignedIn()) {
+            setSyncStatus('synced_cloud');
+          } else {
+            setSyncStatus('local');
+          }
+          if (manualTrigger) {
+            showToast('تعذرت المزامنة مع درايف حالياً — بياناتك محفوظة بأمان', 'warn');
+          }
+          return false;
+        } finally {
+          state.isSyncingNow = false;
+          if (state.pendingResync) {
+            state.pendingResync = false;
+            syncAllCloudTargets(false);
+          }
+        }
+      }
+
+      async function syncAllCloudTargets(manualTrigger) {
+        if (!navigator.onLine) {
+          setSyncStatus('local');
+          return;
+        }
+        var cloudOk = false;
+        var driveOk = false;
+
+        setSyncStatus('syncing');
+
+        if (window.CloudBridge && window.CloudBridge.isSignedIn()) {
+          try {
+            cloudOk = await window.CloudBridge.syncUserToFirestore(state.db, !!manualTrigger);
+          } catch (e) {
+            cloudOk = false;
+          }
+        }
+
+        if (state.session.driveLinked) {
+          driveOk = await syncWithDriveNow(!!manualTrigger);
+          // If Drive merge brought newer records while Firebase is active, mirror merged state to Firestore too
+          if (driveOk && window.CloudBridge && window.CloudBridge.isSignedIn()) {
+            try {
+              await window.CloudBridge.syncUserToFirestore(state.db, false);
+            } catch (e2) {}
+          }
+        }
+
+        if (driveOk) {
+          setSyncStatus('synced_drive');
+        } else if (cloudOk) {
+          setSyncStatus('synced_cloud');
+          if (manualTrigger) showToast('تمت مزامنة السحابة لحسابك بنجاح ✓', 'success');
+        } else {
+          setSyncStatus('local');
+        }
+      }
+
+      async function signInWithGoogleAccount() {
+        if (!navigator.onLine) {
+          showToast('أنت غير متصل بالإنترنت حالياً. يعمل التطبيق محلياً.', 'warn');
+          return;
+        }
+        if (window.CloudBridge && window.CloudBridge.isReady()) {
+          setSyncStatus('syncing');
+          var ok = await window.CloudBridge.signInWithGoogle();
+          if (!ok && !window.CloudBridge.isSignedIn()) {
+            setSyncStatus('local');
+          }
+          return;
+        }
+        // Fallback to direct GIS if Firebase module hasn't finished initializing
+        await connectGoogleDrive(true);
+      }
+
+      async function connectGoogleDrive(interactive) {
+        if (!navigator.onLine) {
+          showToast('أنت غير متصل بالإنترنت حالياً. يعمل التطبيق محلياً.', 'warn');
+          return;
+        }
+        // If user is not signed into Firebase yet, use unified Firebase Google Sign-In + drive.file scope first
+        if (window.CloudBridge && window.CloudBridge.isReady() && !window.CloudBridge.isSignedIn() && interactive) {
+          await signInWithGoogleAccount();
+          return;
+        }
+
+        var clientId = ((state.db && state.db.settings && state.db.settings.googleClientId) || state.globalConfig.googleClientId || '').trim();
+        if (!clientId) {
+          var quickInput = document.getElementById('quick-client-id-input');
+          if (quickInput) quickInput.value = '';
+          closeModal('profile-modal');
+          openModal('client-id-modal');
+          return;
+        }
+        if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
+          showToast('جاري تحميل خدمة جوجل... حاول مرة أخرى بعد ثوانٍ', 'warn');
+          return;
+        }
+
+        try {
+          setSyncStatus('syncing');
+          var tokenConfig = {
+            client_id: clientId,
+            scope: DRIVE_SCOPE,
+            callback: async function (resp) {
+              if (!resp || !resp.access_token) {
+                setSyncStatus(window.CloudBridge && window.CloudBridge.isSignedIn() ? 'synced_cloud' : 'local');
+                showToast('لم يكتمل ربط جوجل درايف', 'warn');
+                return;
+              }
+              try {
+                memoryDriveAuth.accessToken = resp.access_token;
+                memoryDriveAuth.tokenExpiresAt = Date.now() + ((Number(resp.expires_in) || 3500) * 1000);
+                state.session.driveLinked = true;
+
+                // If not already signed in via Firebase Auth, populate GIS email fallback
+                if (!(window.CloudBridge && window.CloudBridge.isSignedIn())) {
+                  var userRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                    headers: { Authorization: 'Bearer ' + resp.access_token }
+                  });
+                  if (userRes.ok) {
+                    var info = await userRes.json();
+                    if (info && info.email) {
+                      state.session.mode = 'google';
+                      state.session.email = info.email;
+                      state.session.name = info.name || info.email.split('@')[0];
+                      state.session.driveFileId = '';
+
+                      var nextKey = getUserDbKey();
+                      var existingProfileDb = safeReadStorage(nextKey, null);
+                      if (existingProfileDb) {
+                        state.db = normalizeDb(existingProfileDb);
+                      }
+                      state.db.ownerEmail = info.email;
+                      state.db.settings.googleClientId = clientId;
+                      safeWriteStorage(nextKey, state.db);
+
+                      if (info.email.toLowerCase() === ADMIN_EMAIL) {
+                        state.isAdminUnlocked = true;
+                        showToast('مرحباً بك أيها المدير العام — تم تفعيل صلاحيات الإدارة', 'success');
+                      }
+                    }
+                  }
+                }
+                saveSessionMeta();
+                closeModal('profile-modal');
+                closeModal('client-id-modal');
+                renderAll();
+                await syncAllCloudTargets(true);
+              } catch (innerErr) {
+                setSyncStatus(window.CloudBridge && window.CloudBridge.isSignedIn() ? 'synced_cloud' : 'local');
+                showToast('حدث خطأ أثناء جلب ملف السائق، تم الحفظ محلياً', 'warn');
+              }
+            },
+            error_callback: function () {
+              setSyncStatus(window.CloudBridge && window.CloudBridge.isSignedIn() ? 'synced_cloud' : 'local');
+              showToast('تم إلغاء نافذة الربط مع جوجل', 'warn');
+            }
+          };
+          if (state.session.email) {
+            tokenConfig.hint = state.session.email;
+          }
+          var tokenClient = window.google.accounts.oauth2.initTokenClient(tokenConfig);
+          tokenClient.requestAccessToken({ prompt: interactive ? 'select_account' : '' });
+        } catch (err) {
+          setSyncStatus(window.CloudBridge && window.CloudBridge.isSignedIn() ? 'synced_cloud' : 'local');
+          showToast('تعذر بدء مصادقة جوجل: تأكد من صحة Client ID', 'error');
+        }
+      }
+
+      /* -------------------- Nominatim Autocomplete & OSRM Routing -------------------- */
+      function setOsrmStatusHint(msg, isBusy) {
+        var hint = document.getElementById('osrm-status-hint');
+        if (!hint) return;
+        if (!msg) {
+          hint.classList.add('hidden');
+          hint.textContent = '';
+          return;
+        }
+        hint.textContent = msg;
+        hint.classList.remove('hidden', 'text-emerald-400', 'text-amber-300');
+        hint.classList.add(isBusy ? 'text-amber-300' : 'text-emerald-400');
+      }
+
+      function haversineRoadEstimateKm(lat1, lon1, lat2, lon2) {
+        var R = 6371;
+        var dLat = (lat2 - lat1) * Math.PI / 180;
+        var dLon = (lon2 - lon1) * Math.PI / 180;
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+          Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return Math.round(R * c * 1.24 * 10) / 10;
+      }
+
+      function formatNominatimPlace(item) {
+        if (!item) return '';
+        var raw = String(item.display_name || item.name || '');
+        var parts = raw.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+        // Remove trailing "مصر" if more than 2 parts for clean mobile display
+        if (parts.length > 2 && (parts[parts.length - 1] === 'مصر' || parts[parts.length - 1] === 'Egypt')) {
+          parts.pop();
+        }
+        return parts.slice(0, 3).join('، ') || raw;
+      }
+
+      async function searchEgyptPlaces(query, kind) {
+        var trimmed = (query || '').trim();
+        var boxId = kind === 'origin' ? 'origin-suggestions' : 'dest-suggestions';
+        var box = document.getElementById(boxId);
+        if (!box) return;
+
+        if (trimmed.length < 2) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return;
+        }
+
+        // Instant matching from built-in Egyptian hubs
+        var localMatches = EGYPT_HUBS.filter(function (h) {
+          return h.label.indexOf(trimmed) !== -1;
+        }).slice(0, 4).map(function (h) {
+          return { label: h.label, lat: h.lat, lon: h.lon, source: 'محلي' };
+        });
+
+        var abortKey = kind === 'origin' ? 'originAbort' : 'destAbort';
+        if (state.autocomplete[abortKey]) {
+          try { state.autocomplete[abortKey].abort(); } catch (e) {}
+        }
+
+        var mergedResults = localMatches.slice();
+
+        if (navigator.onLine) {
+          try {
+            var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            state.autocomplete[abortKey] = controller;
+            var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=eg&accept-language=ar&limit=6&q=' + encodeURIComponent(trimmed);
+            var res = await fetch(url, controller ? { signal: controller.signal } : {});
+            if (res.ok) {
+              var items = await res.json();
+              if (Array.isArray(items)) {
+                items.forEach(function (it) {
+                  var label = formatNominatimPlace(it);
+                  var lat = Number(it.lat);
+                  var lon = Number(it.lon);
+                  if (label && Number.isFinite(lat) && Number.isFinite(lon)) {
+                    var dup = mergedResults.some(function (m) { return m.label === label; });
+                    if (!dup) {
+                      mergedResults.push({ label: label, lat: lat, lon: lon, source: 'خرائط مصر' });
+                    }
+                  }
+                });
+              }
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        var resultsKey = kind === 'origin' ? 'originResults' : 'destResults';
+        state.autocomplete[resultsKey] = mergedResults.slice(0, 7);
+
+        if (state.autocomplete[resultsKey].length === 0) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return;
+        }
+
+        box.innerHTML = state.autocomplete[resultsKey].map(function (item, idx) {
+          return '<button type="button" onclick="window.App.selectSuggestion(\'' + kind + '\', ' + idx + ')" class="w-full text-right px-3.5 py-2.5 min-h-[44px] hover:bg-emerald-500/15 flex items-center justify-between gap-2 transition-colors">' +
+            '<span class="text-xs sm:text-sm font-semibold text-gray-100 truncate">' + escapeHtml(item.label) + '</span>' +
+            '<span class="text-[10px] text-emerald-400/80 shrink-0">' + escapeHtml(item.source) + '</span>' +
+          '</button>';
+        }).join('');
+        box.classList.remove('hidden');
+      }
+
+      async function geocodeFirstMatch(query) {
+        var trimmed = (query || '').trim();
+        if (!trimmed) return null;
+        if (trimmed === 'الحجايزة - السنبلاوين') {
+          return { lat: 30.8925, lon: 31.5942, label: trimmed };
+        }
+        var local = EGYPT_HUBS.find(function (h) { return h.label.indexOf(trimmed) !== -1 || trimmed.indexOf(h.label.split('،')[0]) !== -1; });
+        if (local) return { lat: local.lat, lon: local.lon, label: local.label };
+        if (!navigator.onLine) return null;
+        try {
+          var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=eg&accept-language=ar&limit=1&q=' + encodeURIComponent(trimmed);
+          var res = await fetch(url);
+          if (!res.ok) return null;
+          var arr = await res.json();
+          if (Array.isArray(arr) && arr.length > 0) {
+            return { lat: Number(arr[0].lat), lon: Number(arr[0].lon), label: formatNominatimPlace(arr[0]) };
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      async function resolveOriginCoords() {
+        var originText = (document.getElementById('calc-origin').value || '').trim() || 'الحجايزة - السنبلاوين';
+        if (originText === 'الحجايزة - السنبلاوين') {
+          state.calc.originCoords = { lat: 30.8925, lon: 31.5942 };
+          return state.calc.originCoords;
+        }
+        if (state.calc.originCoords && originText === state.db.settings.defaultOrigin) {
+          return state.calc.originCoords;
+        }
+        var geo = await geocodeFirstMatch(originText);
+        if (geo && Number.isFinite(geo.lat) && Number.isFinite(geo.lon)) {
+          state.calc.originCoords = { lat: geo.lat, lon: geo.lon };
+          return state.calc.originCoords;
+        }
+        return state.calc.originCoords || { lat: 30.8925, lon: 31.5942 };
+      }
+
+      async function fetchOsrmDistanceAndUpdate(runGeminiAdvice) {
+        if (!state.calc.destCoords) return false;
+        var originCoords = await resolveOriginCoords();
+        var oLat = Number(originCoords.lat) || 30.8925;
+        var oLon = Number(originCoords.lon) || 31.5942;
+        var dLat = Number(state.calc.destCoords.lat);
+        var dLon = Number(state.calc.destCoords.lon);
+
+        if (!Number.isFinite(dLat) || !Number.isFinite(dLon)) return false;
+
+        setOsrmStatusHint('جاري حساب المسافة...', true);
+        var gotOsrm = false;
+        var durationMin = 0;
+
+        if (navigator.onLine) {
+          try {
+            var osrmUrl = 'https://router.project-osrm.org/route/v1/driving/' +
+              oLon + ',' + oLat + ';' + dLon + ',' + dLat + '?overview=false';
+            var res = await fetch(osrmUrl);
+            if (res.ok) {
+              var data = await res.json();
+              if (data && data.routes && data.routes.length > 0 && Number.isFinite(data.routes[0].distance)) {
+                state.calc.distanceKm = Math.round((data.routes[0].distance / 1000) * 10) / 10;
+                durationMin = Math.round((Number(data.routes[0].duration) || 0) / 60);
+                gotOsrm = true;
+              }
+            }
+          } catch (e) {
+            gotOsrm = false;
+          }
+        }
+
+        if (!gotOsrm) {
+          state.calc.distanceKm = haversineRoadEstimateKm(oLat, oLon, dLat, dLon);
+        }
+
+        var manualInput = document.getElementById('calc-distance-manual');
+        if (manualInput) manualInput.value = state.calc.distanceKm;
+
+        computePrices(state.calc.distanceKm);
+        setOsrmStatusHint(gotOsrm ? 'محسوبة عبر OSRM ✓' : 'تقدير تقريبي', false);
+
+        var originName = (document.getElementById('calc-origin').value || '').trim() || 'الحجايزة - السنبلاوين';
+        var destName = (document.getElementById('calc-destination').value || '').trim() || state.calc.destination;
+
+        if (durationMin > 0) {
+          var hrs = Math.floor(durationMin / 60);
+          var mins = durationMin % 60;
+          var durText = hrs > 0 ? (hrs + ' ساعة و' + mins + ' دقيقة') : (mins + ' دقيقة');
+          state.calc.bestRoute = 'المسار الأسرع من ' + originName + ' إلى ' + destName + ' عبر شبكة الطرق الرئيسية (الزمن المتوقع: نحو ' + durText + ').';
+          state.calc.fuelNote = 'تم حساب مسافة القيادة الفعلية (' + formatNum(state.calc.distanceKm, 1) + ' كم) تلقائياً. يمكنك تعديل المسافة يدوياً في أي وقت.';
+          renderRouteIntel();
+        }
+
+        if (runGeminiAdvice && (state.db.settings.geminiApiKey || '').trim() && navigator.onLine) {
+          await fetchGeminiRouteAdviceOnly(originName, destName, state.calc.distanceKm);
+        }
+
+        return true;
+      }
+
+      async function fetchGeminiRouteAdviceOnly(origin, destination, knownKm) {
+        var apiKey = (state.db.settings.geminiApiKey || '').trim();
+        if (!apiKey || !navigator.onLine) return false;
+        try {
+          var promptText = 'أنت خبير طرق ومواصلات في مصر. المسافة الفعلية بالسيارة من "' + origin + '" إلى "' + destination + '" هي حوالي ' + knownKm + ' كم.\n' +
+            'أعد الإجابة بصيغة JSON فقط تحتوي على:\n' +
+            '- distance_km: الرقم ' + knownKm + ' (أو المسافة الأدق إن لزم).\n' +
+            '- best_route: وصف واضح ومختصر بالعربية لأفضل طريق سريع مفتوح لتجنب الزحام والمطبات.\n' +
+            '- fuel_note: نصيحة سريعة عن حالة الطريق وتأثيره على البنزين.';
+
+          var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
+          var response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: promptText }] }],
+              generationConfig: {
+                responseMimeType: 'application/json',
+                responseSchema: {
+                  type: 'OBJECT',
+                  properties: {
+                    distance_km: { type: 'NUMBER' },
+                    best_route: { type: 'STRING' },
+                    fuel_note: { type: 'STRING' }
+                  },
+                  required: ['distance_km', 'best_route', 'fuel_note']
+                }
+              }
+            })
+          });
+          if (!response.ok) return false;
+          var data = await response.json();
+          var rawJson = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || '';
+          rawJson = rawJson.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+          var parsed = JSON.parse(rawJson);
+          if (parsed.best_route) state.calc.bestRoute = parsed.best_route;
+          if (parsed.fuel_note) state.calc.fuelNote = parsed.fuel_note;
+          renderRouteIntel();
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      /* -------------------- AI Trip & Dynamic 3-Tier Calculator -------------------- */
+      function computePrices(distanceKm) {
+        var s = state.db.settings;
+        var d = Number(distanceKm) || 0;
+        var base = Number(s.baseRate) || 12;
+        var fixed = Number(s.fixedFee) || 350;
+        var fuelP = Number(s.fuelPrice) || 24.5;
+        var cons = Number(s.consumption) || 8.9;
+
+        if (d <= 0) {
+          state.calc.prices = { min: 0, fair: 0, max: 0 };
+          state.calc.fuelCost = 0;
+        } else {
+          state.calc.prices = {
+            min: Math.round((d * (base - 1)) + (fixed - 20)),
+            fair: Math.round((d * base) + fixed),
+            max: Math.round((d * (base + 1.5)) + (fixed + 50))
+          };
+          state.calc.fuelCost = Math.round((d / 100) * cons * fuelP);
+        }
+        renderPricingCards();
+      }
+
+      async function calculateTripWithAI() {
+        var originEl = document.getElementById('calc-origin');
+        var destEl = document.getElementById('calc-destination');
+        var btn = document.getElementById('ai-calc-btn');
+        var btnText = document.getElementById('ai-calc-btn-text');
+
+        var origin = (originEl.value || '').trim() || state.db.settings.defaultOrigin || 'الحجايزة - السنبلاوين';
+        var destination = (destEl.value || '').trim();
+        var manualKm = Number(document.getElementById('calc-distance-manual').value);
+
+        if (!destination && !(Number.isFinite(manualKm) && manualKm > 0)) {
+          showToast('اكتب الوجهة أو اخترها من القائمة أو أدخل المسافة بالكيلومتر', 'warn');
+          destEl.focus();
+          return;
+        }
+
+        // Save origin preference if changed
+        if (origin !== state.db.settings.defaultOrigin) {
+          state.db.settings.defaultOrigin = origin;
+          state.db.settings.defaultOriginLat = state.calc.originCoords.lat;
+          state.db.settings.defaultOriginLon = state.calc.originCoords.lon;
+          state.db.settings.lastUpdated = Date.now();
+          persistLocalAndScheduleSync(false);
+        }
+
+        state.calc.destination = destination;
+        btn.disabled = true;
+        btn.classList.add('opacity-70');
+        btnText.textContent = 'جاري تحليل المسار وحساب المسافة...';
+
+        try {
+          // 1. Try resolving destination coordinates & OSRM driving distance if not manually overridden
+          if (destination && !state.calc.destCoords) {
+            var geo = await geocodeFirstMatch(destination);
+            if (geo) state.calc.destCoords = { lat: geo.lat, lon: geo.lon };
+          }
+          if (state.calc.destCoords && !(Number.isFinite(manualKm) && manualKm > 0 && state.calc.distanceKm === manualKm)) {
+            await fetchOsrmDistanceAndUpdate(false);
+          }
+
+          var apiKey = (state.db.settings.geminiApiKey || '').trim();
+          if (!apiKey || !navigator.onLine) {
+            if (state.calc.distanceKm > 0) {
+              computePrices(state.calc.distanceKm);
+              if (!state.calc.bestRoute) {
+                state.calc.bestRoute = 'مسار مباشر من ' + origin + ' إلى ' + (destination || 'الوجهة المحددة') + ' لمسافة ' + formatNum(state.calc.distanceKm, 1) + ' كم.';
+                state.calc.fuelNote = !apiKey
+                  ? 'لتفعيل توجيهات الطرق بالذكاء الاصطناعي، أضف مفتاح Gemini API في "لوحة النسب".'
+                  : 'تم الحساب محلياً دون إنترنت بناءً على المسافة المسجلة.';
+              }
+              renderRouteIntel();
+              showToast('تم حساب التسعيرة بنجاح ✓', 'success');
+            } else {
+              showToast(!navigator.onLine ? 'لا يوجد اتصال بالإنترنت — اكتب المسافة يدوياً في خانة الكيلومتر' : 'اختر وجهة من الاقتراحات أو أدخل المسافة يدوياً أو أضف مفتاح Gemini', 'warn');
+            }
+            return;
+          }
+
+          var promptText = 'أنت خبير طرق ومواصلات في مصر. احسب المسافة بالسيارة الملاكي في اتجاه واحد من "' + origin + '" إلى "' + destination + '" عبر أفضل طريق سريع مفتوح في مصر مع تجنب الزحام والمطبات قدر الإمكان.' +
+            (state.calc.distanceKm > 0 ? ' (علماً أن مسافة خرائط الطرق المقاسة هي ' + state.calc.distanceKm + ' كم).' : '') + '\n' +
+            'أعد الإجابة بصيغة JSON فقط تحتوي على الحقول التالية:\n' +
+            '- distance_km: رقم المسافة التقريبية بالكيلومتر لاتجاه واحد.\n' +
+            '- best_route: وصف واضح ومختصر بالعربية لأفضل طريق سريع وخط السير.\n' +
+            '- fuel_note: نصيحة سريعة عن حالة الطريق أو الزحام وتأثيره على البنزين.';
+
+          var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
+          var response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: promptText }] }],
+              generationConfig: {
+                responseMimeType: 'application/json',
+                responseSchema: {
+                  type: 'OBJECT',
+                  properties: {
+                    distance_km: { type: 'NUMBER' },
+                    best_route: { type: 'STRING' },
+                    fuel_note: { type: 'STRING' }
+                  },
+                  required: ['distance_km', 'best_route', 'fuel_note']
+                }
+              }
+            })
+          });
+
+          if (!response.ok) {
+            var errPayload = null;
+            try { errPayload = await response.json(); } catch (e) {}
+            var errMsg = (errPayload && errPayload.error && errPayload.error.message) ? errPayload.error.message : ('HTTP ' + response.status);
+            throw new Error(errMsg);
+          }
+
+          var data = await response.json();
+          var rawJson = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || '';
+          rawJson = rawJson.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+          var parsed = JSON.parse(rawJson);
+
+          var km = state.calc.distanceKm > 0 ? state.calc.distanceKm : Number(parsed.distance_km);
+          if (!Number.isFinite(km) || km <= 0) {
+            throw new Error('لم يتمكن الذكاء الاصطناعي من تحديد مسافة صحيحة');
+          }
+
+          state.calc.distanceKm = Math.round(km * 10) / 10;
+          state.calc.bestRoute = parsed.best_route || 'الطريق السريع الرئيسي المباشر';
+          state.calc.fuelNote = parsed.fuel_note || 'احرص على ثبات السرعة لتوفير استهلاك الوقود.';
+
+          var manualInputEl = document.getElementById('calc-distance-manual');
+          if (manualInputEl) manualInputEl.value = state.calc.distanceKm;
+
+          computePrices(state.calc.distanceKm);
+          renderRouteIntel();
+          showToast('تم تحليل المسار وحساب التسعيرة بنجاح ✓', 'success');
+        } catch (err) {
+          if (state.calc.distanceKm > 0) {
+            computePrices(state.calc.distanceKm);
+            renderRouteIntel();
+            showToast('تم حساب المسافة والتسعيرة عبر الخرائط (تعذر اتصال Gemini)', 'warn');
+          } else {
+            showToast('تعذر الاتصال بـ Gemini (' + (err.message || 'خطأ غير متوقع') + '). يمكنك إدخال المسافة يدوياً.', 'error');
+          }
+        } finally {
+          btn.disabled = false;
+          btn.classList.remove('opacity-70');
+          btnText.textContent = 'تحليل المسار وحساب التسعيرة بالذكاء الاصطناعي';
+        }
+      }
+
+      function buildClientQuoteText() {
+        var origin = (document.getElementById('calc-origin').value || '').trim() || state.db.settings.defaultOrigin;
+        var dest = (document.getElementById('calc-destination').value || '').trim() || state.calc.destination || 'الوجهة المحددة';
+        var km = Number(state.calc.distanceKm) || 0;
+        var tier = state.calc.selectedTier || 'fair';
+        var price = state.calc.prices[tier] || 0;
+        var waitingRate = Number(state.db.settings.waitingRate) || 100;
+
+        if (km <= 0 || price <= 0) {
+          showToast('احسب المسافة والسعر أولاً قبل نسخ عرض السعر', 'warn');
+          return null;
+        }
+
+        var lines = [
+          '🚗 *عرض سعر مشوار خاص — مسارك للإنجاز السياحي*',
+          '• *من:* ' + origin,
+          '• *إلى:* ' + dest,
+          '• *المسافة التقديرية:* ' + formatNum(km, 1) + ' كم (اتجاه واحد)',
+          '• *التكلفة:* ' + formatNum(price) + ' ج.م',
+          '• *سياسة الانتظار:* الساعة الأولى مجاناً، ثم ' + formatNum(waitingRate) + ' ج.م لكل ساعة انتظار إضافية.',
+          '',
+          'يسعدنا خدمتكم برحلة آمنة ومريحة ✨'
+        ];
+        return lines.join('\n');
+      }
+
+      function copyWhatsAppQuote() {
+        var text = buildClientQuoteText();
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('تم نسخ عرض السعر جاهزاً للصق في واتساب ✓', 'success');
+          }).catch(function () {
+            fallbackCopyText(text);
+          });
+        } else {
+          fallbackCopyText(text);
+        }
+      }
+
+      function fallbackCopyText(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('تم النسخ بنجاح ✓', 'success');
+        } catch (e) {
+          showToast('تعذر النسخ التلقائي على هذا المتصفح', 'warn');
+        }
+      }
+
+      function sendWhatsAppQuote() {
+        var text = buildClientQuoteText();
+        if (!text) return;
+        var url = 'https://wa.me/?text=' + encodeURIComponent(text);
+        window.location.href = url;
+      }
+
+      function saveTripToLog() {
+        var origin = (document.getElementById('calc-origin').value || '').trim() || state.db.settings.defaultOrigin;
+        var dest = (document.getElementById('calc-destination').value || '').trim() || state.calc.destination;
+        var km = Number(state.calc.distanceKm) || 0;
+        var tier = state.calc.selectedTier || 'fair';
+        var price = state.calc.prices[tier] || 0;
+
+        if (!dest || km <= 0 || price <= 0) {
+          showToast('أدخل الوجهة واحسب المسافة أولاً لحفظ المشوار', 'warn');
+          return;
+        }
+
+        var now = Date.now();
+        var record = {
+          id: generateId('trip'),
+          origin: origin,
+          destination: dest,
+          distanceKm: km,
+          tier: tier,
+          price: price,
+          fuelCost: state.calc.fuelCost || 0,
+          routeNote: state.calc.bestRoute || '',
+          createdAt: now,
+          lastUpdated: now
+        };
+        state.db.trips.unshift(record);
+        persistLocalAndScheduleSync(false);
+        renderTripsList();
+        showToast('تم حفظ المشوار في السجل ومزامنته ✓', 'success');
+      }
+
+      /* -------------------- Fuel & Vehicle Wallet CRUD -------------------- */
+      function computeFuelAnalytics() {
+        // Sort ascending by odometer to compute deltas accurately
+        var sortedAsc = state.db.fuelLogs.slice().sort(function (a, b) {
+          return (Number(a.odometer) || 0) - (Number(b.odometer) || 0);
+        });
+
+        var metricsById = {};
+        var totalSpent = 0;
+        var totalDist = 0;
+        var totalLitersWithDist = 0;
+        var totalAmountWithDist = 0;
+
+        for (var i = 0; i < sortedAsc.length; i++) {
+          var curr = sortedAsc[i];
+          var amount = Number(curr.amount) || 0;
+          var pricePerL = Number(curr.literPrice) || Number(state.db.settings.fuelPrice) || 24.5;
+          var liters = pricePerL > 0 ? amount / pricePerL : 0;
+          totalSpent += amount;
+
+          var distanceCovered = 0;
+          var consumptionPer100 = 0;
+          var costPerKm = 0;
+
+          if (i > 0) {
+            var prevOdo = Number(sortedAsc[i - 1].odometer) || 0;
+            var currOdo = Number(curr.odometer) || 0;
+            if (currOdo > prevOdo) {
+              distanceCovered = currOdo - prevOdo;
+              consumptionPer100 = (liters / distanceCovered) * 100;
+              costPerKm = amount / distanceCovered;
+              totalDist += distanceCovered;
+              totalLitersWithDist += liters;
+              totalAmountWithDist += amount;
+            }
+          }
+
+          metricsById[curr.id] = {
+            liters: liters,
+            distanceCovered: distanceCovered,
+            consumptionPer100: consumptionPer100,
+            costPerKm: costPerKm
+          };
+        }
+
+        var latestOdo = sortedAsc.length > 0
+          ? Number(sortedAsc[sortedAsc.length - 1].odometer)
+          : Number(state.db.oilTracker.currentOdometer);
+
+        return {
+          metricsById: metricsById,
+          totalSpent: totalSpent,
+          avgConsumption: totalDist > 0 ? (totalLitersWithDist / totalDist) * 100 : 0,
+          avgCostPerKm: totalDist > 0 ? totalAmountWithDist / totalDist : 0,
+          latestOdo: latestOdo
+        };
+      }
+
+      function saveFuelLog() {
+        var odoEl = document.getElementById('fuel-odometer');
+        var amountEl = document.getElementById('fuel-amount');
+        var priceEl = document.getElementById('fuel-price-input');
+        var noteEl = document.getElementById('fuel-note');
+
+        var odo = Number(odoEl.value);
+        var amount = Number(amountEl.value);
+        var literPrice = Number(priceEl.value) || Number(state.db.settings.fuelPrice) || 24.5;
+        var note = (noteEl.value || '').trim();
+
+        if (!Number.isFinite(odo) || odo <= 0) {
+          showToast('أدخل قراءة العداد الحالية بشكل صحيح', 'warn');
+          odoEl.focus();
+          return;
+        }
+        if (!Number.isFinite(amount) || amount <= 0) {
+          showToast('أدخل المبلغ المدفوع للتفويلة بشكل صحيح', 'warn');
+          amountEl.focus();
+          return;
+        }
+
+        var now = Date.now();
+        if (state.editingFuelId) {
+          var idx = state.db.fuelLogs.findIndex(function (x) { return x.id === state.editingFuelId; });
+          if (idx !== -1) {
+            state.db.fuelLogs[idx].odometer = odo;
+            state.db.fuelLogs[idx].amount = amount;
+            state.db.fuelLogs[idx].literPrice = literPrice;
+            state.db.fuelLogs[idx].note = note;
+            state.db.fuelLogs[idx].lastUpdated = now;
+          }
+          cancelFuelEdit();
+          showToast('تم تعديل سجل التفويلة ومزامنته ✓', 'success');
+        } else {
+          state.db.fuelLogs.unshift({
+            id: generateId('fuel'),
+            odometer: odo,
+            amount: amount,
+            literPrice: literPrice,
+            note: note,
+            createdAt: now,
+            lastUpdated: now
+          });
+          showToast('تم تسجيل التفويلة بنجاح ✓', 'success');
+        }
+
+        if (odo > (Number(state.db.oilTracker.currentOdometer) || 0)) {
+          state.db.oilTracker.currentOdometer = odo;
+          state.db.oilTracker.lastUpdated = now;
+        }
+
+        odoEl.value = '';
+        amountEl.value = '';
+        noteEl.value = '';
+        priceEl.value = Number(state.db.settings.fuelPrice).toFixed(2);
+
+        persistLocalAndScheduleSync(false);
+        renderWalletView();
+      }
+
+      function cancelFuelEdit() {
+        state.editingFuelId = null;
+        document.getElementById('fuel-form-title').textContent = 'تسجيل تفويلة بنزين جديدة';
+        document.getElementById('fuel-submit-text').textContent = 'تسجيل التفويلة وحساب الكفاءة';
+        document.getElementById('fuel-cancel-edit-btn').classList.add('hidden');
+        document.getElementById('fuel-odometer').value = '';
+        document.getElementById('fuel-amount').value = '';
+        document.getElementById('fuel-note').value = '';
+      }
+
+      /* -------------------- Rendering Functions -------------------- */
+      function renderHeaderAndProfile() {
+        var avatarEl = document.getElementById('profile-avatar');
+        var labelEl = document.getElementById('profile-label');
+        var modalName = document.getElementById('modal-user-name');
+        var modalEmail = document.getElementById('modal-user-email');
+        var switchLocalBtn = document.getElementById('switch-local-btn');
+        var adminBtn = document.getElementById('open-admin-from-profile-btn');
+        var driveControls = document.getElementById('drive-connected-controls');
+        var googleSignInBtn = document.getElementById('google-signin-btn');
+
+        if (state.session.mode === 'google' && state.session.email) {
+          var firstChar = (state.session.name || state.session.email).trim().charAt(0).toUpperCase();
+          avatarEl.textContent = firstChar || 'س';
+          labelEl.textContent = state.session.name || state.session.email.split('@')[0];
+          modalName.textContent = state.session.name || 'سائق مسجل';
+          modalEmail.textContent = state.session.email + (state.session.uid ? ' · معرف معزول' : '');
+          switchLocalBtn.classList.remove('hidden');
+          if (googleSignInBtn) {
+            googleSignInBtn.querySelector('span').textContent = 'تبديل حساب جوجل أو تحديث المزامنة';
+          }
+        } else {
+          avatarEl.textContent = 'س';
+          labelEl.textContent = 'حساب محلي';
+          modalName.textContent = 'وضع التشغيل المحلي';
+          modalEmail.textContent = 'البيانات محفوظة بشكل مستقل على هذا الجهاز';
+          switchLocalBtn.classList.add('hidden');
+          if (googleSignInBtn) {
+            googleSignInBtn.querySelector('span').textContent = 'تسجيل الدخول بحساب جوجل والمزامنة';
+          }
+        }
+
+        if (state.isAdminUnlocked || (state.session.email && state.session.email.toLowerCase() === ADMIN_EMAIL)) {
+          adminBtn.classList.remove('hidden');
+        } else {
+          adminBtn.classList.add('hidden');
+        }
+
+        if (state.session.driveLinked) {
+          driveControls.classList.remove('hidden');
+        } else {
+          driveControls.classList.add('hidden');
+        }
+      }
+
+      function renderAnnouncement() {
+        var ann = state.globalConfig.announcement;
+        var banner = document.getElementById('announcement-banner');
+        if (!ann || !ann.active || (!ann.title && !ann.body)) {
+          banner.classList.add('hidden');
+          return;
+        }
+        if (ann.dismissedAt && ann.dismissedAt >= (state.globalConfig.lastUpdated || 0)) {
+          banner.classList.add('hidden');
+          return;
+        }
+        document.getElementById('announcement-title').textContent = ann.title || 'تنبيه الإدارة';
+        document.getElementById('announcement-body').textContent = ann.body || '';
+        banner.classList.remove('hidden');
+      }
+
+      function renderPricingCards() {
+        var s = state.db.settings;
+        document.getElementById('pricing-formula-summary').textContent =
+          'المعادلة: ' + formatNum(s.baseRate, 2) + ' ج.م/كم + ' + formatNum(s.fixedFee, 0) + ' ج.م ثابت';
+        document.getElementById('waiting-policy-text').textContent =
+          'سياسة الانتظار: الساعة الأولى مجاناً، ثم ' + formatNum(s.waitingRate, 0) + ' ج.م / ساعة';
+
+        var km = Number(state.calc.distanceKm) || 0;
+        var p = state.calc.prices;
+        var fc = state.calc.fuelCost || 0;
+
+        document.getElementById('est-fuel-cost-label').textContent =
+          km > 0 ? 'تكلفة البنزين التقديرية: ' + formatNum(fc) + ' ج.م' : 'تكلفة البنزين التقديرية: —';
+
+        ['min', 'fair', 'max'].forEach(function (tier) {
+          var val = p[tier] || 0;
+          var priceEl = document.getElementById('price-' + tier);
+          var netEl = document.getElementById('net-' + tier);
+          var cardEl = document.getElementById('tier-card-' + tier);
+
+          if (km > 0 && val > 0) {
+            priceEl.innerHTML = formatNum(val) + ' <span class="text-xs font-normal text-gray-400">ج.م</span>';
+            netEl.textContent = 'الصافي بعد البنزين: ' + formatNum(val - fc) + ' ج.م';
+          } else {
+            priceEl.innerHTML = '— <span class="text-xs font-normal text-gray-400">ج.م</span>';
+            netEl.textContent = 'الصافي: —';
+          }
+
+          cardEl.classList.remove('border-2', 'border-emerald-500', 'border-amber-400', 'bg-emerald-950/25', 'bg-amber-950/20', 'shadow-md');
+          if (state.calc.selectedTier === tier) {
+            if (tier === 'max') {
+              cardEl.classList.add('border-2', 'border-amber-400', 'bg-amber-950/20', 'shadow-md');
+            } else {
+              cardEl.classList.add('border-2', 'border-emerald-500', 'bg-emerald-950/25', 'shadow-md');
+            }
+          } else {
+            cardEl.classList.add('border', 'border-white/10');
+          }
+        });
+
+        var tierLabels = { min: 'الحد الأدنى', fair: 'السعر المعقول', max: 'الحد الأقصى' };
+        document.getElementById('selected-tier-indicator').textContent = 'المختار: ' + (tierLabels[state.calc.selectedTier] || 'السعر المعقول');
+      }
+
+      function renderRouteIntel() {
+        var card = document.getElementById('route-intel-card');
+        if (!state.calc.distanceKm || (!state.calc.bestRoute && !state.calc.fuelNote)) {
+          card.classList.add('hidden');
+          return;
+        }
+        document.getElementById('route-distance-display').textContent = formatNum(state.calc.distanceKm, 1) + ' كم';
+        document.getElementById('route-best-text').textContent = state.calc.bestRoute;
+        document.getElementById('route-fuel-note').textContent = state.calc.fuelNote;
+        card.classList.remove('hidden');
+      }
+
+      function renderTripsList() {
+        var listEl = document.getElementById('trips-list');
+        var countEl = document.getElementById('trips-count-label');
+        var trips = state.db.trips || [];
+        countEl.textContent = trips.length + ' مشوار';
+
+        if (trips.length === 0) {
+          listEl.innerHTML = '<div class="text-center py-6 text-xs text-gray-500 border border-dashed border-white/10 rounded-xl">لا توجد مشاوير محفوظة بعد. احسب مشواراً واضغط "حفظ المشوار في السجل".</div>';
+          return;
+        }
+
+        var tierMap = { min: 'الحد الأدنى', fair: 'المعقول', max: 'الحد الأقصى' };
+        listEl.innerHTML = trips.map(function (t) {
+          return '<div class="p-3.5 rounded-xl bg-[#0C121E] border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">' +
+            '<div class="min-w-0 space-y-1">' +
+              '<div class="flex items-center gap-2 flex-wrap">' +
+                '<span class="text-sm font-bold text-white truncate">' + escapeHtml(t.origin) + ' ← ' + escapeHtml(t.destination) + '</span>' +
+              '</div>' +
+              '<div class="flex items-center gap-2 text-xs text-gray-400 tabular-nums flex-wrap">' +
+                '<span>' + formatNum(t.distanceKm, 1) + ' كم</span>' +
+                '<span>·</span>' +
+                '<span>' + (tierMap[t.tier] || 'المعقول') + '</span>' +
+                '<span>·</span>' +
+                '<span>' + escapeHtml(formatDateAr(t.createdAt)) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">' +
+              '<span class="text-base font-extrabold text-emerald-400 tabular-nums">' + formatNum(t.price) + ' ج.م</span>' +
+              '<div class="flex items-center gap-1">' +
+                '<button type="button" onclick="window.App.openEditTrip(\'' + escapeHtml(t.id) + '\')" class="min-w-[36px] min-h-[36px] px-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-gray-300" title="تعديل">تعديل</button>' +
+                '<button type="button" onclick="window.App.deleteTrip(\'' + escapeHtml(t.id) + '\')" class="min-w-[36px] min-h-[36px] px-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-xs text-red-400" title="حذف">حذف</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderWalletView() {
+        var analytics = computeFuelAnalytics();
+
+        document.getElementById('kpi-consumption').innerHTML = (analytics.avgConsumption > 0 ? formatNum(analytics.avgConsumption, 1) : '—') + ' <span class="text-xs font-normal text-gray-400">لتر/100كم</span>';
+        document.getElementById('kpi-cost-per-km').innerHTML = (analytics.avgCostPerKm > 0 ? formatNum(analytics.avgCostPerKm, 2) : '—') + ' <span class="text-xs font-normal text-gray-400">ج.م/كم</span>';
+        document.getElementById('kpi-total-fuel').innerHTML = formatNum(analytics.totalSpent) + ' <span class="text-xs font-normal text-gray-400">ج.م</span>';
+        document.getElementById('kpi-latest-odo').innerHTML = formatNum(analytics.latestOdo) + ' <span class="text-xs font-normal text-gray-400">كم</span>';
+
+        // Oil Tracker
+        var oil = state.db.oilTracker;
+        var currOdo = Number(oil.currentOdometer) || 58000;
+        var lastOdo = Number(oil.lastOilChangeOdometer) || 50000;
+        var interval = Math.max(1000, Number(oil.oilInterval) || 10000);
+        var used = Math.max(0, currOdo - lastOdo);
+        var remaining = interval - used;
+        var pct = Math.min(100, Math.max(0, (used / interval) * 100));
+
+        document.getElementById('oil-current-odo').value = currOdo;
+        document.getElementById('oil-last-odo').value = lastOdo;
+        document.getElementById('oil-interval').value = interval;
+        document.getElementById('oil-used-label').textContent = 'المقطوع منذ آخر غيار: ' + formatNum(used) + ' كم';
+        document.getElementById('oil-remaining-label').textContent = remaining >= 0
+          ? 'متبقي: ' + formatNum(remaining) + ' كم'
+          : 'تجاوزت الموعد بـ ' + formatNum(Math.abs(remaining)) + ' كم!';
+
+        var bar = document.getElementById('oil-progress-bar');
+        var remLabel = document.getElementById('oil-remaining-label');
+        bar.style.width = pct.toFixed(1) + '%';
+        bar.classList.remove('bg-emerald-500', 'bg-amber-500', 'bg-red-500');
+        remLabel.classList.remove('text-emerald-400', 'text-amber-400', 'text-red-400');
+
+        if (pct >= 95) {
+          bar.classList.add('bg-red-500');
+          remLabel.classList.add('text-red-400');
+        } else if (pct >= 75) {
+          bar.classList.add('bg-amber-500');
+          remLabel.classList.add('text-amber-400');
+        } else {
+          bar.classList.add('bg-emerald-500');
+          remLabel.classList.add('text-emerald-400');
+        }
+
+        // Fuel Price default in input if untouched
+        var fuelPriceInput = document.getElementById('fuel-price-input');
+        if (!state.editingFuelId && fuelPriceInput) {
+          fuelPriceInput.value = Number(state.db.settings.fuelPrice).toFixed(2);
+        }
+
+        // Fuel Logs List
+        var logs = (state.db.fuelLogs || []).slice().sort(function (a, b) {
+          return (Number(b.odometer) || 0) - (Number(a.odometer) || 0);
+        });
+        document.getElementById('fuel-count-label').textContent = logs.length + ' سجل';
+        var listEl = document.getElementById('fuel-logs-list');
+
+        if (logs.length === 0) {
+          listEl.innerHTML = '<div class="text-center py-6 text-xs text-gray-500 border border-dashed border-white/10 rounded-xl">لا توجد تفويلات مسجلة بعد. سجل أول تفويلة لحساب الاستهلاك وتكلفة الكيلومتر.</div>';
+          return;
+        }
+
+        listEl.innerHTML = logs.map(function (log) {
+          var m = analytics.metricsById[log.id] || { liters: 0, distanceCovered: 0, consumptionPer100: 0, costPerKm: 0 };
+          return '<div class="p-3.5 rounded-xl bg-[#0C121E] border border-white/[0.08] space-y-2">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div>' +
+                '<div class="flex items-center gap-2 flex-wrap">' +
+                  '<span class="text-sm font-extrabold text-white tabular-nums">عداد ' + formatNum(log.odometer) + ' كم</span>' +
+                  '<span class="text-xs text-gray-400">·</span>' +
+                  '<span class="text-xs text-amber-400 font-bold tabular-nums">' + formatNum(m.liters, 1) + ' لتر</span>' +
+                '</div>' +
+                '<p class="text-[11px] text-gray-400 mt-0.5">' + escapeHtml(formatDateAr(log.createdAt)) + (log.note ? ' · ' + escapeHtml(log.note) : '') + '</p>' +
+              '</div>' +
+              '<span class="text-base font-extrabold text-emerald-400 tabular-nums shrink-0">' + formatNum(log.amount) + ' ج.م</span>' +
+            '</div>' +
+            '<div class="pt-2 border-t border-white/[0.06] flex items-center justify-between gap-2 text-xs">' +
+              '<div class="text-gray-300 tabular-nums">' +
+                (m.distanceCovered > 0
+                  ? 'مسافة: <strong>' + formatNum(m.distanceCovered) + ' كم</strong> · استهلاك: <strong class="text-emerald-400">' + formatNum(m.consumptionPer100, 1) + ' لتر/100كم</strong> · <strong class="text-amber-300">' + formatNum(m.costPerKm, 2) + ' ج.م/كم</strong>'
+                  : '<span class="text-gray-500">أول سجل مرجعي لحساب المسافة التالية</span>') +
+              '</div>' +
+              '<div class="flex items-center gap-1 shrink-0">' +
+                '<button type="button" onclick="window.App.editFuelLog(\'' + escapeHtml(log.id) + '\')" class="min-w-[36px] min-h-[34px] px-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-gray-300">تعديل</button>' +
+                '<button type="button" onclick="window.App.deleteFuelLog(\'' + escapeHtml(log.id) + '\')" class="min-w-[36px] min-h-[34px] px-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-xs text-red-400">حذف</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderSettingsView() {
+        var s = state.db.settings;
+        document.getElementById('set-base-rate').value = s.baseRate;
+        document.getElementById('set-fixed-fee').value = s.fixedFee;
+        document.getElementById('set-fuel-price').value = s.fuelPrice;
+        document.getElementById('set-consumption').value = s.consumption;
+        document.getElementById('set-waiting-rate').value = s.waitingRate;
+        document.getElementById('set-default-origin').value = s.defaultOrigin;
+        document.getElementById('set-gemini-key').value = s.geminiApiKey || '';
+        document.getElementById('set-google-client-id').value = s.googleClientId || state.globalConfig.googleClientId || '';
+      }
+
+      function renderAll() {
+        renderHeaderAndProfile();
+        renderAnnouncement();
+        var originEl = document.getElementById('calc-origin');
+        if (originEl && document.activeElement !== originEl) {
+          originEl.value = state.db.settings.defaultOrigin || DEFAULT_RATES.defaultOrigin;
+        }
+        computePrices(state.calc.distanceKm);
+        renderRouteIntel();
+        renderTripsList();
+        renderWalletView();
+        renderSettingsView();
+      }
+
+      /* -------------------- Modal Helpers & Secret Long Press -------------------- */
+      function openModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.remove('hidden');
+      }
+
+      function closeModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      }
+
+      function setupAdminLongPress() {
+        var target = document.getElementById('admin-longpress-target');
+        var wrap = document.getElementById('longpress-progress-wrap');
+        var bar = document.getElementById('longpress-progress-bar');
+        if (!target || !wrap || !bar) return;
+
+        var timer = null;
+        var interval = null;
+        var startTime = 0;
+        var HOLD_MS = 5000;
+
+        function cancelHold() {
+          if (timer) clearTimeout(timer);
+          if (interval) clearInterval(interval);
+          timer = null;
+          interval = null;
+          wrap.classList.add('hidden');
+          bar.style.width = '0%';
+        }
+
+        function startHold(e) {
+          if (e.button && e.button !== 0) return;
+          cancelHold();
+          startTime = Date.now();
+          wrap.classList.remove('hidden');
+          interval = setInterval(function () {
+            var elapsed = Date.now() - startTime;
+            var pct = Math.min(100, (elapsed / HOLD_MS) * 100);
+            bar.style.width = pct + '%';
+          }, 50);
+
+          timer = setTimeout(function () {
+            cancelHold();
+            if (state.isAdminUnlocked || (state.session.email && state.session.email.toLowerCase() === ADMIN_EMAIL)) {
+              window.App.openAdminPanel();
+            } else {
+              document.getElementById('admin-pin-input').value = '';
+              openModal('admin-pin-modal');
+              setTimeout(function () {
+                document.getElementById('admin-pin-input').focus();
+              }, 80);
+            }
+          }, HOLD_MS);
+        }
+
+        target.addEventListener('pointerdown', startHold);
+        target.addEventListener('pointerup', cancelHold);
+        target.addEventListener('pointerleave', cancelHold);
+        target.addEventListener('pointercancel', cancelHold);
+        target.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      }
+
+      /* -------------------- Public Controller API -------------------- */
+      window.App = {
+        switchTab: function (tabName) {
+          state.activeTab = tabName;
+          document.querySelectorAll('.tab-panel').forEach(function (el) {
+            el.classList.toggle('active', el.id === 'tab-' + tabName);
+          });
+          document.querySelectorAll('.nav-tab-btn').forEach(function (btn) {
+            var isTarget = btn.getAttribute('data-tab') === tabName;
+            btn.classList.toggle('text-emerald-400', isTarget);
+            btn.classList.toggle('font-bold', isTarget);
+            btn.classList.toggle('text-gray-400', !isTarget);
+            btn.classList.toggle('font-semibold', !isTarget);
+          });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        handlePlaceInput: function (kind) {
+          var timerKey = kind === 'origin' ? 'originTimer' : 'destTimer';
+          if (kind === 'dest') {
+            state.calc.destCoords = null;
+            setOsrmStatusHint('', false);
+          }
+          if (state.autocomplete[timerKey]) clearTimeout(state.autocomplete[timerKey]);
+          var inputEl = document.getElementById(kind === 'origin' ? 'calc-origin' : 'calc-destination');
+          var query = inputEl ? inputEl.value : '';
+          state.autocomplete[timerKey] = setTimeout(function () {
+            searchEgyptPlaces(query, kind);
+          }, 350);
+        },
+
+        selectSuggestion: function (kind, index) {
+          var resultsKey = kind === 'origin' ? 'originResults' : 'destResults';
+          var list = state.autocomplete[resultsKey] || [];
+          var item = list[index];
+          if (!item) return;
+
+          var box = document.getElementById(kind === 'origin' ? 'origin-suggestions' : 'dest-suggestions');
+          if (box) {
+            box.classList.add('hidden');
+            box.innerHTML = '';
+          }
+
+          if (kind === 'origin') {
+            var originEl = document.getElementById('calc-origin');
+            if (originEl) originEl.value = item.label;
+            state.calc.originCoords = { lat: item.lat, lon: item.lon };
+            state.db.settings.defaultOrigin = item.label;
+            state.db.settings.defaultOriginLat = item.lat;
+            state.db.settings.defaultOriginLon = item.lon;
+            state.db.settings.lastUpdated = Date.now();
+            persistLocalAndScheduleSync(false);
+            if (state.calc.destCoords) {
+              fetchOsrmDistanceAndUpdate(true);
+            }
+          } else {
+            var destEl = document.getElementById('calc-destination');
+            if (destEl) destEl.value = item.label;
+            state.calc.destination = item.label;
+            state.calc.destCoords = { lat: item.lat, lon: item.lon };
+            fetchOsrmDistanceAndUpdate(true);
+          }
+        },
+
+        setDestination: function (dest, lat, lon) {
+          var el = document.getElementById('calc-destination');
+          if (el) el.value = dest;
+          state.calc.destination = dest;
+          var box = document.getElementById('dest-suggestions');
+          if (box) {
+            box.classList.add('hidden');
+            box.innerHTML = '';
+          }
+          if (Number.isFinite(lat) && Number.isFinite(lon)) {
+            state.calc.destCoords = { lat: lat, lon: lon };
+            fetchOsrmDistanceAndUpdate(true);
+          } else {
+            state.calc.destCoords = null;
+          }
+        },
+
+        recalculateFromDistanceInput: function (showNotify) {
+          var rawVal = document.getElementById('calc-distance-manual').value;
+          var val = Number(rawVal);
+          state.calc.distanceKm = Number.isFinite(val) && val > 0 ? val : 0;
+          if (rawVal !== '') {
+            setOsrmStatusHint('تعديل يدوي', false);
+          } else {
+            setOsrmStatusHint('', false);
+          }
+          computePrices(state.calc.distanceKm);
+          if (showNotify && state.calc.distanceKm > 0) {
+            showToast('تم حساب التسعيرة للمسافة ' + formatNum(state.calc.distanceKm, 1) + ' كم ✓', 'success');
+          }
+        },
+
+        selectTier: function (tier) {
+          state.calc.selectedTier = tier;
+          renderPricingCards();
+        },
+
+        calculateTripWithAI: calculateTripWithAI,
+        copyWhatsAppQuote: copyWhatsAppQuote,
+        sendWhatsAppQuote: sendWhatsAppQuote,
+        saveTripToLog: saveTripToLog,
+
+        openEditTrip: function (id) {
+          var trip = state.db.trips.find(function (t) { return t.id === id; });
+          if (!trip) return;
+          document.getElementById('edit-trip-id').value = trip.id;
+          document.getElementById('edit-trip-origin').value = trip.origin;
+          document.getElementById('edit-trip-dest').value = trip.destination;
+          document.getElementById('edit-trip-dist').value = trip.distanceKm;
+          document.getElementById('edit-trip-price').value = trip.price;
+          openModal('edit-trip-modal');
+        },
+
+        saveEditedTrip: function () {
+          var id = document.getElementById('edit-trip-id').value;
+          var trip = state.db.trips.find(function (t) { return t.id === id; });
+          if (!trip) return;
+          trip.origin = (document.getElementById('edit-trip-origin').value || '').trim() || trip.origin;
+          trip.destination = (document.getElementById('edit-trip-dest').value || '').trim() || trip.destination;
+          trip.distanceKm = Number(document.getElementById('edit-trip-dist').value) || trip.distanceKm;
+          trip.price = Number(document.getElementById('edit-trip-price').value) || trip.price;
+          trip.lastUpdated = Date.now();
+          closeModal('edit-trip-modal');
+          persistLocalAndScheduleSync(false);
+          renderTripsList();
+          showToast('تم تحديث المشوار ومزامنته ✓', 'success');
+        },
+
+        deleteTrip: function (id) {
+          state.db.trips = state.db.trips.filter(function (t) { return t.id !== id; });
+          state.db.deletedIds[id] = Date.now();
+          persistLocalAndScheduleSync(false);
+          renderTripsList();
+          showToast('تم حذف المشوار ومزامنة الحذف مع السحابة ✓', 'success');
+        },
+
+        saveFuelLog: saveFuelLog,
+        cancelFuelEdit: cancelFuelEdit,
+
+        editFuelLog: function (id) {
+          var log = state.db.fuelLogs.find(function (x) { return x.id === id; });
+          if (!log) return;
+          state.editingFuelId = id;
+          document.getElementById('fuel-form-title').textContent = 'تعديل سجل التفويلة';
+          document.getElementById('fuel-submit-text').textContent = 'حفظ تعديل التفويلة';
+          document.getElementById('fuel-cancel-edit-btn').classList.remove('hidden');
+          document.getElementById('fuel-odometer').value = log.odometer;
+          document.getElementById('fuel-amount').value = log.amount;
+          document.getElementById('fuel-price-input').value = log.literPrice;
+          document.getElementById('fuel-note').value = log.note || '';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        deleteFuelLog: function (id) {
+          state.db.fuelLogs = state.db.fuelLogs.filter(function (x) { return x.id !== id; });
+          state.db.deletedIds[id] = Date.now();
+          if (state.editingFuelId === id) cancelFuelEdit();
+          persistLocalAndScheduleSync(false);
+          renderWalletView();
+          showToast('تم حذف التفويلة ومزامنة الحذف ✓', 'success');
+        },
+
+        updateOilSettings: function () {
+          var curr = Number(document.getElementById('oil-current-odo').value);
+          var last = Number(document.getElementById('oil-last-odo').value);
+          var interval = Number(document.getElementById('oil-interval').value);
+          if (Number.isFinite(curr) && curr >= 0) state.db.oilTracker.currentOdometer = curr;
+          if (Number.isFinite(last) && last >= 0) state.db.oilTracker.lastOilChangeOdometer = last;
+          if (Number.isFinite(interval) && interval >= 1000) state.db.oilTracker.oilInterval = interval;
+          state.db.oilTracker.lastUpdated = Date.now();
+          persistLocalAndScheduleSync(false);
+          renderWalletView();
+        },
+
+        resetOilChange: function () {
+          var curr = Number(document.getElementById('oil-current-odo').value) || Number(state.db.oilTracker.currentOdometer) || 58000;
+          state.db.oilTracker.currentOdometer = curr;
+          state.db.oilTracker.lastOilChangeOdometer = curr;
+          state.db.oilTracker.lastUpdated = Date.now();
+          persistLocalAndScheduleSync(false);
+          renderWalletView();
+          showToast('تم تصفير عداد غيار الزيت عند ' + formatNum(curr) + ' كم ✓', 'success');
+        },
+
+        toggleAccordion: function (btn) {
+          var item = btn.closest('.accordion-item');
+          if (item) item.classList.toggle('open');
+        },
+
+        previewInflation: function () {
+          var pct = Number(document.getElementById('inflation-pct').value);
+          var previewEl = document.getElementById('inflation-preview');
+          if (!Number.isFinite(pct) || document.getElementById('inflation-pct').value === '') {
+            previewEl.textContent = 'أدخل النسبة لمعاينة الأسعار الجديدة قبل التطبيق.';
+            return;
+          }
+          var factor = 1 + (pct / 100);
+          var newBase = (Number(state.db.settings.baseRate) * factor).toFixed(2);
+          var newFixed = Math.round(Number(state.db.settings.fixedFee) * factor);
+          previewEl.textContent = 'المعاينة: سعر الكيلومتر سيصبح ' + newBase + ' ج.م، والرسوم الثابتة ' + formatNum(newFixed) + ' ج.م.';
+        },
+
+        applyInflation: function () {
+          var pct = Number(document.getElementById('inflation-pct').value);
+          if (!Number.isFinite(pct) || pct === 0) {
+            showToast('أدخل نسبة مئوية صحيحة (مثال: 10 أو 12)', 'warn');
+            return;
+          }
+          var factor = 1 + (pct / 100);
+          state.db.settings.baseRate = Number((Number(state.db.settings.baseRate) * factor).toFixed(2));
+          state.db.settings.fixedFee = Math.round(Number(state.db.settings.fixedFee) * factor);
+          state.db.settings.lastUpdated = Date.now();
+          document.getElementById('inflation-pct').value = '';
+          persistLocalAndScheduleSync(false);
+          renderAll();
+          showToast('تمت زيادة المعادلات بنسبة ' + pct + '% والمزامنة فوراً ✓', 'success');
+        },
+
+        saveFormulaSettings: function () {
+          var s = state.db.settings;
+          s.baseRate = Number(document.getElementById('set-base-rate').value) || 12;
+          s.fixedFee = Number(document.getElementById('set-fixed-fee').value) || 350;
+          s.fuelPrice = Number(document.getElementById('set-fuel-price').value) || 24.5;
+          s.consumption = Number(document.getElementById('set-consumption').value) || 8.9;
+          s.waitingRate = Number(document.getElementById('set-waiting-rate').value) || 100;
+          s.defaultOrigin = (document.getElementById('set-default-origin').value || '').trim() || DEFAULT_RATES.defaultOrigin;
+          s.lastUpdated = Date.now();
+          var calcOriginEl = document.getElementById('calc-origin');
+          if (calcOriginEl) calcOriginEl.value = s.defaultOrigin;
+          persistLocalAndScheduleSync(false);
+          renderAll();
+          showToast('تم حفظ المعادلات ومزامنتها ✓', 'success');
+        },
+
+        saveApiSettings: function () {
+          var gKey = (document.getElementById('set-gemini-key').value || '').trim();
+          var cId = (document.getElementById('set-google-client-id').value || '').trim();
+          state.db.settings.geminiApiKey = gKey;
+          state.db.settings.googleClientId = cId;
+          state.db.settings.lastUpdated = Date.now();
+          if (cId) {
+            state.globalConfig.googleClientId = cId;
+            safeWriteStorage(GLOBAL_CONFIG_KEY, state.globalConfig);
+          }
+          persistLocalAndScheduleSync(false);
+          showToast('تم حفظ المفاتيح والإعدادات بنجاح ✓', 'success');
+        },
+
+        toggleSecretVisibility: function (inputId) {
+          var inp = document.getElementById(inputId);
+          if (!inp) return;
+          inp.type = inp.type === 'password' ? 'text' : 'password';
+        },
+
+        signInWithGoogleAccount: signInWithGoogleAccount,
+        connectGoogleDrive: connectGoogleDrive,
+        syncWithDriveNow: function () { syncAllCloudTargets(true); },
+
+        handleSyncStatusClick: function () {
+          if ((window.CloudBridge && window.CloudBridge.isSignedIn()) || state.session.driveLinked) {
+            syncAllCloudTargets(true);
+          } else {
+            openModal('profile-modal');
+          }
+        },
+
+        saveQuickClientIdAndConnect: function () {
+          var cId = (document.getElementById('quick-client-id-input').value || '').trim();
+          if (!cId || cId.indexOf('.apps.googleusercontent.com') === -1) {
+            showToast('أدخل Google OAuth Client ID صحيح ينتهي بـ .apps.googleusercontent.com', 'warn');
+            return;
+          }
+          state.db.settings.googleClientId = cId;
+          state.globalConfig.googleClientId = cId;
+          safeWriteStorage(GLOBAL_CONFIG_KEY, state.globalConfig);
+          persistLocalAndScheduleSync(true);
+          closeModal('client-id-modal');
+          connectGoogleDrive(true);
+        },
+
+        disconnectGoogleDrive: function () {
+          state.session.driveLinked = false;
+          memoryDriveAuth.accessToken = '';
+          memoryDriveAuth.tokenExpiresAt = 0;
+          saveSessionMeta();
+          setSyncStatus(window.CloudBridge && window.CloudBridge.isSignedIn() ? 'synced_cloud' : 'local');
+          renderHeaderAndProfile();
+          showToast('تم فصل الربط مع جوجل درايف — بياناتك محفوظة بأمان', 'warn');
+        },
+
+        switchToLocalAccount: async function () {
+          memoryDriveAuth.accessToken = '';
+          memoryDriveAuth.tokenExpiresAt = 0;
+          if (window.CloudBridge && window.CloudBridge.isSignedIn()) {
+            try { await window.CloudBridge.signOutUser(); } catch (e) {}
+          }
+          state.session = {
+            mode: 'local',
+            uid: '',
+            email: '',
+            name: '',
+            driveLinked: false,
+            driveFileId: ''
+          };
+          state.isAdminUnlocked = false;
+          saveSessionMeta();
+          state.db = normalizeDb(safeReadStorage(getUserDbKey(), null));
+          setSyncStatus('local');
+          closeModal('profile-modal');
+          renderAll();
+          showToast('تم تسجيل الخروج والتبديل إلى الحساب المحلي المستقل', 'success');
+        },
+
+        openProfileModal: function () {
+          renderHeaderAndProfile();
+          openModal('profile-modal');
+        },
+
+        closeModal: closeModal,
+
+        verifyAdminPin: function () {
+          var pin = (document.getElementById('admin-pin-input').value || '').trim();
+          if (pin === ADMIN_PIN) {
+            state.isAdminUnlocked = true;
+            closeModal('admin-pin-modal');
+            window.App.openAdminPanel();
+            showToast('تم فتح لوحة المدير العام ✓', 'success');
+          } else {
+            showToast('رمز التحقق غير صحيح', 'error');
+          }
+        },
+
+        openAdminPanel: function () {
+          var defs = state.globalConfig.defaults || DEFAULT_RATES;
+          var ann = state.globalConfig.announcement || {};
+          document.getElementById('adm-base-rate').value = defs.baseRate;
+          document.getElementById('adm-fixed-fee').value = defs.fixedFee;
+          document.getElementById('adm-fuel-price').value = defs.fuelPrice;
+          document.getElementById('adm-consumption').value = defs.consumption;
+          document.getElementById('adm-waiting-rate').value = defs.waitingRate;
+          document.getElementById('adm-origin').value = defs.defaultOrigin;
+          document.getElementById('adm-ann-active').checked = !!ann.active;
+          document.getElementById('adm-ann-title').value = ann.title || '';
+          document.getElementById('adm-ann-body').value = ann.body || '';
+          closeModal('profile-modal');
+          openModal('admin-panel-modal');
+        },
+
+        saveAdminConfig: async function () {
+          var newDefs = {
+            baseRate: Number(document.getElementById('adm-base-rate').value) || 12,
+            fixedFee: Number(document.getElementById('adm-fixed-fee').value) || 350,
+            fuelPrice: Number(document.getElementById('adm-fuel-price').value) || 24.5,
+            consumption: Number(document.getElementById('adm-consumption').value) || 8.9,
+            waitingRate: Number(document.getElementById('adm-waiting-rate').value) || 100,
+            defaultOrigin: (document.getElementById('adm-origin').value || '').trim() || DEFAULT_RATES.defaultOrigin
+          };
+          state.globalConfig.defaults = newDefs;
+          state.globalConfig.announcement = {
+            active: document.getElementById('adm-ann-active').checked,
+            title: (document.getElementById('adm-ann-title').value || '').trim(),
+            body: (document.getElementById('adm-ann-body').value || '').trim(),
+            dismissedAt: 0
+          };
+          state.globalConfig.lastUpdated = Date.now();
+          safeWriteStorage(GLOBAL_CONFIG_KEY, state.globalConfig);
+
+          if (document.getElementById('adm-apply-current').checked) {
+            Object.assign(state.db.settings, newDefs);
+            state.db.settings.lastUpdated = Date.now();
+            persistLocalAndScheduleSync(false);
+          }
+
+          if (window.CloudBridge && window.CloudBridge.isSignedInAdmin()) {
+            try {
+              await window.CloudBridge.saveGlobalConfigToFirestore({
+                baseRate: newDefs.baseRate,
+                fixedFee: newDefs.fixedFee,
+                fuelPrice: newDefs.fuelPrice,
+                consumption: newDefs.consumption,
+                waitingRate: newDefs.waitingRate,
+                defaultOrigin: newDefs.defaultOrigin,
+                annActive: state.globalConfig.announcement.active,
+                annTitle: state.globalConfig.announcement.title,
+                annBody: state.globalConfig.announcement.body
+              });
+            } catch (e) {}
+          }
+
+          closeModal('admin-panel-modal');
+          renderAll();
+          showToast('تم حفظ إعدادات المدير العام بنجاح ✓', 'success');
+        },
+
+        dismissAnnouncement: function () {
+          state.globalConfig.announcement.dismissedAt = Date.now();
+          safeWriteStorage(GLOBAL_CONFIG_KEY, state.globalConfig);
+          renderAnnouncement();
+        },
+
+        shareApp: function () {
+          var shareText = 'تطبيق مِشوارَك برو (من مسارك للإنجاز السياحي) لحساب تسعيرة المشاوير بالذكاء الاصطناعي ومحفظة الوقود:\n' + APP_URL;
+          if (navigator.share) {
+            navigator.share({
+              title: 'مِشوارَك برو | مسارك للإنجاز السياحي',
+              text: 'حاسبة المشاوير الذكية للسائقين المحترفين في مصر',
+              url: APP_URL
+            }).catch(function () {});
+          } else {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(APP_URL).catch(function () {});
+            }
+            window.location.href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+          }
+        },
+
+        exportBackupJSON: function () {
+          try {
+            var blob = new Blob([JSON.stringify(state.db, null, 2)], { type: 'application/json' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'Meshwarak_Pro_Backup_' + new Date().toISOString().slice(0, 10) + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('تم تصدير نسخة JSON الاحتياطية ✓', 'success');
+          } catch (e) {
+            showToast('تعذر تصدير الملف', 'error');
+          }
+        },
+
+        importBackupJSON: function (event) {
+          var file = event.target && event.target.files && event.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (e) {
+            try {
+              var imported = JSON.parse(e.target.result);
+              var mergedRes = mergeDatabases(state.db, imported);
+              state.db = mergedRes.merged;
+              persistLocalAndScheduleSync(false);
+              renderAll();
+              showToast('تم استيراد ودمج البيانات بنجاح ✓', 'success');
+            } catch (err) {
+              showToast('ملف النسخة الاحتياطية غير صالح', 'error');
+            }
+          };
+          reader.readAsText(file);
+          event.target.value = '';
+        },
+
+        triggerPWAInstall: function () {
+          var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+          if (state.deferredInstallPrompt) {
+            state.deferredInstallPrompt.prompt();
+            state.deferredInstallPrompt.userChoice.then(function () {
+              state.deferredInstallPrompt = null;
+            }).catch(function () {});
+          } else if (isIOS) {
+            openModal('ios-install-modal');
+          }
+        }
+      };
+
+      /* -------------------- App Bootstrap -------------------- */
+      function init() {
+        try {
+          var savedGlobal = safeReadStorage(GLOBAL_CONFIG_KEY, null);
+          if (savedGlobal && typeof savedGlobal === 'object') {
+            state.globalConfig = Object.assign({}, state.globalConfig, savedGlobal);
+          }
+
+          var savedSession = safeReadStorage(SESSION_KEY, null);
+          if (savedSession && typeof savedSession === 'object') {
+            state.session = Object.assign({}, state.session, savedSession);
+          }
+
+          if (state.session.email && state.session.email.toLowerCase() === ADMIN_EMAIL) {
+            state.isAdminUnlocked = true;
+          }
+
+          state.db = normalizeDb(safeReadStorage(getUserDbKey(), null));
+          if (state.db && state.db.settings) {
+            state.calc.originCoords = {
+              lat: Number(state.db.settings.defaultOriginLat) || 30.8925,
+              lon: Number(state.db.settings.defaultOriginLon) || 31.5942
+            };
+          }
+          renderAll();
+          setupAdminLongPress();
+          upgradePwaManifestWithPngIcons();
+          setupPWAInstall();
+
+          // Close autocomplete dropdowns when clicking outside
+          document.addEventListener('click', function (e) {
+            if (!e.target.closest('#origin-autocomplete-wrap')) {
+              var ob = document.getElementById('origin-suggestions');
+              if (ob) ob.classList.add('hidden');
+            }
+            if (!e.target.closest('#dest-autocomplete-wrap')) {
+              var db = document.getElementById('dest-suggestions');
+              if (db) db.classList.add('hidden');
+            }
+          });
+
+          var destInput = document.getElementById('calc-destination');
+          if (destInput) {
+            destInput.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                var db = document.getElementById('dest-suggestions');
+                if (db) db.classList.add('hidden');
+                window.App.calculateTripWithAI();
+              } else if (e.key === 'Escape') {
+                var dbEsc = document.getElementById('dest-suggestions');
+                if (dbEsc) dbEsc.classList.add('hidden');
+              }
+            });
+          }
+
+          var originInput = document.getElementById('calc-origin');
+          if (originInput) {
+            originInput.addEventListener('keydown', function (e) {
+              if (e.key === 'Escape') {
+                var obEsc = document.getElementById('origin-suggestions');
+                if (obEsc) obEsc.classList.add('hidden');
+              }
+            });
+          }
+
+          var pinInput = document.getElementById('admin-pin-input');
+          if (pinInput) {
+            pinInput.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                window.App.verifyAdminPin();
+              }
+            });
+          }
+
+          window.addEventListener('online', function () {
+            if ((window.CloudBridge && window.CloudBridge.isSignedIn()) || state.session.driveLinked) {
+              syncAllCloudTargets(false);
+            }
+          });
+
+          window.addEventListener('offline', function () {
+            setSyncStatus('local');
+          });
+
+          // Expose clean internal hooks for Firebase ESM module bridge
+          window.App._bridge = {
+            onConfigLoaded: function (oAuthClientId) {
+              if (oAuthClientId && !state.globalConfig.googleClientId) {
+                state.globalConfig.googleClientId = oAuthClientId;
+                safeWriteStorage(GLOBAL_CONFIG_KEY, state.globalConfig);
+              }
+              if (oAuthClientId && state.db && state.db.settings && !state.db.settings.googleClientId) {
+                state.db.settings.googleClientId = oAuthClientId;
+              }
+              renderSettingsView();
+            },
+            onGlobalConfigLoaded: function (cfg) {
+              if (!cfg) return;
+              state.globalConfig.defaults = {
+                baseRate: Number(cfg.baseRate) || DEFAULT_RATES.baseRate,
+                fixedFee: Number(cfg.fixedFee) || DEFAULT_RATES.fixedFee,
+                fuelPrice: Number(cfg.fuelPrice) || DEFAULT_RATES.fuelPrice,
+                consumption: Number(cfg.consumption) || DEFAULT_RATES.consumption,
+                waitingRate: Number(cfg.waitingRate) || DEFAULT_RATES.waitingRate,
+                defaultOrigin: cfg.defaultOrigin || DEFAULT_RATES.defaultOrigin,
+                defaultOriginLat: DEFAULT_RATES.defaultOriginLat,
+                defaultOriginLon: DEFAULT_RATES.defaultOriginLon
+              };
+              state.globalConfig.announcement = {
+                active: !!cfg.annActive,
+                title: cfg.annTitle || '',
+                body: cfg.annBody || '',
+                dismissedAt: state.globalConfig.announcement ? (state.globalConfig.announcement.dismissedAt || 0) : 0
+              };
+              state.globalConfig.lastUpdated = Date.now();
+              safeWriteStorage(GLOBAL_CONFIG_KEY, state.globalConfig);
+              renderAnnouncement();
+            },
+            onAuthUser: async function (user, driveAccessToken) {
+              if (!user) {
+                memoryDriveAuth.accessToken = '';
+                memoryDriveAuth.tokenExpiresAt = 0;
+                if (state.session.mode === 'google' && state.session.uid) {
+                  state.session = {
+                    mode: 'local',
+                    uid: '',
+                    email: '',
+                    name: '',
+                    driveLinked: false,
+                    driveFileId: ''
+                  };
+                  state.isAdminUnlocked = false;
+                  saveSessionMeta();
+                  state.db = normalizeDb(safeReadStorage(getUserDbKey(), null));
+                  setSyncStatus('local');
+                  renderAll();
+                }
+                return;
+              }
+
+              var prevLocalDb = state.db;
+              state.session.mode = 'google';
+              state.session.uid = user.uid;
+              state.session.email = user.email || '';
+              state.session.name = user.displayName || (user.email ? user.email.split('@')[0] : 'سائق مسجل');
+              if (driveAccessToken) {
+                memoryDriveAuth.accessToken = driveAccessToken;
+                memoryDriveAuth.tokenExpiresAt = Date.now() + 3500 * 1000;
+                state.session.driveLinked = true;
+              }
+
+              if (user.email && user.email.toLowerCase() === ADMIN_EMAIL && user.emailVerified) {
+                state.isAdminUnlocked = true;
+              }
+
+              var uidKey = getUserDbKey();
+              var existingUidDb = safeReadStorage(uidKey, null);
+              if (existingUidDb) {
+                state.db = normalizeDb(existingUidDb);
+              } else {
+                // Migrate legacy email-keyed profile if present, otherwise seed cleanly
+                var legacyEmailKey = user.email
+                  ? ('meshwarak_pro_v1_db_' + user.email.toLowerCase().replace(/[^a-z0-9@._-]/g, '_'))
+                  : '';
+                var legacyDb = legacyEmailKey ? safeReadStorage(legacyEmailKey, null) : null;
+                if (legacyDb) {
+                  state.db = normalizeDb(legacyDb);
+                } else {
+                  state.db = createEmptyDb();
+                  if (prevLocalDb && prevLocalDb.settings) {
+                    state.db.settings.geminiApiKey = prevLocalDb.settings.geminiApiKey || '';
+                    state.db.settings.googleClientId = prevLocalDb.settings.googleClientId || state.globalConfig.googleClientId || '';
+                  }
+                }
+              }
+              state.db.ownerEmail = user.email || '';
+              if (!state.db.settings.googleClientId && state.globalConfig.googleClientId) {
+                state.db.settings.googleClientId = state.globalConfig.googleClientId;
+              }
+              safeWriteStorage(uidKey, state.db);
+              saveSessionMeta();
+              closeModal('profile-modal');
+              closeModal('client-id-modal');
+              renderAll();
+
+              await syncAllCloudTargets(false);
+            },
+            onDriveToken: async function (driveAccessToken) {
+              if (!driveAccessToken) return;
+              memoryDriveAuth.accessToken = driveAccessToken;
+              memoryDriveAuth.tokenExpiresAt = Date.now() + 3500 * 1000;
+              state.session.driveLinked = true;
+              saveSessionMeta();
+              renderHeaderAndProfile();
+              await syncAllCloudTargets(true);
+            },
+            mergeRemoteBundle: function (remoteDb) {
+              var mergeRes = mergeDatabases(state.db, remoteDb);
+              state.db = mergeRes.merged;
+              safeWriteStorage(getUserDbKey(), state.db);
+              renderAll();
+              return mergeRes;
+            },
+            getStateSnapshot: function () {
+              return {
+                db: state.db,
+                session: state.session
+              };
+            },
+            notifyToast: showToast
+          };
+
+          if (state.session.driveLinked && navigator.onLine) {
+            setTimeout(function () {
+              syncAllCloudTargets(false);
+            }, 900);
+          } else {
+            setSyncStatus('local');
+          }
+        } catch (bootErr) {
+          state.db = createEmptyDb();
+          renderAll();
+          setSyncStatus('local');
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+
+  <!-- ==================== FIREBASE AUTH & FIRESTORE CLOUD BRIDGE (MODULAR SDK v11.4.0) ==================== -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      onAuthStateChanged,
+      signInWithPopup,
+      signOut
+    } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      getDocFromServer,
+      getDocs,
+      setDoc,
+      updateDoc,
+      collection,
+      query,
+      where,
+      limit,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+
+    const FALLBACK_FIREBASE_CONFIG = {
+      projectId: 'gen-lang-client-0987004722',
+      appId: '1:1067641096242:web:5a2ba7b2da2d8adaa5942b',
+      apiKey: 'AIzaSyCXCt-t6VGLWs6rJ8HF1GMcjISrOgwVi9c',
+      authDomain: 'gen-lang-client-0987004722.firebaseapp.com',
+      firestoreDatabaseId: 'ai-studio-meshwarakpro-2ef79fe3-d79d-4d52-9af7-00e9b692886b',
+      storageBucket: 'gen-lang-client-0987004722.firebasestorage.app',
+      messagingSenderId: '1067641096242',
+      oAuthClientId: '1067641096242-hoo9li9ph3v5s2daa1ash7atil62ha1m.apps.googleusercontent.com'
+    };
+
+    const ADMIN_EMAIL = 'angel.science0@gmail.com';
+    const OperationType = {
+      CREATE: 'create',
+      UPDATE: 'update',
+      DELETE: 'delete',
+      LIST: 'list',
+      GET: 'get',
+      WRITE: 'write'
+    };
+
+    let firebaseReady = false;
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let firestoreSyncLock = false;
+
+    function handleFirestoreError(error, operationType, path) {
+      const errInfo = {
+        error: error instanceof Error ? error.message : String(error),
+        authInfo: {
+          userId: auth && auth.currentUser ? auth.currentUser.uid : null,
+          email: auth && auth.currentUser ? auth.currentUser.email : null,
+          emailVerified: auth && auth.currentUser ? auth.currentUser.emailVerified : null,
+          isAnonymous: auth && auth.currentUser ? auth.currentUser.isAnonymous : null,
+          tenantId: auth && auth.currentUser ? auth.currentUser.tenantId : null,
+          providerInfo: (auth && auth.currentUser && Array.isArray(auth.currentUser.providerData))
+            ? auth.currentUser.providerData.map((p) => ({ providerId: p.providerId, email: p.email }))
+            : []
+        },
+        operationType,
+        path
+      };
+      console.error('Firestore Error:', JSON.stringify(errInfo));
+      throw new Error(JSON.stringify(errInfo));
+    }
+
+    function sanitizeId(rawId) {
+      const cleaned = String(rawId || '').replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 128);
+      return cleaned || ('rec_' + Date.now().toString(36));
+    }
+
+    function clampNum(val, min, max, fallback) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function clampStr(val, maxLen, fallback) {
+      const s = String(val === undefined || val === null ? '' : val).trim();
+      const out = s || String(fallback || '');
+      return out.slice(0, maxLen);
+    }
+
+    async function loadFirebaseConfig() {
+      for (const url of ['./firebase-applet-config.json', '/firebase-applet-config.json']) {
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (res.ok) {
+            const parsed = await res.json();
+            if (parsed && parsed.apiKey && parsed.projectId) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+      }
+      return FALLBACK_FIREBASE_CONFIG;
+    }
+
+    async function testConnection() {
+      if (!db) return;
+      try {
+        await getDocFromServer(doc(db, 'test', 'connection'));
+      } catch (error) {
+        if (error instanceof Error && error.message.includes('the client is offline')) {
+          console.error('Please check your Firebase configuration.');
+        }
+      }
+    }
+
+    async function loadGlobalConfigFromFirestore() {
+      if (!db) return;
+      const path = 'appConfig/global';
+      try {
+        const snap = await getDoc(doc(db, 'appConfig', 'global'));
+        if (snap.exists() && window.App && window.App._bridge) {
+          window.App._bridge.onGlobalConfigLoaded(snap.data());
+        }
+      } catch (err) {
+        if (err && String(err.message || '').toLowerCase().includes('permission')) {
+          handleFirestoreError(err, OperationType.GET, path);
+        }
+      }
+    }
+
+    async function saveGlobalConfigToFirestore(cfg) {
+      if (!db || !auth || !auth.currentUser) return false;
+      const user = auth.currentUser;
+      if (!user.emailVerified || String(user.email || '').toLowerCase() !== ADMIN_EMAIL) {
+        return false;
+      }
+      const path = 'appConfig/global';
+      try {
+        await setDoc(doc(db, 'appConfig', 'global'), {
+          baseRate: clampNum(cfg.baseRate, 0, 10000, 12),
+          fixedFee: clampNum(cfg.fixedFee, 0, 100000, 350),
+          fuelPrice: clampNum(cfg.fuelPrice, 0, 1000, 24.5),
+          consumption: clampNum(cfg.consumption, 0, 200, 8.9),
+          waitingRate: clampNum(cfg.waitingRate, 0, 10000, 100),
+          defaultOrigin: clampStr(cfg.defaultOrigin, 200, 'الحجايزة - السنبلاوين'),
+          annActive: Boolean(cfg.annActive),
+          annTitle: clampStr(cfg.annTitle, 200, ''),
+          annBody: clampStr(cfg.annBody, 1000, ''),
+          updatedAt: serverTimestamp()
+        });
+        return true;
+      } catch (err) {
+        handleFirestoreError(err, OperationType.WRITE, path);
+      }
+      return false;
+    }
+
+    async function syncUserToFirestore(localDbSnapshot) {
+      if (!db || !auth || !auth.currentUser || !auth.currentUser.emailVerified) return false;
+      if (firestoreSyncLock) return true;
+      firestoreSyncLock = true;
+
+      const user = auth.currentUser;
+      const uid = user.uid;
+
+      try {
+        // 1. Read or Create Parent Profile FIRST (Master Gate in firestore.rules)
+        const profilePath = 'users/' + uid;
+        const userRef = doc(db, 'users', uid);
+        let userSnap;
+        try {
+          userSnap = await getDoc(userRef);
+        } catch (err) {
+          handleFirestoreError(err, OperationType.GET, profilePath);
+        }
+
+        const remoteSettings = {};
+        const remoteOil = {};
+        let remoteProfile = null;
+        if (userSnap && userSnap.exists()) {
+          remoteProfile = userSnap.data();
+          Object.assign(remoteSettings, {
+            baseRate: Number(remoteProfile.baseRate) || 12,
+            fixedFee: Number(remoteProfile.fixedFee) || 350,
+            fuelPrice: Number(remoteProfile.fuelPrice) || 24.5,
+            consumption: Number(remoteProfile.consumption) || 8.9,
+            waitingRate: Number(remoteProfile.waitingRate) || 100,
+            defaultOrigin: remoteProfile.defaultOrigin || 'الحجايزة - السنبلاوين',
+            defaultOriginLat: Number(remoteProfile.defaultOriginLat) || 30.8925,
+            defaultOriginLon: Number(remoteProfile.defaultOriginLon) || 31.5942,
+            lastUpdated: Number(remoteProfile.clientUpdatedAt) || 0
+          });
+          Object.assign(remoteOil, {
+            currentOdometer: Number(remoteProfile.oilCurrentOdometer) || 58000,
+            lastOilChangeOdometer: Number(remoteProfile.oilLastChangeOdometer) || 50000,
+            oilInterval: Number(remoteProfile.oilInterval) || 10000,
+            lastUpdated: Number(remoteProfile.clientUpdatedAt) || 0
+          });
+        }
+
+        // 2. If parent profile doesn't exist yet, create it BEFORE querying/writing subcollections
+        if (!userSnap || !userSnap.exists()) {
+          const s = (localDbSnapshot && localDbSnapshot.settings) || {};
+          const o = (localDbSnapshot && localDbSnapshot.oilTracker) || {};
+          const clientTs = Math.max(1, Number(s.lastUpdated) || Number(o.lastUpdated) || Date.now());
+          try {
+            await setDoc(userRef, {
+              ownerId: uid,
+              email: clampStr(user.email, 200, 'driver@meshwarak.local'),
+              displayName: clampStr(user.displayName || (user.email ? user.email.split('@')[0] : ''), 120, 'سائق مِشوارَك'),
+              baseRate: clampNum(s.baseRate, 0, 10000, 12),
+              fixedFee: clampNum(s.fixedFee, 0, 100000, 350),
+              fuelPrice: clampNum(s.fuelPrice, 0, 1000, 24.5),
+              consumption: clampNum(s.consumption, 0, 200, 8.9),
+              waitingRate: clampNum(s.waitingRate, 0, 10000, 100),
+              defaultOrigin: clampStr(s.defaultOrigin, 200, 'الحجايزة - السنبلاوين'),
+              defaultOriginLat: Number(s.defaultOriginLat) || 30.8925,
+              defaultOriginLon: Number(s.defaultOriginLon) || 31.5942,
+              oilCurrentOdometer: clampNum(o.currentOdometer, 0, 10000000, 58000),
+              oilLastChangeOdometer: clampNum(o.lastOilChangeOdometer, 0, 10000000, 50000),
+              oilInterval: clampNum(o.oilInterval, 500, 1000000, 10000),
+              clientUpdatedAt: clientTs,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+          } catch (err) {
+            handleFirestoreError(err, OperationType.CREATE, profilePath);
+          }
+        }
+
+        // 3. Read isolated subcollections with ownerId filter & limit(200)
+        const tripsPath = 'users/' + uid + '/trips';
+        const fuelPath = 'users/' + uid + '/fuelLogs';
+        let tripsSnap;
+        let fuelSnap;
+
+        try {
+          tripsSnap = await getDocs(query(collection(db, 'users', uid, 'trips'), where('ownerId', '==', uid), limit(200)));
+        } catch (err) {
+          handleFirestoreError(err, OperationType.LIST, tripsPath);
+        }
+
+        try {
+          fuelSnap = await getDocs(query(collection(db, 'users', uid, 'fuelLogs'), where('ownerId', '==', uid), limit(200)));
+        } catch (err) {
+          handleFirestoreError(err, OperationType.LIST, fuelPath);
+        }
+
+        const remoteTrips = [];
+        const remoteTripsMap = new Map();
+        const remoteDeletedIds = {};
+
+        if (tripsSnap) {
+          tripsSnap.forEach((docSnap) => {
+            const d = docSnap.data();
+            remoteTripsMap.set(docSnap.id, d);
+            const ts = Number(d.clientUpdatedAt) || 1;
+            if (d.deleted) {
+              remoteDeletedIds[docSnap.id] = ts;
+            } else {
+              remoteTrips.push({
+                id: docSnap.id,
+                origin: d.origin,
+                destination: d.destination,
+                distanceKm: Number(d.distanceKm) || 0,
+                tier: d.tier || 'fair',
+                price: Number(d.price) || 0,
+                fuelCost: Number(d.fuelCost) || 0,
+                routeNote: d.routeNote || '',
+                createdAt: ts,
+                lastUpdated: ts
+              });
+            }
+          });
+        }
+
+        const remoteFuel = [];
+        const remoteFuelMap = new Map();
+
+        if (fuelSnap) {
+          fuelSnap.forEach((docSnap) => {
+            const d = docSnap.data();
+            remoteFuelMap.set(docSnap.id, d);
+            const ts = Number(d.clientUpdatedAt) || 1;
+            if (d.deleted) {
+              remoteDeletedIds[docSnap.id] = ts;
+            } else {
+              remoteFuel.push({
+                id: docSnap.id,
+                odometer: Number(d.odometer) || 0,
+                amount: Number(d.amount) || 0,
+                literPrice: Number(d.literPrice) || 24.5,
+                note: d.note || '',
+                createdAt: ts,
+                lastUpdated: ts
+              });
+            }
+          });
+        }
+
+        // 4. Two-way merge via App bridge if remote data exists
+        let mergedDb = localDbSnapshot;
+        if (window.App && window.App._bridge) {
+          const remoteBundle = remoteProfile
+            ? {
+                schemaVersion: 1,
+                ownerEmail: user.email || '',
+                settings: remoteSettings,
+                oilTracker: remoteOil,
+                trips: remoteTrips,
+                fuelLogs: remoteFuel,
+                deletedIds: remoteDeletedIds,
+                lastUpdated: Number(remoteProfile.clientUpdatedAt) || Date.now()
+              }
+            : null;
+          const res = window.App._bridge.mergeRemoteBundle(remoteBundle);
+          if (res && res.merged) mergedDb = res.merged;
+        }
+
+        // 5. Push newer local profile settings/oil updates to Firestore
+        const mergedSettings = mergedDb.settings || {};
+        const mergedOil = mergedDb.oilTracker || {};
+        const localProfileUpdated = Math.max(Number(mergedSettings.lastUpdated) || 0, Number(mergedOil.lastUpdated) || 0, 1);
+        const remoteProfileUpdated = remoteProfile ? (Number(remoteProfile.clientUpdatedAt) || 0) : localProfileUpdated;
+
+        if (remoteProfile && localProfileUpdated > remoteProfileUpdated) {
+          try {
+            await updateDoc(userRef, {
+              email: clampStr(user.email, 200, 'driver@meshwarak.local'),
+              displayName: clampStr(user.displayName || (user.email ? user.email.split('@')[0] : ''), 120, 'سائق مِشوارَك'),
+              baseRate: clampNum(mergedSettings.baseRate, 0, 10000, 12),
+              fixedFee: clampNum(mergedSettings.fixedFee, 0, 100000, 350),
+              fuelPrice: clampNum(mergedSettings.fuelPrice, 0, 1000, 24.5),
+              consumption: clampNum(mergedSettings.consumption, 0, 200, 8.9),
+              waitingRate: clampNum(mergedSettings.waitingRate, 0, 10000, 100),
+              defaultOrigin: clampStr(mergedSettings.defaultOrigin, 200, 'الحجايزة - السنبلاوين'),
+              defaultOriginLat: Number(mergedSettings.defaultOriginLat) || 30.8925,
+              defaultOriginLon: Number(mergedSettings.defaultOriginLon) || 31.5942,
+              oilCurrentOdometer: clampNum(mergedOil.currentOdometer, 0, 10000000, 58000),
+              oilLastChangeOdometer: clampNum(mergedOil.lastOilChangeOdometer, 0, 10000000, 50000),
+              oilInterval: clampNum(mergedOil.oilInterval, 500, 1000000, 10000),
+              clientUpdatedAt: localProfileUpdated,
+              updatedAt: serverTimestamp()
+            });
+          } catch (err) {
+            handleFirestoreError(err, OperationType.UPDATE, profilePath);
+          }
+        }
+
+        // 6. Push active trips & deletion tombstones
+        const activeTrips = Array.isArray(mergedDb.trips) ? mergedDb.trips : [];
+        for (const t of activeTrips) {
+          const sid = sanitizeId(t.id);
+          const localTs = Math.max(1, Number(t.lastUpdated) || Number(t.createdAt) || Date.now());
+          const rem = remoteTripsMap.get(sid);
+          const validTier = ['min', 'fair', 'max'].includes(t.tier) ? t.tier : 'fair';
+          if (!rem) {
+            const docPath = tripsPath + '/' + sid;
+            try {
+              await setDoc(doc(db, 'users', uid, 'trips', sid), {
+                id: sid,
+                ownerId: uid,
+                origin: clampStr(t.origin, 250, 'غير محدد'),
+                destination: clampStr(t.destination, 250, 'غير محدد'),
+                distanceKm: clampNum(t.distanceKm, 0, 20000, 0),
+                tier: validTier,
+                price: clampNum(t.price, 0, 1000000, 0),
+                fuelCost: clampNum(t.fuelCost, 0, 500000, 0),
+                routeNote: clampStr(t.routeNote, 1000, ''),
+                deleted: false,
+                clientUpdatedAt: localTs,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+              });
+            } catch (err) {
+              handleFirestoreError(err, OperationType.CREATE, docPath);
+            }
+          } else if (localTs > (Number(rem.clientUpdatedAt) || 0) || rem.deleted) {
+            const docPath = tripsPath + '/' + sid;
+            try {
+              await updateDoc(doc(db, 'users', uid, 'trips', sid), {
+                origin: clampStr(t.origin, 250, 'غير محدد'),
+                destination: clampStr(t.destination, 250, 'غير محدد'),
+                distanceKm: clampNum(t.distanceKm, 0, 20000, 0),
+                tier: validTier,
+                price: clampNum(t.price, 0, 1000000, 0),
+                fuelCost: clampNum(t.fuelCost, 0, 500000, 0),
+                routeNote: clampStr(t.routeNote, 1000, ''),
+                deleted: false,
+                clientUpdatedAt: localTs,
+                updatedAt: serverTimestamp()
+              });
+            } catch (err) {
+              handleFirestoreError(err, OperationType.UPDATE, docPath);
+            }
+          }
+        }
+
+        // Propagate trip tombstones to Firestore
+        const tombstones = mergedDb.deletedIds || {};
+        for (const [remId, remDoc] of remoteTripsMap.entries()) {
+          const delTs = Number(tombstones[remId]) || 0;
+          if (delTs >= (Number(remDoc.clientUpdatedAt) || 0) && !remDoc.deleted) {
+            const docPath = tripsPath + '/' + remId;
+            try {
+              await updateDoc(doc(db, 'users', uid, 'trips', remId), {
+                origin: clampStr(remDoc.origin, 250, 'محذوف'),
+                destination: clampStr(remDoc.destination, 250, 'محذوف'),
+                distanceKm: clampNum(remDoc.distanceKm, 0, 20000, 0),
+                tier: ['min', 'fair', 'max'].includes(remDoc.tier) ? remDoc.tier : 'fair',
+                price: clampNum(remDoc.price, 0, 1000000, 0),
+                fuelCost: clampNum(remDoc.fuelCost, 0, 500000, 0),
+                routeNote: clampStr(remDoc.routeNote, 1000, ''),
+                deleted: true,
+                clientUpdatedAt: delTs,
+                updatedAt: serverTimestamp()
+              });
+            } catch (err) {
+              handleFirestoreError(err, OperationType.UPDATE, docPath);
+            }
+          }
+        }
+
+        // 7. Push active fuelLogs & deletion tombstones
+        const activeFuel = Array.isArray(mergedDb.fuelLogs) ? mergedDb.fuelLogs : [];
+        for (const f of activeFuel) {
+          const sid = sanitizeId(f.id);
+          const localTs = Math.max(1, Number(f.lastUpdated) || Number(f.createdAt) || Date.now());
+          const rem = remoteFuelMap.get(sid);
+          if (!rem) {
+            const docPath = fuelPath + '/' + sid;
+            try {
+              await setDoc(doc(db, 'users', uid, 'fuelLogs', sid), {
+                id: sid,
+                ownerId: uid,
+                odometer: clampNum(f.odometer, 0, 10000000, 0),
+                amount: clampNum(f.amount, 0, 1000000, 0),
+                literPrice: clampNum(f.literPrice, 0, 1000, 24.5),
+                note: clampStr(f.note, 300, ''),
+                deleted: false,
+                clientUpdatedAt: localTs,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+              });
+            } catch (err) {
+              handleFirestoreError(err, OperationType.CREATE, docPath);
+            }
+          } else if (localTs > (Number(rem.clientUpdatedAt) || 0) || rem.deleted) {
+            const docPath = fuelPath + '/' + sid;
+            try {
+              await updateDoc(doc(db, 'users', uid, 'fuelLogs', sid), {
+                odometer: clampNum(f.odometer, 0, 10000000, 0),
+                amount: clampNum(f.amount, 0, 1000000, 0),
+                literPrice: clampNum(f.literPrice, 0, 1000, 24.5),
+                note: clampStr(f.note, 300, ''),
+                deleted: false,
+                clientUpdatedAt: localTs,
+                updatedAt: serverTimestamp()
+              });
+            } catch (err) {
+              handleFirestoreError(err, OperationType.UPDATE, docPath);
+            }
+          }
+        }
+
+        for (const [remId, remDoc] of remoteFuelMap.entries()) {
+          const delTs = Number(tombstones[remId]) || 0;
+          if (delTs >= (Number(remDoc.clientUpdatedAt) || 0) && !remDoc.deleted) {
+            const docPath = fuelPath + '/' + remId;
+            try {
+              await updateDoc(doc(db, 'users', uid, 'fuelLogs', remId), {
+                odometer: clampNum(remDoc.odometer, 0, 10000000, 0),
+                amount: clampNum(remDoc.amount, 0, 1000000, 0),
+                literPrice: clampNum(remDoc.literPrice, 0, 1000, 24.5),
+                note: clampStr(remDoc.note, 300, ''),
+                deleted: true,
+                clientUpdatedAt: delTs,
+                updatedAt: serverTimestamp()
+              });
+            } catch (err) {
+              handleFirestoreError(err, OperationType.UPDATE, docPath);
+            }
+          }
+        }
+
+        return true;
+      } finally {
+        firestoreSyncLock = false;
+      }
+    }
+
+    let pendingDriveTokenFromPopup = '';
+
+    window.CloudBridge = {
+      isReady: () => firebaseReady,
+      isSignedIn: () => Boolean(currentUser),
+      isSignedInAdmin: () => Boolean(
+        currentUser &&
+        currentUser.emailVerified &&
+        String(currentUser.email || '').toLowerCase() === ADMIN_EMAIL
+      ),
+      signInWithGoogle: async () => {
+        if (!firebaseReady || !auth) return false;
+        try {
+          const provider = new GoogleAuthProvider();
+          provider.addScope('https://www.googleapis.com/auth/drive.file');
+          provider.setCustomParameters({ prompt: 'select_account' });
+          const result = await signInWithPopup(auth, provider);
+          const cred = GoogleAuthProvider.credentialFromResult(result);
+          const tok = (cred && cred.accessToken) ? cred.accessToken : '';
+          pendingDriveTokenFromPopup = tok;
+          if (tok && window.App && window.App._bridge) {
+            pendingDriveTokenFromPopup = '';
+            await window.App._bridge.onDriveToken(tok);
+          }
+          return true;
+        } catch (err) {
+          if (window.App && window.App._bridge) {
+            const msg = (err && err.code === 'auth/popup-closed-by-user')
+              ? 'تم إغلاق نافذة تسجيل الدخول'
+              : ((err && err.code === 'auth/unauthorized-domain')
+                ? 'أضف النطاق الحالي في Firebase Authorized Domains لتفعيل الدخول'
+                : 'تعذر إتمام تسجيل الدخول بحساب جوجل، يعمل التطبيق محلياً');
+            window.App._bridge.notifyToast(msg, 'warn');
+          }
+          return false;
+        }
+      },
+      signOutUser: async () => {
+        if (!auth) return;
+        await signOut(auth);
+      },
+      syncUserToFirestore: async (localDbSnapshot) => {
+        return await syncUserToFirestore(localDbSnapshot);
+      },
+      saveGlobalConfigToFirestore: saveGlobalConfigToFirestore
+    };
+
+    async function bootstrapFirebase() {
+      try {
+        const config = await loadFirebaseConfig();
+        const app = initializeApp(config);
+        auth = getAuth(app);
+        db = config.firestoreDatabaseId
+          ? getFirestore(app, config.firestoreDatabaseId)
+          : getFirestore(app);
+        firebaseReady = true;
+
+        if (window.App && window.App._bridge) {
+          window.App._bridge.onConfigLoaded(config.oAuthClientId || '');
+        }
+
+        await testConnection();
+        await loadGlobalConfigFromFirestore();
+
+        onAuthStateChanged(auth, async (user) => {
+          currentUser = user || null;
+          const token = pendingDriveTokenFromPopup;
+          pendingDriveTokenFromPopup = '';
+          if (window.App && window.App._bridge) {
+            await window.App._bridge.onAuthUser(currentUser, token);
+          }
+        });
+      } catch (err) {
+        console.warn('Firebase initialization skipped; running local-first:', err);
+      }
+    }
+
+    bootstrapFirebase();
+  </script>
+</body>
+</html>

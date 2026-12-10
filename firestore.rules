@@ -1,0 +1,263 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ==================== Primitives ====================
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'angel.science0@gmail.com'
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // ==================== Validation Blueprints ====================
+    function isValidDriverProfile(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'email', 'displayName', 'baseRate', 'fixedFee',
+          'fuelPrice', 'consumption', 'waitingRate', 'defaultOrigin',
+          'clientUpdatedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'email', 'displayName', 'baseRate', 'fixedFee',
+          'fuelPrice', 'consumption', 'waitingRate', 'defaultOrigin',
+          'defaultOriginLat', 'defaultOriginLon', 'oilCurrentOdometer',
+          'oilLastChangeOdometer', 'oilInterval', 'clientUpdatedAt',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.email is string && data.email.size() <= 200
+        && data.displayName is string && data.displayName.size() <= 120
+        && data.baseRate is number && data.baseRate >= 0 && data.baseRate <= 10000
+        && data.fixedFee is number && data.fixedFee >= 0 && data.fixedFee <= 100000
+        && data.fuelPrice is number && data.fuelPrice >= 0 && data.fuelPrice <= 1000
+        && data.consumption is number && data.consumption >= 0 && data.consumption <= 200
+        && data.waitingRate is number && data.waitingRate >= 0 && data.waitingRate <= 10000
+        && data.defaultOrigin is string && data.defaultOrigin.size() <= 200
+        && (!('defaultOriginLat' in data) || data.defaultOriginLat is number)
+        && (!('defaultOriginLon' in data) || data.defaultOriginLon is number)
+        && (!('oilCurrentOdometer' in data) || (data.oilCurrentOdometer is number && data.oilCurrentOdometer >= 0))
+        && (!('oilLastChangeOdometer' in data) || (data.oilLastChangeOdometer is number && data.oilLastChangeOdometer >= 0))
+        && (!('oilInterval' in data) || (data.oilInterval is number && data.oilInterval >= 500))
+        && data.clientUpdatedAt is number && data.clientUpdatedAt > 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTripRecord(data, userId, tripId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'origin', 'destination', 'distanceKm',
+          'tier', 'price', 'fuelCost', 'deleted', 'clientUpdatedAt',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'origin', 'destination', 'distanceKm',
+          'tier', 'price', 'fuelCost', 'routeNote', 'deleted',
+          'clientUpdatedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == tripId && isValidId(data.id)
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.origin is string && data.origin.size() >= 1 && data.origin.size() <= 250
+        && data.destination is string && data.destination.size() >= 1 && data.destination.size() <= 250
+        && data.distanceKm is number && data.distanceKm >= 0 && data.distanceKm <= 20000
+        && data.tier is string && data.tier in ['min', 'fair', 'max']
+        && data.price is number && data.price >= 0 && data.price <= 1000000
+        && data.fuelCost is number && data.fuelCost >= 0 && data.fuelCost <= 500000
+        && (!('routeNote' in data) || (data.routeNote is string && data.routeNote.size() <= 1000))
+        && data.deleted is bool
+        && data.clientUpdatedAt is number && data.clientUpdatedAt > 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFuelLogRecord(data, userId, fuelId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'odometer', 'amount', 'literPrice',
+          'deleted', 'clientUpdatedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'odometer', 'amount', 'literPrice',
+          'note', 'deleted', 'clientUpdatedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == fuelId && isValidId(data.id)
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.odometer is number && data.odometer >= 0 && data.odometer <= 10000000
+        && data.amount is number && data.amount >= 0 && data.amount <= 1000000
+        && data.literPrice is number && data.literPrice >= 0 && data.literPrice <= 1000
+        && (!('note' in data) || (data.note is string && data.note.size() <= 300))
+        && data.deleted is bool
+        && data.clientUpdatedAt is number && data.clientUpdatedAt > 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGlobalConfig(data) {
+      return data.keys().hasAll([
+          'baseRate', 'fixedFee', 'fuelPrice', 'consumption',
+          'waitingRate', 'defaultOrigin', 'annActive', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'baseRate', 'fixedFee', 'fuelPrice', 'consumption',
+          'waitingRate', 'defaultOrigin', 'annActive', 'annTitle',
+          'annBody', 'updatedAt'
+        ])
+        && data.baseRate is number && data.baseRate >= 0 && data.baseRate <= 10000
+        && data.fixedFee is number && data.fixedFee >= 0 && data.fixedFee <= 100000
+        && data.fuelPrice is number && data.fuelPrice >= 0 && data.fuelPrice <= 1000
+        && data.consumption is number && data.consumption >= 0 && data.consumption <= 200
+        && data.waitingRate is number && data.waitingRate >= 0 && data.waitingRate <= 10000
+        && data.defaultOrigin is string && data.defaultOrigin.size() <= 200
+        && data.annActive is bool
+        && (!('annTitle' in data) || (data.annTitle is string && data.annTitle.size() <= 200))
+        && (!('annBody' in data) || (data.annBody is string && data.annBody.size() <= 1000))
+        && data.updatedAt is timestamp;
+    }
+
+    // ==================== Collection Rules ====================
+
+    // Connection check sentinel
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Admin registry (read-only by admins/self)
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+    }
+
+    // Global config (defaults + announcements)
+    match /appConfig/{configId} {
+      allow get: if isValidId(configId);
+      allow create, update: if isValidId(configId)
+        && isAdmin()
+        && isValidGlobalConfig(incoming())
+        && incoming().updatedAt == request.time;
+    }
+
+    // Isolated Driver Profiles (PII strictly owner-only or admin)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidDriverProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isValidDriverProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            isOwner(userId)
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'email', 'displayName', 'baseRate', 'fixedFee',
+              'fuelPrice', 'consumption', 'waitingRate', 'defaultOrigin',
+              'defaultOriginLat', 'defaultOriginLon', 'oilCurrentOdometer',
+              'oilLastChangeOdometer', 'oilInterval', 'clientUpdatedAt', 'updatedAt'
+            ])
+          )
+        );
+
+      // Isolated Trips Subcollection
+      match /trips/{tripId} {
+        allow get: if isValidId(userId) && isValidId(tripId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId)
+          && ((isVerifiedUser() && resource.data.ownerId == request.auth.uid) || isAdmin());
+
+        allow create: if isValidId(userId) && isValidId(tripId)
+          && isOwner(userId)
+          && isValidTripRecord(incoming(), userId, tripId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId) && isValidId(tripId)
+          && isValidTripRecord(incoming(), userId, tripId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin()
+            || (
+              isOwner(userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'origin', 'destination', 'distanceKm', 'tier', 'price',
+                'fuelCost', 'routeNote', 'deleted', 'clientUpdatedAt', 'updatedAt'
+              ])
+            )
+          );
+
+        allow delete: if isValidId(userId) && isValidId(tripId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Isolated Fuel Logs Subcollection
+      match /fuelLogs/{fuelId} {
+        allow get: if isValidId(userId) && isValidId(fuelId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId)
+          && ((isVerifiedUser() && resource.data.ownerId == request.auth.uid) || isAdmin());
+
+        allow create: if isValidId(userId) && isValidId(fuelId)
+          && isOwner(userId)
+          && isValidFuelLogRecord(incoming(), userId, fuelId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId) && isValidId(fuelId)
+          && isValidFuelLogRecord(incoming(), userId, fuelId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin()
+            || (
+              isOwner(userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'odometer', 'amount', 'literPrice', 'note',
+                'deleted', 'clientUpdatedAt', 'updatedAt'
+              ])
+            )
+          );
+
+        allow delete: if isValidId(userId) && isValidId(fuelId) && (isOwner(userId) || isAdmin());
+      }
+    }
+  }
+}
