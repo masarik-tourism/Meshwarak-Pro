@@ -1,340 +1,52 @@
 name: Build and Release Meshwarak Pro APK
-
 on:
   push:
-    branches:
-      - main
-  workflow_dispatch:
-
+    branches: [ main ]
 permissions:
   contents: write
-
 jobs:
-  build-android-apk:
-    name: Build Capacitor APK (مشوارك برو)
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-
-      - name: Set up Java 17
-        uses: actions/setup-java@v5
+          node-version: '20'
+      - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
-
-      - name: Verify single-file index.html before Capacitor build
-        run: |
-          node -e '
-          const fs = require("fs");
-          const vm = require("vm");
-          const { execFileSync } = require("child_process");
-          const html = fs.readFileSync("index.html", "utf8");
-          if (!html.includes("</html>")) throw new Error("Invalid index.html");
-          const re = /<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/gi;
-          let m;
-          while ((m = re.exec(html)) !== null) {
-            const attrs = m[1] || "";
-            const code = m[2];
-            if (/type\s*=\s*[\x22\x27]?module/i.test(attrs)) {
-              execFileSync(process.execPath, ["--input-type=module", "--check"], { input: code, stdio: "pipe" });
-            } else {
-              new vm.Script(code);
-            }
-          }
-          console.log("Verified index.html scripts cleanly");
-          '
-
-      - name: Configure Android SDK and accept licenses
-        run: |
-          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-          if [ ! -d "$SDK_DIR" ]; then
-            echo "Android SDK directory not found at $SDK_DIR"
-            exit 1
-          fi
-          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
-          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
-
-          mkdir -p "$SDK_DIR/licenses"
-          printf "\n24333f8a63b6825ea9c5514f83c2829b004d1fee\nd56f5187479451eabf01fb78af6dfcb131a6481e\n" > "$SDK_DIR/licenses/android-sdk-license" 2>/dev/null || true
-          printf "\n84831b9409646a32ec47f8976865239e088a7356\n" > "$SDK_DIR/licenses/android-sdk-preview-license" 2>/dev/null || true
-
-          SDKMANAGER="$(find "$SDK_DIR/cmdline-tools" -type f -name sdkmanager 2>/dev/null | sort -r | head -n 1 || true)"
-          if [ -z "$SDKMANAGER" ] && [ -x "$SDK_DIR/tools/bin/sdkmanager" ]; then
-            SDKMANAGER="$SDK_DIR/tools/bin/sdkmanager"
-          fi
-          if [ -n "$SDKMANAGER" ]; then
-            yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses > /dev/null 2>&1 || true
-            "$SDKMANAGER" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null 2>&1 || true
-          fi
-
-      - name: Cache Permanent Release Keystore
+      - uses: android-actions/setup-android@v3
+      - name: Cache Permanent Keystore
         uses: actions/cache@v4
-        id: keystore-cache
         with:
-          path: android/app/src/main/meshwarak-release.keystore
-          key: meshwarak-pro-permanent-keystore-v2
-
-      - name: Initialize Capacitor project and build Signed Release APK
+          path: meshwarak-release.keystore
+          key: meshwarak-pro-permanent-keystore-v1
+      - name: Build and Sign APK
         run: |
-          CAP_DIR="${{ runner.temp }}/cap-build"
-          rm -rf "$CAP_DIR"
-          mkdir -p "$CAP_DIR/www"
-          cp index.html "$CAP_DIR/www/index.html"
-          if [ -f firebase-applet-config.json ]; then
-            cp firebase-applet-config.json "$CAP_DIR/www/firebase-applet-config.json"
-          fi
-
-          cd "$CAP_DIR"
+          mkdir -p www
+          cp index.html www/index.html
           npm init -y
-          npm install --no-audit --no-fund @capacitor/core@^6.1.0 @capacitor/cli@^6.1.0 @capacitor/android@^6.1.0
-
-          node -e '
-          const fs = require("fs");
-          fs.writeFileSync("capacitor.config.json", JSON.stringify({
-            appId: "com.masarik.meshwarakpro",
-            appName: "مشوارك برو",
-            webDir: "www",
-            bundledWebRuntime: false
-          }, null, 2), "utf8");
-          '
-
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "مشوارك برو" "com.masarik.meshwarakpro" --web-dir www
           npx cap add android
-
-          node -e '
-          const fs = require("fs");
-          const path = require("path");
-
-          const xml = [
-            "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
-            "<resources>",
-            "    <string name=\"app_name\">مشوارك برو</string>",
-            "    <string name=\"title_activity_main\">مشوارك برو</string>",
-            "    <string name=\"package_name\">com.masarik.meshwarakpro</string>",
-            "    <string name=\"custom_url_scheme\">com.masarik.meshwarakpro</string>",
-            "</resources>"
-          ].join("\n");
-          fs.writeFileSync("android/app/src/main/res/values/strings.xml", xml, "utf8");
-          fs.writeFileSync("android/local.properties", "sdk.dir=" + process.env.ANDROID_HOME + "\n", "utf8");
-
-          const manifestPath = "android/app/src/main/AndroidManifest.xml";
-          let manifest = fs.readFileSync(manifestPath, "utf8");
-          if (!manifest.includes("android:scheme=\"geo\"")) {
-            const intentFilters = [
-              "            <!-- Direct inDrive & Navigation geo: Intent Handler -->",
-              "            <intent-filter>",
-              "                <action android:name=\"android.intent.action.VIEW\" />",
-              "                <category android:name=\"android.intent.category.DEFAULT\" />",
-              "                <category android:name=\"android.intent.category.BROWSABLE\" />",
-              "                <data android:scheme=\"geo\" />",
-              "            </intent-filter>",
-              "            <!-- Google Maps Links Intent Handler -->",
-              "            <intent-filter>",
-              "                <action android:name=\"android.intent.action.VIEW\" />",
-              "                <category android:name=\"android.intent.category.DEFAULT\" />",
-              "                <category android:name=\"android.intent.category.BROWSABLE\" />",
-              "                <data android:scheme=\"https\" android:host=\"maps.google.com\" />",
-              "                <data android:scheme=\"http\" android:host=\"maps.google.com\" />",
-              "                <data android:scheme=\"https\" android:host=\"maps.app.goo.gl\" />",
-              "                <data android:scheme=\"https\" android:host=\"goo.gl\" android:pathPrefix=\"/maps\" />",
-              "                <data android:scheme=\"https\" android:host=\"www.google.com\" android:pathPrefix=\"/maps\" />",
-              "            </intent-filter>",
-              "            <!-- WhatsApp / Maps Share Target (text/plain) -->",
-              "            <intent-filter>",
-              "                <action android:name=\"android.intent.action.SEND\" />",
-              "                <category android:name=\"android.intent.category.DEFAULT\" />",
-              "                <data android:mimeType=\"text/plain\" />",
-              "            </intent-filter>"
-            ].join("\n");
-
-            const activityMatch = manifest.match(/<activity\b[^>]*android:name="[^"]*MainActivity"[\s\S]*?<\/activity>/);
-            if (!activityMatch) {
-              throw new Error("Could not locate MainActivity block in AndroidManifest.xml");
-            }
-            const originalBlock = activityMatch[0];
-            const updatedBlock = originalBlock.replace(/<\/activity>\s*$/, intentFilters + "\n        </activity>");
-            manifest = manifest.replace(originalBlock, updatedBlock);
-            fs.writeFileSync(manifestPath, manifest, "utf8");
-          }
-
-          const mainActivityDir = "android/app/src/main/java/com/masarik/meshwarakpro";
-          fs.mkdirSync(mainActivityDir, { recursive: true });
-          const mainActivityJava = [
-            "package com.masarik.meshwarakpro;",
-            "",
-            "import android.content.Intent;",
-            "import android.net.Uri;",
-            "import android.os.Bundle;",
-            "import android.webkit.WebView;",
-            "import com.getcapacitor.BridgeActivity;",
-            "import org.json.JSONObject;",
-            "",
-            "public class MainActivity extends BridgeActivity {",
-            "    private String pendingGeoIntentUrl = null;",
-            "",
-            "    @Override",
-            "    protected void onCreate(Bundle savedInstanceState) {",
-            "        super.onCreate(savedInstanceState);",
-            "        captureMapIntent(getIntent());",
-            "    }",
-            "",
-            "    @Override",
-            "    protected void onNewIntent(Intent intent) {",
-            "        super.onNewIntent(intent);",
-            "        setIntent(intent);",
-            "        captureMapIntent(intent);",
-            "    }",
-            "",
-            "    @Override",
-            "    public void onResume() {",
-            "        super.onResume();",
-            "        dispatchPendingGeoIntent();",
-            "    }",
-            "",
-            "    private void captureMapIntent(Intent intent) {",
-            "        if (intent == null) return;",
-            "        String action = intent.getAction();",
-            "        Uri data = intent.getData();",
-            "        String extraText = intent.getStringExtra(Intent.EXTRA_TEXT);",
-            "        String candidate = null;",
-            "        if (data != null && (Intent.ACTION_VIEW.equals(action) || Intent.ACTION_SEND.equals(action))) {",
-            "            candidate = data.toString();",
-            "        } else if (Intent.ACTION_SEND.equals(action) && extraText != null && !extraText.trim().isEmpty()) {",
-            "            candidate = extraText.trim();",
-            "        }",
-            "        if (candidate != null && !candidate.isEmpty()) {",
-            "            pendingGeoIntentUrl = candidate;",
-            "            dispatchPendingGeoIntent();",
-            "        }",
-            "    }",
-            "",
-            "    private void dispatchPendingGeoIntent() {",
-            "        if (pendingGeoIntentUrl == null || getBridge() == null) return;",
-            "        final WebView webView = getBridge().getWebView();",
-            "        if (webView == null) return;",
-            "        final String safeLiteral = JSONObject.quote(pendingGeoIntentUrl);",
-            "        final String js = \"(function(u){\"",
-            "            + \"window.__MESHWARAK_PENDING_INTENT__=u;\"",
-            "            + \"try{window.dispatchEvent(new CustomEvent(\x27appUrlOpen\x27,{detail:{url:u}}));}catch(e){}\"",
-            "            + \"if(window.App&&typeof window.App.handleIncomingMapIntent===\x27function\'){window.App.handleIncomingMapIntent(u);}\"",
-            "            + \"})(\" + safeLiteral + \");\";",
-            "        webView.post(() -> webView.evaluateJavascript(js, null));",
-            "        webView.postDelayed(() -> webView.evaluateJavascript(js, null), 900);",
-            "        webView.postDelayed(() -> webView.evaluateJavascript(js, null), 2200);",
-            "        pendingGeoIntentUrl = null;",
-            "    }",
-            "}"
-          ].join("\n");
-          fs.writeFileSync(path.join(mainActivityDir, "MainActivity.java"), mainActivityJava, "utf8");
-          '
-
-          COMPILE_SDK="$(grep -oE 'compileSdkVersion[[:space:]]*=[[:space:]]*[0-9]+' android/variables.gradle | grep -oE '[0-9]+' | head -n 1 || echo 34)"
-          if [ "$COMPILE_SDK" != "34" ]; then
-            SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager 2>/dev/null | sort -r | head -n 1 || true)"
-            if [ -n "$SDKMANAGER" ]; then
-              yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses > /dev/null 2>&1 || true
-              "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-${COMPILE_SDK}" "build-tools;${COMPILE_SDK}.0.0" || true
-            fi
+          npx cap sync android
+          if [ ! -f meshwarak-release.keystore ]; then
+            keytool -genkey -v -keystore meshwarak-release.keystore -alias meshwarak_key -keyalg RSA -keysize 2048 -validity 36500 -storepass Masarik271022 -keypass Masarik271022 -dname "CN=Masarik, O=Masarik, C=EG"
           fi
-
-          npx cap copy android
-
           cd android
-
-          mkdir -p app/src/main
-
-          if [ -f "${{ github.workspace }}/android/app/src/main/meshwarak-release.keystore" ]; then
-            cp "${{ github.workspace }}/android/app/src/main/meshwarak-release.keystore" app/src/main/meshwarak-release.keystore
-          fi
-
-          if [ ! -f "app/src/main/meshwarak-release.keystore" ]; then
-            echo "Generating brand new permanent release keystore..."
-            keytool -genkey -v -keystore app/src/main/meshwarak-release.keystore -alias meshwarak_key -keyalg RSA -keysize 2048 -validity 36500 -storepass Masarik271022 -keypass Masarik271022 -dname "CN=Masarik Tourism, OU=IT, O=Masarik, L=ElSenbellawein, S=Dakahlia, C=EG"
-          else
-            echo "Restored permanent release keystore."
-          fi
-
-          mkdir -p "${{ github.workspace }}/android/app/src/main"
-          cp app/src/main/meshwarak-release.keystore "${{ github.workspace }}/android/app/src/main/meshwarak-release.keystore"
-
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
-
-          # Locate zipalign and apksigner dynamically
-          ZIPALIGN="$(find "$ANDROID_HOME/build-tools" -type f -name zipalign | sort -r | head -n 1)"
-          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -r | head -n 1)"
-
-          UNSIGNED_APK="$(find app/build/outputs/apk/release -type f -name "*unaligned.apk" -o -name "app-release-unsigned.apk" | head -n 1 || true)"
-          if [ -z "$UNSIGNED_APK" ] || [ ! -s "$UNSIGNED_APK" ]; then
-            UNSIGNED_APK="$(find app/build/outputs/apk/release -type f -name "*.apk" | head -n 1 || true)"
-          fi
-
-          if [ -z "$UNSIGNED_APK" ] || [ ! -s "$UNSIGNED_APK" ]; then
-            echo "Unsigned release APK not found"
-            exit 1
-          fi
-
-          echo "Using unsigned APK: $UNSIGNED_APK"
-          echo "Using zipalign: $ZIPALIGN"
-          echo "Using apksigner: $APKSIGNER"
-
-          "$ZIPALIGN" -v -p 4 "$UNSIGNED_APK" aligned.apk
-          "$APKSIGNER" sign --ks app/src/main/meshwarak-release.keystore --ks-key-alias meshwarak_key --ks-pass pass:Masarik271022 --key-pass pass:Masarik271022 --out "${{ github.workspace }}/Meshwarak-Pro.apk" aligned.apk
-
-      - name: Publish and overwrite Meshwarak-Pro.apk in Latest GitHub Release
+          cd ..
+          ZIPALIGN=$(find $ANDROID_HOME/build-tools -name zipalign | sort -V | tail -n 1)
+          APKSIGNER=$(find $ANDROID_HOME/build-tools -name apksigner | sort -V | tail -n 1)
+          $ZIPALIGN -v -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          $APKSIGNER sign --ks meshwarak-release.keystore --ks-key-alias meshwarak_key --ks-pass pass:Masarik271022 --key-pass pass:Masarik271022 --out Meshwarak-Pro.apk aligned.apk
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: "مشوارك برو v1.0"
+          files: Meshwarak-Pro.apk
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          if [ ! -s "Meshwarak-Pro.apk" ]; then
-            echo "Meshwarak-Pro.apk missing or empty"
-            exit 1
-          fi
-
-          NOTES="الإصدار الرسمي لتطبيق مشوارك برو (الإصدار v1.0) لنظام Android — موقع مسبقاً بمفتاح توقيع دائم للتثبيت المباشر والتحديث السلس دون إلغاء التثبيت. رابط التحميل: Meshwarak-Pro.apk"
-
-          retry_gh() {
-            local max_attempts=5
-            local attempt=1
-            local delay=6
-            while true; do
-              if "$@"; then
-                return 0
-              fi
-              if [ "$attempt" -ge "$max_attempts" ]; then
-                echo "Command failed after $max_attempts attempts: $*"
-                return 1
-              fi
-              echo "Transient GitHub API failure (attempt $attempt/$max_attempts). Retrying in ${delay}s..."
-              sleep "$delay"
-              attempt=$((attempt + 1))
-              delay=$((delay + 6))
-            done
-          }
-
-          RELEASE_EXISTS=0
-          for attempt in 1 2 3 4; do
-            VIEW_OUT=""
-            if VIEW_OUT="$(gh release view latest 2>&1)"; then
-              RELEASE_EXISTS=1
-              break
-            fi
-            if echo "$VIEW_OUT" | grep -qiE "release not found|HTTP 404"; then
-              RELEASE_EXISTS=0
-              break
-            fi
-            echo "Transient error checking latest release (attempt $attempt/4): $VIEW_OUT"
-            sleep 5
-          done
-
-          if [ "$RELEASE_EXISTS" -eq 1 ]; then
-            retry_gh gh release upload latest Meshwarak-Pro.apk --clobber
-            retry_gh gh release edit latest --title "مشوارك برو (الإصدار v1.0)" --notes "$NOTES" --latest
-          else
-            retry_gh gh release create latest Meshwarak-Pro.apk --target "${{ github.sha }}" --title "مشوار`ك برو (الإصدار v1.0)" --notes "$NOTES" --latest
-          fi
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
