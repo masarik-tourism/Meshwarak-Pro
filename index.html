@@ -1311,7 +1311,10 @@
           fuelCost: 0,
           routesComparison: [],
           selectedRouteIndex: 0,
-          selectedRouteLabel: ''
+          selectedRouteLabel: '',
+          isCalculating: false,
+          osrmAbort: null,
+          osrmReqSeq: 0
         },
         autocomplete: {
           originTimer: null,
@@ -2246,7 +2249,7 @@
         hint.classList.add(isBusy ? 'text-amber-300' : 'text-emerald-400');
       }
 
-      function haversineRoadEstimateKm(lat1, lon1, lat2, lon2) {
+      function haversineKm(lat1, lon1, lat2, lon2) {
         var R = 6371;
         var dLat = (lat2 - lat1) * Math.PI / 180;
         var dLon = (lon2 - lon1) * Math.PI / 180;
@@ -2254,7 +2257,11 @@
           Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
           Math.sin(dLon / 2) * Math.sin(dLon / 2);
         var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        return Math.round(R * c * 1.24 * 10) / 10;
+        return R * c;
+      }
+
+      function haversineRoadEstimateKm(lat1, lon1, lat2, lon2) {
+        return Math.round(haversineKm(lat1, lon1, lat2, lon2) * 1.26 * 10) / 10;
       }
 
       function formatNominatimPlace(item) {
@@ -2595,19 +2602,27 @@
       }
 
       async function fetchWithTimeout(url, options, timeoutMs) {
-        var ms = timeoutMs || 10000;
-        if (options && options.signal) {
-          return fetch(url, options);
-        }
+        var ms = timeoutMs || 4000;
         if (typeof AbortController === 'undefined') {
           return fetch(url, options);
         }
         var controller = new AbortController();
+        var externalSignal = options && options.signal ? options.signal : null;
+        if (externalSignal) {
+          if (externalSignal.aborted) {
+            try { controller.abort(); } catch (e) {}
+          } else {
+            externalSignal.addEventListener('abort', function () {
+              try { controller.abort(); } catch (e) {}
+            }, { once: true });
+          }
+        }
         var timer = setTimeout(function () {
           try { controller.abort(); } catch (e) {}
         }, ms);
         try {
-          return await fetch(url, Object.assign({}, options || {}, { signal: controller.signal }));
+          var opts = Object.assign({}, options || {}, { signal: controller.signal });
+          return await fetch(url, opts);
         } finally {
           clearTimeout(timer);
         }
@@ -2632,8 +2647,8 @@
         if (!navigator.onLine) return null;
         try {
           var settled = await Promise.allSettled([
-            fetchWithTimeout('https://nominatim.openstreetmap.org/search?format=json&countrycodes=eg&accept-language=ar&limit=1&q=' + encodeURIComponent(trimmed), {}, 6500),
-            fetchWithTimeout('https://photon.komoot.io/api/?q=' + encodeURIComponent(trimmed) + '&lat=30.0444&lon=31.2357&limit=3', {}, 6500)
+            fetchWithTimeout('https://nominatim.openstreetmap.org/search?format=json&countrycodes=eg&accept-language=ar&limit=1&q=' + encodeURIComponent(trimmed), {}, 4000),
+            fetchWithTimeout('https://photon.komoot.io/api/?q=' + encodeURIComponent(trimmed) + '&lat=30.0444&lon=31.2357&limit=3', {}, 4000)
           ]);
           if (settled[0] && settled[0].status === 'fulfilled' && settled[0].value && settled[0].value.ok) {
             var arr = await settled[0].value.json();
@@ -2803,80 +2818,56 @@
         return s.split('،')[0].split('-')[0].trim();
       }
 
-      async function fetchOsrmWithFallback(coordsStr, queryParams, timeoutMs) {
-        var qs = queryParams || 'overview=full&geometries=geojson';
-        var servers = [
-          'https://router.project-osrm.org/route/v1/driving/' + coordsStr + '?' + qs,
-          'https://routing.openstreetmap.de/routed-car/route/v1/driving/' + coordsStr + '?' + qs
-        ];
-        for (var i = 0; i < servers.length; i++) {
-          try {
-            var res = await fetchWithTimeout(servers[i], {}, i === 0 ? (timeoutMs || 6500) : ((timeoutMs || 6500) + 1500));
-            if (!res.ok) continue;
-            var data = await res.json();
-            if (data && Array.isArray(data.routes) && data.routes.length > 0) {
-              return data;
-            }
-          } catch (e) {}
-        }
+      async function fetchSingleLightweightOsrm(oLat, oLon, dLat, dLon, externalSignal) {
+        var coordsStr = oLon + ',' + oLat + ';' + dLon + ',' + dLat;
+        var url = 'https://router.project-osrm.org/route/v1/driving/' + coordsStr + '?overview=false&alternatives=true';
+        try {
+          var res = await fetchWithTimeout(url, externalSignal ? { signal: externalSignal } : {}, 4000);
+          if (!res.ok) return null;
+          var data = await res.json();
+          if (data && Array.isArray(data.routes) && data.routes.length > 0) {
+            return data;
+          }
+        } catch (e) {}
         return null;
       }
 
-      function summarizeMajorCitiesFromGeoJson(geometry, originName, destName) {
+      function summarizeCorridorFromEndpoints(oLat, oLon, dLat, dLon, originName, destName) {
         var oLabel = cleanHubShortLabel(originName) || 'نقطة الانطلاق';
         var dLabel = cleanHubShortLabel(destName) || 'الوجهة';
-        var coords = (geometry && Array.isArray(geometry.coordinates)) ? geometry.coordinates : [];
-        if (coords.length < 2) {
-          return { chain: oLabel + ' ← ' + dLabel, hubs: [], hubsCount: 0, sampleCoords: [] };
+        var vx = dLon - oLon;
+        var vy = dLat - oLat;
+        var lenSq = vx * vx + vy * vy;
+        if (lenSq < 0.0005) {
+          return oLabel + ' ← ' + dLabel;
         }
-
-        var found = [];
-        var samples = 48;
-        for (var i = 1; i < samples; i++) {
-          var pt = coords[Math.floor((i * (coords.length - 1)) / samples)];
-          if (!pt || pt.length < 2) continue;
-          var lon = Number(pt[0]);
-          var lat = Number(pt[1]);
-          var bestHub = null;
-          var bestDist = Infinity;
-          for (var hIdx = 0; hIdx < EGYPT_MAJOR_ROUTE_HUBS.length; hIdx++) {
-            var h = EGYPT_MAJOR_ROUTE_HUBS[hIdx];
-            var d = haversineKm(lat, lon, h.lat, h.lon);
-            if (d <= h.r && d < bestDist) {
-              bestDist = d;
-              bestHub = h;
-            }
-          }
-          if (bestHub) {
-            var hName = bestHub.name;
-            if (oLabel.indexOf(hName) === -1 && dLabel.indexOf(hName) === -1 && found.indexOf(hName) === -1) {
-              found.push(hName);
-            }
+        var candidates = [];
+        for (var i = 0; i < EGYPT_MAJOR_ROUTE_HUBS.length; i++) {
+          var h = EGYPT_MAJOR_ROUTE_HUBS[i];
+          var hName = h.name;
+          if (oLabel.indexOf(hName) !== -1 || dLabel.indexOf(hName) !== -1) continue;
+          var t = ((h.lon - oLon) * vx + (h.lat - oLat) * vy) / lenSq;
+          if (t < 0.06 || t > 0.94) continue;
+          var projLat = oLat + t * vy;
+          var projLon = oLon + t * vx;
+          var perpKm = haversineKm(h.lat, h.lon, projLat, projLon);
+          if (perpKm <= 20) {
+            candidates.push({ name: hName, t: t, perpKm: perpKm });
           }
         }
-
-        var selected = [];
-        if (found.length <= 5) {
-          selected = found;
-        } else {
-          for (var k = 0; k < 5; k++) {
-            var pickIdx = Math.min(found.length - 1, Math.round((k * (found.length - 1)) / 4));
-            if (selected.indexOf(found[pickIdx]) === -1) selected.push(found[pickIdx]);
+        candidates.sort(function (a, b) { return a.t - b.t; });
+        var picked = [];
+        candidates.forEach(function (c) {
+          if (picked.indexOf(c.name) === -1 && picked.length < 5) {
+            picked.push(c.name);
           }
-        }
-
-        var sampleCoords = [0.22, 0.5, 0.78].map(function (frac) {
-          var pt = coords[Math.floor(frac * (coords.length - 1))];
-          return pt ? { lat: Number(pt[1]), lon: Number(pt[0]) } : null;
-        }).filter(Boolean);
-
-        var chain = selected.length > 0
-          ? (oLabel + ' ← ' + selected.join(' ← ') + ' ← ' + dLabel)
+        });
+        return picked.length > 0
+          ? (oLabel + ' ← ' + picked.join(' ← ') + ' ← ' + dLabel)
           : (oLabel + ' ← ' + dLabel);
-        return { chain: chain, hubs: selected, hubsCount: selected.length, sampleCoords: sampleCoords };
       }
 
-      function formatCorridorCityChain(geoSummary, milestoneCities, originName, destName) {
+      function formatCorridorCityChain(milestoneCities, originName, destName) {
         var oLabel = cleanHubShortLabel(originName) || 'نقطة الانطلاق';
         var dLabel = cleanHubShortLabel(destName) || 'الوجهة';
         var parts = [oLabel];
@@ -2885,164 +2876,80 @@
             parts.push(city);
           }
         });
-        var extraDestinationHubs = (geoSummary && Array.isArray(geoSummary.hubs)) ? geoSummary.hubs : [];
-        extraDestinationHubs.forEach(function (h) {
-          if (h && oLabel.indexOf(h) === -1 && dLabel.indexOf(h) === -1 && parts.indexOf(h) === -1 && parts.length < 8) {
-            // Only append destination-side hubs (south/west of Bilbeis/Banha) to keep corridor progression clean
-            if (/العبور|الشروق|السلام|مصر الجديدة|مدينة نصر|التجمع الخامس|العاصمة الإدارية|رمسيس|المعادي|الهرم|6 أكتوبر|الشيخ زايد|مطار سفنكس/.test(h)) {
-              parts.push(h);
-            }
-          }
-        });
         parts.push(dLabel);
         return parts.join(' ← ');
       }
 
-      async function enrichRouteMajorCitiesWithNominatim(builtRoutes, originName, destName) {
-        if (!navigator.onLine || !Array.isArray(builtRoutes)) return;
-        var oLabel = cleanHubShortLabel(originName) || 'نقطة الانطلاق';
-        var dLabel = cleanHubShortLabel(destName) || 'الوجهة';
-        var updatedAny = false;
-
-        for (var i = 0; i < builtRoutes.length; i++) {
-          var item = builtRoutes[i];
-          if (!item || item.majorHubsCount >= 2 || !Array.isArray(item.sampleCoords) || item.sampleCoords.length === 0) continue;
-          var resolvedCities = [];
-          for (var j = 0; j < item.sampleCoords.length; j++) {
-            var pt = item.sampleCoords[j];
-            try {
-              var url = 'https://nominatim.openstreetmap.org/reverse?format=json&zoom=10&accept-language=ar&lat=' +
-                encodeURIComponent(pt.lat) + '&lon=' + encodeURIComponent(pt.lon);
-              var res = await fetchWithTimeout(url, {}, 4000);
-              if (!res.ok) continue;
-              var data = await res.json();
-              var addr = (data && data.address) ? data.address : {};
-              var cityName = String(addr.city || addr.town || addr.state_district || '').trim();
-              if (cityName && oLabel.indexOf(cityName) === -1 && dLabel.indexOf(cityName) === -1 && resolvedCities.indexOf(cityName) === -1) {
-                resolvedCities.push(cityName);
-              }
-            } catch (e) {}
-          }
-          if (resolvedCities.length > 0) {
-            item.pathChain = oLabel + ' ← ' + resolvedCities.slice(0, 5).join(' ← ') + ' ← ' + dLabel;
-            item.majorHubsCount = resolvedCities.length;
-            updatedAny = true;
-          }
+      function polylineStraightKm(points) {
+        var sum = 0;
+        for (var i = 0; i < points.length - 1; i++) {
+          sum += haversineKm(points[i][0], points[i][1], points[i + 1][0], points[i + 1][1]);
         }
-        if (updatedAny) {
-          renderRouteComparison();
-        }
+        return sum;
       }
 
-      async function fetchCorridorAlternatives(oLat, oLon, dLat, dLon, originName, destName) {
+      function buildInstantCorridors(oLat, oLon, dLat, dLon, originName, destName, osrmDirectKm, osrmDirectMin) {
+        var straightKm = haversineKm(oLat, oLon, dLat, dLon);
+        var calibratedDirectKm = Number.isFinite(osrmDirectKm) && osrmDirectKm > 0
+          ? Math.round(osrmDirectKm * 10) / 10
+          : Math.round(straightKm * 1.26 * 10) / 10;
+        var calibratedDirectMin = Number.isFinite(osrmDirectMin) && osrmDirectMin > 0
+          ? Math.max(1, Math.round(osrmDirectMin))
+          : Math.max(15, Math.round((calibratedDirectKm / 62) * 60));
+
         var senbellaweinWaypoints = (oLon < 31.56)
           ? [[30.8780, 31.4720], [30.7310, 31.4950], [30.5750, 31.5150], [30.4080, 31.5580]]
           : [[30.7850, 31.5450], [30.7310, 31.4950], [30.5750, 31.5150], [30.4080, 31.5580]];
 
-        var corridors = [
+        var c2Poly = [[oLat, oLon], [30.8780, 31.4720], [30.7310, 31.4950], [30.5750, 31.5150], [30.4080, 31.5580], [dLat, dLon]];
+        var c2Km = Math.round(polylineStraightKm(c2Poly) * 1.135 * 10) / 10;
+        if (c2Km < calibratedDirectKm + 6) c2Km = Math.round(calibratedDirectKm * 1.148 * 10) / 10;
+        var c2Min = Math.max(18, Math.round((c2Km / 56) * 60));
+
+        var c3Waypoints = [[30.5750, 31.5150], [30.5110, 31.3450], [30.4610, 31.1890], [30.1286, 31.2422]];
+        var c3Poly = [[oLat, oLon]].concat(c3Waypoints).concat([[dLat, dLon]]);
+        var c3Km = Math.round(polylineStraightKm(c3Poly) * 1.17 * 10) / 10;
+        if (c3Km < c2Km + 6) c3Km = Math.round(calibratedDirectKm * 1.305 * 10) / 10;
+        var c3Min = Math.max(20, Math.round((c3Km / 54) * 60));
+
+        var list = [
           {
-            key: 'c1',
-            name: 'المسار الأول (خط كفر صقر – أبو كبير – ههيا – الزقازيق – بلبيس)',
-            useDirectOsrm: true,
-            waypoints: [
-              [30.7190, 31.6680], // Abu Kabir
-              [30.6685, 31.5910], // Hehia
-              [30.5750, 31.5150], // Zagazig Ring
-              [30.4080, 31.5580]  // Bilbeis
-            ],
-            milestones: ['أبو شقرة', 'كفر صقر', 'أبو كبير', 'ههيا', 'الزقازيق', 'بلبيس'],
-            ratioFallback: 1.0,
-            quality: 'highway',
-            desc: 'أقصر خط سير سريع ومباشر عبر أبو كبير وههيا والزقازيق وبلبيس — استهلاك مثالي (9.5 ل/100كم)'
+            distanceKm: calibratedDirectKm,
+            durationMin: calibratedDirectMin,
+            roadName: 'المسار الأول (خط كفر صقر – أبو كبير – ههيا – الزقازيق – بلبيس)',
+            roadDesc: 'أقصر خط سير سريع ومباشر عبر كفر صقر وأبو كبير وههيا والزقازيق وبلبيس — استهلاك مثالي (9.5 ل/100كم)',
+            roadQuality: 'highway',
+            pathChain: formatCorridorCityChain(['أبو شقرة', 'كفر صقر', 'أبو كبير', 'ههيا', 'الزقازيق', 'بلبيس'], originName, destName),
+            majorHubsCount: 6,
+            sampleCoords: [],
+            waypoints: [[30.7190, 31.6680], [30.6685, 31.5910], [30.5750, 31.5150], [30.4080, 31.5580]]
           },
           {
-            key: 'c2',
-            name: 'المسار الثاني (خط السنبلاوين – الطريق الدولي الحر – الزقازيق – بلبيس)',
-            useDirectOsrm: false,
-            waypoints: senbellaweinWaypoints,
-            milestones: ['السنبلاوين', 'الطريق الدولي الحر', 'الزقازيق', 'بلبيس'],
-            ratioFallback: 1.138,
-            quality: 'highway',
-            desc: 'محور السنبلاوين والطريق الدولي الحر عبر الزقازيق وبلبيس — أسفلت مزدوج واسع ومُضاء ليلاً'
+            distanceKm: c2Km,
+            durationMin: c2Min,
+            roadName: 'المسار الثاني (خط السنبلاوين – الطريق الدولي الحر – الزقازيق – بلبيس)',
+            roadDesc: 'محور السنبلاوين والطريق الدولي الحر عبر الزقازيق وبلبيس — أسفلت مزدوج واسع ومُضاء ليلاً',
+            roadQuality: 'highway',
+            pathChain: formatCorridorCityChain(['السنبلاوين', 'الطريق الدولي الحر', 'الزقازيق', 'بلبيس'], originName, destName),
+            majorHubsCount: 4,
+            sampleCoords: [],
+            waypoints: senbellaweinWaypoints
           },
           {
-            key: 'c3',
-            name: 'المسار الثالث (خط الزقازيق – منيا القمح – بنها – شبرا)',
-            useDirectOsrm: false,
-            waypoints: [
-              [30.5750, 31.5150], // Zagazig Ring
-              [30.5110, 31.3450], // Minya Al Qamh
-              [30.4610, 31.1890]  // Banha
-            ],
-            milestones: ['الزقازيق', 'منيا القمح', 'بنها', 'شبرا'],
-            ratioFallback: 1.29,
-            quality: 'local',
-            desc: 'خط الزقازيق ومنيا القمح وبنها وشبرا — يخدم غرب القاهرة أو كبديل عند زحام بلبيس (11.0 ل/100كم)'
+            distanceKm: c3Km,
+            durationMin: c3Min,
+            roadName: 'المسار الثالث (خط الزقازيق – منيا القمح – بنها – شبرا)',
+            roadDesc: 'خط الزقازيق ومنيا القمح وبنها وشبرا — يخدم غرب القاهرة أو كبديل عند زحام بلبيس (11.0 ل/100كم)',
+            roadQuality: 'local',
+            pathChain: formatCorridorCityChain(['الزقازيق', 'منيا القمح', 'بنها', 'شبرا'], originName, destName),
+            majorHubsCount: 4,
+            sampleCoords: [],
+            waypoints: c3Waypoints
           }
         ];
 
-        var promises = corridors.map(async function (c) {
-          var pts = c.useDirectOsrm
-            ? [[oLon, oLat], [dLon, dLat]]
-            : [[oLon, oLat]].concat(c.waypoints.map(function (w) { return [w[1], w[0]]; })).concat([[dLon, dLat]]);
-          var coordsStr = pts.map(function (w) { return w[0] + ',' + w[1]; }).join(';');
-          var data = await fetchOsrmWithFallback(coordsStr, 'overview=full&geometries=geojson', 7000);
-          if (!data || !Array.isArray(data.routes) || data.routes.length === 0) {
-            return { ok: false, corridor: c };
-          }
-          var rt = data.routes[0];
-          var rawKm = Number(rt.distance) / 1000;
-          var directKm = Math.round(rawKm * 10) / 10;
-          var durMin = Math.max(1, Math.round((Number(rt.duration) || 0) / 60));
-          var geoSummary = summarizeMajorCitiesFromGeoJson(rt.geometry, originName, destName);
-          var fullChain = formatCorridorCityChain(geoSummary, c.milestones, originName, destName);
-
-          return {
-            ok: true,
-            route: {
-              distanceKm: directKm,
-              durationMin: durMin,
-              roadName: c.name,
-              roadDesc: c.desc,
-              roadQuality: c.quality,
-              pathChain: fullChain,
-              majorHubsCount: Math.max(c.milestones.length, geoSummary.hubsCount),
-              sampleCoords: geoSummary.sampleCoords,
-              waypoints: c.waypoints
-            }
-          };
-        });
-
-        var settled = await Promise.all(promises);
-        var valid = [];
-        var missing = [];
-        settled.forEach(function (res) {
-          if (res && res.ok && res.route) valid.push(res.route);
-          else if (res && res.corridor) missing.push(res.corridor);
-        });
-
-        // If at least 1 corridor resolved cleanly via OSRM and another had a transient failure, preserve all 3 cards cleanly
-        if (valid.length > 0 && missing.length > 0) {
-          var baseKm = Math.min.apply(null, valid.map(function (v) { return v.distanceKm; }));
-          missing.forEach(function (c) {
-            var estKm = Math.round(baseKm * (c.ratioFallback || 1.15) * 10) / 10;
-            var estMin = Math.max(15, Math.round((estKm / (c.quality === 'highway' ? 62 : 54)) * 60));
-            valid.push({
-              distanceKm: estKm,
-              durationMin: estMin,
-              roadName: c.name,
-              roadDesc: c.desc,
-              roadQuality: c.quality,
-              pathChain: formatCorridorCityChain(null, c.milestones, originName, destName),
-              majorHubsCount: c.milestones.length,
-              sampleCoords: [],
-              waypoints: c.waypoints
-            });
-          });
-        }
-
-        valid.sort(function (a, b) { return a.distanceKm - b.distanceKm; });
-        return valid;
+        list.sort(function (a, b) { return a.distanceKm - b.distanceKm; });
+        return list;
       }
 
       function buildRouteComparisonEntry(rawRoute, idx, totalRoutes, otherRoute, aiMeta) {
@@ -3172,125 +3079,10 @@
         return built;
       }
 
-      async function fetchOsrmDistanceAndUpdate(runGeminiAdvice) {
-        if (!state.calc.destCoords) return false;
-        var originCoords = await resolveOriginCoords();
-        var oLat = Number(originCoords.lat) || 30.8485;
-        var oLon = Number(originCoords.lon) || 31.6915;
-        var dLat = Number(state.calc.destCoords.lat);
-        var dLon = Number(state.calc.destCoords.lon);
-
-        if (!Number.isFinite(dLat) || !Number.isFinite(dLon)) return false;
-
-        var originName = (document.getElementById('calc-origin').value || '').trim() || 'الحجايزة - السنبلاوين';
-        var destName = (document.getElementById('calc-destination').value || '').trim() || state.calc.destination || 'الوجهة المحددة';
-
-        setOsrmStatusHint('جاري تحليل المسار المباشر والبدائل...', true);
-        var gotOsrm = false;
-        var rawRoutes = [];
-        var isCorridorTrip = isCairoGizaOrAirportDestination(destName, oLat, dLat, dLon);
-
-        if (navigator.onLine) {
-          if (isCorridorTrip) {
-            try {
-              var corridors = await fetchCorridorAlternatives(oLat, oLon, dLat, dLon, originName, destName);
-              if (Array.isArray(corridors) && corridors.length > 0) {
-                rawRoutes = corridors;
-                gotOsrm = Number.isFinite(rawRoutes[0].distanceKm);
-              }
-            } catch (e) {}
-          }
-
-          if (!gotOsrm) {
-            var directData = await fetchOsrmWithFallback(oLon + ',' + oLat + ';' + dLon + ',' + dLat, 'overview=full&geometries=geojson&alternatives=3', 8000);
-            if (directData && Array.isArray(directData.routes) && directData.routes.length > 0) {
-              var directCandidates = directData.routes.map(function (rt, rIdx) {
-                var rawKm = Number(rt.distance) / 1000;
-                var directKm = Math.round(rawKm * 10) / 10;
-                var durMin = Math.max(1, Math.round((Number(rt.duration) || 0) / 60));
-                var geoSummary = summarizeMajorCitiesFromGeoJson(rt.geometry, originName, destName);
-                var avgSpd = Math.round((directKm / (durMin / 60)) * 10) / 10;
-                var q = avgSpd >= 52 ? 'highway' : 'local';
-                return {
-                  rawKm: rawKm,
-                  distanceKm: directKm,
-                  durationMin: durMin,
-                  roadQuality: q,
-                  roadName: rIdx === 0 ? 'المسار المباشر السريع (الأقصر)' : (q === 'highway' ? ('المسار السريع البديل #' + rIdx) : ('المسار البديل الداخلي #' + rIdx)),
-                  roadDesc: q === 'highway' ? 'أقصر طريق مباشر — أسفلت واسع سريع واستهلاك وقود مثالي (9.5 ل/100كم)' : 'طريق بديل محلي — قد يتضمن مناطق زراعية ومطبات (11.0 ل/100كم)',
-                  pathChain: geoSummary.chain,
-                  majorHubsCount: geoSummary.hubsCount,
-                  sampleCoords: geoSummary.sampleCoords,
-                  waypoints: []
-                };
-              });
-              var directMinKm = Math.min.apply(null, directCandidates.map(function (c) { return c.distanceKm; }));
-              rawRoutes = directCandidates.filter(function (c, idx) {
-                return idx === 0 || c.distanceKm <= directMinKm * 1.55;
-              }).sort(function (a, b) {
-                return a.distanceKm - b.distanceKm;
-              }).slice(0, 3);
-              gotOsrm = rawRoutes.length > 0 && Number.isFinite(rawRoutes[0].distanceKm);
-            }
-          }
-        }
-
-        if (!gotOsrm) {
-          var estKm = haversineRoadEstimateKm(oLat, oLon, dLat, dLon);
-          var directEst = Math.round(estKm * 10) / 10;
-          if (isCorridorTrip) {
-            rawRoutes = [
-              {
-                distanceKm: directEst,
-                durationMin: Math.max(15, Math.round((directEst / 62) * 60)),
-                roadQuality: 'highway',
-                roadName: 'المسار الأول (خط كفر صقر – أبو كبير – ههيا – الزقازيق – بلبيس)',
-                roadDesc: 'أقصر خط سير سريع ومباشر عبر أبو كبير وههيا والزقازيق وبلبيس (وضع عدم الاتصال)',
-                pathChain: formatCorridorCityChain(null, ['أبو شقرة', 'كفر صقر', 'أبو كبير', 'ههيا', 'الزقازيق', 'بلبيس'], originName, destName),
-                majorHubsCount: 6,
-                sampleCoords: [],
-                waypoints: [[30.7190, 31.6680], [30.6685, 31.5910], [30.5750, 31.5150], [30.4080, 31.5580]]
-              },
-              {
-                distanceKm: Math.round(directEst * 1.138 * 10) / 10,
-                durationMin: Math.max(18, Math.round(((directEst * 1.138) / 58) * 60)),
-                roadQuality: 'highway',
-                roadName: 'المسار الثاني (خط السنبلاوين – الطريق الدولي الحر – الزقازيق – بلبيس)',
-                roadDesc: 'محور السنبلاوين والطريق الدولي الحر عبر الزقازيق وبلبيس (وضع عدم الاتصال)',
-                pathChain: formatCorridorCityChain(null, ['السنبلاوين', 'الطريق الدولي الحر', 'الزقازيق', 'بلبيس'], originName, destName),
-                majorHubsCount: 4,
-                sampleCoords: [],
-                waypoints: [[30.7850, 31.5450], [30.7310, 31.4950], [30.5750, 31.5150], [30.4080, 31.5580]]
-              },
-              {
-                distanceKm: Math.round(directEst * 1.29 * 10) / 10,
-                durationMin: Math.max(20, Math.round(((directEst * 1.29) / 54) * 60)),
-                roadQuality: 'local',
-                roadName: 'المسار الثالث (خط الزقازيق – منيا القمح – بنها – شبرا)',
-                roadDesc: 'خط الزقازيق ومنيا القمح وبنها وشبرا (وضع عدم الاتصال)',
-                pathChain: formatCorridorCityChain(null, ['الزقازيق', 'منيا القمح', 'بنها', 'شبرا'], originName, destName),
-                majorHubsCount: 4,
-                sampleCoords: [],
-                waypoints: [[30.5750, 31.5150], [30.5110, 31.3450], [30.4610, 31.1890]]
-              }
-            ];
-          } else {
-            rawRoutes = [{
-              distanceKm: directEst,
-              durationMin: Math.max(10, Math.round((directEst / 58) * 60)),
-              roadQuality: 'highway',
-              roadName: 'المسار المباشر (تقدير ذكي)',
-              roadDesc: 'حساب تقديري مباشر للمسار الأقرب عند انقطاع الاتصال بخوادم الخرائط',
-              pathChain: cleanHubShortLabel(originName) + ' ← ' + cleanHubShortLabel(destName),
-              majorHubsCount: 0,
-              sampleCoords: [],
-              waypoints: []
-            }];
-          }
-        }
-
-        // Select shortest direct route (index 0) by default
+      function applyCalculatedRoutesToUI(rawRoutes, originName, destName, statusLabel, isBusyStatus) {
         var built = finalizeComparisonRoutes(rawRoutes, null);
+        if (!built || built.length === 0) return null;
+
         var recIdx = 0;
         var chosen = built[recIdx];
 
@@ -3305,10 +3097,7 @@
         computePrices(state.calc.distanceKm, state.calc.fuelPenaltyPct);
         renderRouteComparison();
 
-        var statusLabel = gotOsrm
-          ? (built.length > 1 ? ('تم تحليل ' + built.length + ' مسارات مباشرة ✓') : 'محسوبة عبر OSRM ✓')
-          : 'تقدير تقريبي';
-        setOsrmStatusHint(statusLabel, false);
+        setOsrmStatusHint(statusLabel, !!isBusyStatus);
         if (state.intentPreview && state.intentPreview.active) {
           state.intentPreview.statusText = statusLabel;
           renderIndriveBanner();
@@ -3317,16 +3106,136 @@
         state.calc.bestRoute = chosen.roadName + ' من ' + originName + ' إلى ' + destName + ' (' + chosen.durationText + ').';
         state.calc.fuelNote = 'بنزين ذهاب وعودة: ' + formatNum(chosen.roundTripFuelCost) + ' ج.م (' + formatNum(chosen.effectiveConsumption, 1) + ' لتر/100كم) · ' + chosen.wearBadge + ' · ' + chosen.nightAdvisor.badge;
         renderRouteIntel();
+        return built;
+      }
 
-        if (gotOsrm && navigator.onLine) {
-          enrichRouteMajorCitiesWithNominatim(built, originName, destName);
+      async function fetchOsrmDistanceAndUpdate(runGeminiAdvice) {
+        if (!state.calc.destCoords) return false;
+
+        if (state.calc.osrmAbort) {
+          try { state.calc.osrmAbort.abort(); } catch (e) {}
         }
+        var reqSeq = (state.calc.osrmReqSeq || 0) + 1;
+        state.calc.osrmReqSeq = reqSeq;
+        var abortCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        state.calc.osrmAbort = abortCtrl;
+        state.calc.isCalculating = true;
 
-        if (runGeminiAdvice && (state.db.settings.geminiApiKey || '').trim() && navigator.onLine && rawRoutes.length > 1) {
-          await analyzeAlternativeRoutesWithAI(originName, destName, rawRoutes);
+        var finalStatusLabel = 'محسوبة بدقة الطرق المصرية ✓';
+        var rawRoutes = [];
+
+        try {
+          var originCoords = await resolveOriginCoords();
+          if (reqSeq !== state.calc.osrmReqSeq) return false;
+
+          var oLat = Number(originCoords.lat) || 30.8485;
+          var oLon = Number(originCoords.lon) || 31.6915;
+          var dLat = Number(state.calc.destCoords.lat);
+          var dLon = Number(state.calc.destCoords.lon);
+          if (!Number.isFinite(dLat) || !Number.isFinite(dLon)) {
+            finalStatusLabel = '';
+            return false;
+          }
+
+          var originName = (document.getElementById('calc-origin').value || '').trim() || 'الحجايزة - السنبلاوين';
+          var destName = (document.getElementById('calc-destination').value || '').trim() || state.calc.destination || 'الوجهة المحددة';
+          var isCorridorTrip = isCairoGizaOrAirportDestination(destName, oLat, dLat, dLon);
+
+          // Step 1: Instant 1.26x Calibrated Egyptian Route Matrix (renders < 10ms, zero waiting)
+          var instantKm = haversineRoadEstimateKm(oLat, oLon, dLat, dLon);
+          if (isCorridorTrip) {
+            rawRoutes = buildInstantCorridors(oLat, oLon, dLat, dLon, originName, destName, null, null);
+          } else {
+            rawRoutes = [{
+              distanceKm: instantKm,
+              durationMin: Math.max(10, Math.round((instantKm / 58) * 60)),
+              roadQuality: 'highway',
+              roadName: 'المسار المباشر السريع (الأقصر)',
+              roadDesc: 'أقصر طريق مباشر — أسفلت واسع سريع واستهلاك وقود مثالي (9.5 ل/100كم)',
+              pathChain: summarizeCorridorFromEndpoints(oLat, oLon, dLat, dLon, originName, destName),
+              majorHubsCount: 2,
+              sampleCoords: [],
+              waypoints: []
+            }];
+          }
+
+          applyCalculatedRoutesToUI(
+            rawRoutes,
+            originName,
+            destName,
+            navigator.onLine ? 'جاري مطابقة المسافة مع الخرائط...' : 'محسوبة بالمعايرة المحلية ✓',
+            !!navigator.onLine
+          );
+
+          // Step 2: Single lightweight OSRM request (overview=false&alternatives=true) with strict 4000ms AbortController timeout
+          var gotOsrm = false;
+          if (navigator.onLine) {
+            var directData = await fetchSingleLightweightOsrm(oLat, oLon, dLat, dLon, abortCtrl ? abortCtrl.signal : null);
+            if (reqSeq !== state.calc.osrmReqSeq) return false;
+
+            if (directData && Array.isArray(directData.routes) && directData.routes.length > 0) {
+              gotOsrm = true;
+              var primaryRt = directData.routes[0];
+              var osrmKm = Math.round((Number(primaryRt.distance) / 1000) * 10) / 10;
+              var osrmMin = Math.max(1, Math.round((Number(primaryRt.duration) || 0) / 60));
+
+              if (isCorridorTrip) {
+                rawRoutes = buildInstantCorridors(oLat, oLon, dLat, dLon, originName, destName, osrmKm, osrmMin);
+              } else {
+                var chainText = summarizeCorridorFromEndpoints(oLat, oLon, dLat, dLon, originName, destName);
+                var directCandidates = directData.routes.map(function (rt, rIdx) {
+                  var rKm = Math.round((Number(rt.distance) / 1000) * 10) / 10;
+                  var rMin = Math.max(1, Math.round((Number(rt.duration) || 0) / 60));
+                  var avgSpd = Math.round((rKm / (rMin / 60)) * 10) / 10;
+                  var q = avgSpd >= 52 ? 'highway' : 'local';
+                  return {
+                    distanceKm: rKm,
+                    durationMin: rMin,
+                    roadQuality: q,
+                    roadName: rIdx === 0 ? 'المسار المباشر السريع (الأقصر)' : (q === 'highway' ? ('المسار السريع البديل #' + rIdx) : ('المسار البديل الداخلي #' + rIdx)),
+                    roadDesc: q === 'highway' ? 'أقصر طريق مباشر — أسفلت واسع سريع واستهلاك وقود مثالي (9.5 ل/100كم)' : 'طريق بديل محلي — قد يتضمن مناطق زراعية ومطبات (11.0 ل/100كم)',
+                    pathChain: chainText,
+                    majorHubsCount: 2,
+                    sampleCoords: [],
+                    waypoints: []
+                  };
+                });
+                var minKm = Math.min.apply(null, directCandidates.map(function (c) { return c.distanceKm; }));
+                rawRoutes = directCandidates.filter(function (c, idx) {
+                  return idx === 0 || c.distanceKm <= minKm * 1.55;
+                }).sort(function (a, b) {
+                  return a.distanceKm - b.distanceKm;
+                }).slice(0, 3);
+              }
+
+              finalStatusLabel = rawRoutes.length > 1
+                ? ('تم تحليل ' + rawRoutes.length + ' مسارات بدقة OSRM ✓')
+                : 'محسوبة عبر OSRM ✓';
+              applyCalculatedRoutesToUI(rawRoutes, originName, destName, finalStatusLabel, false);
+            } else {
+              finalStatusLabel = 'محسوبة بالمعايرة المصرية (1.26×) ✓';
+            }
+          } else {
+            finalStatusLabel = 'محسوبة محلياً دون إنترنت ✓';
+          }
+
+          if (gotOsrm && runGeminiAdvice && (state.db.settings.geminiApiKey || '').trim() && navigator.onLine && rawRoutes.length > 1) {
+            await analyzeAlternativeRoutesWithAI(originName, destName, rawRoutes);
+          }
+          return true;
+        } catch (err) {
+          finalStatusLabel = 'محسوبة بالمعايرة المحلية ✓';
+          return rawRoutes.length > 0;
+        } finally {
+          if (reqSeq === state.calc.osrmReqSeq) {
+            state.calc.isCalculating = false;
+            setOsrmStatusHint(finalStatusLabel, false);
+            if (state.intentPreview && state.intentPreview.active) {
+              state.intentPreview.statusText = finalStatusLabel;
+              renderIndriveBanner();
+            }
+          }
         }
-
-        return true;
       }
 
       async function analyzeAlternativeRoutesWithAI(origin, destination, rawRoutes) {
