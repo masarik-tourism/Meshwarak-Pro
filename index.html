@@ -429,7 +429,7 @@
 
               <!-- Quick Destination Chips -->
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="window.App.setDestination('مطار القاهرة الدولي', 30.1219, 31.4056)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">مطار القاهرة</button>
+                <button type="button" onclick="window.App.setDestination('مطار القاهرة الدولي', 30.1114, 31.4139)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">مطار القاهرة</button>
                 <button type="button" onclick="window.App.setDestination('المنصورة', 31.0409, 31.3785)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">المنصورة</button>
                 <button type="button" onclick="window.App.setDestination('الإسكندرية', 31.2001, 29.9187)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">الإسكندرية</button>
                 <button type="button" onclick="window.App.setDestination('العاصمة الإدارية الجديدة', 30.0131, 31.7375)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">العاصمة الإدارية</button>
@@ -853,7 +853,7 @@
               <!-- Car Info -->
               <div>
                 <label for="poster-car-info" class="block text-xs font-semibold text-gray-300 mb-1">بيانات وموديل السيارة</label>
-                <input id="poster-car-info" type="text" class="cockpit-input w-full px-3.5 text-xs sm:text-sm font-semibold" placeholder="شيري تيجو 3 موديل 2021 - مكيفة ومريحة VIP" oninput="window.App.handlePosterInput()" />
+                <input id="poster-car-info" type="text" class="cockpit-input w-full px-3.5 text-xs sm:text-sm font-semibold" placeholder="شيري تيجو 3 موديل 2021 - مريحة VIP" oninput="window.App.handlePosterInput()" />
               </div>
 
               <!-- Phone Numbers -->
@@ -1197,12 +1197,12 @@
         consumption: 9.5,
         waitingRate: 100,
         defaultOrigin: 'الحجايزة - السنبلاوين',
-        defaultOriginLat: 30.8925,
-        defaultOriginLon: 31.5942
+        defaultOriginLat: 30.8485,
+        defaultOriginLon: 31.6915
       };
 
       var DEFAULT_POSTER_SETTINGS = {
-        carInfo: 'شيري تيجو 3 موديل 2021 - مكيفة ومريحة VIP',
+        carInfo: 'شيري تيجو 3 موديل 2021 - مريحة VIP',
         phones: '01125002428 / 01128440008',
         serviceArea: 'من الحجايزة - السنبلاوين - كفر صقر - أبو كبير - الزقازيق',
         cairoAirportPrice: 1750,
@@ -1212,7 +1212,7 @@
       };
 
       var EGYPT_HUBS = [
-        { label: 'الحجايزة - السنبلاوين، الدقهلية', lat: 30.8925, lon: 31.5942 },
+        { label: 'الحجايزة - السنبلاوين، الدقهلية', lat: 30.8485, lon: 31.6915 },
         { label: 'السنبلاوين، الدقهلية', lat: 30.8780, lon: 31.4720 },
         { label: 'شبرا سندي - السنبلاوين، الدقهلية', lat: 30.9162, lon: 31.4547 },
         { label: 'المنصورة، الدقهلية', lat: 31.0409, lon: 31.3785 },
@@ -1220,7 +1220,7 @@
         { label: 'أجا، الدقهلية', lat: 30.9416, lon: 31.2904 },
         { label: 'تمي الأمديد، الدقهلية', lat: 30.9557, lon: 31.5150 },
         { label: 'دكرنس، الدقهلية', lat: 31.0886, lon: 31.5946 },
-        { label: 'مطار القاهرة الدولي، القاهرة', lat: 30.1219, lon: 31.4056 },
+        { label: 'مطار القاهرة الدولي، القاهرة', lat: 30.1114, lon: 31.4139 },
         { label: 'مطار سفنكس الدولي، الجيزة', lat: 30.1097, lon: 30.8965 },
         { label: 'مطار برج العرب الدولي، الإسكندرية', lat: 30.9177, lon: 29.6964 },
         { label: 'القاهرة - رمسيس / وسط البلد', lat: 30.0626, lon: 31.2469 },
@@ -1291,7 +1291,7 @@
         db: null,
         calc: {
           destination: '',
-          originCoords: { lat: 30.8925, lon: 31.5942 },
+          originCoords: { lat: 30.8485, lon: 31.6915 },
           destCoords: null,
           distanceKm: 0,
           fuelPenaltyPct: 0,
@@ -1431,8 +1431,8 @@
             consumption: Number(defs.consumption) || 9.5,
             waitingRate: Number(defs.waitingRate) || 100,
             defaultOrigin: defs.defaultOrigin || 'الحجايزة - السنبلاوين',
-            defaultOriginLat: Number(defs.defaultOriginLat) || 30.8925,
-            defaultOriginLon: Number(defs.defaultOriginLon) || 31.5942,
+            defaultOriginLat: Number(defs.defaultOriginLat) || 30.8485,
+            defaultOriginLon: Number(defs.defaultOriginLon) || 31.6915,
             geminiApiKey: DEFAULT_GEMINI_API_KEY,
             googleClientId: state.globalConfig.googleClientId || GOOGLE_CLIENT_ID,
             lastUpdated: Date.now()
@@ -1460,11 +1460,14 @@
           if (Number(base.settings.consumption) === 8.9) {
             base.settings.consumption = 9.5;
           }
-          if (String(base.settings.defaultOrigin || '').indexOf('الحجايزة') !== -1 &&
-              Math.abs((Number(base.settings.defaultOriginLat) || 0) - 30.8755) < 0.001 &&
-              Math.abs((Number(base.settings.defaultOriginLon) || 0) - 31.6520) < 0.001) {
-            base.settings.defaultOriginLat = 30.8925;
-            base.settings.defaultOriginLon = 31.5942;
+          if (String(base.settings.defaultOrigin || '').indexOf('الحجايزة') !== -1) {
+            var latVal = Number(base.settings.defaultOriginLat) || 0;
+            var lonVal = Number(base.settings.defaultOriginLon) || 0;
+            if ((Math.abs(latVal - 30.8755) < 0.001 && Math.abs(lonVal - 31.6520) < 0.001) ||
+                (Math.abs(latVal - 30.8925) < 0.001 && Math.abs(lonVal - 31.5942) < 0.001)) {
+              base.settings.defaultOriginLat = 30.8485;
+              base.settings.defaultOriginLon = 31.6915;
+            }
           }
         }
         if (raw.oilTracker && typeof raw.oilTracker === 'object') {
@@ -1472,6 +1475,9 @@
         }
         if (raw.posterSettings && typeof raw.posterSettings === 'object') {
           base.posterSettings = Object.assign({}, base.posterSettings, raw.posterSettings);
+          if (base.posterSettings.carInfo === 'شيري تيجو 3 موديل 2021 - مكيفة ومريحة VIP') {
+            base.posterSettings.carInfo = DEFAULT_POSTER_SETTINGS.carInfo;
+          }
         }
         base.trips = Array.isArray(raw.trips) ? raw.trips : [];
         base.fuelLogs = Array.isArray(raw.fuelLogs) ? raw.fuelLogs : [];
@@ -1511,69 +1517,19 @@
             if (!ctx) return null;
 
             ctx.fillStyle = '#090D16';
-            ctx.fillRect(0, 0, size, size);
+            if (maskable) {
+              ctx.fillRect(0, 0, size, size);
+            } else {
+              drawRoundRect(ctx, 0, 0, size, size, size * (112 / 512));
+              ctx.fill();
+              drawRoundRect(ctx, size * (20 / 512), size * (20 / 512), size * (472 / 512), size * (472 / 512), size * (96 / 512));
+              ctx.lineWidth = Math.max(2, size * (12 / 512));
+              ctx.strokeStyle = '#D97706';
+              ctx.stroke();
+            }
 
-            var pad = maskable ? size * 0.16 : size * 0.05;
-            var inner = size - pad * 2;
-            var cx = size / 2;
-
-            // Outer gold shield
-            ctx.fillStyle = '#064E3B';
-            ctx.strokeStyle = '#F59E0B';
-            ctx.lineWidth = Math.max(3.5, size * 0.026);
-            ctx.beginPath();
-            ctx.moveTo(cx - inner * 0.32, cx - inner * 0.22);
-            ctx.lineTo(cx + inner * 0.32, cx - inner * 0.22);
-            ctx.bezierCurveTo(cx + inner * 0.36, cx + inner * 0.15, cx + inner * 0.18, cx + inner * 0.38, cx, cx + inner * 0.44);
-            ctx.bezierCurveTo(cx - inner * 0.18, cx + inner * 0.38, cx - inner * 0.36, cx + inner * 0.15, cx - inner * 0.32, cx - inner * 0.22);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-
-            // Inner subtle emerald grid
-            ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
-            ctx.lineWidth = Math.max(1.5, size * 0.01);
-            ctx.beginPath();
-            ctx.moveTo(cx - inner * 0.24, cx - inner * 0.08);
-            ctx.lineTo(cx, cx - inner * 0.18);
-            ctx.lineTo(cx + inner * 0.24, cx - inner * 0.08);
-            ctx.moveTo(cx, cx - inner * 0.18);
-            ctx.lineTo(cx, cx + inner * 0.22);
-            ctx.stroke();
-
-            // Top Gold Location Pin
-            ctx.fillStyle = '#F59E0B';
-            ctx.beginPath();
-            ctx.arc(cx, cx - inner * 0.30, inner * 0.09, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.fillStyle = '#090D16';
-            ctx.beginPath();
-            ctx.arc(cx, cx - inner * 0.30, inner * 0.04, 0, Math.PI * 2);
-            ctx.fill();
-
-            // SUV Front Body & Headlights
-            ctx.fillStyle = '#042F2E';
-            ctx.strokeStyle = '#F59E0B';
-            ctx.lineWidth = Math.max(2, size * 0.016);
-            ctx.beginPath();
-            ctx.rect(cx - inner * 0.18, cx - inner * 0.04, inner * 0.36, inner * 0.20);
-            ctx.fill();
-            ctx.stroke();
-
-            // Headlights glow
-            ctx.fillStyle = '#FEF08A';
-            ctx.fillRect(cx - inner * 0.16, cx, inner * 0.07, inner * 0.035);
-            ctx.fillRect(cx + inner * 0.09, cx, inner * 0.07, inner * 0.035);
-
-            // Golden Sweeping Highway Ribbon
-            ctx.fillStyle = '#D97706';
-            ctx.beginPath();
-            ctx.moveTo(cx - inner * 0.35, cx + inner * 0.38);
-            ctx.quadraticCurveTo(cx, cx + inner * 0.22, cx + inner * 0.28, cx + inner * 0.36);
-            ctx.lineTo(cx + inner * 0.18, cx + inner * 0.44);
-            ctx.quadraticCurveTo(cx, cx + inner * 0.30, cx - inner * 0.25, cx + inner * 0.44);
-            ctx.closePath();
-            ctx.fill();
+            var shieldSize = maskable ? size * 0.74 : size * 0.94;
+            drawRoyalShieldOnCanvas(ctx, size / 2, size / 2, shieldSize);
 
             return canvas.toDataURL('image/png');
           }
@@ -2606,7 +2562,7 @@
           return { lat: parsedCoords.lat, lon: parsedCoords.lon, label: parsedCoords.label };
         }
         if (trimmed === 'الحجايزة - السنبلاوين' || trimmed === 'الحجايزة') {
-          return { lat: 30.8925, lon: 31.5942, label: trimmed };
+          return { lat: 30.8485, lon: 31.6915, label: trimmed };
         }
         var normQ = normalizeArabicForSearch(trimmed);
         var local = EGYPT_HUBS.find(function (h) {
@@ -2647,7 +2603,7 @@
           return state.calc.originCoords;
         }
         if (originText === 'الحجايزة - السنبلاوين' || originText === 'الحجايزة') {
-          state.calc.originCoords = { lat: 30.8925, lon: 31.5942 };
+          state.calc.originCoords = { lat: 30.8485, lon: 31.6915 };
           return state.calc.originCoords;
         }
         if (state.calc.originCoords && originText === state.db.settings.defaultOrigin) {
@@ -2658,7 +2614,7 @@
           state.calc.originCoords = { lat: geo.lat, lon: geo.lon };
           return state.calc.originCoords;
         }
-        return state.calc.originCoords || { lat: 30.8925, lon: 31.5942 };
+        return state.calc.originCoords || { lat: 30.8485, lon: 31.6915 };
       }
 
       function isCairoGizaOrAirportDestination(destName, oLat, dLat, dLon) {
@@ -2979,8 +2935,8 @@
       async function fetchOsrmDistanceAndUpdate(runGeminiAdvice) {
         if (!state.calc.destCoords) return false;
         var originCoords = await resolveOriginCoords();
-        var oLat = Number(originCoords.lat) || 30.8925;
-        var oLon = Number(originCoords.lon) || 31.5942;
+        var oLat = Number(originCoords.lat) || 30.8485;
+        var oLon = Number(originCoords.lon) || 31.6915;
         var dLat = Number(state.calc.destCoords.lat);
         var dLon = Number(state.calc.destCoords.lon);
 
@@ -2996,55 +2952,66 @@
         var isCorridorTrip = isCairoGizaOrAirportDestination(destName, oLat, dLat, dLon);
 
         if (navigator.onLine) {
+          // Always query Pure Direct OSRM Route first (overview=false&alternatives=true&steps=true, 1.0x raw distance)
+          var directCandidates = [];
+          try {
+            var osrmUrl = 'https://router.project-osrm.org/route/v1/driving/' +
+              oLon + ',' + oLat + ';' + dLon + ',' + dLat + '?overview=false&alternatives=true&steps=true';
+            var res = await fetchWithTimeout(osrmUrl, {}, 8500);
+            if (res.ok) {
+              var data = await res.json();
+              if (data && Array.isArray(data.routes) && data.routes.length > 0) {
+                directCandidates = data.routes.map(function (rt, rIdx) {
+                  var rawKm = Number(rt.distance) / 1000;
+                  var directKm = Math.round(rawKm * 10) / 10;
+                  var durMin = Math.max(1, Math.round((Number(rt.duration) || 0) / 60));
+                  var chain = extractStepsChain(rt, originName, destName);
+                  var avgSpd = Math.round((directKm / (durMin / 60)) * 10) / 10;
+                  var q = avgSpd >= 54 ? 'highway' : 'local';
+                  return {
+                    rawKm: rawKm,
+                    distanceKm: directKm,
+                    durationMin: durMin,
+                    roadQuality: q,
+                    roadName: rIdx === 0 ? 'المسار المباشر السريع (OSRM)' : (q === 'highway' ? ('المسار البديل السريع #' + rIdx) : ('المسار البديل الداخلي #' + rIdx)),
+                    roadDesc: q === 'highway' ? 'أقصر طريق مباشر — أسفلت واسع سريع واستهلاك وقود مثالي (9.5 ل/100كم)' : 'طريق بديل محلي — قد يتضمن مناطق زراعية ومطبات (11.0 ل/100كم)',
+                    pathChain: chain
+                  };
+                });
+              }
+            }
+          } catch (e) {
+            directCandidates = [];
+          }
+
+          var directMinKm = directCandidates.length > 0
+            ? Math.min.apply(null, directCandidates.map(function (c) { return c.rawKm; }))
+            : 0;
+
           if (isCorridorTrip) {
+            var combined = directCandidates.slice(0, 2);
             try {
               var corridors = await fetchFourCorridors(oLat, oLon, dLat, dLon, originName, destName);
               if (Array.isArray(corridors) && corridors.length > 0) {
-                rawRoutes = corridors;
-                gotOsrm = true;
+                var filteredCorridors = directMinKm > 0
+                  ? corridors.filter(function (c) { return c.distanceKm <= directMinKm * 1.32; })
+                  : corridors;
+                combined = combined.concat(filteredCorridors);
               }
-            } catch (e) {
-              gotOsrm = false;
+            } catch (e) {}
+            if (combined.length > 0) {
+              combined.sort(function (a, b) { return a.distanceKm - b.distanceKm; });
+              rawRoutes = combined;
+              gotOsrm = Number.isFinite(rawRoutes[0].distanceKm);
             }
-          } else {
-            try {
-              var osrmUrl = 'https://router.project-osrm.org/route/v1/driving/' +
-                oLon + ',' + oLat + ';' + dLon + ',' + dLat + '?overview=false&alternatives=true&steps=true';
-              var res = await fetchWithTimeout(osrmUrl, {}, 8500);
-              if (res.ok) {
-                var data = await res.json();
-                if (data && Array.isArray(data.routes) && data.routes.length > 0) {
-                  var directRawKm = Number(data.routes[0].distance) / 1000;
-                  var allCandidates = data.routes.map(function (rt, rIdx) {
-                    var rawKm = Number(rt.distance) / 1000;
-                    var directKm = Math.round(rawKm * 10) / 10;
-                    var durMin = Math.max(1, Math.round((Number(rt.duration) || 0) / 60));
-                    var chain = extractStepsChain(rt, originName, destName);
-                    var avgSpd = Math.round((directKm / (durMin / 60)) * 10) / 10;
-                    var q = avgSpd >= 54 ? 'highway' : 'local';
-                    return {
-                      rawKm: rawKm,
-                      distanceKm: directKm,
-                      durationMin: durMin,
-                      roadQuality: q,
-                      roadName: q === 'highway' ? ('المسار السريع #' + (rIdx + 1)) : ('المسار الداخلي #' + (rIdx + 1)),
-                      roadDesc: q === 'highway' ? 'طريق سريع مباشر — أسفلت مريح واستهلاك وقود مثالي' : 'طريق مختصر محلي — قد يتضمن مناطق زراعية ومطبات',
-                      pathChain: chain
-                    };
-                  });
-                  var minRawKm = Math.min.apply(null, allCandidates.map(function (c) { return c.rawKm; }).concat([directRawKm]));
-                  // Automatically discard any waypoint/alternative detour > 20% longer than the direct route
-                  rawRoutes = allCandidates.filter(function (c, idx) {
-                    return idx === 0 || c.rawKm <= minRawKm * 1.20;
-                  }).sort(function (a, b) {
-                    return a.distanceKm - b.distanceKm;
-                  }).slice(0, 3);
-                  gotOsrm = rawRoutes.length > 0 && Number.isFinite(rawRoutes[0].distanceKm);
-                }
-              }
-            } catch (e) {
-              gotOsrm = false;
-            }
+          } else if (directCandidates.length > 0) {
+            // Automatically discard any alternative detour > 20% longer than the direct route
+            rawRoutes = directCandidates.filter(function (c, idx) {
+              return idx === 0 || c.rawKm <= directMinKm * 1.20;
+            }).sort(function (a, b) {
+              return a.distanceKm - b.distanceKm;
+            }).slice(0, 3);
+            gotOsrm = rawRoutes.length > 0 && Number.isFinite(rawRoutes[0].distanceKm);
           }
         }
 
@@ -3078,7 +3045,7 @@
         renderRouteComparison();
 
         var statusLabel = gotOsrm
-          ? (built.length > 2 ? 'مصفوفة المسارات الـ 4 جاهزة ✓' : (built.length > 1 ? 'تم تحليل المسارات البديلة ✓' : 'محسوبة عبر OSRM ✓'))
+          ? (built.length > 1 ? ('تم تحليل ' + built.length + ' مسارات مباشرة ✓') : 'محسوبة عبر OSRM ✓')
           : 'تقدير تقريبي';
         setOsrmStatusHint(statusLabel, false);
         if (state.intentPreview && state.intentPreview.active) {
@@ -4203,7 +4170,7 @@
 
           ctx.fillStyle = '#FCD34D';
           ctx.font = '800 28px Cairo, system-ui, sans-serif';
-          ctx.fillText('🚘 سيارة VIP مكيفة ومجهزة للسفر', W / 2, boxY + 97);
+          ctx.fillText('🚘 سيارة VIP مجهزة للسفر', W / 2, boxY + 97);
 
           ctx.fillStyle = 'rgba(16, 185, 129, 0.85)';
           ctx.font = '700 24px Cairo, system-ui, sans-serif';
@@ -4565,36 +4532,31 @@
           var canvas = document.getElementById('poster-canvas');
           if (!canvas) return;
           renderPosterCanvas();
-          var ps = (state.db && state.db.posterSettings) ? state.db.posterSettings : DEFAULT_POSTER_SETTINGS;
-          var adText = [
-            '🚗 *توصيل المطارات والرحلات الخاصة VIP — مسارك للإنجاز السياحي*',
-            '• *السيارة:* ' + (ps.carInfo || DEFAULT_POSTER_SETTINGS.carInfo),
-            '• *نطاق الخدمة:* ' + (ps.serviceArea || DEFAULT_POSTER_SETTINGS.serviceArea),
-            '✈️ *مطار القاهرة الدولي:* ' + formatNum(ps.cairoAirportPrice || 1750) + ' ج.م',
-            '✈️ *مطار سفنكس الدولي:* ' + formatNum(ps.sphinxAirportPrice || 2250) + ' ج.م',
-            '✈️ *مطار برج العرب الدولي:* ' + formatNum(ps.borgElArabAirportPrice || 2750) + ' ج.م',
-            '📞 *للحجز والاستعلام:* ' + (ps.phones || DEFAULT_POSTER_SETTINGS.phones)
-          ].join('\n');
-
           if (canvas.toBlob && navigator.share && typeof File !== 'undefined') {
             canvas.toBlob(function (blob) {
-              if (blob) {
-                var file = new File([blob], 'Meshwarak_Pro_Airport_Poster.png', { type: 'image/png' });
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                  navigator.share({
-                    title: 'إعلان توصيل المطارات - مِشوارَك برو',
-                    text: adText,
-                    files: [file]
-                  }).catch(function () {});
-                  return;
-                }
+              if (!blob) {
+                window.App.downloadPosterImage();
+                return;
               }
-              window.App.downloadPosterImage();
-              window.location.href = 'https://wa.me/?text=' + encodeURIComponent(adText);
+              var imageFile = new File([blob], 'Meshwarak_Pro_Airport_Poster.png', { type: 'image/png' });
+              var canShareFiles = !navigator.canShare || navigator.canShare({ files: [imageFile] });
+              if (canShareFiles) {
+                navigator.share({
+                  files: [imageFile]
+                }).catch(function (err) {
+                  if (!err || err.name !== 'AbortError') {
+                    window.App.downloadPosterImage();
+                    showToast('تم حفظ صورة البوستر — يمكنك إرسالها مباشرة كصورة على واتساب 📲', 'success');
+                  }
+                });
+              } else {
+                window.App.downloadPosterImage();
+                showToast('تم حفظ صورة البوستر بدقة 1080×1350 — أرفقها مباشرة في واتساب 📲', 'success');
+              }
             }, 'image/png');
           } else {
             window.App.downloadPosterImage();
-            window.location.href = 'https://wa.me/?text=' + encodeURIComponent(adText);
+            showToast('تم حفظ صورة البوستر بدقة 1080×1350 — أرفقها مباشرة في واتساب 📲', 'success');
           }
         },
 
@@ -4755,27 +4717,52 @@
             return;
           }
           setOsrmStatusHint('جاري تحديد موقعك الحالي (GPS)...', true);
+
+          function onGpsSuccess(pos) {
+            var lat = Number(pos.coords && pos.coords.latitude);
+            var lon = Number(pos.coords && pos.coords.longitude);
+            if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
+            var gpsLabel = 'موقعي الحالي (' + lat.toFixed(4) + ', ' + lon.toFixed(4) + ')';
+            var originEl = document.getElementById('calc-origin');
+            if (originEl) originEl.value = gpsLabel;
+            state.calc.originCoords = { lat: lat, lon: lon };
+            if (state.calc.destCoords) {
+              fetchOsrmDistanceAndUpdate(true);
+            } else {
+              setOsrmStatusHint('تم تحديد موقعك الحالي ✓', false);
+            }
+            showToast('تم ضبط نقطة الانطلاق على موقعك الحالي (GPS) ✓', 'success');
+          }
+
+          function showGpsError(err) {
+            setOsrmStatusHint('', false);
+            var code = err && typeof err.code === 'number' ? err.code : 0;
+            if (code === 1) {
+              showToast('تم رفض إذن الموقع — فعّل إذن الموقع للتطبيق من إعدادات الهاتف', 'warn');
+            } else if (code === 3) {
+              showToast('انتهت مهلة تحديد الموقع — تأكد من تفعيل GPS والشبكة وحاول مجدداً', 'warn');
+            } else {
+              showToast('تعذر قراءة موقعك حالياً — تأكد من تفعيل خدمة الموقع (GPS)', 'warn');
+            }
+          }
+
           navigator.geolocation.getCurrentPosition(
-            function (pos) {
-              var lat = Number(pos.coords && pos.coords.latitude);
-              var lon = Number(pos.coords && pos.coords.longitude);
-              if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
-              var gpsLabel = 'موقعي الحالي (' + lat.toFixed(4) + ', ' + lon.toFixed(4) + ')';
-              var originEl = document.getElementById('calc-origin');
-              if (originEl) originEl.value = gpsLabel;
-              state.calc.originCoords = { lat: lat, lon: lon };
-              if (state.calc.destCoords) {
-                fetchOsrmDistanceAndUpdate(true);
-              } else {
-                setOsrmStatusHint('تم تحديد موقعك الحالي ✓', false);
+            onGpsSuccess,
+            function (err) {
+              var code = err && typeof err.code === 'number' ? err.code : 0;
+              if (code === 1) {
+                showGpsError(err);
+                return;
               }
-              showToast('تم ضبط نقطة الانطلاق على موقعك الحالي (GPS) ✓', 'success');
+              // Retry automatically with network/low-accuracy mode on timeout or temporary signal failure
+              setOsrmStatusHint('جاري المحاولة عبر الشبكة لتحديد موقعك...', true);
+              navigator.geolocation.getCurrentPosition(
+                onGpsSuccess,
+                showGpsError,
+                { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+              );
             },
-            function () {
-              setOsrmStatusHint('', false);
-              showToast('تعذر قراءة موقعك — تأكد من تفعيل خدمة الموقع (GPS)', 'warn');
-            },
-            { enableHighAccuracy: true, timeout: 7000, maximumAge: 30000 }
+            { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
           );
         },
 
@@ -5295,8 +5282,8 @@
               state.db.settings.geminiApiKey = DEFAULT_GEMINI_API_KEY;
             }
             state.calc.originCoords = {
-              lat: Number(state.db.settings.defaultOriginLat) || 30.8925,
-              lon: Number(state.db.settings.defaultOriginLon) || 31.5942
+              lat: Number(state.db.settings.defaultOriginLat) || 30.8485,
+              lon: Number(state.db.settings.defaultOriginLon) || 31.6915
             };
           }
           loadStoredPosterPhoto();
@@ -5733,8 +5720,8 @@
             consumption: Number(remoteProfile.consumption) || 9.5,
             waitingRate: Number(remoteProfile.waitingRate) || 100,
             defaultOrigin: remoteProfile.defaultOrigin || 'الحجايزة - السنبلاوين',
-            defaultOriginLat: Number(remoteProfile.defaultOriginLat) || 30.8925,
-            defaultOriginLon: Number(remoteProfile.defaultOriginLon) || 31.5942,
+            defaultOriginLat: Number(remoteProfile.defaultOriginLat) || 30.8485,
+            defaultOriginLon: Number(remoteProfile.defaultOriginLon) || 31.6915,
             lastUpdated: Number(remoteProfile.clientUpdatedAt) || 0
           });
           Object.assign(remoteOil, {
@@ -5761,8 +5748,8 @@
               consumption: clampNum(s.consumption, 0, 200, 9.5),
               waitingRate: clampNum(s.waitingRate, 0, 10000, 100),
               defaultOrigin: clampStr(s.defaultOrigin, 200, 'الحجايزة - السنبلاوين'),
-              defaultOriginLat: Number(s.defaultOriginLat) || 30.8925,
-              defaultOriginLon: Number(s.defaultOriginLon) || 31.5942,
+              defaultOriginLat: Number(s.defaultOriginLat) || 30.8485,
+              defaultOriginLon: Number(s.defaultOriginLon) || 31.6915,
               oilCurrentOdometer: clampNum(o.currentOdometer, 0, 10000000, 58000),
               oilLastChangeOdometer: clampNum(o.lastOilChangeOdometer, 0, 10000000, 50000),
               oilInterval: clampNum(o.oilInterval, 500, 1000000, 10000),
@@ -5881,8 +5868,8 @@
               consumption: clampNum(mergedSettings.consumption, 0, 200, 9.5),
               waitingRate: clampNum(mergedSettings.waitingRate, 0, 10000, 100),
               defaultOrigin: clampStr(mergedSettings.defaultOrigin, 200, 'الحجايزة - السنبلاوين'),
-              defaultOriginLat: Number(mergedSettings.defaultOriginLat) || 30.8925,
-              defaultOriginLon: Number(mergedSettings.defaultOriginLon) || 31.5942,
+              defaultOriginLat: Number(mergedSettings.defaultOriginLat) || 30.8485,
+              defaultOriginLon: Number(mergedSettings.defaultOriginLon) || 31.6915,
               oilCurrentOdometer: clampNum(mergedOil.currentOdometer, 0, 10000000, 58000),
               oilLastChangeOdometer: clampNum(mergedOil.lastOilChangeOdometer, 0, 10000000, 50000),
               oilInterval: clampNum(mergedOil.oilInterval, 500, 1000000, 10000),
