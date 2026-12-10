@@ -16,21 +16,18 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Set up Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Verify single-file index.html before Capacitor build
         run: |
@@ -54,18 +51,41 @@ jobs:
           console.log('Verified index.html scripts cleanly');
           SCRIPT
 
-      - name: Initialize Capacitor project and add Android platform
+      - name: Configure Android SDK and accept licenses
         run: |
-          rm -rf .cap-build
-          mkdir -p .cap-build/www
-          cp index.html .cap-build/www/index.html
-          if [ -f firebase-applet-config.json ]; then
-            cp firebase-applet-config.json .cap-build/www/firebase-applet-config.json
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ ! -d "$SDK_DIR" ]; then
+            echo "Android SDK directory not found at $SDK_DIR"
+            exit 1
+          fi
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+
+          SDKMANAGER="$(find "$SDK_DIR/cmdline-tools" -type f -name sdkmanager 2>/dev/null | sort -r | head -n 1 || true)"
+          if [ -z "$SDKMANAGER" ] && [ -x "$SDK_DIR/tools/bin/sdkmanager" ]; then
+            SDKMANAGER="$SDK_DIR/tools/bin/sdkmanager"
+          fi
+          if [ -z "$SDKMANAGER" ]; then
+            echo "sdkmanager not found under $SDK_DIR"
+            exit 1
           fi
 
-          cd .cap-build
+          yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" --sdk_root="$SDK_DIR" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Initialize Capacitor project and build Android APK
+        run: |
+          CAP_DIR="${{ runner.temp }}/cap-build"
+          rm -rf "$CAP_DIR"
+          mkdir -p "$CAP_DIR/www"
+          cp index.html "$CAP_DIR/www/index.html"
+          if [ -f firebase-applet-config.json ]; then
+            cp firebase-applet-config.json "$CAP_DIR/www/firebase-applet-config.json"
+          fi
+
+          cd "$CAP_DIR"
           npm init -y
-          npm install @capacitor/core@^6.1.0 @capacitor/cli@^6.1.0 @capacitor/android@^6.1.0
+          npm install --no-audit --no-fund @capacitor/core@^6.1.0 @capacitor/cli@^6.1.0 @capacitor/android@^6.1.0
 
           node << 'SCRIPT'
           const fs = require('fs');
@@ -91,34 +111,40 @@ jobs:
             '</resources>'
           ].join('\n');
           fs.writeFileSync('android/app/src/main/res/values/strings.xml', xml, 'utf8');
+          fs.writeFileSync('android/local.properties', 'sdk.dir=' + process.env.ANDROID_HOME + '\n', 'utf8');
           SCRIPT
+
+          # Ensure required compileSdk/buildTools from Capacitor variables.gradle are installed
+          COMPILE_SDK="$(grep -oE 'compileSdkVersion[[:space:]]*=[[:space:]]*[0-9]+' android/variables.gradle | grep -oE '[0-9]+' | head -n 1 || echo 34)"
+          if [ "$COMPILE_SDK" != "34" ]; then
+            SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager 2>/dev/null | sort -r | head -n 1 || true)"
+            if [ -n "$SDKMANAGER" ]; then
+              yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses > /dev/null 2>&1 || true
+              "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-${COMPILE_SDK}" "build-tools;${COMPILE_SDK}.0.0" || true
+            fi
+          fi
 
           npx cap copy android
 
-      - name: Build Android APK
-        run: |
-          cd .cap-build/android
+          cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
           APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
-          if [ ! -f "$APK_PATH" ]; then
-            echo "APK build output not found at $APK_PATH"
+          if [ ! -s "$APK_PATH" ]; then
+            echo "APK build output not found or empty at $APK_PATH"
             exit 1
           fi
           cp "$APK_PATH" "${{ github.workspace }}/Meshwarak-Pro.apk"
 
       - name: Publish and overwrite Meshwarak-Pro.apk in Latest GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: "مشوارك برو (الإصدار v1.0)"
-          body: |
-            الإصدار الرسمي لتطبيق **مشوارك برو** (الإصدار v1.0) لنظام Android.
-            رابط التحميل المباشر دائماً: Meshwarak-Pro.apk
-          files: Meshwarak-Pro.apk
-          prerelease: false
-          draft: false
-          make_latest: true
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          NOTES="الإصدار الرسمي لتطبيق مشوارك برو (الإصدار v1.0) لنظام Android — رابط التحميل المباشر: Meshwarak-Pro.apk"
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest Meshwarak-Pro.apk --clobber
+            gh release edit latest --title "مشوارك برو (الإصدار v1.0)" --notes "$NOTES" --latest
+          else
+            gh release create latest Meshwarak-Pro.apk --target "${{ github.sha }}" --title "مشوارك برو (الإصدار v1.0)" --notes "$NOTES" --latest
+          fi
