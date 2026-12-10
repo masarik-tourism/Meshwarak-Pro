@@ -1,0 +1,15 @@
+{
+  "appId": "com.masarik.meshwarakpro",
+  "appName": "مشوارك برو",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "hostname": "localhost",
+    "allowNavigation": [
+      "accounts.google.com",
+      "*.google.com",
+      "*.googleapis.com",
+      "masarik-tourism.github.io"
+    ]
+  }
+}

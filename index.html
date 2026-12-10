@@ -427,13 +427,15 @@
                 </div>
               </div>
 
-              <!-- Quick Destination Chips -->
+              <!-- Quick Destination Chips (Exact Verified Coordinates & Distances) -->
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="window.App.setDestination('مطار القاهرة الدولي', 30.1114, 31.4139)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">مطار القاهرة</button>
-                <button type="button" onclick="window.App.setDestination('المنصورة', 31.0409, 31.3785)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">المنصورة</button>
-                <button type="button" onclick="window.App.setDestination('الإسكندرية', 31.2001, 29.9187)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">الإسكندرية</button>
-                <button type="button" onclick="window.App.setDestination('العاصمة الإدارية الجديدة', 30.0131, 31.7375)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">العاصمة الإدارية</button>
-                <button type="button" onclick="window.App.setDestination('العين السخنة', 29.6001, 32.3167)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">العين السخنة</button>
+                <button type="button" onclick="window.App.setDestination('مطار القاهرة الدولي', 30.1114, 31.4139)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">✈️ مطار القاهرة</button>
+                <button type="button" onclick="window.App.setDestination('مطار سفنكس الدولي', 30.1079, 30.8883)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">✈️ مطار سفنكس</button>
+                <button type="button" onclick="window.App.setDestination('مطار برج العرب الدولي', 30.9324, 29.6965)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">✈️ مطار برج العرب</button>
+                <button type="button" onclick="window.App.setDestination('الإسكندرية', 31.2001, 29.9187)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">🏖️ الإسكندرية</button>
+                <button type="button" onclick="window.App.setDestination('6 أكتوبر / الشيخ زايد', 29.9737, 30.9510)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">🏙️ 6 أكتوبر / زايد</button>
+                <button type="button" onclick="window.App.setDestination('المنصورة', 31.0409, 31.3785)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">📍 المنصورة</button>
+                <button type="button" onclick="window.App.setDestination('الزقازيق', 30.5877, 31.5020)" class="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-[#0C121E] border border-white/10 hover:border-emerald-500/40 text-xs text-gray-300 transition-colors">📍 الزقازيق</button>
               </div>
 
               <div class="pt-1">
@@ -460,6 +462,62 @@
               <span>بدء الملاحة على جوجل مابس 🧭</span>
             </button>
           </div>
+
+          <!-- Collapsible Verified Egyptian Routes Guide -->
+          <details id="verified-routes-guide" class="cockpit-card border-amber-500/25 overflow-hidden group">
+            <summary class="cursor-pointer list-none p-4 sm:p-4 flex items-center justify-between gap-2 select-none hover:bg-white/[0.02] transition-colors">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-sm sm:text-base font-extrabold text-amber-400 truncate">📖 دليل أفضل الطرق المعتمدة</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">مسارات موثقة</span>
+              </div>
+              <svg class="w-4 h-4 text-amber-400 shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <div class="px-4 pb-4 pt-1 border-t border-white/[0.06] space-y-3 text-xs leading-relaxed">
+              <div class="p-3 rounded-xl bg-[#0C121E] border border-white/[0.07] space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-emerald-300">✈️ مطار القاهرة الدولي (~109 كم)</strong>
+                  <button type="button" onclick="window.App.setDestination('مطار القاهرة الدولي', 30.1114, 31.4139)" class="px-2 py-1 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-[11px] font-bold text-emerald-300">تطبيق</button>
+                </div>
+                <p class="text-gray-200">الحجايزة ⬅️ أبو شقرة ⬅️ كفر صقر ⬅️ أبو كبير ⬅️ ههيا ⬅️ الزقازيق ⬅️ بلبيس ⬅️ السلام ⬅️ المطار</p>
+                <p class="text-[11px] text-amber-300/90">البديل عبر السنبلاوين الدولي الحر: ~125 كم</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-[#0C121E] border border-white/[0.07] space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-emerald-300">✈️ مطار سفنكس الدولي (~157–168 كم)</strong>
+                  <button type="button" onclick="window.App.setDestination('مطار سفنكس الدولي', 30.1079, 30.8883)" class="px-2 py-1 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-[11px] font-bold text-emerald-300">تطبيق</button>
+                </div>
+                <p class="text-gray-200"><span class="text-amber-300 font-bold">خط بنها والإقليمي (~157 كم - الأقصر):</span> الحجايزة ⬅️ السنبلاوين ⬅️ الزقازيق ⬅️ منيا القمح ⬅️ بنها ⬅️ الدائري الإقليمي الجديد ⬅️ طريق الإسكندرية الصحراوي (كيلو 45) ⬅️ مطار سفنكس</p>
+                <p class="text-gray-300"><span class="text-sky-300 font-bold">خط بلبيس والإقليمي (~168 كم - طريق حر بدون زحمة):</span> الحجايزة ⬅️ كفر صقر ⬅️ أبو كبير ⬅️ ههيا ⬅️ الزقازيق ⬅️ بلبيس ⬅️ الدائري الإقليمي (شبلنجة/الخطاطبة) ⬅️ الصحراوي ⬅️ سفنكس</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-[#0C121E] border border-white/[0.07] space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-emerald-300">🏙️ 6 أكتوبر والشيخ زايد (~152–164 كم)</strong>
+                  <button type="button" onclick="window.App.setDestination('6 أكتوبر / الشيخ زايد', 29.9737, 30.9510)" class="px-2 py-1 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-[11px] font-bold text-emerald-300">تطبيق</button>
+                </div>
+                <p class="text-gray-200"><span class="text-amber-300 font-bold">خط بنها والإقليمي (~152 كم):</span> الحجايزة ⬅️ السنبلاوين ⬅️ الزقازيق ⬅️ منيا القمح ⬅️ بنها ⬅️ الدائري الإقليمي ⬅️ محور الضبعة / روض الفرج ⬅️ الشيخ زايد / 6 أكتوبر</p>
+                <p class="text-gray-300"><span class="text-sky-300 font-bold">خط بلبيس والإقليمي (~164 كم):</span> كفر صقر ⬅️ أبو كبير ⬅️ ههيا ⬅️ الزقازيق ⬅️ بلبيس ⬅️ الدائري الإقليمي ⬅️ محور روض الفرج ⬅️ 6 أكتوبر</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-[#0C121E] border border-white/[0.07] space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-emerald-300">✈️ مطار برج العرب الدولي (~245–280 كم)</strong>
+                  <button type="button" onclick="window.App.setDestination('مطار برج العرب الدولي', 30.9324, 29.6965)" class="px-2 py-1 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-[11px] font-bold text-emerald-300">تطبيق</button>
+                </div>
+                <p class="text-gray-200"><span class="text-amber-300 font-bold">خط الدلتا والساحلي (~245 كم - الأقصر):</span> الحجايزة ⬅️ السنبلاوين ⬅️ دائري سندوب (المنصورة) ⬅️ أجا ⬅️ سمنود ⬅️ دائري المحلة ⬅️ دائري كفر الشيخ ⬅️ سيدي سالم ⬅️ مطوبس ⬅️ الدولي الساحلي ⬅️ محور التعمير ⬅️ سيدي كرير ⬅️ مطار برج العرب</p>
+                <p class="text-gray-300"><span class="text-sky-300 font-bold">خط الإقليمي والصحراوي (~280 كم - طريق حر بالكامل):</span> السنبلاوين ⬅️ الزقازيق ⬅️ بنها ⬅️ الدائري الإقليمي ⬅️ طريق إسكندرية الصحراوي ⬅️ وصلة الكافوري / برج العرب</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-[#0C121E] border border-white/[0.07] space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-emerald-300">🏖️ الإسكندرية (~198–204 كم)</strong>
+                  <button type="button" onclick="window.App.setDestination('الإسكندرية', 31.2001, 29.9187)" class="px-2 py-1 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-[11px] font-bold text-emerald-300">تطبيق</button>
+                </div>
+                <p class="text-gray-200">الحجايزة ⬅️ السنبلاوين ⬅️ دائري سندوب (المنصورة) ⬅️ أجا ⬅️ سمنود ⬅️ دائري المحلة الكبرى ⬅️ دائري كفر الشيخ ⬅️ سيدي سالم ⬅️ مطوبس ⬅️ الطريق الدولي الساحلي ⬅️ رشيد / إدكو ⬅️ الإسكندرية</p>
+              </div>
+            </div>
+          </details>
         </div>
 
         <!-- Right/End Column: 3-Tier Dynamic Pricing Cards & Actions -->
@@ -904,6 +962,7 @@
                   <span>مشاركة الإعلان على واتساب 📲</span>
                 </button>
               </div>
+              <p id="poster-export-status" class="hidden text-[11px] font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-2 text-center break-all"></p>
             </div>
           </div>
         </div>
@@ -1230,15 +1289,15 @@
         { label: 'تمي الأمديد، الدقهلية', lat: 30.9557, lon: 31.5150 },
         { label: 'دكرنس، الدقهلية', lat: 31.0886, lon: 31.5946 },
         { label: 'مطار القاهرة الدولي، القاهرة', lat: 30.1114, lon: 31.4139 },
-        { label: 'مطار سفنكس الدولي، الجيزة', lat: 30.1097, lon: 30.8965 },
-        { label: 'مطار برج العرب الدولي، الإسكندرية', lat: 30.9177, lon: 29.6964 },
+        { label: 'مطار سفنكس الدولي، الجيزة', lat: 30.1079, lon: 30.8883 },
+        { label: 'مطار برج العرب الدولي، الإسكندرية', lat: 30.9324, lon: 29.6965 },
         { label: 'القاهرة - رمسيس / وسط البلد', lat: 30.0626, lon: 31.2469 },
         { label: 'العاصمة الإدارية الجديدة', lat: 30.0131, lon: 31.7375 },
         { label: 'التجمع الخامس / القاهرة الجديدة', lat: 30.0074, lon: 31.4913 },
         { label: 'مدينة نصر، القاهرة', lat: 30.0511, lon: 31.3656 },
         { label: 'الهرم / نزلة السمان، الجيزة', lat: 29.9792, lon: 31.1342 },
         { label: 'فندق جراند بيراميدز، الهرم، الجيزة', lat: 29.9953, lon: 31.1322 },
-        { label: 'الشيخ زايد / 6 أكتوبر، الجيزة', lat: 30.0285, lon: 30.9852 },
+        { label: 'الشيخ زايد / 6 أكتوبر، الجيزة', lat: 29.9737, lon: 30.9510 },
         { label: 'الإسكندرية', lat: 31.2001, lon: 29.9187 },
         { label: 'الزقازيق، الشرقية', lat: 30.5877, lon: 31.5020 },
         { label: 'العاشر من رمضان، الشرقية', lat: 30.2995, lon: 31.7414 },
@@ -1874,6 +1933,7 @@
             var tokenConfig = {
               client_id: clientId,
               scope: DRIVE_SCOPE,
+              ux_mode: 'popup',
               callback: function (resp) {
                 if (resp && resp.access_token) {
                   var expAt = Date.now() + ((Number(resp.expires_in) || 3500) * 1000);
@@ -2062,6 +2122,7 @@
           var tokenConfig = {
             client_id: clientId,
             scope: DRIVE_SCOPE,
+            ux_mode: 'popup',
             callback: async function (resp) {
               if (!resp || !resp.access_token) {
                 setSyncStatus(window.CloudBridge && window.CloudBridge.isSignedIn() ? 'synced_cloud' : 'local');
@@ -2691,17 +2752,23 @@
         return state.calc.originCoords || { lat: 30.8485, lon: 31.6915 };
       }
 
-      function isCairoGizaOrAirportDestination(destName, oLat, dLat, dLon) {
-        if (Number(oLat) < 30.65) return false;
+      function classifyVerifiedCorridorDestination(destName, oLat, oLon, dLat, dLon) {
+        if (Number(oLat) < 30.65 || Number(oLon) < 31.35) return '';
         var t = (destName || '').toLowerCase();
-        if (/برج العرب|اسكندرية|إسكندرية|شرم|غردقة|الأقصر|الاقصر|أسوان|اسوان|مرسى علم|العلمين|مطروح|بورسعيد|دمياط|السويس|العين السخنة|إسماعيلية|اسماعيلية|المنيا|أسيوط|سوهاج|قنا/i.test(t)) {
-          return false;
+        if (/سفنكس|sphinx/i.test(t) || haversineKm(dLat, dLon, 30.1079, 30.8883) <= 5) return 'sphinx';
+        if (/أكتوبر|اكتوبر|زايد|october|zayed/i.test(t) || haversineKm(dLat, dLon, 29.9737, 30.9510) <= 10) return 'october';
+        if (/برج العرب|borg/i.test(t) || haversineKm(dLat, dLon, 30.9324, 29.6965) <= 10) return 'borg';
+        if (/اسكندرية|إسكندرية|alex/i.test(t) || haversineKm(dLat, dLon, 31.2001, 29.9187) <= 12) return 'alex';
+        if (/منصورة|mansoura/i.test(t) || haversineKm(dLat, dLon, 31.0409, 31.3785) <= 5) return 'mansoura';
+        if (/زقازيق|zagazig/i.test(t) || haversineKm(dLat, dLon, 30.5877, 31.5020) <= 5) return 'zagazig';
+        if (/شرم|غردقة|الأقصر|الاقصر|أسوان|اسوان|مرسى علم|العلمين|مطروح|بورسعيد|دمياط|السويس|العين السخنة|إسماعيلية|اسماعيلية|المنيا|أسيوط|سوهاج|قنا/i.test(t)) {
+          return '';
         }
-        if (/قاهرة|جيزة|مطار القاهرة|مطار سفنكس|سفنكس|رمسيس|أكتوبر|اكتوبر|زايد|تجمع|معادي|هرم|عاصمة|شروق|عبور|مدينتي|رحاب|سلام|مصر الجديدة|مدينة نصر|مهندسين|دقي|زمالك|حلوان|شبرا|قليوب|مرج|عين شمس|فيصل|مقطم|قطامية|بدر|الفيوم|بني سويف/i.test(t)) {
-          return true;
+        if (/قاهرة|جيزة|مطار القاهرة|رمسيس|تجمع|معادي|هرم|عاصمة|شروق|عبور|مدينتي|رحاب|سلام|مصر الجديدة|مدينة نصر|مهندسين|دقي|زمالك|حلوان|شبرا|قليوب|مرج|عين شمس|فيصل|مقطم|قطامية|بدر|الفيوم|بني سويف/i.test(t)) {
+          return 'cairo';
         }
-        if (dLat >= 28.8 && dLat <= 30.48 && dLon >= 30.7 && dLon <= 31.85) return true;
-        return false;
+        if (dLat >= 28.8 && dLat <= 30.48 && dLon >= 30.7 && dLon <= 31.85) return 'cairo';
+        return '';
       }
 
       function getNightAdvisorInfo(roadQuality) {
@@ -2888,7 +2955,8 @@
         return sum;
       }
 
-      function buildInstantCorridors(oLat, oLon, dLat, dLon, originName, destName, osrmDirectKm, osrmDirectMin) {
+      function buildInstantCorridors(oLat, oLon, dLat, dLon, originName, destName, osrmDirectKm, osrmDirectMin, corridorType) {
+        var nearHegeiza = haversineKm(oLat, oLon, 30.8485, 31.6915) <= 18;
         var straightKm = haversineKm(oLat, oLon, dLat, dLon);
         var calibratedDirectKm = Number.isFinite(osrmDirectKm) && osrmDirectKm > 0
           ? Math.round(osrmDirectKm * 10) / 10
@@ -2897,41 +2965,190 @@
           ? Math.max(1, Math.round(osrmDirectMin))
           : Math.max(15, Math.round((calibratedDirectKm / 62) * 60));
 
-        var senbellaweinWaypoints = (oLon < 31.56)
-          ? [[30.8780, 31.4720], [30.7310, 31.4950], [30.5750, 31.5150], [30.4080, 31.5580]]
-          : [[30.7850, 31.5450], [30.7310, 31.4950], [30.5750, 31.5150], [30.4080, 31.5580]];
+        if (corridorType === 'sphinx') {
+          var sp1Km = nearHegeiza ? 157 : Math.round(polylineStraightKm([[oLat, oLon], [30.8780, 31.4720], [30.5877, 31.5020], [30.4610, 31.1890], [dLat, dLon]]) * 1.15 * 10) / 10;
+          var sp2Km = nearHegeiza ? 168 : Math.round(sp1Km * 1.07 * 10) / 10;
+          return [
+            {
+              distanceKm: sp1Km,
+              durationMin: Math.round((sp1Km / 68) * 60),
+              roadName: 'خط بنها والإقليمي (~157 كم - الأقصر)',
+              roadDesc: 'الأقصر لمطار سفنكس عبر السنبلاوين والزقازيق ومنيا القمح وبنها والدائري الإقليمي الجديد وطريق الإسكندرية الصحراوي (كيلو 45)',
+              roadQuality: 'highway',
+              pathChain: 'الحجايزة ⬅️ السنبلاوين ⬅️ الزقازيق ⬅️ منيا القمح ⬅️ بنها ⬅️ الدائري الإقليمي الجديد ⬅️ طريق الإسكندرية الصحراوي (كيلو 45) ⬅️ مطار سفنكس',
+              majorHubsCount: 8,
+              sampleCoords: [],
+              waypoints: [[30.8780, 31.4720], [30.5877, 31.5020], [30.4610, 31.1890], [30.2500, 30.9800]]
+            },
+            {
+              distanceKm: sp2Km,
+              durationMin: Math.round((sp2Km / 76) * 60),
+              roadName: 'خط بلبيس والإقليمي (~168 كم - طريق حر بدون زحمة)',
+              roadDesc: 'طريق حر واسع ومُضاء بدون زحام عبر كفر صقر وأبو كبير وههيا والزقازيق وبلبيس والدائري الإقليمي (شبلنجة/الخطاطبة) والصحراوي',
+              roadQuality: 'highway',
+              pathChain: 'الحجايزة ⬅️ كفر صقر ⬅️ أبو كبير ⬅️ ههيا ⬅️ الزقازيق ⬅️ بلبيس ⬅️ الدائري الإقليمي (شبلنجة/الخطاطبة) ⬅️ الصحراوي ⬅️ سفنكس',
+              majorHubsCount: 9,
+              sampleCoords: [],
+              waypoints: [[30.7935, 31.7895], [30.7190, 31.6680], [30.5877, 31.5020], [30.4150, 31.5630], [30.2850, 31.1500]]
+            }
+          ];
+        }
 
-        var c2Poly = [[oLat, oLon], [30.8780, 31.4720], [30.7310, 31.4950], [30.5750, 31.5150], [30.4080, 31.5580], [dLat, dLon]];
-        var c2Km = Math.round(polylineStraightKm(c2Poly) * 1.135 * 10) / 10;
-        if (c2Km < calibratedDirectKm + 6) c2Km = Math.round(calibratedDirectKm * 1.148 * 10) / 10;
+        if (corridorType === 'october') {
+          var oc1Km = nearHegeiza ? 152 : Math.round(polylineStraightKm([[oLat, oLon], [30.8780, 31.4720], [30.5877, 31.5020], [30.4610, 31.1890], [dLat, dLon]]) * 1.15 * 10) / 10;
+          var oc2Km = nearHegeiza ? 164 : Math.round(oc1Km * 1.078 * 10) / 10;
+          return [
+            {
+              distanceKm: oc1Km,
+              durationMin: Math.round((oc1Km / 66) * 60),
+              roadName: 'خط بنها والإقليمي (~152 كم)',
+              roadDesc: 'الأقصر لـ 6 أكتوبر والشيخ زايد عبر السنبلاوين والزقازيق وبنها والدائري الإقليمي ومحور الضبعة / روض الفرج',
+              roadQuality: 'highway',
+              pathChain: 'الحجايزة ⬅️ السنبلاوين ⬅️ الزقازيق ⬅️ منيا القمح ⬅️ بنها ⬅️ الدائري الإقليمي ⬅️ محور الضبعة / روض الفرج ⬅️ الشيخ زايد / 6 أكتوبر',
+              majorHubsCount: 8,
+              sampleCoords: [],
+              waypoints: [[30.8780, 31.4720], [30.5877, 31.5020], [30.4610, 31.1890], [30.1450, 31.0200]]
+            },
+            {
+              distanceKm: oc2Km,
+              durationMin: Math.round((oc2Km / 74) * 60),
+              roadName: 'خط بلبيس والإقليمي (~164 كم)',
+              roadDesc: 'طريق حر سلس بدون زحمة عبر كفر صقر وأبو كبير وههيا والزقازيق وبلبيس والدائري الإقليمي ومحور روض الفرج',
+              roadQuality: 'highway',
+              pathChain: 'كفر صقر ⬅️ أبو كبير ⬅️ ههيا ⬅️ الزقازيق ⬅️ بلبيس ⬅️ الدائري الإقليمي ⬅️ محور روض الفرج ⬅️ 6 أكتوبر',
+              majorHubsCount: 8,
+              sampleCoords: [],
+              waypoints: [[30.7935, 31.7895], [30.7190, 31.6680], [30.5877, 31.5020], [30.4150, 31.5630], [30.1600, 31.0900]]
+            }
+          ];
+        }
+
+        if (corridorType === 'borg') {
+          var bg1Km = nearHegeiza ? 245 : Math.round(calibratedDirectKm * 10) / 10;
+          var bg2Km = nearHegeiza ? 280 : Math.round(bg1Km * 1.14 * 10) / 10;
+          return [
+            {
+              distanceKm: bg1Km,
+              durationMin: Math.round((bg1Km / 66) * 60),
+              roadName: 'خط الدلتا والساحلي (~245 كم - الأقصر)',
+              roadDesc: 'الأقصر لمطار برج العرب عبر دائري سندوب وأجا وسمنود ودائري المحلة وكفر الشيخ والدولي الساحلي ومحور التعمير',
+              roadQuality: 'highway',
+              pathChain: 'الحجايزة ⬅️ السنبلاوين ⬅️ دائري سندوب (المنصورة) ⬅️ أجا ⬅️ سمنود ⬅️ دائري المحلة ⬅️ دائري كفر الشيخ ⬅️ سيدي سالم ⬅️ مطوبس ⬅️ الدولي الساحلي ⬅️ محور التعمير ⬅️ سيدي كرير ⬅️ مطار برج العرب',
+              majorHubsCount: 13,
+              sampleCoords: [],
+              waypoints: [[30.8780, 31.4720], [31.0150, 31.3800], [30.9706, 31.1669], [31.1107, 30.9388], [31.3100, 30.5200], [31.0550, 29.6900]]
+            },
+            {
+              distanceKm: bg2Km,
+              durationMin: Math.round((bg2Km / 82) * 60),
+              roadName: 'خط الإقليمي والصحراوي (~280 كم - طريق حر بالكامل)',
+              roadDesc: 'طريق حر سريع ومُضاء بالكامل ليلاً ونهاراً عبر الدائري الإقليمي وطريق إسكندرية الصحراوي ووصلة الكافوري',
+              roadQuality: 'highway',
+              pathChain: 'السنبلاوين ⬅️ الزقازيق ⬅️ بنها ⬅️ الدائري الإقليمي ⬅️ طريق إسكندرية الصحراوي ⬅️ وصلة الكافوري / برج العرب',
+              majorHubsCount: 6,
+              sampleCoords: [],
+              waypoints: [[30.8780, 31.4720], [30.5877, 31.5020], [30.4610, 31.1890], [30.3820, 30.3590], [30.9600, 29.7800]]
+            }
+          ];
+        }
+
+        if (corridorType === 'alex') {
+          var al1Km = nearHegeiza ? 201 : Math.round(calibratedDirectKm * 10) / 10;
+          var al2Km = nearHegeiza ? 248 : Math.round(al1Km * 1.23 * 10) / 10;
+          return [
+            {
+              distanceKm: al1Km,
+              durationMin: Math.round((al1Km / 64) * 60),
+              roadName: 'خط الدلتا والدولي الساحلي (~198–204 كم)',
+              roadDesc: 'المسار المعتمد الأقصر للإسكندرية عبر دائري سندوب والمحلة وكفر الشيخ والطريق الدولي الساحلي ورشيد وإدكو',
+              roadQuality: 'highway',
+              pathChain: 'الحجايزة ⬅️ السنبلاوين ⬅️ دائري سندوب (المنصورة) ⬅️ أجا ⬅️ سمنود ⬅️ دائري المحلة الكبرى ⬅️ دائري كفر الشيخ ⬅️ سيدي سالم ⬅️ مطوبس ⬅️ الطريق الدولي الساحلي ⬅️ رشيد / إدكو ⬅️ الإسكندرية',
+              majorHubsCount: 12,
+              sampleCoords: [],
+              waypoints: [[30.8780, 31.4720], [31.0150, 31.3800], [30.9706, 31.1669], [31.1107, 30.9388], [31.3100, 30.5200], [31.2700, 30.2400]]
+            },
+            {
+              distanceKm: al2Km,
+              durationMin: Math.round((al2Km / 80) * 60),
+              roadName: 'خط الإقليمي والصحراوي (طريق حر بديل)',
+              roadDesc: 'محور سريع ومُضاء بالكامل عبر الزقازيق وبنها والدائري الإقليمي وطريق الإسكندرية الصحراوي',
+              roadQuality: 'highway',
+              pathChain: 'الحجايزة ⬅️ السنبلاوين ⬅️ الزقازيق ⬅️ بنها ⬅️ الدائري الإقليمي ⬅️ طريق الإسكندرية الصحراوي ⬅️ الإسكندرية',
+              majorHubsCount: 7,
+              sampleCoords: [],
+              waypoints: [[30.8780, 31.4720], [30.5877, 31.5020], [30.4610, 31.1890], [30.3820, 30.3590]]
+            }
+          ];
+        }
+
+        if (corridorType === 'mansoura') {
+          var mnKm = nearHegeiza ? 35 : calibratedDirectKm;
+          return [{
+            distanceKm: mnKm,
+            durationMin: Math.max(25, Math.round((mnKm / 50) * 60)),
+            roadName: 'مسار المنصورة المباشر (~35 كم)',
+            roadDesc: 'المسار المباشر المعتمد عبر السنبلاوين ودائري سندوب إلى المنصورة',
+            roadQuality: 'highway',
+            pathChain: 'الحجايزة ⬅️ السنبلاوين ⬅️ دائري سندوب ⬅️ المنصورة',
+            majorHubsCount: 4,
+            sampleCoords: [],
+            waypoints: [[30.8780, 31.4720], [31.0150, 31.3800]]
+          }];
+        }
+
+        if (corridorType === 'zagazig') {
+          var zgKm = nearHegeiza ? 45 : calibratedDirectKm;
+          return [{
+            distanceKm: zgKm,
+            durationMin: Math.max(30, Math.round((zgKm / 52) * 60)),
+            roadName: 'مسار الزقازيق المباشر (~45 كم)',
+            roadDesc: 'المسار المباشر عبر أبو كبير وههيا إلى الزقازيق',
+            roadQuality: 'highway',
+            pathChain: 'الحجايزة ⬅️ أبو شقرة ⬅️ أبو كبير ⬅️ ههيا ⬅️ الزقازيق',
+            majorHubsCount: 5,
+            sampleCoords: [],
+            waypoints: [[30.7190, 31.6680], [30.6685, 31.5910]]
+          }];
+        }
+
+        var senbellaweinWaypoints = (oLon < 31.56)
+          ? [[30.8780, 31.4720], [30.7310, 31.4950], [30.5877, 31.5020], [30.4080, 31.5580]]
+          : [[30.7850, 31.5450], [30.7310, 31.4950], [30.5877, 31.5020], [30.4080, 31.5580]];
+
+        var c1Km = nearHegeiza && haversineKm(dLat, dLon, 30.1114, 31.4139) <= 6 ? 109 : calibratedDirectKm;
+        var c2Poly = [[oLat, oLon], [30.8780, 31.4720], [30.7310, 31.4950], [30.5877, 31.5020], [30.4080, 31.5580], [dLat, dLon]];
+        var c2Km = nearHegeiza && haversineKm(dLat, dLon, 30.1114, 31.4139) <= 6
+          ? 125
+          : Math.round(polylineStraightKm(c2Poly) * 1.135 * 10) / 10;
+        if (c2Km < c1Km + 6) c2Km = Math.round(c1Km * 1.148 * 10) / 10;
         var c2Min = Math.max(18, Math.round((c2Km / 56) * 60));
 
-        var c3Waypoints = [[30.5750, 31.5150], [30.5110, 31.3450], [30.4610, 31.1890], [30.1286, 31.2422]];
+        var c3Waypoints = [[30.5877, 31.5020], [30.5110, 31.3450], [30.4610, 31.1890], [30.1286, 31.2422]];
         var c3Poly = [[oLat, oLon]].concat(c3Waypoints).concat([[dLat, dLon]]);
         var c3Km = Math.round(polylineStraightKm(c3Poly) * 1.17 * 10) / 10;
-        if (c3Km < c2Km + 6) c3Km = Math.round(calibratedDirectKm * 1.305 * 10) / 10;
+        if (c3Km < c2Km + 6) c3Km = Math.round(c1Km * 1.305 * 10) / 10;
         var c3Min = Math.max(20, Math.round((c3Km / 54) * 60));
 
         var list = [
           {
-            distanceKm: calibratedDirectKm,
+            distanceKm: c1Km,
             durationMin: calibratedDirectMin,
             roadName: 'المسار الأول (خط كفر صقر – أبو كبير – ههيا – الزقازيق – بلبيس)',
-            roadDesc: 'أقصر خط سير سريع ومباشر عبر كفر صقر وأبو كبير وههيا والزقازيق وبلبيس — استهلاك مثالي (9.5 ل/100كم)',
+            roadDesc: 'أقصر خط سير سريع ومباشر عبر كفر صقر وأبو كبير وههيا والزقازيق وبلبيس والسلام — استهلاك مثالي (9.5 ل/100كم)',
             roadQuality: 'highway',
-            pathChain: formatCorridorCityChain(['أبو شقرة', 'كفر صقر', 'أبو كبير', 'ههيا', 'الزقازيق', 'بلبيس'], originName, destName),
-            majorHubsCount: 6,
+            pathChain: formatCorridorCityChain(['أبو شقرة', 'كفر صقر', 'أبو كبير', 'ههيا', 'الزقازيق', 'بلبيس', 'السلام'], originName, destName).replace(/ ← /g, ' ⬅️ '),
+            majorHubsCount: 7,
             sampleCoords: [],
-            waypoints: [[30.7190, 31.6680], [30.6685, 31.5910], [30.5750, 31.5150], [30.4080, 31.5580]]
+            waypoints: [[30.7935, 31.7895], [30.7190, 31.6680], [30.6685, 31.5910], [30.5877, 31.5020], [30.4080, 31.5580], [30.1720, 31.4120]]
           },
           {
             distanceKm: c2Km,
             durationMin: c2Min,
             roadName: 'المسار الثاني (خط السنبلاوين – الطريق الدولي الحر – الزقازيق – بلبيس)',
-            roadDesc: 'محور السنبلاوين والطريق الدولي الحر عبر الزقازيق وبلبيس — أسفلت مزدوج واسع ومُضاء ليلاً',
+            roadDesc: 'محور السنبلاوين والطريق الدولي الحر عبر الزقازيق وبلبيس والسلام — أسفلت مزدوج واسع ومُضاء ليلاً',
             roadQuality: 'highway',
-            pathChain: formatCorridorCityChain(['السنبلاوين', 'الطريق الدولي الحر', 'الزقازيق', 'بلبيس'], originName, destName),
-            majorHubsCount: 4,
+            pathChain: formatCorridorCityChain(['السنبلاوين', 'الطريق الدولي الحر', 'الزقازيق', 'بلبيس', 'السلام'], originName, destName).replace(/ ← /g, ' ⬅️ '),
+            majorHubsCount: 5,
             sampleCoords: [],
             waypoints: senbellaweinWaypoints
           },
@@ -2941,7 +3158,7 @@
             roadName: 'المسار الثالث (خط الزقازيق – منيا القمح – بنها – شبرا)',
             roadDesc: 'خط الزقازيق ومنيا القمح وبنها وشبرا — يخدم غرب القاهرة أو كبديل عند زحام بلبيس (11.0 ل/100كم)',
             roadQuality: 'local',
-            pathChain: formatCorridorCityChain(['الزقازيق', 'منيا القمح', 'بنها', 'شبرا'], originName, destName),
+            pathChain: formatCorridorCityChain(['الزقازيق', 'منيا القمح', 'بنها', 'شبرا'], originName, destName).replace(/ ← /g, ' ⬅️ '),
             majorHubsCount: 4,
             sampleCoords: [],
             waypoints: c3Waypoints
@@ -3139,12 +3356,12 @@
 
           var originName = (document.getElementById('calc-origin').value || '').trim() || 'الحجايزة - السنبلاوين';
           var destName = (document.getElementById('calc-destination').value || '').trim() || state.calc.destination || 'الوجهة المحددة';
-          var isCorridorTrip = isCairoGizaOrAirportDestination(destName, oLat, dLat, dLon);
+          var corridorType = classifyVerifiedCorridorDestination(destName, oLat, oLon, dLat, dLon);
 
           // Step 1: Instant 1.26x Calibrated Egyptian Route Matrix (renders < 10ms, zero waiting)
           var instantKm = haversineRoadEstimateKm(oLat, oLon, dLat, dLon);
-          if (isCorridorTrip) {
-            rawRoutes = buildInstantCorridors(oLat, oLon, dLat, dLon, originName, destName, null, null);
+          if (corridorType) {
+            rawRoutes = buildInstantCorridors(oLat, oLon, dLat, dLon, originName, destName, null, null, corridorType);
           } else {
             rawRoutes = [{
               distanceKm: instantKm,
@@ -3179,8 +3396,8 @@
               var osrmKm = Math.round((Number(primaryRt.distance) / 1000) * 10) / 10;
               var osrmMin = Math.max(1, Math.round((Number(primaryRt.duration) || 0) / 60));
 
-              if (isCorridorTrip) {
-                rawRoutes = buildInstantCorridors(oLat, oLon, dLat, dLon, originName, destName, osrmKm, osrmMin);
+              if (corridorType) {
+                rawRoutes = buildInstantCorridors(oLat, oLon, dLat, dLon, originName, destName, osrmKm, osrmMin, corridorType);
               } else {
                 var chainText = summarizeCorridorFromEndpoints(oLat, oLon, dLat, dLon, originName, destName);
                 var directCandidates = directData.routes.map(function (rt, rIdx) {
@@ -4679,43 +4896,117 @@
           showToast('تمت إزالة صورة السيارة من الإعلان', 'warn');
         },
 
-        downloadPosterImage: function () {
+        downloadPosterImage: async function () {
           var canvas = document.getElementById('poster-canvas');
           if (!canvas) return;
           renderPosterCanvas();
+          var statusEl = document.getElementById('poster-export-status');
+
           try {
-            var triggerDownload = function (hrefUrl) {
+            var isNativeApk = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+            var fsPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem;
+
+            if (isNativeApk && fsPlugin && typeof fsPlugin.writeFile === 'function') {
+              var dataUrl = canvas.toDataURL('image/png');
+              var base64Data = dataUrl.indexOf(',') !== -1 ? dataUrl.split(',')[1] : dataUrl;
+              var nativeFileName = 'Meshwarak-Airport-Offer-' + Date.now() + '.png';
+              var savedDir = 'DOCUMENTS';
+              try {
+                await fsPlugin.writeFile({
+                  path: nativeFileName,
+                  data: base64Data,
+                  directory: 'DOCUMENTS'
+                });
+              } catch (docErr) {
+                savedDir = 'DATA';
+                await fsPlugin.writeFile({
+                  path: nativeFileName,
+                  data: base64Data,
+                  directory: 'DATA'
+                });
+              }
+              var confirmMsg = 'تم حفظ الإعلان في الهاتف بنجاح (' + savedDir + '): ' + nativeFileName;
+              if (statusEl) {
+                statusEl.textContent = confirmMsg + ' ✓';
+                statusEl.classList.remove('hidden');
+              }
+              showToast(confirmMsg + ' ✓', 'success');
+              return;
+            }
+
+            var triggerDownload = function (hrefUrl, dlName) {
               var a = document.createElement('a');
               a.href = hrefUrl;
-              a.download = 'Meshwarak_Pro_Airport_Poster.png';
+              a.download = dlName || 'Meshwarak-Airport-Offer.png';
               document.body.appendChild(a);
               a.click();
               document.body.removeChild(a);
             };
+            var webFileName = 'Meshwarak-Airport-Offer-' + Date.now() + '.png';
             if (canvas.toBlob) {
               canvas.toBlob(function (blob) {
                 if (!blob) {
-                  triggerDownload(canvas.toDataURL('image/png'));
+                  triggerDownload(canvas.toDataURL('image/png'), webFileName);
                 } else {
                   var url = URL.createObjectURL(blob);
-                  triggerDownload(url);
+                  triggerDownload(url, webFileName);
                   setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
                 }
-                showToast('تم حفظ صورة الإعلان بدقة 1080×1350 في الهاتف ✓', 'success');
+                if (statusEl) {
+                  statusEl.textContent = 'تم حفظ الإعلان: ' + webFileName + ' ✓';
+                  statusEl.classList.remove('hidden');
+                }
+                showToast('تم حفظ صورة الإعلان: ' + webFileName + ' ✓', 'success');
               }, 'image/png');
             } else {
-              triggerDownload(canvas.toDataURL('image/png'));
-              showToast('تم حفظ صورة الإعلان في الهاتف ✓', 'success');
+              triggerDownload(canvas.toDataURL('image/png'), webFileName);
+              if (statusEl) {
+                statusEl.textContent = 'تم حفظ الإعلان: ' + webFileName + ' ✓';
+                statusEl.classList.remove('hidden');
+              }
+              showToast('تم حفظ صورة الإعلان: ' + webFileName + ' ✓', 'success');
             }
           } catch (e) {
-            showToast('تعذر حفظ الصورة على هذا المتصفح', 'error');
+            showToast('تعذر حفظ الصورة على هذا الجهاز — تحقق من أذونات التخزين', 'error');
           }
         },
 
-        sharePosterOnWhatsApp: function () {
+        sharePosterOnWhatsApp: async function () {
           var canvas = document.getElementById('poster-canvas');
           if (!canvas) return;
           renderPosterCanvas();
+
+          try {
+            var isNativeApk = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+            var fsPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem;
+            var sharePlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
+
+            if (isNativeApk && fsPlugin && sharePlugin && typeof fsPlugin.writeFile === 'function' && typeof fsPlugin.getUri === 'function' && typeof sharePlugin.share === 'function') {
+              var dataUrl = canvas.toDataURL('image/png');
+              var base64Data = dataUrl.indexOf(',') !== -1 ? dataUrl.split(',')[1] : dataUrl;
+              var cacheFileName = 'Meshwarak-Airport-Offer-' + Date.now() + '.png';
+              await fsPlugin.writeFile({
+                path: cacheFileName,
+                data: base64Data,
+                directory: 'CACHE'
+              });
+              var uriResult = await fsPlugin.getUri({
+                path: cacheFileName,
+                directory: 'CACHE'
+              });
+              await sharePlugin.share({
+                files: [uriResult.uri]
+              });
+              return;
+            }
+          } catch (nativeShareErr) {
+            if (nativeShareErr && /cancel/i.test(String(nativeShareErr.message || nativeShareErr))) {
+              return;
+            }
+            await window.App.downloadPosterImage();
+            return;
+          }
+
           if (canvas.toBlob && navigator.share && typeof File !== 'undefined') {
             canvas.toBlob(function (blob) {
               if (!blob) {
@@ -4739,7 +5030,7 @@
               }
             }, 'image/png');
           } else {
-            window.App.downloadPosterImage();
+            await window.App.downloadPosterImage();
             showToast('تم حفظ صورة البوستر بدقة 1080×1350 — أرفقها مباشرة في واتساب 📲', 'success');
           }
         },

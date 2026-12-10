@@ -57,15 +57,58 @@ jobs:
 
           cd "$CAP_DIR"
           npm init -y
-          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets @capacitor/filesystem@6 @capacitor/share@6
           npx cap init "مشوارك برو" "com.masarik.meshwarakpro" --web-dir www
+          if [ -f "$WORK_DIR/capacitor.config.json" ]; then
+            cp "$WORK_DIR/capacitor.config.json" "$CAP_DIR/capacitor.config.json"
+          fi
           npx cap add android
 
           mkdir -p assets
           node -e 'const fs=require("fs"), sharp=require("sharp"); const html=fs.readFileSync("www/index.html","utf8"); const m=html.match(/id="app-favicon"[^>]*href="data:image\/svg\+xml,([^"]+)"/); if(!m) throw new Error("SVG favicon missing"); const svg=decodeURIComponent(m[1]); sharp(Buffer.from(svg)).resize(1024,1024).png().toFile("assets/icon.png").then(()=>console.log("Generated 1024x1024 assets/icon.png"));'
           npx @capacitor/assets generate --android --iconBackgroundColor '#090D16' --iconBackgroundColorDark '#090D16' --splashBackgroundColor '#090D16' --splashBackgroundColorDark '#090D16'
 
-          node -e 'const fs=require("fs"); const p="android/app/src/main/AndroidManifest.xml"; let xml=fs.readFileSync(p,"utf8"); const perms=["<uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\" />","<uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" />","<uses-feature android:name=\"android.hardware.location.gps\" android:required=\"false\" />"]; const missing=perms.filter(x=>!xml.includes(x)); if(missing.length){ xml=xml.replace(/<application\b/, missing.join("\n    ")+"\n\n    <application"); fs.writeFileSync(p,xml,"utf8"); } console.log("Injected GPS permissions into AndroidManifest.xml");'
+          node -e 'const fs=require("fs"); const p="android/app/src/main/AndroidManifest.xml"; let xml=fs.readFileSync(p,"utf8"); const perms=["<uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\" />","<uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" />","<uses-feature android:name=\"android.hardware.location.gps\" android:required=\"false\" />","<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" android:maxSdkVersion=\"29\" />","<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\" android:maxSdkVersion=\"32\" />"]; const missing=perms.filter(x=>!xml.includes(x)); if(missing.length){ xml=xml.replace(/<application\b/, missing.join("\n    ")+"\n\n    <application"); fs.writeFileSync(p,xml,"utf8"); } console.log("Injected GPS & Storage permissions into AndroidManifest.xml");'
+
+          MAIN_ACT="$(find android/app/src/main/java -name 'MainActivity.java' | head -n 1)"
+          if [ -n "$MAIN_ACT" ]; then
+            cat > "$MAIN_ACT" << 'EOF'
+package com.masarik.meshwarakpro;
+
+import android.os.Bundle;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+    private void configureWebViewForGoogleAuth() {
+        if (this.bridge != null && this.bridge.getWebView() != null) {
+            WebView webView = this.bridge.getWebView();
+            WebSettings settings = webView.getSettings();
+            String ua = settings.getUserAgentString();
+            if (ua != null) {
+                settings.setUserAgentString(ua.replace("; wv", "").replace(" wv)", ")"));
+            }
+            settings.setDomStorageEnabled(true);
+            settings.setJavaScriptCanOpenWindowsAutomatically(true);
+        }
+    }
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        configureWebViewForGoogleAuth();
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        configureWebViewForGoogleAuth();
+    }
+}
+EOF
+            echo "Patched MainActivity.java to strip ; wv from WebView User-Agent"
+          fi
 
           npx cap sync android
 
