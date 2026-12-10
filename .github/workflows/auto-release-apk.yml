@@ -72,42 +72,7 @@ jobs:
 
           MAIN_ACT="$(find android/app/src/main/java -name 'MainActivity.java' | head -n 1)"
           if [ -n "$MAIN_ACT" ]; then
-            cat > "$MAIN_ACT" << 'EOF'
-package com.masarik.meshwarakpro;
-
-import android.os.Bundle;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import com.getcapacitor.BridgeActivity;
-
-public class MainActivity extends BridgeActivity {
-    private void configureWebViewForGoogleAuth() {
-        if (this.bridge != null && this.bridge.getWebView() != null) {
-            WebView webView = this.bridge.getWebView();
-            WebSettings settings = webView.getSettings();
-            String ua = settings.getUserAgentString();
-            if (ua != null) {
-                settings.setUserAgentString(ua.replace("; wv", "").replace(" wv)", ")"));
-            }
-            settings.setDomStorageEnabled(true);
-            settings.setJavaScriptCanOpenWindowsAutomatically(true);
-        }
-    }
-
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        configureWebViewForGoogleAuth();
-    }
-
-    @Override
-    public void onStart() {
-        super.onStart();
-        configureWebViewForGoogleAuth();
-    }
-}
-EOF
-            echo "Patched MainActivity.java to strip ; wv from WebView User-Agent"
+            MAIN_ACT="$MAIN_ACT" node -e 'const fs=require("fs"); const code=["package com.masarik.meshwarakpro;","","import android.os.Bundle;","import android.webkit.WebSettings;","import android.webkit.WebView;","import com.getcapacitor.BridgeActivity;","","public class MainActivity extends BridgeActivity {","    private void configureWebViewForGoogleAuth() {","        if (this.getBridge() != null && this.getBridge().getWebView() != null) {","            WebView webView = this.getBridge().getWebView();","            WebSettings settings = webView.getSettings();","            String ua = settings.getUserAgentString();","            if (ua != null) {","                settings.setUserAgentString(ua.replace(\"; wv\", \"\").replace(\" wv)\", \")\"));","            }","            settings.setDomStorageEnabled(true);","            settings.setJavaScriptCanOpenWindowsAutomatically(true);","        }","    }","","    @Override","    public void onCreate(Bundle savedInstanceState) {","        super.onCreate(savedInstanceState);","        configureWebViewForGoogleAuth();","    }","","    @Override","    public void onStart() {","        super.onStart();","        configureWebViewForGoogleAuth();","    }","}",""].join("\n"); fs.writeFileSync(process.env.MAIN_ACT, code, "utf8"); console.log("Patched MainActivity.java to strip ; wv from WebView User-Agent");'
           fi
 
           npx cap sync android
