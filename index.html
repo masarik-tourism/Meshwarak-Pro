@@ -825,6 +825,96 @@
       </div>
     </section>
 
+    <!-- ==================== TAB 4: استوديو الإعلانات 📢 ==================== -->
+    <section id="tab-poster" class="tab-panel space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left Column: Poster Editor Controls -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="cockpit-card p-4 sm:p-5 space-y-4">
+            <div>
+              <h2 class="text-base font-bold text-amber-400">استوديو إعلانات المطارات وتوليد البوسترات 📢</h2>
+              <p class="text-xs text-gray-400 mt-0.5">تصميم بوستر احترافي بدقة 1080×1350 أوفلاين بالكامل وجاهز للنشر على واتساب</p>
+            </div>
+
+            <div class="space-y-3">
+              <!-- Car Photo Upload -->
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <label for="poster-car-photo-input" class="block text-xs font-semibold text-gray-300">صورة السيارة الحقيقية (اختياري من الاستوديو)</label>
+                  <button id="poster-clear-photo-btn" type="button" onclick="window.App.clearPosterPhoto()" class="hidden text-[11px] font-bold text-red-400 hover:text-red-300">إزالة الصورة</button>
+                </div>
+                <label for="poster-car-photo-input" class="min-h-[46px] w-full px-3.5 rounded-xl bg-[#0C121E] border border-dashed border-amber-500/40 hover:border-amber-400 text-xs font-bold text-amber-300 flex items-center justify-center gap-2 cursor-pointer transition-colors">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  <span id="poster-photo-status-label">اختيار صورة السيارة من الهاتف 📷</span>
+                </label>
+                <input id="poster-car-photo-input" type="file" accept="image/*" class="hidden" onchange="window.App.handlePosterPhotoUpload(event)" />
+              </div>
+
+              <!-- Car Info -->
+              <div>
+                <label for="poster-car-info" class="block text-xs font-semibold text-gray-300 mb-1">بيانات وموديل السيارة</label>
+                <input id="poster-car-info" type="text" class="cockpit-input w-full px-3.5 text-xs sm:text-sm font-semibold" placeholder="شيري تيجو 3 موديل 2021 - مكيفة ومريحة VIP" oninput="window.App.handlePosterInput()" />
+              </div>
+
+              <!-- Phone Numbers -->
+              <div>
+                <label for="poster-phones" class="block text-xs font-semibold text-gray-300 mb-1">أرقام الحجز والتواصل</label>
+                <input id="poster-phones" type="text" class="cockpit-input w-full px-3.5 text-sm font-bold tabular-nums" dir="ltr" placeholder="01125002428 / 01128440008" oninput="window.App.handlePosterInput()" />
+              </div>
+
+              <!-- Service Area -->
+              <div>
+                <label for="poster-service-area" class="block text-xs font-semibold text-gray-300 mb-1">نطاق الخدمة والانطلاق</label>
+                <textarea id="poster-service-area" rows="2" class="cockpit-input w-full p-3 text-xs sm:text-sm font-semibold leading-relaxed" placeholder="من الحجايزة - السنبلاوين - كفر صقر - أبو كبير - الزقازيق" oninput="window.App.handlePosterInput()"></textarea>
+              </div>
+
+              <!-- Airport Prices -->
+              <div>
+                <span class="block text-xs font-semibold text-gray-300 mb-1.5">أسعار توصيل المطارات (ج.م)</span>
+                <div class="grid grid-cols-3 gap-2">
+                  <div>
+                    <label for="poster-price-cairo" class="block text-[11px] text-emerald-300 mb-1 truncate">مطار القاهرة</label>
+                    <input id="poster-price-cairo" type="number" min="0" step="50" class="cockpit-input w-full px-2.5 text-sm font-extrabold tabular-nums text-center" oninput="window.App.handlePosterInput()" />
+                  </div>
+                  <div>
+                    <label for="poster-price-sphinx" class="block text-[11px] text-amber-300 mb-1 truncate">مطار سفنكس</label>
+                    <input id="poster-price-sphinx" type="number" min="0" step="50" class="cockpit-input w-full px-2.5 text-sm font-extrabold tabular-nums text-center" oninput="window.App.handlePosterInput()" />
+                  </div>
+                  <div>
+                    <label for="poster-price-borg" class="block text-[11px] text-sky-300 mb-1 truncate">برج العرب</label>
+                    <input id="poster-price-borg" type="number" min="0" step="50" class="cockpit-input w-full px-2.5 text-sm font-extrabold tabular-nums text-center" oninput="window.App.handlePosterInput()" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- One-Tap Export & Share Buttons -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                <button type="button" onclick="window.App.downloadPosterImage()" class="min-h-[48px] px-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#1F1402] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-amber-500/15">
+                  <span>حفظ الإعلان في الهاتف 📥</span>
+                </button>
+                <button type="button" onclick="window.App.sharePosterOnWhatsApp()" class="min-h-[48px] px-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#062016] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-emerald-500/15">
+                  <span>مشاركة الإعلان على واتساب 📲</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live 1080x1350 Canvas Poster Preview -->
+        <div class="lg:col-span-7">
+          <div class="cockpit-card p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-white">معاينة البوستر الاحترافي (1080×1350)</h3>
+              <button type="button" onclick="window.App.renderPosterCanvas()" class="px-3 py-1.5 min-h-[34px] rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-amber-300">تحديث المعاينة</button>
+            </div>
+            <div class="flex items-center justify-center">
+              <canvas id="poster-canvas" width="1080" height="1350" class="w-full max-w-[440px] h-auto rounded-2xl border border-amber-500/35 shadow-2xl bg-[#090D16]"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Footer with Direct APK Download, Secret 5-Second Long Press for Admin & Fixed v1.0 Badge -->
     <footer class="pt-4 pb-2 text-center space-y-3">
       <div class="flex flex-wrap items-center justify-center gap-2.5">
@@ -848,22 +938,27 @@
     </footer>
   </main>
 
-  <!-- Fixed Bottom Navigation Bar (3 Tabs) -->
+  <!-- Fixed Bottom Navigation Bar (4 Tabs) -->
   <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#090D16]/95 backdrop-blur-md border-t border-white/[0.08] bottom-nav-safe">
-    <div class="max-w-5xl mx-auto grid grid-cols-3 items-center h-16 px-2">
+    <div class="max-w-5xl mx-auto grid grid-cols-4 items-center h-16 px-1 sm:px-2">
       <button type="button" data-tab="calculator" onclick="window.App.switchTab('calculator')" class="nav-tab-btn min-h-[48px] flex flex-col items-center justify-center gap-1 text-emerald-400 font-bold transition-colors">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-        <span class="text-[11px] whitespace-nowrap">حاسبة المشاوير</span>
+        <span class="text-[10px] sm:text-[11px] whitespace-nowrap">حاسبة المشاوير</span>
       </button>
 
       <button type="button" data-tab="wallet" onclick="window.App.switchTab('wallet')" class="nav-tab-btn min-h-[48px] flex flex-col items-center justify-center gap-1 text-gray-400 hover:text-gray-200 font-semibold transition-colors">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
-        <span class="text-[11px] whitespace-nowrap">محفظة السيارة</span>
+        <span class="text-[10px] sm:text-[11px] whitespace-nowrap">محفظة السيارة</span>
+      </button>
+
+      <button type="button" data-tab="poster" onclick="window.App.switchTab('poster')" class="nav-tab-btn min-h-[48px] flex flex-col items-center justify-center gap-1 text-gray-400 hover:text-gray-200 font-semibold transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+        <span class="text-[10px] sm:text-[11px] whitespace-nowrap">استوديو الإعلانات 📢</span>
       </button>
 
       <button type="button" data-tab="settings" onclick="window.App.switchTab('settings')" class="nav-tab-btn min-h-[48px] flex flex-col items-center justify-center gap-1 text-gray-400 hover:text-gray-200 font-semibold transition-colors">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-        <span class="text-[11px] whitespace-nowrap">لوحة النسب</span>
+        <span class="text-[10px] sm:text-[11px] whitespace-nowrap">لوحة النسب</span>
       </button>
     </div>
   </nav>
@@ -1087,6 +1182,7 @@
       var ADMIN_PIN = '271022';
       var GLOBAL_CONFIG_KEY = 'meshwarak_pro_v1_global_config';
       var SESSION_KEY = 'meshwarak_pro_v1_session';
+      var POSTER_PHOTO_KEY = 'meshwarak_pro_v1_poster_photo';
 
       function isUserAdmin(email) {
         if (!email) return false;
@@ -1101,13 +1197,23 @@
         consumption: 9.5,
         waitingRate: 100,
         defaultOrigin: 'الحجايزة - السنبلاوين',
-        defaultOriginLat: 30.8925,
-        defaultOriginLon: 31.5942
+        defaultOriginLat: 30.8755,
+        defaultOriginLon: 31.6520
+      };
+
+      var DEFAULT_POSTER_SETTINGS = {
+        carInfo: 'شيري تيجو 3 موديل 2021 - مكيفة ومريحة VIP',
+        phones: '01125002428 / 01128440008',
+        serviceArea: 'من الحجايزة - السنبلاوين - كفر صقر - أبو كبير - الزقازيق',
+        cairoAirportPrice: 1750,
+        sphinxAirportPrice: 2250,
+        borgElArabAirportPrice: 2750,
+        lastUpdated: 0
       };
 
       var EGYPT_HUBS = [
-        { label: 'الحجايزة - السنبلاوين، الدقهلية', lat: 30.8925, lon: 31.5942 },
-        { label: 'السنبلاوين، الدقهلية', lat: 30.8809, lon: 31.4667 },
+        { label: 'الحجايزة - السنبلاوين، الدقهلية', lat: 30.8755, lon: 31.6520 },
+        { label: 'السنبلاوين، الدقهلية', lat: 30.8780, lon: 31.4720 },
         { label: 'شبرا سندي - السنبلاوين، الدقهلية', lat: 30.9162, lon: 31.4547 },
         { label: 'المنصورة، الدقهلية', lat: 31.0409, lon: 31.3785 },
         { label: 'ميت غمر، الدقهلية', lat: 30.7160, lon: 31.2602 },
@@ -1115,6 +1221,8 @@
         { label: 'تمي الأمديد، الدقهلية', lat: 30.9557, lon: 31.5150 },
         { label: 'دكرنس، الدقهلية', lat: 31.0886, lon: 31.5946 },
         { label: 'مطار القاهرة الدولي، القاهرة', lat: 30.1219, lon: 31.4056 },
+        { label: 'مطار سفنكس الدولي، الجيزة', lat: 30.1097, lon: 30.8965 },
+        { label: 'مطار برج العرب الدولي، الإسكندرية', lat: 30.9177, lon: 29.6964 },
         { label: 'القاهرة - رمسيس / وسط البلد', lat: 30.0626, lon: 31.2469 },
         { label: 'العاصمة الإدارية الجديدة', lat: 30.0131, lon: 31.7375 },
         { label: 'التجمع الخامس / القاهرة الجديدة', lat: 30.0074, lon: 31.4913 },
@@ -1153,6 +1261,11 @@
         tokenExpiresAt: 0
       };
 
+      var posterCarPhotoState = {
+        dataUrl: '',
+        img: null
+      };
+
       var state = {
         activeTab: 'calculator',
         session: {
@@ -1178,7 +1291,7 @@
         db: null,
         calc: {
           destination: '',
-          originCoords: { lat: 30.8925, lon: 31.5942 },
+          originCoords: { lat: 30.8755, lon: 31.6520 },
           destCoords: null,
           distanceKm: 0,
           fuelPenaltyPct: 0,
@@ -1315,11 +1428,11 @@
             baseRate: Number(defs.baseRate) || 12,
             fixedFee: Number(defs.fixedFee) || 350,
             fuelPrice: Number(defs.fuelPrice) || 24.50,
-            consumption: Number(defs.consumption) || 8.9,
+            consumption: Number(defs.consumption) || 9.5,
             waitingRate: Number(defs.waitingRate) || 100,
             defaultOrigin: defs.defaultOrigin || 'الحجايزة - السنبلاوين',
-            defaultOriginLat: Number(defs.defaultOriginLat) || 30.8925,
-            defaultOriginLon: Number(defs.defaultOriginLon) || 31.5942,
+            defaultOriginLat: Number(defs.defaultOriginLat) || 30.8755,
+            defaultOriginLon: Number(defs.defaultOriginLon) || 31.6520,
             geminiApiKey: DEFAULT_GEMINI_API_KEY,
             googleClientId: state.globalConfig.googleClientId || GOOGLE_CLIENT_ID,
             lastUpdated: Date.now()
@@ -1330,6 +1443,7 @@
             oilInterval: 10000,
             lastUpdated: Date.now()
           },
+          posterSettings: Object.assign({}, DEFAULT_POSTER_SETTINGS, { lastUpdated: Date.now() }),
           trips: [],
           fuelLogs: [],
           deletedIds: {},
@@ -1343,9 +1457,21 @@
         base.ownerEmail = raw.ownerEmail || base.ownerEmail;
         if (raw.settings && typeof raw.settings === 'object') {
           base.settings = Object.assign({}, base.settings, raw.settings);
+          if (Number(base.settings.consumption) === 8.9) {
+            base.settings.consumption = 9.5;
+          }
+          if (String(base.settings.defaultOrigin || '').indexOf('الحجايزة') !== -1 &&
+              Math.abs((Number(base.settings.defaultOriginLat) || 0) - 30.8925) < 0.001 &&
+              Math.abs((Number(base.settings.defaultOriginLon) || 0) - 31.5942) < 0.001) {
+            base.settings.defaultOriginLat = 30.8755;
+            base.settings.defaultOriginLon = 31.6520;
+          }
         }
         if (raw.oilTracker && typeof raw.oilTracker === 'object') {
           base.oilTracker = Object.assign({}, base.oilTracker, raw.oilTracker);
+        }
+        if (raw.posterSettings && typeof raw.posterSettings === 'object') {
+          base.posterSettings = Object.assign({}, base.posterSettings, raw.posterSettings);
         }
         base.trips = Array.isArray(raw.trips) ? raw.trips : [];
         base.fuelLogs = Array.isArray(raw.fuelLogs) ? raw.fuelLogs : [];
@@ -1642,19 +1768,24 @@
           ? remote.oilTracker
           : local.oilTracker;
 
+        var mergedPoster = (Number(remote.posterSettings.lastUpdated) || 0) > (Number(local.posterSettings.lastUpdated) || 0)
+          ? Object.assign({}, local.posterSettings, remote.posterSettings)
+          : Object.assign({}, remote.posterSettings, local.posterSettings);
+
         var merged = {
           schemaVersion: 1,
           ownerEmail: local.ownerEmail || remote.ownerEmail,
           settings: mergedSettings,
           oilTracker: mergedOil,
+          posterSettings: mergedPoster,
           trips: mergedTrips,
           fuelLogs: mergedFuel,
           deletedIds: mergedDeleted,
           lastUpdated: Math.max(Number(local.lastUpdated) || 0, Number(remote.lastUpdated) || 0, Date.now())
         };
 
-        var remoteSignature = JSON.stringify({ t: remote.trips, f: remote.fuelLogs, s: remote.settings, o: remote.oilTracker, d: remote.deletedIds });
-        var mergedSignature = JSON.stringify({ t: merged.trips, f: merged.fuelLogs, s: merged.settings, o: merged.oilTracker, d: merged.deletedIds });
+        var remoteSignature = JSON.stringify({ t: remote.trips, f: remote.fuelLogs, s: remote.settings, o: remote.oilTracker, p: remote.posterSettings, d: remote.deletedIds });
+        var mergedSignature = JSON.stringify({ t: merged.trips, f: merged.fuelLogs, s: merged.settings, o: merged.oilTracker, p: merged.posterSettings, d: merged.deletedIds });
 
         return {
           merged: merged,
@@ -2474,8 +2605,8 @@
         if (parsedCoords) {
           return { lat: parsedCoords.lat, lon: parsedCoords.lon, label: parsedCoords.label };
         }
-        if (trimmed === 'الحجايزة - السنبلاوين') {
-          return { lat: 30.8925, lon: 31.5942, label: trimmed };
+        if (trimmed === 'الحجايزة - السنبلاوين' || trimmed === 'الحجايزة') {
+          return { lat: 30.8755, lon: 31.6520, label: trimmed };
         }
         var normQ = normalizeArabicForSearch(trimmed);
         var local = EGYPT_HUBS.find(function (h) {
@@ -2515,8 +2646,8 @@
           state.calc.originCoords = { lat: direct.lat, lon: direct.lon };
           return state.calc.originCoords;
         }
-        if (originText === 'الحجايزة - السنبلاوين') {
-          state.calc.originCoords = { lat: 30.8925, lon: 31.5942 };
+        if (originText === 'الحجايزة - السنبلاوين' || originText === 'الحجايزة') {
+          state.calc.originCoords = { lat: 30.8755, lon: 31.6520 };
           return state.calc.originCoords;
         }
         if (state.calc.originCoords && originText === state.db.settings.defaultOrigin) {
@@ -2527,13 +2658,21 @@
           state.calc.originCoords = { lat: geo.lat, lon: geo.lon };
           return state.calc.originCoords;
         }
-        return state.calc.originCoords || { lat: 30.8925, lon: 31.5942 };
+        return state.calc.originCoords || { lat: 30.8755, lon: 31.6520 };
       }
 
-      function isCairoGizaOrAirportDestination(destName, dLat, dLon) {
+      function isCairoGizaOrAirportDestination(destName, oLat, dLat, dLon) {
+        // Apply 4-corridor Sharqia/Dakahlia -> Cairo/Giza/Airports matrix only when departing from Dakahlia/Sharqia (oLat >= 30.65)
+        if (Number(oLat) < 30.65) return false;
         var t = (destName || '').toLowerCase();
-        if (/قاهرة|جيزة|مطار|رمسيس|أكتوبر|زايد|تجمع|معادي|هرم|بلبيس|زقازيق|عاصمة|شروق|عبور|مدينتي|رحاب|سلام/i.test(t)) return true;
-        if (dLat >= 29.7 && dLat <= 30.75 && dLon >= 30.7 && dLon <= 31.9) return true;
+        // Exclude non-Cairo coastal/Upper Egypt destinations even if containing 'مطار' (like Borg El Arab / Hurghada / Sharm)
+        if (/برج العرب|اسكندرية|إسكندرية|شرم|غردقة|الأقصر|الاقصر|أسوان|اسوان|مرسى علم|العلمين|مطروح|بورسعيد|دمياط|السويس|العين السخنة|إسماعيلية|اسماعيلية|المنيا|أسيوط|سوهاج|قنا/i.test(t)) {
+          return false;
+        }
+        if (/قاهرة|جيزة|مطار القاهرة|مطار سفنكس|سفنكس|رمسيس|أكتوبر|اكتوبر|زايد|تجمع|معادي|هرم|عاصمة|شروق|عبور|مدينتي|رحاب|سلام|مصر الجديدة|مدينة نصر|مهندسين|دقي|زمالك/i.test(t)) {
+          return true;
+        }
+        if (dLat >= 29.7 && dLat <= 30.35 && dLon >= 30.7 && dLon <= 31.85) return true;
         return false;
       }
 
@@ -2557,7 +2696,7 @@
         } else {
           if (roadQuality === 'highway') {
             return {
-              badge: '☀️ الأنسب للقيادة النهارية الآن (طريق سريع ومريح)',
+              badge: '☀️ الأنسب للقيادة النهارية الآن',
               isNightRecommended: true,
               cssClass: 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
             };
@@ -2573,16 +2712,30 @@
 
       function extractStepsChain(route, originName, destName) {
         try {
-          var steps = (route.legs && route.legs[0] && route.legs[0].steps) || [];
+          var legs = Array.isArray(route.legs) ? route.legs : [];
           var names = [];
-          for (var i = 0; i < steps.length; i++) {
-            var n = (steps[i].name || '').trim();
-            if (n && n.length > 2 && names.indexOf(n) === -1 && !/^\d+$/.test(n)) {
-              names.push(n);
+          for (var l = 0; l < legs.length; l++) {
+            var steps = (legs[l] && Array.isArray(legs[l].steps)) ? legs[l].steps : [];
+            for (var i = 0; i < steps.length; i++) {
+              var n = String(steps[i].name || '').trim();
+              if (n && n.length > 2 && !/^\d+$/.test(n)) {
+                if (names.length === 0 || names[names.length - 1] !== n) {
+                  if (names.indexOf(n) === -1) names.push(n);
+                }
+              }
             }
           }
           if (names.length > 0) {
-            var sampled = names.slice(0, 4);
+            var maxPoints = 6;
+            var sampled = [];
+            if (names.length <= maxPoints) {
+              sampled = names;
+            } else {
+              for (var k = 0; k < maxPoints; k++) {
+                var idx = Math.min(names.length - 1, Math.round((k * (names.length - 1)) / (maxPoints - 1)));
+                if (sampled.indexOf(names[idx]) === -1) sampled.push(names[idx]);
+              }
+            }
             return originName + ' ← ' + sampled.join(' ← ') + ' ← ' + destName;
           }
         } catch (e) {}
@@ -2592,67 +2745,73 @@
       async function fetchFourCorridors(oLat, oLon, dLat, dLon, originName, destName) {
         var corridors = [
           {
-            name: 'مسار 1 (كفر صقر - خط بلبيس السريع)',
+            name: 'مسار 1 (كفر صقر - أبو كبير - ههيا - الزقازيق - بلبيس - السلام)',
             waypoints: [
               [oLon, oLat],
-              [31.7975, 30.7997], // Kafr Saqr
-              [31.6714, 30.7250], // Abu Kabir
-              [31.5020, 30.5877], // Zagazig
-              [31.5622, 30.4203], // Bilbeis
+              [31.7895, 30.7935], // Kafr Saqr
+              [31.6680, 30.7190], // Abu Kabir
+              [31.5910, 30.6685], // Hehia
+              [31.5150, 30.5750], // Zagazig Ring
+              [31.5580, 30.4080], // Bilbeis
+              [31.4020, 30.1680], // El Salam / Cairo Ring
               [dLon, dLat]
             ],
-            pathChain: originName + ' ← كفر صقر ← أبو كبير ← الزقازيق ← بلبيس السريع ← ' + destName,
+            pathChain: originName + ' ← كفر صقر ← أبو كبير ← ههيا ← الزقازيق ← بلبيس ← السلام ← ' + destName,
             quality: 'highway',
-            desc: 'طريق سريع ومريح — أسفلت واسع مزدوج بدون مطبات زراعية'
+            desc: 'طريق سريع ومريح عبر ههيا والزقازيق وبلبيس — أسفلت واسع مزدوج بدون مطبات زراعية'
           },
           {
-            name: 'مسار 2 (السنبلاوين - خط بلبيس السريع)',
+            name: 'مسار 2 (السنبلاوين - الطريق الدولي الحر الجديد - الزقازيق - بلبيس - السلام)',
             waypoints: [
               [oLon, oLat],
-              [31.4675, 30.8842], // Simbillawein
-              [31.5020, 30.5877], // Zagazig
-              [31.5622, 30.4203], // Bilbeis
+              [31.4720, 30.8780], // El Senbellawein
+              [31.4950, 30.7310], // New El Senbellawein–Zagazig International Highway
+              [31.5150, 30.5750], // Zagazig Ring
+              [31.5580, 30.4080], // Bilbeis
+              [31.4020, 30.1680], // El Salam / Cairo Ring
               [dLon, dLat]
             ],
-            pathChain: originName + ' ← السنبلاوين ← الزقازيق ← بلبيس السريع ← ' + destName,
+            pathChain: originName + ' ← السنبلاوين ← الطريق الدولي الحر الجديد ← الزقازيق ← بلبيس ← السلام ← ' + destName,
             quality: 'highway',
-            desc: 'طريق مباشر وسريع يمر بالسنبلاوين والزقازيق حتى بلبيس السريع'
+            desc: 'المحور الدولي الحر الجديد عبر السنبلاوين والزقازيق وبلبيس — أسرع طريق مباشر ومُضاء'
           },
           {
-            name: 'مسار 3 (كفر صقر - خط منيا القمح وبنها)',
+            name: 'مسار 3 (كفر صقر - أبو كبير - ههيا - الزقازيق - منيا القمح - بنها - شبرا)',
             waypoints: [
               [oLon, oLat],
-              [31.7975, 30.7997], // Kafr Saqr
-              [31.6714, 30.7250], // Abu Kabir
-              [31.5020, 30.5877], // Zagazig
-              [31.3486, 30.5150], // Minya El-Qamh
-              [31.1848, 30.4660], // Banha
+              [31.7895, 30.7935], // Kafr Saqr
+              [31.6680, 30.7190], // Abu Kabir
+              [31.5910, 30.6685], // Hehia
+              [31.5150, 30.5750], // Zagazig Ring
+              [31.3450, 30.5110], // Minya Al Qamh
+              [31.1890, 30.4610], // Banha
               [dLon, dLat]
             ],
-            pathChain: originName + ' ← كفر صقر ← الزقازيق ← منيا القمح ← بنها ← ' + destName,
+            pathChain: originName + ' ← كفر صقر ← أبو كبير ← ههيا ← الزقازيق ← منيا القمح ← بنها ← شبرا ← ' + destName,
             quality: 'local',
-            desc: 'خط بنها ومنيا القمح — يشمل مناطق زراعية ومطبات محلية (+15% بنزين)'
+            desc: 'خط منيا القمح وبنها وشبرا — يشمل مناطق زراعية ومطبات محلية (استهلاك 11.0 ل/100كم)'
           },
           {
-            name: 'مسار 4 (السنبلاوين - خط منيا القمح وبنها)',
+            name: 'مسار 4 (السنبلاوين - الطريق الدولي الحر - الزقازيق - منيا القمح - بنها - شبرا)',
             waypoints: [
               [oLon, oLat],
-              [31.4675, 30.8842], // Simbillawein
-              [31.5020, 30.5877], // Zagazig
-              [31.3486, 30.5150], // Minya El-Qamh
-              [31.1848, 30.4660], // Banha
+              [31.4720, 30.8780], // El Senbellawein
+              [31.4950, 30.7310], // New El Senbellawein–Zagazig International Highway
+              [31.5150, 30.5750], // Zagazig Ring
+              [31.3450, 30.5110], // Minya Al Qamh
+              [31.1890, 30.4610], // Banha
               [dLon, dLat]
             ],
-            pathChain: originName + ' ← السنبلاوين ← الزقازيق ← منيا القمح ← بنها ← ' + destName,
+            pathChain: originName + ' ← السنبلاوين ← الطريق الدولي الحر ← الزقازيق ← منيا القمح ← بنها ← شبرا ← ' + destName,
             quality: 'local',
-            desc: 'يمر عبر منيا القمح وبنها — مطبات وكثافة مرورية أعلى (+15% بنزين)'
+            desc: 'يمر بالدولي الحر ثم منيا القمح وبنها — مطبات وكثافة مرورية أعلى (استهلاك 11.0 ل/100كم)'
           }
         ];
 
         var promises = corridors.map(function (c) {
           var coordsStr = c.waypoints.map(function (w) { return w[0] + ',' + w[1]; }).join(';');
-          var url = 'https://router.project-osrm.org/route/v1/driving/' + coordsStr + '?overview=false&steps=false';
-          return fetchWithTimeout(url, {}, 7000).then(function (res) {
+          var url = 'https://router.project-osrm.org/route/v1/driving/' + coordsStr + '?overview=false&steps=true';
+          return fetchWithTimeout(url, {}, 7500).then(function (res) {
             if (!res.ok) throw new Error('OSRM non-200');
             return res.json();
           }).then(function (data) {
@@ -2672,11 +2831,11 @@
           }).catch(function () {
             // Heuristic fallback for corridor
             var baseEst = haversineRoadEstimateKm(oLat, oLon, dLat, dLon);
-            var mult = c.quality === 'highway' ? 1.06 : 1.18;
+            var mult = c.quality === 'highway' ? 1.06 : 1.16;
             var estCalib = Math.round((baseEst * mult * 1.04) * 10) / 10;
             return {
               distanceKm: estCalib,
-              durationMin: Math.max(10, Math.round((estCalib / (c.quality === 'highway' ? 62 : 46)) * 60)),
+              durationMin: Math.max(10, Math.round((estCalib / (c.quality === 'highway' ? 65 : 46)) * 60)),
               roadName: c.name,
               roadDesc: c.desc,
               roadQuality: c.quality,
@@ -2720,7 +2879,7 @@
 
         var isHighway = quality === 'highway';
         var fuelPenaltyPct = isHighway ? 0 : 15;
-        // 9.5 L/100km for highway, 11.0 L/100km for local
+        // 9.5 L/100km for highway, 11.0 L/100km for city/bumpy local roads
         var effectiveConsumption = isHighway ? baseCons : Math.round(baseCons * 1.1579 * 10) / 10;
         var roundTripFuelCost = Math.round(((km * 2) / 100) * effectiveConsumption * fuelP);
         var oneWayFuelCost = Math.round((km / 100) * effectiveConsumption * fuelP);
@@ -2736,8 +2895,8 @@
           ? ('الطريق السريع / المريح ' + (idx + 1))
           : ('الطريق المختصر / الداخلي ' + (idx + 1)));
         var defaultDesc = rawRoute.roadDesc || (isHighway
-          ? 'أسفلت واسع رايح جاي — سرعة ثابتة واستهلاك بنزين مثالي'
-          : 'أقصر مسافة لكنه يشمل مطبات وزحمة وتكاتك (+15% استهلاك بنزين)');
+          ? 'أسفلت واسع رايح جاي — سرعة ثابتة واستهلاك بنزين مثالي (9.5 ل/100كم)'
+          : 'طريق محلي/زراعي — يشمل مطبات وزحمة وإهلاك أعلى (11.0 ل/100كم)');
 
         var nightAdvisor = getNightAdvisorInfo(quality);
 
@@ -2784,11 +2943,14 @@
           return buildRouteComparisonEntry(r, idx, rawRoutes.length, other, aiRoutesMap[idx]);
         });
 
-        // Pick best overall route (highest net profit + highway vehicle preservation bonus)
+        // Pick best overall route (highest net profit + highway vehicle preservation + extra night safety bonus)
+        var hour = new Date().getHours();
+        var isNight = (hour >= 21 || hour < 6);
         var bestIdx = 0;
         var bestScore = -Infinity;
         built.forEach(function (item, idx) {
-          var score = item.netProfit + (item.roadQuality === 'highway' ? 120 : 0);
+          var highwayBonus = item.roadQuality === 'highway' ? (isNight ? 350 : 140) : 0;
+          var score = item.netProfit + highwayBonus;
           if (score > bestScore) {
             bestScore = score;
             bestIdx = idx;
@@ -2815,8 +2977,8 @@
       async function fetchOsrmDistanceAndUpdate(runGeminiAdvice) {
         if (!state.calc.destCoords) return false;
         var originCoords = await resolveOriginCoords();
-        var oLat = Number(originCoords.lat) || 30.8925;
-        var oLon = Number(originCoords.lon) || 31.5942;
+        var oLat = Number(originCoords.lat) || 30.8755;
+        var oLon = Number(originCoords.lon) || 31.6520;
         var dLat = Number(state.calc.destCoords.lat);
         var dLon = Number(state.calc.destCoords.lon);
 
@@ -2829,7 +2991,7 @@
         var gotOsrm = false;
         var rawRoutes = [];
 
-        var isCorridorTrip = isCairoGizaOrAirportDestination(destName, dLat, dLon);
+        var isCorridorTrip = isCairoGizaOrAirportDestination(destName, oLat, dLat, dLon);
 
         if (navigator.onLine) {
           if (isCorridorTrip) {
@@ -2850,7 +3012,8 @@
               if (res.ok) {
                 var data = await res.json();
                 if (data && Array.isArray(data.routes) && data.routes.length > 0) {
-                  rawRoutes = data.routes.slice(0, 2).map(function (rt, rIdx) {
+                  var directRawKm = Number(data.routes[0].distance) / 1000;
+                  var allCandidates = data.routes.map(function (rt, rIdx) {
                     var rawKm = Number(rt.distance) / 1000;
                     var calibKm = Math.round((rawKm * 1.04) * 10) / 10;
                     var durMin = Math.max(1, Math.round((Number(rt.duration) || 0) / 60));
@@ -2858,6 +3021,7 @@
                     var avgSpd = Math.round((calibKm / (durMin / 60)) * 10) / 10;
                     var q = avgSpd >= 54 ? 'highway' : 'local';
                     return {
+                      rawKm: rawKm,
                       distanceKm: calibKm,
                       durationMin: durMin,
                       roadQuality: q,
@@ -2866,6 +3030,11 @@
                       pathChain: chain
                     };
                   });
+                  var minRawKm = Math.min.apply(null, allCandidates.map(function (c) { return c.rawKm; }).concat([directRawKm]));
+                  // Automatically discard any waypoint/alternative detour > 20% longer than the direct route
+                  rawRoutes = allCandidates.filter(function (c, idx) {
+                    return idx === 0 || c.rawKm <= minRawKm * 1.20;
+                  }).slice(0, 3);
                   gotOsrm = rawRoutes.length > 0 && Number.isFinite(rawRoutes[0].distanceKm);
                 }
               }
@@ -2906,7 +3075,7 @@
         renderRouteComparison();
 
         var statusLabel = gotOsrm
-          ? (built.length > 2 ? 'مصفوفة المسارات الـ 4 جاهزة ✓' : (built.length > 1 ? 'تم تحليل مسارين بديلين ✓' : 'محسوبة عبر OSRM ✓'))
+          ? (built.length > 2 ? 'مصفوفة المسارات الـ 4 جاهزة ✓' : (built.length > 1 ? 'تم تحليل المسارات البديلة ✓' : 'محسوبة عبر OSRM ✓'))
           : 'تقدير تقريبي';
         setOsrmStatusHint(statusLabel, false);
         if (state.intentPreview && state.intentPreview.active) {
@@ -3012,9 +3181,9 @@
         var base = Number(s.baseRate) || 12;
         var fixed = Number(s.fixedFee) || 350;
         var fuelP = Number(s.fuelPrice) || 24.5;
-        var cons = Number(s.consumption) || 8.9;
+        var cons = Number(s.consumption) || 9.5;
         var penalty = Number(fuelPenaltyPct !== undefined ? fuelPenaltyPct : state.calc.fuelPenaltyPct) || 0;
-        var effCons = cons * (1 + (penalty / 100));
+        var effCons = penalty > 0 ? Math.round(cons * (penalty === 15 ? 1.1579 : (1 + (penalty / 100))) * 10) / 10 : cons;
 
         if (d <= 0) {
           state.calc.prices = { min: 0, fair: 0, max: 0 };
@@ -3633,7 +3802,7 @@
                   ? '<span class="px-2 py-0.5 rounded-md bg-amber-400 text-[#090D16] text-[10px] font-extrabold">الأنسب للعربية والربح ⭐</span>'
                   : '<span class="text-[10px] font-bold text-gray-400">' + (isSelected ? 'محدد حالياً ✓' : 'اضغط للاختيار') + '</span>') +
               '</div>' +
-              (r.pathChain ? ('<div class="text-[11px] font-semibold text-emerald-400 bg-emerald-950/40 px-2.5 py-1 rounded-md border border-emerald-500/20 truncate" title="' + escapeHtml(r.pathChain) + '">🛣️ ' + escapeHtml(r.pathChain) + '</div>') : '') +
+              (r.pathChain ? ('<div class="text-[11px] font-semibold text-emerald-400 bg-emerald-950/40 px-2.5 py-1.5 rounded-md border border-emerald-500/20 leading-relaxed break-words">🛣️ ' + escapeHtml(r.pathChain) + '</div>') : '') +
               '<p class="text-xs text-gray-300 leading-relaxed">' + escapeHtml(r.roadDesc) + '</p>' +
               '<div class="flex flex-wrap items-center gap-1.5">' +
                 '<span class="px-2 py-0.5 rounded-md border text-[11px] font-bold ' + wearClasses + '">' + escapeHtml(r.wearBadge) + '</span>' +
@@ -3645,7 +3814,7 @@
               '<div>' +
                 '<span class="block text-[10px] text-gray-400">بنزينك (ذهاب وعودة)</span>' +
                 '<span class="text-sm font-extrabold text-amber-300 tabular-nums">' + formatNum(r.roundTripFuelCost) + ' ج.م</span>' +
-                '<span class="block text-[10px] text-gray-500 tabular-nums">' + formatNum(r.effectiveConsumption, 1) + ' ل/100كم</span>' +
+                '<span class="block text-[10px] text-gray-500 tabular-nums">' + formatNum(r.effectiveConsumption, 1) + ' ل/100كم · ' + formatNum(fuelP, 2) + ' ج/ل</span>' +
               '</div>' +
               '<div>' +
                 '<span class="block text-[10px] text-gray-400">سعر العميل المقترح</span>' +
@@ -3802,6 +3971,398 @@
         document.getElementById('set-google-client-id').value = s.googleClientId || state.globalConfig.googleClientId || '';
       }
 
+      /* -------------------- Airport Poster Studio (1080x1350 HTML5 Canvas) -------------------- */
+      function drawRoundRect(ctx, x, y, w, h, r) {
+        var radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + w - radius, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+        ctx.lineTo(x + w, y + h - radius);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+        ctx.lineTo(x + radius, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+      }
+
+      function wrapCanvasLines(ctx, text, maxWidth) {
+        var words = String(text || '').trim().split(/\s+/).filter(Boolean);
+        if (words.length === 0) return [''];
+        var lines = [];
+        var current = words[0];
+        for (var i = 1; i < words.length; i++) {
+          var test = current + ' ' + words[i];
+          if (ctx.measureText(test).width <= maxWidth) {
+            current = test;
+          } else {
+            lines.push(current);
+            current = words[i];
+          }
+        }
+        lines.push(current);
+        return lines;
+      }
+
+      function drawRoyalShieldOnCanvas(ctx, cx, cy, size) {
+        ctx.save();
+        ctx.translate(cx - size / 2, cy - size / 2);
+        var s = size / 512;
+        ctx.scale(s, s);
+
+        // Shield background
+        var emGrad = ctx.createLinearGradient(0, 140, 0, 465);
+        emGrad.addColorStop(0, '#064E3B');
+        emGrad.addColorStop(0.65, '#022C22');
+        emGrad.addColorStop(1, '#011812');
+
+        var goldGrad = ctx.createLinearGradient(120, 40, 380, 476);
+        goldGrad.addColorStop(0, '#FEF08A');
+        goldGrad.addColorStop(0.45, '#F59E0B');
+        goldGrad.addColorStop(1, '#D97706');
+
+        ctx.beginPath();
+        ctx.moveTo(140, 140);
+        ctx.lineTo(372, 140);
+        ctx.bezierCurveTo(388, 275, 328, 375, 256, 465);
+        ctx.bezierCurveTo(184, 375, 124, 275, 140, 140);
+        ctx.closePath();
+        ctx.fillStyle = emGrad;
+        ctx.fill();
+        ctx.lineWidth = 16;
+        ctx.strokeStyle = goldGrad;
+        ctx.stroke();
+
+        // Top Gold Location Pin
+        ctx.beginPath();
+        ctx.arc(256, 96, 52, 0, Math.PI * 2);
+        ctx.fillStyle = goldGrad;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(256, 96, 22, 0, Math.PI * 2);
+        ctx.fillStyle = '#090D16';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(256, 96, 9, 0, Math.PI * 2);
+        ctx.fillStyle = '#F59E0B';
+        ctx.fill();
+
+        // SUV Body
+        ctx.fillStyle = '#064E3B';
+        ctx.strokeStyle = goldGrad;
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.moveTo(214, 212);
+        ctx.lineTo(298, 212);
+        ctx.lineTo(332, 270);
+        ctx.lineTo(180, 270);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        drawRoundRect(ctx, 164, 270, 184, 78, 16);
+        ctx.fillStyle = '#042F2E';
+        ctx.fill();
+        ctx.stroke();
+
+        // Headlights & Grille
+        ctx.fillStyle = '#FEF08A';
+        ctx.fillRect(178, 286, 32, 14);
+        ctx.fillRect(302, 286, 32, 14);
+        drawRoundRect(ctx, 222, 284, 68, 32, 8);
+        ctx.fillStyle = '#022C22';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#FEF08A';
+        ctx.stroke();
+
+        // Sweeping Golden Highway Ribbon
+        ctx.beginPath();
+        ctx.moveTo(120, 436);
+        ctx.quadraticCurveTo(210, 395, 256, 350);
+        ctx.quadraticCurveTo(300, 405, 380, 442);
+        ctx.quadraticCurveTo(300, 476, 256, 476);
+        ctx.quadraticCurveTo(180, 476, 120, 436);
+        ctx.closePath();
+        ctx.fillStyle = goldGrad;
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function renderPosterCanvas() {
+        var canvas = document.getElementById('poster-canvas');
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext('2d');
+        var W = 1080;
+        var H = 1350;
+
+        var ps = (state.db && state.db.posterSettings) ? state.db.posterSettings : DEFAULT_POSTER_SETTINGS;
+        var carInfo = String(ps.carInfo || DEFAULT_POSTER_SETTINGS.carInfo).trim();
+        var phones = String(ps.phones || DEFAULT_POSTER_SETTINGS.phones).trim();
+        var serviceArea = String(ps.serviceArea || DEFAULT_POSTER_SETTINGS.serviceArea).trim();
+        var cairoP = Number(ps.cairoAirportPrice) || 1750;
+        var sphinxP = Number(ps.sphinxAirportPrice) || 2250;
+        var borgP = Number(ps.borgElArabAirportPrice) || 2750;
+
+        ctx.save();
+        if ('direction' in ctx) ctx.direction = 'rtl';
+
+        // 1. Deep Royal Emerald-Obsidian Background
+        var bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, '#070B13');
+        bgGrad.addColorStop(0.5, '#0B1816');
+        bgGrad.addColorStop(1, '#080C14');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Ambient radial glows
+        var topGlow = ctx.createRadialGradient(W / 2, 140, 20, W / 2, 140, 520);
+        topGlow.addColorStop(0, 'rgba(16, 185, 129, 0.22)');
+        topGlow.addColorStop(1, 'rgba(16, 185, 129, 0)');
+        ctx.fillStyle = topGlow;
+        ctx.fillRect(0, 0, W, 650);
+
+        var botGlow = ctx.createRadialGradient(W / 2, 1180, 20, W / 2, 1180, 480);
+        botGlow.addColorStop(0, 'rgba(245, 158, 11, 0.16)');
+        botGlow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+        ctx.fillStyle = botGlow;
+        ctx.fillRect(0, 750, W, 600);
+
+        // Outer Luxury Gold Frame & Inner Emerald Border
+        var frameGold = ctx.createLinearGradient(0, 0, W, H);
+        frameGold.addColorStop(0, '#FEF08A');
+        frameGold.addColorStop(0.5, '#F59E0B');
+        frameGold.addColorStop(1, '#B45309');
+
+        drawRoundRect(ctx, 26, 26, W - 52, H - 52, 34);
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = frameGold;
+        ctx.stroke();
+
+        drawRoundRect(ctx, 42, 42, W - 84, H - 84, 26);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.35)';
+        ctx.stroke();
+
+        // 2. Top Brand Emblem + Headline
+        drawRoyalShieldOnCanvas(ctx, W / 2, 118, 136);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#FEF08A';
+        ctx.font = '800 46px Cairo, system-ui, sans-serif';
+        ctx.fillText('مِشوارَك برو · مسارك للإنجاز السياحي', W / 2, 232);
+
+        ctx.fillStyle = '#34D399';
+        ctx.font = '700 28px Cairo, system-ui, sans-serif';
+        ctx.fillText('خدمة توصيل المطارات والرحلات الخاصة VIP', W / 2, 276);
+
+        // 3. Car Photo Showcase Card
+        var boxX = 68;
+        var boxY = 304;
+        var boxW = W - 136;
+        var boxH = 338;
+
+        drawRoundRect(ctx, boxX, boxY, boxW, boxH, 26);
+        ctx.save();
+        ctx.clip();
+
+        if (posterCarPhotoState.img && posterCarPhotoState.img.complete && posterCarPhotoState.img.naturalWidth > 0) {
+          var img = posterCarPhotoState.img;
+          var scale = Math.max(boxW / img.naturalWidth, boxH / img.naturalHeight);
+          var dw = img.naturalWidth * scale;
+          var dh = img.naturalHeight * scale;
+          var dx = boxX + (boxW - dw) / 2;
+          var dy = boxY + (boxH - dh) / 2;
+          ctx.drawImage(img, dx, dy, dw, dh);
+
+          var overlayGrad = ctx.createLinearGradient(0, boxY + boxH - 135, 0, boxY + boxH);
+          overlayGrad.addColorStop(0, 'rgba(9, 13, 22, 0)');
+          overlayGrad.addColorStop(1, 'rgba(9, 13, 22, 0.94)');
+          ctx.fillStyle = overlayGrad;
+          ctx.fillRect(boxX, boxY + boxH - 135, boxW, 135);
+        } else {
+          var carBg = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
+          carBg.addColorStop(0, '#062E25');
+          carBg.addColorStop(0.5, '#0C1624');
+          carBg.addColorStop(1, '#091A16');
+          ctx.fillStyle = carBg;
+          ctx.fillRect(boxX, boxY, boxW, boxH);
+
+          // Decorative badge when no custom photo uploaded
+          drawRoundRect(ctx, W / 2 - 190, boxY + 56, 380, 62, 31);
+          ctx.fillStyle = 'rgba(245, 158, 11, 0.16)';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+          ctx.stroke();
+
+          ctx.fillStyle = '#FCD34D';
+          ctx.font = '800 28px Cairo, system-ui, sans-serif';
+          ctx.fillText('🚘 سيارة VIP مكيفة ومجهزة للسفر', W / 2, boxY + 97);
+
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.85)';
+          ctx.font = '700 24px Cairo, system-ui, sans-serif';
+          ctx.fillText('راحة تامة · صالون واسع · التزام تام بالمواعيد', W / 2, boxY + 175);
+        }
+
+        // Car info bar inside bottom of showcase card
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 32px Cairo, system-ui, sans-serif';
+        var carLines = wrapCanvasLines(ctx, carInfo, boxW - 56).slice(0, 2);
+        var carBaseY = carLines.length > 1 ? (boxY + boxH - 58) : (boxY + boxH - 28);
+        carLines.forEach(function (ln, idx) {
+          ctx.fillText(ln, W / 2, carBaseY + idx * 38);
+        });
+        ctx.restore();
+
+        drawRoundRect(ctx, boxX, boxY, boxW, boxH, 26);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.7)';
+        ctx.stroke();
+
+        // 4. Service Area Box
+        var areaY = 668;
+        var areaH = 116;
+        drawRoundRect(ctx, 68, areaY, W - 136, areaH, 22);
+        ctx.fillStyle = '#0F1A24';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+        ctx.stroke();
+
+        ctx.fillStyle = '#34D399';
+        ctx.font = '800 24px Cairo, system-ui, sans-serif';
+        ctx.fillText('📍 نطاق الانطلاق والاستقبال', W / 2, areaY + 38);
+
+        ctx.fillStyle = '#F3F4F6';
+        ctx.font = '700 26px Cairo, system-ui, sans-serif';
+        var areaLines = wrapCanvasLines(ctx, serviceArea, W - 190).slice(0, 2);
+        areaLines.forEach(function (ln, idx) {
+          ctx.fillText(ln, W / 2, areaY + 76 + idx * 32);
+        });
+
+        // 5. Three Airport Price Cards (RTL: Cairo Right, Sphinx Center, Borg El Arab Left)
+        var cardY = 810;
+        var cardH = 264;
+        var gap = 22;
+        var totalW = W - 136;
+        var cardW = Math.floor((totalW - gap * 2) / 3);
+        var cards = [
+          { title: 'مطار القاهرة الدولي', price: cairoP, accent: '#10B981', bg: '#09221D', tag: 'ذهاب أو استقبال' },
+          { title: 'مطار سفنكس الدولي', price: sphinxP, accent: '#F59E0B', bg: '#1D1709', tag: 'طريق الضبعة / 6 أكتوبر' },
+          { title: 'مطار برج العرب الدولي', price: borgP, accent: '#38BDF8', bg: '#0B1A2B', tag: 'الإسكندرية والساحل' }
+        ];
+
+        cards.forEach(function (c, i) {
+          // Draw right-to-left: index 0 on right, 1 middle, 2 left
+          var cx = 68 + (2 - i) * (cardW + gap);
+          drawRoundRect(ctx, cx, cardY, cardW, cardH, 24);
+          ctx.fillStyle = c.bg;
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = c.accent;
+          ctx.stroke();
+
+          // Top colored ribbon
+          drawRoundRect(ctx, cx + 18, cardY + 18, cardW - 36, 44, 12);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+          ctx.fill();
+
+          ctx.fillStyle = c.accent;
+          ctx.font = '800 22px Cairo, system-ui, sans-serif';
+          ctx.fillText('✈️ ' + c.title, cx + cardW / 2, cardY + 48);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '800 58px Cairo, system-ui, sans-serif';
+          ctx.fillText(formatNum(c.price), cx + cardW / 2, cardY + 150);
+
+          ctx.fillStyle = '#FCD34D';
+          ctx.font = '800 24px Cairo, system-ui, sans-serif';
+          ctx.fillText('جنيه مصري', cx + cardW / 2, cardY + 188);
+
+          ctx.fillStyle = '#9CA3AF';
+          ctx.font = '600 19px Cairo, system-ui, sans-serif';
+          ctx.fillText(c.tag, cx + cardW / 2, cardY + 232);
+        });
+
+        // 6. Call-to-Action Phone Bar
+        var ctaY = 1102;
+        var ctaH = 148;
+        var ctaGrad = ctx.createLinearGradient(68, ctaY, W - 68, ctaY + ctaH);
+        ctaGrad.addColorStop(0, '#D97706');
+        ctaGrad.addColorStop(0.5, '#F59E0B');
+        ctaGrad.addColorStop(1, '#D97706');
+
+        drawRoundRect(ctx, 68, ctaY, W - 136, ctaH, 26);
+        ctx.fillStyle = ctaGrad;
+        ctx.fill();
+
+        ctx.fillStyle = '#1F1402';
+        ctx.font = '800 28px Cairo, system-ui, sans-serif';
+        ctx.fillText('📞 للحجز الفوري والاستعلام على مدار 24 ساعة', W / 2, ctaY + 52);
+
+        ctx.save();
+        if ('direction' in ctx) ctx.direction = 'ltr';
+        ctx.fillStyle = '#090D16';
+        ctx.font = '800 46px Cairo, system-ui, sans-serif';
+        ctx.fillText(phones, W / 2, ctaY + 114);
+        ctx.restore();
+
+        // 7. Footer Tagline
+        ctx.fillStyle = '#9CA3AF';
+        ctx.font = '700 22px Cairo, system-ui, sans-serif';
+        ctx.fillText('✨ مسارك للإنجاز السياحي · أمان ورفاهية في كل مشوار ✨', W / 2, 1294);
+
+        ctx.restore();
+      }
+
+      function renderPosterStudioView() {
+        var ps = (state.db && state.db.posterSettings) ? state.db.posterSettings : DEFAULT_POSTER_SETTINGS;
+        var carEl = document.getElementById('poster-car-info');
+        var phonesEl = document.getElementById('poster-phones');
+        var areaEl = document.getElementById('poster-service-area');
+        var cairoEl = document.getElementById('poster-price-cairo');
+        var sphinxEl = document.getElementById('poster-price-sphinx');
+        var borgEl = document.getElementById('poster-price-borg');
+        var clearBtn = document.getElementById('poster-clear-photo-btn');
+        var photoLabel = document.getElementById('poster-photo-status-label');
+
+        if (carEl && document.activeElement !== carEl) carEl.value = ps.carInfo || DEFAULT_POSTER_SETTINGS.carInfo;
+        if (phonesEl && document.activeElement !== phonesEl) phonesEl.value = ps.phones || DEFAULT_POSTER_SETTINGS.phones;
+        if (areaEl && document.activeElement !== areaEl) areaEl.value = ps.serviceArea || DEFAULT_POSTER_SETTINGS.serviceArea;
+        if (cairoEl && document.activeElement !== cairoEl) cairoEl.value = Number(ps.cairoAirportPrice) || 1750;
+        if (sphinxEl && document.activeElement !== sphinxEl) sphinxEl.value = Number(ps.sphinxAirportPrice) || 2250;
+        if (borgEl && document.activeElement !== borgEl) borgEl.value = Number(ps.borgElArabAirportPrice) || 2750;
+
+        if (clearBtn && photoLabel) {
+          if (posterCarPhotoState.dataUrl) {
+            clearBtn.classList.remove('hidden');
+            photoLabel.textContent = 'تغيير صورة السيارة المختارة 📷';
+          } else {
+            clearBtn.classList.add('hidden');
+            photoLabel.textContent = 'اختيار صورة السيارة من الهاتف 📷';
+          }
+        }
+        renderPosterCanvas();
+      }
+
+      function loadStoredPosterPhoto() {
+        try {
+          var saved = localStorage.getItem(POSTER_PHOTO_KEY) || '';
+          if (saved && saved.indexOf('data:image/') === 0) {
+            posterCarPhotoState.dataUrl = saved;
+            var img = new Image();
+            img.onload = function () {
+              posterCarPhotoState.img = img;
+              renderPosterCanvas();
+            };
+            img.src = saved;
+          }
+        } catch (e) {}
+      }
+
       function renderAll() {
         renderHeaderAndProfile();
         renderAnnouncement();
@@ -3815,6 +4376,7 @@
         renderTripsList();
         renderWalletView();
         renderSettingsView();
+        renderPosterStudioView();
       }
 
       /* -------------------- Modal Helpers & Secret Long Press -------------------- */
@@ -3894,7 +4456,143 @@
             btn.classList.toggle('text-gray-400', !isTarget);
             btn.classList.toggle('font-semibold', !isTarget);
           });
+          if (tabName === 'poster') {
+            renderPosterStudioView();
+          }
           window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        renderPosterCanvas: renderPosterCanvas,
+
+        handlePosterInput: function () {
+          if (!state.db.posterSettings) state.db.posterSettings = Object.assign({}, DEFAULT_POSTER_SETTINGS);
+          var ps = state.db.posterSettings;
+          ps.carInfo = (document.getElementById('poster-car-info').value || '').trim() || DEFAULT_POSTER_SETTINGS.carInfo;
+          ps.phones = (document.getElementById('poster-phones').value || '').trim() || DEFAULT_POSTER_SETTINGS.phones;
+          ps.serviceArea = (document.getElementById('poster-service-area').value || '').trim() || DEFAULT_POSTER_SETTINGS.serviceArea;
+          var cP = Number(document.getElementById('poster-price-cairo').value);
+          var sP = Number(document.getElementById('poster-price-sphinx').value);
+          var bP = Number(document.getElementById('poster-price-borg').value);
+          ps.cairoAirportPrice = Number.isFinite(cP) && cP >= 0 ? cP : 1750;
+          ps.sphinxAirportPrice = Number.isFinite(sP) && sP >= 0 ? sP : 2250;
+          ps.borgElArabAirportPrice = Number.isFinite(bP) && bP >= 0 ? bP : 2750;
+          ps.lastUpdated = Date.now();
+          persistLocalAndScheduleSync(false);
+          renderPosterCanvas();
+        },
+
+        handlePosterPhotoUpload: function (event) {
+          var file = event && event.target && event.target.files && event.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var rawImg = new Image();
+            rawImg.onload = function () {
+              try {
+                var maxDim = 960;
+                var scale = Math.min(1, maxDim / Math.max(rawImg.naturalWidth || 1, rawImg.naturalHeight || 1));
+                var cw = Math.max(1, Math.round(rawImg.naturalWidth * scale));
+                var ch = Math.max(1, Math.round(rawImg.naturalHeight * scale));
+                var off = document.createElement('canvas');
+                off.width = cw;
+                off.height = ch;
+                off.getContext('2d').drawImage(rawImg, 0, 0, cw, ch);
+                var compressed = off.toDataURL('image/jpeg', 0.85);
+                posterCarPhotoState.dataUrl = compressed;
+                try { localStorage.setItem(POSTER_PHOTO_KEY, compressed); } catch (stErr) {}
+                var finalImg = new Image();
+                finalImg.onload = function () {
+                  posterCarPhotoState.img = finalImg;
+                  renderPosterStudioView();
+                  showToast('تم إضافة صورة السيارة إلى الإعلان بنجاح ✓', 'success');
+                };
+                finalImg.src = compressed;
+              } catch (err) {
+                showToast('تعذر معالجة الصورة المختارة', 'error');
+              }
+            };
+            rawImg.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+          event.target.value = '';
+        },
+
+        clearPosterPhoto: function () {
+          posterCarPhotoState.dataUrl = '';
+          posterCarPhotoState.img = null;
+          try { localStorage.removeItem(POSTER_PHOTO_KEY); } catch (e) {}
+          renderPosterStudioView();
+          showToast('تمت إزالة صورة السيارة من الإعلان', 'warn');
+        },
+
+        downloadPosterImage: function () {
+          var canvas = document.getElementById('poster-canvas');
+          if (!canvas) return;
+          renderPosterCanvas();
+          try {
+            var triggerDownload = function (hrefUrl) {
+              var a = document.createElement('a');
+              a.href = hrefUrl;
+              a.download = 'Meshwarak_Pro_Airport_Poster.png';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+            };
+            if (canvas.toBlob) {
+              canvas.toBlob(function (blob) {
+                if (!blob) {
+                  triggerDownload(canvas.toDataURL('image/png'));
+                } else {
+                  var url = URL.createObjectURL(blob);
+                  triggerDownload(url);
+                  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+                }
+                showToast('تم حفظ صورة الإعلان بدقة 1080×1350 في الهاتف ✓', 'success');
+              }, 'image/png');
+            } else {
+              triggerDownload(canvas.toDataURL('image/png'));
+              showToast('تم حفظ صورة الإعلان في الهاتف ✓', 'success');
+            }
+          } catch (e) {
+            showToast('تعذر حفظ الصورة على هذا المتصفح', 'error');
+          }
+        },
+
+        sharePosterOnWhatsApp: function () {
+          var canvas = document.getElementById('poster-canvas');
+          if (!canvas) return;
+          renderPosterCanvas();
+          var ps = (state.db && state.db.posterSettings) ? state.db.posterSettings : DEFAULT_POSTER_SETTINGS;
+          var adText = [
+            '🚗 *توصيل المطارات والرحلات الخاصة VIP — مسارك للإنجاز السياحي*',
+            '• *السيارة:* ' + (ps.carInfo || DEFAULT_POSTER_SETTINGS.carInfo),
+            '• *نطاق الخدمة:* ' + (ps.serviceArea || DEFAULT_POSTER_SETTINGS.serviceArea),
+            '✈️ *مطار القاهرة الدولي:* ' + formatNum(ps.cairoAirportPrice || 1750) + ' ج.م',
+            '✈️ *مطار سفنكس الدولي:* ' + formatNum(ps.sphinxAirportPrice || 2250) + ' ج.م',
+            '✈️ *مطار برج العرب الدولي:* ' + formatNum(ps.borgElArabAirportPrice || 2750) + ' ج.م',
+            '📞 *للحجز والاستعلام:* ' + (ps.phones || DEFAULT_POSTER_SETTINGS.phones)
+          ].join('\n');
+
+          if (canvas.toBlob && navigator.share && typeof File !== 'undefined') {
+            canvas.toBlob(function (blob) {
+              if (blob) {
+                var file = new File([blob], 'Meshwarak_Pro_Airport_Poster.png', { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                  navigator.share({
+                    title: 'إعلان توصيل المطارات - مِشوارَك برو',
+                    text: adText,
+                    files: [file]
+                  }).catch(function () {});
+                  return;
+                }
+              }
+              window.App.downloadPosterImage();
+              window.location.href = 'https://wa.me/?text=' + encodeURIComponent(adText);
+            }, 'image/png');
+          } else {
+            window.App.downloadPosterImage();
+            window.location.href = 'https://wa.me/?text=' + encodeURIComponent(adText);
+          }
         },
 
         handlePlaceInput: function (kind) {
@@ -4299,7 +4997,7 @@
           s.baseRate = Number(document.getElementById('set-base-rate').value) || 12;
           s.fixedFee = Number(document.getElementById('set-fixed-fee').value) || 350;
           s.fuelPrice = Number(document.getElementById('set-fuel-price').value) || 24.5;
-          s.consumption = Number(document.getElementById('set-consumption').value) || 8.9;
+          s.consumption = Number(document.getElementById('set-consumption').value) || 9.5;
           s.waitingRate = Number(document.getElementById('set-waiting-rate').value) || 100;
           s.defaultOrigin = (document.getElementById('set-default-origin').value || '').trim() || DEFAULT_RATES.defaultOrigin;
           s.lastUpdated = Date.now();
@@ -4594,11 +5292,17 @@
               state.db.settings.geminiApiKey = DEFAULT_GEMINI_API_KEY;
             }
             state.calc.originCoords = {
-              lat: Number(state.db.settings.defaultOriginLat) || 30.8925,
-              lon: Number(state.db.settings.defaultOriginLon) || 31.5942
+              lat: Number(state.db.settings.defaultOriginLat) || 30.8755,
+              lon: Number(state.db.settings.defaultOriginLon) || 31.6520
             };
           }
+          loadStoredPosterPhoto();
           renderAll();
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(function () {
+              renderPosterCanvas();
+            }).catch(function () {});
+          }
           setupAdminLongPress();
           upgradePwaManifestWithPngIcons();
           setupPWAInstall();
@@ -4871,15 +5575,6 @@
       serverTimestamp
     } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
 
-    const firebaseConfig = {
-      apiKey: 'AIzaSyCXCt-t6VGLWs6rJ8HF1GMcjISrOgwVi9c',
-      authDomain: 'gen-lang-client-0987004722.firebaseapp.com',
-      projectId: 'gen-lang-client-0987004722',
-      storageBucket: 'gen-lang-client-0987004722.firebasestorage.app',
-      messagingSenderId: '1067641096242',
-      appId: '1:1067641096242:web:ef2c574e778acc5da5942b'
-    };
-
     const ADMIN_EMAILS = ['angel.science0@gmail.com', 'sabeeluk.lilssafar@gmail.com'];
     function isFbAdmin(email) {
       return ADMIN_EMAILS.indexOf(String(email || '').trim().toLowerCase()) !== -1;
@@ -4943,14 +5638,12 @@
           if (res.ok) {
             const parsed = await res.json();
             if (parsed && parsed.apiKey && parsed.projectId) {
-              return Object.assign({}, firebaseConfig, {
-                firestoreDatabaseId: parsed.firestoreDatabaseId || ''
-              });
+              return parsed;
             }
           }
         } catch (e) {}
       }
-      return firebaseConfig;
+      return null;
     }
 
     async function testConnection() {
@@ -5034,11 +5727,11 @@
             baseRate: Number(remoteProfile.baseRate) || 12,
             fixedFee: Number(remoteProfile.fixedFee) || 350,
             fuelPrice: Number(remoteProfile.fuelPrice) || 24.5,
-            consumption: Number(remoteProfile.consumption) || 8.9,
+            consumption: Number(remoteProfile.consumption) || 9.5,
             waitingRate: Number(remoteProfile.waitingRate) || 100,
             defaultOrigin: remoteProfile.defaultOrigin || 'الحجايزة - السنبلاوين',
-            defaultOriginLat: Number(remoteProfile.defaultOriginLat) || 30.8925,
-            defaultOriginLon: Number(remoteProfile.defaultOriginLon) || 31.5942,
+            defaultOriginLat: Number(remoteProfile.defaultOriginLat) || 30.8755,
+            defaultOriginLon: Number(remoteProfile.defaultOriginLon) || 31.6520,
             lastUpdated: Number(remoteProfile.clientUpdatedAt) || 0
           });
           Object.assign(remoteOil, {
@@ -5062,11 +5755,11 @@
               baseRate: clampNum(s.baseRate, 0, 10000, 12),
               fixedFee: clampNum(s.fixedFee, 0, 100000, 350),
               fuelPrice: clampNum(s.fuelPrice, 0, 1000, 24.5),
-              consumption: clampNum(s.consumption, 0, 200, 8.9),
+              consumption: clampNum(s.consumption, 0, 200, 9.5),
               waitingRate: clampNum(s.waitingRate, 0, 10000, 100),
               defaultOrigin: clampStr(s.defaultOrigin, 200, 'الحجايزة - السنبلاوين'),
-              defaultOriginLat: Number(s.defaultOriginLat) || 30.8925,
-              defaultOriginLon: Number(s.defaultOriginLon) || 31.5942,
+              defaultOriginLat: Number(s.defaultOriginLat) || 30.8755,
+              defaultOriginLon: Number(s.defaultOriginLon) || 31.6520,
               oilCurrentOdometer: clampNum(o.currentOdometer, 0, 10000000, 58000),
               oilLastChangeOdometer: clampNum(o.lastOilChangeOdometer, 0, 10000000, 50000),
               oilInterval: clampNum(o.oilInterval, 500, 1000000, 10000),
@@ -5182,11 +5875,11 @@
               baseRate: clampNum(mergedSettings.baseRate, 0, 10000, 12),
               fixedFee: clampNum(mergedSettings.fixedFee, 0, 100000, 350),
               fuelPrice: clampNum(mergedSettings.fuelPrice, 0, 1000, 24.5),
-              consumption: clampNum(mergedSettings.consumption, 0, 200, 8.9),
+              consumption: clampNum(mergedSettings.consumption, 0, 200, 9.5),
               waitingRate: clampNum(mergedSettings.waitingRate, 0, 10000, 100),
               defaultOrigin: clampStr(mergedSettings.defaultOrigin, 200, 'الحجايزة - السنبلاوين'),
-              defaultOriginLat: Number(mergedSettings.defaultOriginLat) || 30.8925,
-              defaultOriginLon: Number(mergedSettings.defaultOriginLon) || 31.5942,
+              defaultOriginLat: Number(mergedSettings.defaultOriginLat) || 30.8755,
+              defaultOriginLon: Number(mergedSettings.defaultOriginLon) || 31.6520,
               oilCurrentOdometer: clampNum(mergedOil.currentOdometer, 0, 10000000, 58000),
               oilLastChangeOdometer: clampNum(mergedOil.lastOilChangeOdometer, 0, 10000000, 50000),
               oilInterval: clampNum(mergedOil.oilInterval, 500, 1000000, 10000),
@@ -5390,6 +6083,10 @@
     async function bootstrapFirebase() {
       try {
         const config = await loadFirebaseConfig();
+        if (!config) {
+          console.warn('Firebase config not found; running local-first.');
+          return;
+        }
         const app = initializeApp(config);
         auth = getAuth(app);
         db = config.firestoreDatabaseId

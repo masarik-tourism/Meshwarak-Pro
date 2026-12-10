@@ -20,12 +20,18 @@ jobs:
         uses: actions/cache@v4
         with:
           path: meshwarak-release.keystore
-          key: meshwarak-pro-permanent-keystore-v1
+          key: meshwarak-pro-permanent-keystore-v2
       - name: Build and Sign APK
         run: |
+          rm -rf www android capacitor.config.json aligned.apk Meshwarak-Pro.apk
           mkdir -p www
           cp index.html www/index.html
-          npm init -y
+          if [ -f firebase-applet-config.json ]; then
+            cp firebase-applet-config.json www/firebase-applet-config.json
+          fi
+          if [ ! -f package.json ]; then
+            npm init -y
+          fi
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "مشوارك برو" "com.masarik.meshwarakpro" --web-dir www
           npx cap add android
@@ -37,10 +43,15 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
           cd ..
-          ZIPALIGN=$(find $ANDROID_HOME/build-tools -name zipalign | sort -V | tail -n 1)
-          APKSIGNER=$(find $ANDROID_HOME/build-tools -name apksigner | sort -V | tail -n 1)
-          $ZIPALIGN -v -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
-          $APKSIGNER sign --ks meshwarak-release.keystore --ks-key-alias meshwarak_key --ks-pass pass:Masarik271022 --key-pass pass:Masarik271022 --out Meshwarak-Pro.apk aligned.apk
+          ZIPALIGN=$(find "$ANDROID_HOME/build-tools" -name zipalign | sort -V | tail -n 1)
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          if [ -z "$ZIPALIGN" ] || [ -z "$APKSIGNER" ]; then
+            echo "Error: zipalign or apksigner not found under $ANDROID_HOME/build-tools"
+            exit 1
+          fi
+          "$ZIPALIGN" -v -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          "$APKSIGNER" sign --ks meshwarak-release.keystore --ks-key-alias meshwarak_key --ks-pass pass:Masarik271022 --key-pass pass:Masarik271022 --out Meshwarak-Pro.apk aligned.apk
+          "$APKSIGNER" verify --verbose Meshwarak-Pro.apk
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
