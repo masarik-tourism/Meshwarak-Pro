@@ -19,6 +19,13 @@
         "oilCurrentOdometer": { "type": "number" },
         "oilLastChangeOdometer": { "type": "number" },
         "oilInterval": { "type": "number" },
+        "posterCarInfo": { "type": "string", "maxLength": 200 },
+        "posterPhones": { "type": "string", "maxLength": 150 },
+        "posterServiceArea": { "type": "string", "maxLength": 400 },
+        "posterCairoPrice": { "type": "number" },
+        "posterSphinxPrice": { "type": "number" },
+        "posterBorgPrice": { "type": "number" },
+        "posterUpdatedAt": { "type": "number" },
         "clientUpdatedAt": { "type": "number" },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }

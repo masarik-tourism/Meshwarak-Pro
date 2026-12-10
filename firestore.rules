@@ -51,8 +51,10 @@ service cloud.firestore {
           'ownerId', 'email', 'displayName', 'baseRate', 'fixedFee',
           'fuelPrice', 'consumption', 'waitingRate', 'defaultOrigin',
           'defaultOriginLat', 'defaultOriginLon', 'oilCurrentOdometer',
-          'oilLastChangeOdometer', 'oilInterval', 'clientUpdatedAt',
-          'createdAt', 'updatedAt'
+          'oilLastChangeOdometer', 'oilInterval', 'posterCarInfo',
+          'posterPhones', 'posterServiceArea', 'posterCairoPrice',
+          'posterSphinxPrice', 'posterBorgPrice', 'posterUpdatedAt',
+          'clientUpdatedAt', 'createdAt', 'updatedAt'
         ])
         && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
         && data.email is string && data.email.size() <= 200
@@ -68,6 +70,13 @@ service cloud.firestore {
         && (!('oilCurrentOdometer' in data) || (data.oilCurrentOdometer is number && data.oilCurrentOdometer >= 0))
         && (!('oilLastChangeOdometer' in data) || (data.oilLastChangeOdometer is number && data.oilLastChangeOdometer >= 0))
         && (!('oilInterval' in data) || (data.oilInterval is number && data.oilInterval >= 500))
+        && (!('posterCarInfo' in data) || (data.posterCarInfo is string && data.posterCarInfo.size() <= 200))
+        && (!('posterPhones' in data) || (data.posterPhones is string && data.posterPhones.size() <= 150))
+        && (!('posterServiceArea' in data) || (data.posterServiceArea is string && data.posterServiceArea.size() <= 400))
+        && (!('posterCairoPrice' in data) || (data.posterCairoPrice is number && data.posterCairoPrice >= 0 && data.posterCairoPrice <= 1000000))
+        && (!('posterSphinxPrice' in data) || (data.posterSphinxPrice is number && data.posterSphinxPrice >= 0 && data.posterSphinxPrice <= 1000000))
+        && (!('posterBorgPrice' in data) || (data.posterBorgPrice is number && data.posterBorgPrice >= 0 && data.posterBorgPrice <= 1000000))
+        && (!('posterUpdatedAt' in data) || (data.posterUpdatedAt is number && data.posterUpdatedAt >= 0))
         && data.clientUpdatedAt is number && data.clientUpdatedAt > 0
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
@@ -187,7 +196,10 @@ service cloud.firestore {
               'email', 'displayName', 'baseRate', 'fixedFee',
               'fuelPrice', 'consumption', 'waitingRate', 'defaultOrigin',
               'defaultOriginLat', 'defaultOriginLon', 'oilCurrentOdometer',
-              'oilLastChangeOdometer', 'oilInterval', 'clientUpdatedAt', 'updatedAt'
+              'oilLastChangeOdometer', 'oilInterval', 'posterCarInfo',
+              'posterPhones', 'posterServiceArea', 'posterCairoPrice',
+              'posterSphinxPrice', 'posterBorgPrice', 'posterUpdatedAt',
+              'clientUpdatedAt', 'updatedAt'
             ])
           )
         );

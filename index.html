@@ -484,11 +484,12 @@
 
               <div class="p-3 rounded-xl bg-[#0C121E] border border-white/[0.07] space-y-2">
                 <div class="flex items-center justify-between gap-2">
-                  <strong class="text-emerald-300">✈️ مطار سفنكس الدولي (~157–168 كم)</strong>
+                  <strong class="text-emerald-300">✈️ مطار سفنكس الدولي (~157–172 كم)</strong>
                   <button type="button" onclick="window.App.setDestination('مطار سفنكس الدولي', 30.1079, 30.8883)" class="px-2 py-1 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-[11px] font-bold text-emerald-300">تطبيق</button>
                 </div>
-                <p class="text-gray-200"><span class="text-amber-300 font-bold">خط بنها والإقليمي (~157 كم - الأقصر):</span> الحجايزة ⬅️ السنبلاوين ⬅️ الزقازيق ⬅️ منيا القمح ⬅️ بنها ⬅️ الدائري الإقليمي الجديد ⬅️ طريق الإسكندرية الصحراوي (كيلو 45) ⬅️ مطار سفنكس</p>
-                <p class="text-gray-300"><span class="text-sky-300 font-bold">خط بلبيس والإقليمي (~168 كم - طريق حر بدون زحمة):</span> الحجايزة ⬅️ كفر صقر ⬅️ أبو كبير ⬅️ ههيا ⬅️ الزقازيق ⬅️ بلبيس ⬅️ الدائري الإقليمي (شبلنجة/الخطاطبة) ⬅️ الصحراوي ⬅️ سفنكس</p>
+                <p class="text-gray-200"><span class="text-amber-300 font-bold">المسار الأقصر (~157–160 كم):</span> الحجايزة ⬅️ كفر صقر ⬅️ أبو كبير ⬅️ ههيا ⬅️ الزقازيق ⬅️ منيا القمح ⬅️ بنها ⬅️ الدائري الإقليمي ⬅️ طريق الإسكندرية الصحراوي ⬅️ مطار سفنكس</p>
+                <p class="text-gray-300"><span class="text-sky-300 font-bold">المسار الحر بدون زحمة (~168 كم):</span> الحجايزة ⬅️ كفر صقر ⬅️ أبو كبير ⬅️ ههيا ⬅️ الزقازيق ⬅️ بلبيس ⬅️ الدائري الإقليمي ⬅️ الصحراوي ⬅️ سفنكس</p>
+                <p class="text-gray-300"><span class="text-emerald-300 font-bold">مسار السنبلاوين الدولي (~172 كم):</span> الحجايزة ⬅️ السنبلاوين ⬅️ الطريق الدولي الحر ⬅️ الزقازيق ⬅️ بنها / بلبيس ⬅️ الإقليمي ⬅️ سفنكس</p>
               </div>
 
               <div class="p-3 rounded-xl bg-[#0C121E] border border-white/[0.07] space-y-2">
@@ -919,19 +920,19 @@
               <!-- Car Info -->
               <div>
                 <label for="poster-car-info" class="block text-xs font-semibold text-gray-300 mb-1">بيانات وموديل السيارة</label>
-                <input id="poster-car-info" type="text" class="cockpit-input w-full px-3.5 text-xs sm:text-sm font-semibold" placeholder="شيري تيجو 3 موديل 2021 - مريحة VIP" oninput="window.App.handlePosterInput()" />
+                <input id="poster-car-info" type="text" class="cockpit-input w-full px-3.5 text-xs sm:text-sm font-semibold" placeholder="شيري تيجو 3 موديل 2021 - مريحة VIP" oninput="window.App.handlePosterInput(false)" onchange="window.App.handlePosterInput(true)" onblur="window.App.handlePosterInput(true)" />
               </div>
 
               <!-- Phone Numbers -->
               <div>
                 <label for="poster-phones" class="block text-xs font-semibold text-gray-300 mb-1">أرقام الحجز والتواصل</label>
-                <input id="poster-phones" type="text" class="cockpit-input w-full px-3.5 text-sm font-bold tabular-nums" dir="ltr" placeholder="01125002428 / 01128440008" oninput="window.App.handlePosterInput()" />
+                <input id="poster-phones" type="text" class="cockpit-input w-full px-3.5 text-sm font-bold tabular-nums" dir="ltr" placeholder="01125002428 / 01128440008" oninput="window.App.handlePosterInput(false)" onchange="window.App.handlePosterInput(true)" onblur="window.App.handlePosterInput(true)" />
               </div>
 
               <!-- Service Area -->
               <div>
                 <label for="poster-service-area" class="block text-xs font-semibold text-gray-300 mb-1">نطاق الخدمة والانطلاق</label>
-                <textarea id="poster-service-area" rows="2" class="cockpit-input w-full p-3 text-xs sm:text-sm font-semibold leading-relaxed" placeholder="من الحجايزة - السنبلاوين - كفر صقر - أبو كبير - الزقازيق" oninput="window.App.handlePosterInput()"></textarea>
+                <textarea id="poster-service-area" rows="2" class="cockpit-input w-full p-3 text-xs sm:text-sm font-semibold leading-relaxed" placeholder="من الحجايزة - السنبلاوين - كفر صقر - أبو كبير - الزقازيق" oninput="window.App.handlePosterInput(false)" onchange="window.App.handlePosterInput(true)" onblur="window.App.handlePosterInput(true)"></textarea>
               </div>
 
               <!-- Airport Prices -->
@@ -940,21 +941,26 @@
                 <div class="grid grid-cols-3 gap-2">
                   <div>
                     <label for="poster-price-cairo" class="block text-[11px] text-emerald-300 mb-1 truncate">مطار القاهرة</label>
-                    <input id="poster-price-cairo" type="number" min="0" step="50" class="cockpit-input w-full px-2.5 text-sm font-extrabold tabular-nums text-center" oninput="window.App.handlePosterInput()" />
+                    <input id="poster-price-cairo" type="text" inputmode="numeric" autocomplete="off" class="cockpit-input w-full px-2.5 text-sm font-extrabold tabular-nums text-center" oninput="window.App.handlePosterInput(false)" onchange="window.App.handlePosterInput(true)" onblur="window.App.handlePosterInput(true)" />
                   </div>
                   <div>
                     <label for="poster-price-sphinx" class="block text-[11px] text-amber-300 mb-1 truncate">مطار سفنكس</label>
-                    <input id="poster-price-sphinx" type="number" min="0" step="50" class="cockpit-input w-full px-2.5 text-sm font-extrabold tabular-nums text-center" oninput="window.App.handlePosterInput()" />
+                    <input id="poster-price-sphinx" type="text" inputmode="numeric" autocomplete="off" class="cockpit-input w-full px-2.5 text-sm font-extrabold tabular-nums text-center" oninput="window.App.handlePosterInput(false)" onchange="window.App.handlePosterInput(true)" onblur="window.App.handlePosterInput(true)" />
                   </div>
                   <div>
                     <label for="poster-price-borg" class="block text-[11px] text-sky-300 mb-1 truncate">برج العرب</label>
-                    <input id="poster-price-borg" type="number" min="0" step="50" class="cockpit-input w-full px-2.5 text-sm font-extrabold tabular-nums text-center" oninput="window.App.handlePosterInput()" />
+                    <input id="poster-price-borg" type="text" inputmode="numeric" autocomplete="off" class="cockpit-input w-full px-2.5 text-sm font-extrabold tabular-nums text-center" oninput="window.App.handlePosterInput(false)" onchange="window.App.handlePosterInput(true)" onblur="window.App.handlePosterInput(true)" />
                   </div>
                 </div>
               </div>
 
+              <!-- Save Ad Settings Button -->
+              <button type="button" onclick="window.App.savePosterSettings(true)" class="w-full min-h-[44px] px-3.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-colors">
+                <span>حفظ الإعلان 💾</span>
+              </button>
+
               <!-- One-Tap Export & Share Buttons -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                 <button type="button" onclick="window.App.downloadPosterImage()" class="min-h-[48px] px-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#1F1402] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-amber-500/15">
                   <span>حفظ الإعلان في الهاتف 📥</span>
                 </button>
@@ -972,7 +978,7 @@
           <div class="cockpit-card p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-sm font-bold text-white">معاينة البوستر الاحترافي (1080×1350)</h3>
-              <button type="button" onclick="window.App.renderPosterCanvas()" class="px-3 py-1.5 min-h-[34px] rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-amber-300">تحديث المعاينة</button>
+              <button type="button" onclick="window.App.savePosterSettings(false)" class="px-3 py-1.5 min-h-[34px] rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-amber-300">تحديث المعاينة</button>
             </div>
             <div class="flex items-center justify-center">
               <canvas id="poster-canvas" width="1080" height="1350" class="w-full max-w-[440px] h-auto rounded-2xl border border-amber-500/35 shadow-2xl bg-[#090D16]"></canvas>
@@ -1419,6 +1425,28 @@
           .replace(/'/g, '&#39;');
       }
 
+      function normalizeArabicEnglishDigits(raw) {
+        return String(raw === undefined || raw === null ? '' : raw)
+          .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+          .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+      }
+
+      function parsePosterPriceInput(raw, fallbackVal) {
+        var normalized = normalizeArabicEnglishDigits(raw).replace(/[,\u066C\u066B\sج\.م]/g, '').trim();
+        if (!normalized) return fallbackVal;
+        var digitsOnly = normalized.replace(/[^\d.]/g, '');
+        if (!digitsOnly) return fallbackVal;
+        var parsed = Math.round(Number(digitsOnly));
+        if (!Number.isFinite(parsed) || parsed < 0) return fallbackVal;
+        return Math.min(1000000, parsed);
+      }
+
+      function getSafePosterPriceValue(val, fallbackVal) {
+        if (val === undefined || val === null || val === '') return fallbackVal;
+        var n = Number(val);
+        return (Number.isFinite(n) && n >= 0) ? n : fallbackVal;
+      }
+
       function formatNum(n, decimals) {
         var num = Number(n);
         if (!Number.isFinite(num)) return '0';
@@ -1548,7 +1576,7 @@
             oilInterval: 10000,
             lastUpdated: Date.now()
           },
-          posterSettings: Object.assign({}, DEFAULT_POSTER_SETTINGS, { lastUpdated: Date.now() }),
+          posterSettings: Object.assign({}, DEFAULT_POSTER_SETTINGS, { lastUpdated: 0 }),
           trips: [],
           fuelLogs: [],
           deletedIds: {},
@@ -1580,6 +1608,10 @@
         }
         if (raw.posterSettings && typeof raw.posterSettings === 'object') {
           base.posterSettings = Object.assign({}, base.posterSettings, raw.posterSettings);
+          base.posterSettings.cairoAirportPrice = getSafePosterPriceValue(base.posterSettings.cairoAirportPrice, DEFAULT_POSTER_SETTINGS.cairoAirportPrice);
+          base.posterSettings.sphinxAirportPrice = getSafePosterPriceValue(base.posterSettings.sphinxAirportPrice, DEFAULT_POSTER_SETTINGS.sphinxAirportPrice);
+          base.posterSettings.borgElArabAirportPrice = getSafePosterPriceValue(base.posterSettings.borgElArabAirportPrice, DEFAULT_POSTER_SETTINGS.borgElArabAirportPrice);
+          base.posterSettings.lastUpdated = Number(raw.posterSettings.lastUpdated) || 0;
           if (base.posterSettings.carInfo === 'شيري تيجو 3 موديل 2021 - مكيفة ومريحة VIP') {
             base.posterSettings.carInfo = DEFAULT_POSTER_SETTINGS.carInfo;
           }
@@ -1830,7 +1862,10 @@
           ? remote.oilTracker
           : local.oilTracker;
 
-        var mergedPoster = (Number(remote.posterSettings.lastUpdated) || 0) > (Number(local.posterSettings.lastUpdated) || 0)
+        var remoteHasPoster = Boolean(remoteDb && remoteDb.posterSettings && typeof remoteDb.posterSettings === 'object');
+        var remotePosterTs = remoteHasPoster ? (Number(remote.posterSettings.lastUpdated) || 0) : 0;
+        var localPosterTs = (localDb && localDb.posterSettings) ? (Number(local.posterSettings.lastUpdated) || 0) : 0;
+        var mergedPoster = (remoteHasPoster && remotePosterTs > localPosterTs && remotePosterTs > 0)
           ? Object.assign({}, local.posterSettings, remote.posterSettings)
           : Object.assign({}, remote.posterSettings, local.posterSettings);
 
@@ -2143,6 +2178,9 @@
             var existingProfileDb = safeReadStorage(nextKey, null);
             if (existingProfileDb) {
               state.db = normalizeDb(existingProfileDb);
+              if (prevLocalDb && prevLocalDb.posterSettings && (Number(prevLocalDb.posterSettings.lastUpdated) || 0) > (Number(state.db.posterSettings && state.db.posterSettings.lastUpdated) || 0)) {
+                state.db.posterSettings = Object.assign({}, prevLocalDb.posterSettings);
+              }
             } else if (prevLocalDb) {
               state.db = normalizeDb(prevLocalDb);
             }
@@ -3044,30 +3082,42 @@
           : Math.max(15, Math.round((calibratedDirectKm / 62) * 60));
 
         if (corridorType === 'sphinx') {
-          var sp1Km = nearHegeiza ? 157 : Math.round(polylineStraightKm([[oLat, oLon], [30.8780, 31.4720], [30.5877, 31.5020], [30.4610, 31.1890], [dLat, dLon]]) * 1.15 * 10) / 10;
-          var sp2Km = nearHegeiza ? 168 : Math.round(sp1Km * 1.07 * 10) / 10;
+          var sp1Km = nearHegeiza ? 158 : Math.round(polylineStraightKm([[oLat, oLon], [30.7935, 31.7895], [30.7190, 31.6680], [30.6685, 31.5910], [30.5877, 31.5020], [30.5110, 31.3450], [30.4610, 31.1890], [dLat, dLon]]) * 1.15 * 10) / 10;
+          var sp2Km = nearHegeiza ? 168 : Math.round(sp1Km * 1.063 * 10) / 10;
+          var sp3Km = nearHegeiza ? 172 : Math.round(sp1Km * 1.088 * 10) / 10;
           return [
             {
               distanceKm: sp1Km,
               durationMin: Math.round((sp1Km / 68) * 60),
-              roadName: 'خط بنها والإقليمي (~157 كم - الأقصر)',
-              roadDesc: 'الأقصر لمطار سفنكس عبر السنبلاوين والزقازيق ومنيا القمح وبنها والدائري الإقليمي الجديد وطريق الإسكندرية الصحراوي (كيلو 45)',
+              roadName: 'المسار الأقصر (~157–160 كم)',
+              roadDesc: 'الأقصر لمطار سفنكس عبر كفر صقر وأبو كبير وههيا والزقازيق ومنيا القمح وبنها والدائري الإقليمي وطريق الإسكندرية الصحراوي',
               roadQuality: 'highway',
-              pathChain: 'الحجايزة ⬅️ السنبلاوين ⬅️ الزقازيق ⬅️ منيا القمح ⬅️ بنها ⬅️ الدائري الإقليمي الجديد ⬅️ طريق الإسكندرية الصحراوي (كيلو 45) ⬅️ مطار سفنكس',
-              majorHubsCount: 8,
+              pathChain: 'الحجايزة ⬅️ كفر صقر ⬅️ أبو كبير ⬅️ ههيا ⬅️ الزقازيق ⬅️ منيا القمح ⬅️ بنها ⬅️ الدائري الإقليمي ⬅️ طريق الإسكندرية الصحراوي ⬅️ مطار سفنكس',
+              majorHubsCount: 10,
               sampleCoords: [],
-              waypoints: [[30.8780, 31.4720], [30.5877, 31.5020], [30.4610, 31.1890], [30.2500, 30.9800]]
+              waypoints: [[30.7935, 31.7895], [30.7190, 31.6680], [30.6685, 31.5910], [30.5877, 31.5020], [30.5110, 31.3450], [30.4610, 31.1890], [30.2500, 30.9800]]
             },
             {
               distanceKm: sp2Km,
               durationMin: Math.round((sp2Km / 76) * 60),
-              roadName: 'خط بلبيس والإقليمي (~168 كم - طريق حر بدون زحمة)',
-              roadDesc: 'طريق حر واسع ومُضاء بدون زحام عبر كفر صقر وأبو كبير وههيا والزقازيق وبلبيس والدائري الإقليمي (شبلنجة/الخطاطبة) والصحراوي',
+              roadName: 'المسار الحر بدون زحمة (~168 كم)',
+              roadDesc: 'طريق حر واسع ومُضاء بدون زحام عبر كفر صقر وأبو كبير وههيا والزقازيق وبلبيس والدائري الإقليمي والصحراوي',
               roadQuality: 'highway',
-              pathChain: 'الحجايزة ⬅️ كفر صقر ⬅️ أبو كبير ⬅️ ههيا ⬅️ الزقازيق ⬅️ بلبيس ⬅️ الدائري الإقليمي (شبلنجة/الخطاطبة) ⬅️ الصحراوي ⬅️ سفنكس',
+              pathChain: 'الحجايزة ⬅️ كفر صقر ⬅️ أبو كبير ⬅️ ههيا ⬅️ الزقازيق ⬅️ بلبيس ⬅️ الدائري الإقليمي ⬅️ الصحراوي ⬅️ سفنكس',
               majorHubsCount: 9,
               sampleCoords: [],
-              waypoints: [[30.7935, 31.7895], [30.7190, 31.6680], [30.5877, 31.5020], [30.4150, 31.5630], [30.2850, 31.1500]]
+              waypoints: [[30.7935, 31.7895], [30.7190, 31.6680], [30.6685, 31.5910], [30.5877, 31.5020], [30.4150, 31.5630], [30.2850, 31.1500]]
+            },
+            {
+              distanceKm: sp3Km,
+              durationMin: Math.round((sp3Km / 78) * 60),
+              roadName: 'مسار السنبلاوين الدولي (~172 كم)',
+              roadDesc: 'محور سريع ومُضاء عبر السنبلاوين والطريق الدولي الحر والزقازيق وبنها / بلبيس والدائري الإقليمي',
+              roadQuality: 'highway',
+              pathChain: 'الحجايزة ⬅️ السنبلاوين ⬅️ الطريق الدولي الحر ⬅️ الزقازيق ⬅️ بنها / بلبيس ⬅️ الإقليمي ⬅️ سفنكس',
+              majorHubsCount: 7,
+              sampleCoords: [],
+              waypoints: [[30.8780, 31.4720], [30.7310, 31.4950], [30.5877, 31.5020], [30.4610, 31.1890], [30.2500, 30.9800]]
             }
           ];
         }
@@ -4551,9 +4601,9 @@
         var carInfo = String(ps.carInfo || DEFAULT_POSTER_SETTINGS.carInfo).trim();
         var phones = String(ps.phones || DEFAULT_POSTER_SETTINGS.phones).trim();
         var serviceArea = String(ps.serviceArea || DEFAULT_POSTER_SETTINGS.serviceArea).trim();
-        var cairoP = Number(ps.cairoAirportPrice) || 1750;
-        var sphinxP = Number(ps.sphinxAirportPrice) || 2250;
-        var borgP = Number(ps.borgElArabAirportPrice) || 2750;
+        var cairoP = getSafePosterPriceValue(ps.cairoAirportPrice, DEFAULT_POSTER_SETTINGS.cairoAirportPrice);
+        var sphinxP = getSafePosterPriceValue(ps.sphinxAirportPrice, DEFAULT_POSTER_SETTINGS.sphinxAirportPrice);
+        var borgP = getSafePosterPriceValue(ps.borgElArabAirportPrice, DEFAULT_POSTER_SETTINGS.borgElArabAirportPrice);
 
         ctx.save();
         if ('direction' in ctx) ctx.direction = 'rtl';
@@ -4781,9 +4831,9 @@
         if (carEl && document.activeElement !== carEl) carEl.value = ps.carInfo || DEFAULT_POSTER_SETTINGS.carInfo;
         if (phonesEl && document.activeElement !== phonesEl) phonesEl.value = ps.phones || DEFAULT_POSTER_SETTINGS.phones;
         if (areaEl && document.activeElement !== areaEl) areaEl.value = ps.serviceArea || DEFAULT_POSTER_SETTINGS.serviceArea;
-        if (cairoEl && document.activeElement !== cairoEl) cairoEl.value = Number(ps.cairoAirportPrice) || 1750;
-        if (sphinxEl && document.activeElement !== sphinxEl) sphinxEl.value = Number(ps.sphinxAirportPrice) || 2250;
-        if (borgEl && document.activeElement !== borgEl) borgEl.value = Number(ps.borgElArabAirportPrice) || 2750;
+        if (cairoEl && document.activeElement !== cairoEl) cairoEl.value = String(getSafePosterPriceValue(ps.cairoAirportPrice, DEFAULT_POSTER_SETTINGS.cairoAirportPrice));
+        if (sphinxEl && document.activeElement !== sphinxEl) sphinxEl.value = String(getSafePosterPriceValue(ps.sphinxAirportPrice, DEFAULT_POSTER_SETTINGS.sphinxAirportPrice));
+        if (borgEl && document.activeElement !== borgEl) borgEl.value = String(getSafePosterPriceValue(ps.borgElArabAirportPrice, DEFAULT_POSTER_SETTINGS.borgElArabAirportPrice));
 
         if (clearBtn && photoLabel) {
           if (posterCarPhotoState.dataUrl) {
@@ -4913,21 +4963,81 @@
 
         renderPosterCanvas: renderPosterCanvas,
 
-        handlePosterInput: function () {
+        handlePosterInput: function (pushImmediately) {
           if (!state.db.posterSettings) state.db.posterSettings = Object.assign({}, DEFAULT_POSTER_SETTINGS);
           var ps = state.db.posterSettings;
-          ps.carInfo = (document.getElementById('poster-car-info').value || '').trim() || DEFAULT_POSTER_SETTINGS.carInfo;
-          ps.phones = (document.getElementById('poster-phones').value || '').trim() || DEFAULT_POSTER_SETTINGS.phones;
-          ps.serviceArea = (document.getElementById('poster-service-area').value || '').trim() || DEFAULT_POSTER_SETTINGS.serviceArea;
-          var cP = Number(document.getElementById('poster-price-cairo').value);
-          var sP = Number(document.getElementById('poster-price-sphinx').value);
-          var bP = Number(document.getElementById('poster-price-borg').value);
-          ps.cairoAirportPrice = Number.isFinite(cP) && cP >= 0 ? cP : 1750;
-          ps.sphinxAirportPrice = Number.isFinite(sP) && sP >= 0 ? sP : 2250;
-          ps.borgElArabAirportPrice = Number.isFinite(bP) && bP >= 0 ? bP : 2750;
+          var carEl = document.getElementById('poster-car-info');
+          var phonesEl = document.getElementById('poster-phones');
+          var areaEl = document.getElementById('poster-service-area');
+          var cairoEl = document.getElementById('poster-price-cairo');
+          var sphinxEl = document.getElementById('poster-price-sphinx');
+          var borgEl = document.getElementById('poster-price-borg');
+
+          var carVal = carEl ? carEl.value.trim() : '';
+          var phonesVal = phonesEl ? normalizeArabicEnglishDigits(phonesEl.value).trim() : '';
+          var areaVal = areaEl ? areaEl.value.trim() : '';
+
+          ps.carInfo = carVal || DEFAULT_POSTER_SETTINGS.carInfo;
+          ps.phones = phonesVal || DEFAULT_POSTER_SETTINGS.phones;
+          ps.serviceArea = areaVal || DEFAULT_POSTER_SETTINGS.serviceArea;
+
+          var prevCairo = getSafePosterPriceValue(ps.cairoAirportPrice, DEFAULT_POSTER_SETTINGS.cairoAirportPrice);
+          var prevSphinx = getSafePosterPriceValue(ps.sphinxAirportPrice, DEFAULT_POSTER_SETTINGS.sphinxAirportPrice);
+          var prevBorg = getSafePosterPriceValue(ps.borgElArabAirportPrice, DEFAULT_POSTER_SETTINGS.borgElArabAirportPrice);
+
+          var cairoRaw = cairoEl ? cairoEl.value : '';
+          var sphinxRaw = sphinxEl ? sphinxEl.value : '';
+          var borgRaw = borgEl ? borgEl.value : '';
+
+          ps.cairoAirportPrice = parsePosterPriceInput(cairoRaw, pushImmediately ? DEFAULT_POSTER_SETTINGS.cairoAirportPrice : prevCairo);
+          ps.sphinxAirportPrice = parsePosterPriceInput(sphinxRaw, pushImmediately ? DEFAULT_POSTER_SETTINGS.sphinxAirportPrice : prevSphinx);
+          ps.borgElArabAirportPrice = parsePosterPriceInput(borgRaw, pushImmediately ? DEFAULT_POSTER_SETTINGS.borgElArabAirportPrice : prevBorg);
           ps.lastUpdated = Date.now();
+
+          if (pushImmediately) {
+            if (cairoEl && document.activeElement !== cairoEl) cairoEl.value = String(ps.cairoAirportPrice);
+            if (sphinxEl && document.activeElement !== sphinxEl) sphinxEl.value = String(ps.sphinxAirportPrice);
+            if (borgEl && document.activeElement !== borgEl) borgEl.value = String(ps.borgElArabAirportPrice);
+          }
+
           persistLocalAndScheduleSync(false);
           renderPosterCanvas();
+
+          if (pushImmediately) {
+            var hasCloud = Boolean((window.CloudBridge && window.CloudBridge.isSignedIn()) || (state.session.driveLinked && hasValidMemoryDriveToken()));
+            if (hasCloud && navigator.onLine) {
+              if (state.syncTimer) {
+                clearTimeout(state.syncTimer);
+                state.syncTimer = null;
+              }
+              syncAllCloudTargets(false);
+            }
+          }
+        },
+
+        savePosterSettings: async function (showFeedback) {
+          window.App.handlePosterInput(false);
+          var ps = state.db.posterSettings;
+          var cairoEl = document.getElementById('poster-price-cairo');
+          var sphinxEl = document.getElementById('poster-price-sphinx');
+          var borgEl = document.getElementById('poster-price-borg');
+          if (cairoEl) cairoEl.value = String(getSafePosterPriceValue(ps.cairoAirportPrice, DEFAULT_POSTER_SETTINGS.cairoAirportPrice));
+          if (sphinxEl) sphinxEl.value = String(getSafePosterPriceValue(ps.sphinxAirportPrice, DEFAULT_POSTER_SETTINGS.sphinxAirportPrice));
+          if (borgEl) borgEl.value = String(getSafePosterPriceValue(ps.borgElArabAirportPrice, DEFAULT_POSTER_SETTINGS.borgElArabAirportPrice));
+          ps.lastUpdated = Date.now();
+          persistLocalAndScheduleSync(true);
+          renderPosterCanvas();
+          var hasCloud = Boolean((window.CloudBridge && window.CloudBridge.isSignedIn()) || (state.session.driveLinked && hasValidMemoryDriveToken()));
+          if (hasCloud && navigator.onLine) {
+            if (state.syncTimer) {
+              clearTimeout(state.syncTimer);
+              state.syncTimer = null;
+            }
+            await syncAllCloudTargets(false);
+          }
+          if (showFeedback) {
+            showToast('تم حفظ بيانات وأسعار الإعلان بنجاح ✓', 'success');
+          }
         },
 
         handlePosterPhotoUpload: function (event) {
@@ -4977,6 +5087,7 @@
         downloadPosterImage: async function () {
           var canvas = document.getElementById('poster-canvas');
           if (!canvas) return;
+          window.App.handlePosterInput(true);
           renderPosterCanvas();
           var statusEl = document.getElementById('poster-export-status');
 
@@ -5052,6 +5163,7 @@
         sharePosterOnWhatsApp: async function () {
           var canvas = document.getElementById('poster-canvas');
           if (!canvas) return;
+          window.App.handlePosterInput(true);
           renderPosterCanvas();
 
           try {
@@ -6085,6 +6197,9 @@
                   }
                 }
               }
+              if (prevLocalDb && prevLocalDb.posterSettings && (Number(prevLocalDb.posterSettings.lastUpdated) || 0) > (Number(state.db.posterSettings && state.db.posterSettings.lastUpdated) || 0)) {
+                state.db.posterSettings = Object.assign({}, prevLocalDb.posterSettings);
+              }
               state.db.ownerEmail = user.email || '';
               if (!state.db.settings.googleClientId && state.globalConfig.googleClientId) {
                 state.db.settings.googleClientId = state.globalConfig.googleClientId;
@@ -6315,6 +6430,8 @@
 
         const remoteSettings = {};
         const remoteOil = {};
+        let remotePoster = null;
+        let remotePosterUpdated = 0;
         let remoteProfile = null;
         if (userSnap && userSnap.exists()) {
           remoteProfile = userSnap.data();
@@ -6335,12 +6452,25 @@
             oilInterval: Number(remoteProfile.oilInterval) || 10000,
             lastUpdated: Number(remoteProfile.clientUpdatedAt) || 0
           });
+          remotePosterUpdated = Number(remoteProfile.posterUpdatedAt) || 0;
+          if (remotePosterUpdated > 0) {
+            remotePoster = {
+              carInfo: clampStr(remoteProfile.posterCarInfo, 200, 'شيري تيجو 3 موديل 2021 - مريحة VIP'),
+              phones: clampStr(remoteProfile.posterPhones, 150, '01125002428 / 01128440008'),
+              serviceArea: clampStr(remoteProfile.posterServiceArea, 400, 'من الحجايزة - السنبلاوين - كفر صقر - أبو كبير - الزقازيق'),
+              cairoAirportPrice: clampNum(remoteProfile.posterCairoPrice, 0, 1000000, 1750),
+              sphinxAirportPrice: clampNum(remoteProfile.posterSphinxPrice, 0, 1000000, 2250),
+              borgElArabAirportPrice: clampNum(remoteProfile.posterBorgPrice, 0, 1000000, 2750),
+              lastUpdated: remotePosterUpdated
+            };
+          }
         }
 
         // 2. If parent profile doesn't exist yet, create it BEFORE querying/writing subcollections
         if (!userSnap || !userSnap.exists()) {
           const s = (localDbSnapshot && localDbSnapshot.settings) || {};
           const o = (localDbSnapshot && localDbSnapshot.oilTracker) || {};
+          const p = (localDbSnapshot && localDbSnapshot.posterSettings) || {};
           const clientTs = Math.max(1, Number(s.lastUpdated) || Number(o.lastUpdated) || Date.now());
           try {
             await setDoc(userRef, {
@@ -6362,6 +6492,20 @@
               createdAt: serverTimestamp(),
               updatedAt: serverTimestamp()
             });
+            if ((Number(p.lastUpdated) || 0) > 0) {
+              try {
+                await updateDoc(userRef, {
+                  posterCarInfo: clampStr(p.carInfo, 200, 'شيري تيجو 3 موديل 2021 - مريحة VIP'),
+                  posterPhones: clampStr(p.phones, 150, '01125002428 / 01128440008'),
+                  posterServiceArea: clampStr(p.serviceArea, 400, 'من الحجايزة - السنبلاوين - كفر صقر - أبو كبير - الزقازيق'),
+                  posterCairoPrice: clampNum(p.cairoAirportPrice, 0, 1000000, 1750),
+                  posterSphinxPrice: clampNum(p.sphinxAirportPrice, 0, 1000000, 2250),
+                  posterBorgPrice: clampNum(p.borgElArabAirportPrice, 0, 1000000, 2750),
+                  posterUpdatedAt: Number(p.lastUpdated) || Date.now(),
+                  updatedAt: serverTimestamp()
+                });
+              } catch (posterCreateErr) {}
+            }
           } catch (err) {
             handleFirestoreError(err, OperationType.CREATE, profilePath);
           }
@@ -6446,6 +6590,7 @@
                 ownerEmail: user.email || '',
                 settings: remoteSettings,
                 oilTracker: remoteOil,
+                posterSettings: remotePoster,
                 trips: remoteTrips,
                 fuelLogs: remoteFuel,
                 deletedIds: remoteDeletedIds,
@@ -6456,11 +6601,13 @@
           if (res && res.merged) mergedDb = res.merged;
         }
 
-        // 5. Push newer local profile settings/oil updates to Firestore
+        // 5. Push newer local profile settings/oil updates & Ad Studio poster fields to Firestore
         const mergedSettings = mergedDb.settings || {};
         const mergedOil = mergedDb.oilTracker || {};
+        const mergedPoster = mergedDb.posterSettings || {};
         const localProfileUpdated = Math.max(Number(mergedSettings.lastUpdated) || 0, Number(mergedOil.lastUpdated) || 0, 1);
         const remoteProfileUpdated = remoteProfile ? (Number(remoteProfile.clientUpdatedAt) || 0) : localProfileUpdated;
+        const localPosterUpdated = Number(mergedPoster.lastUpdated) || 0;
 
         if (remoteProfile && localProfileUpdated > remoteProfileUpdated) {
           try {
@@ -6484,6 +6631,21 @@
           } catch (err) {
             handleFirestoreError(err, OperationType.UPDATE, profilePath);
           }
+        }
+
+        if (remoteProfile && localPosterUpdated > remotePosterUpdated && localPosterUpdated > 0) {
+          try {
+            await updateDoc(userRef, {
+              posterCarInfo: clampStr(mergedPoster.carInfo, 200, 'شيري تيجو 3 موديل 2021 - مريحة VIP'),
+              posterPhones: clampStr(mergedPoster.phones, 150, '01125002428 / 01128440008'),
+              posterServiceArea: clampStr(mergedPoster.serviceArea, 400, 'من الحجايزة - السنبلاوين - كفر صقر - أبو كبير - الزقازيق'),
+              posterCairoPrice: clampNum(mergedPoster.cairoAirportPrice, 0, 1000000, 1750),
+              posterSphinxPrice: clampNum(mergedPoster.sphinxAirportPrice, 0, 1000000, 2250),
+              posterBorgPrice: clampNum(mergedPoster.borgElArabAirportPrice, 0, 1000000, 2750),
+              posterUpdatedAt: localPosterUpdated,
+              updatedAt: serverTimestamp()
+            });
+          } catch (posterUpdateErr) {}
         }
 
         // 6. Push active trips & deletion tombstones
