@@ -51,10 +51,14 @@ service cloud.firestore {
           'ownerId', 'email', 'displayName', 'baseRate', 'fixedFee',
           'fuelPrice', 'consumption', 'waitingRate', 'defaultOrigin',
           'defaultOriginLat', 'defaultOriginLon', 'oilCurrentOdometer',
-          'oilLastChangeOdometer', 'oilInterval', 'posterCarInfo',
+          'oilLastChangeOdometer', 'oilInterval', 'oilLastBrakesOdometer',
+          'oilBrakesInterval', 'oilLastCvtOdometer', 'oilCvtInterval',
+          'oilLastTiresOdometer', 'oilTiresInterval', 'posterCarInfo',
           'posterPhones', 'posterServiceArea', 'posterCairoPrice',
           'posterSphinxPrice', 'posterBorgPrice', 'posterUpdatedAt',
           'maneuveringBufferPct', 'depreciationPerKm',
+          'tierMinBaseRate', 'tierMinFixedFee', 'tierMaxBaseRate',
+          'tierMaxFixedFee', 'cityConsumption',
           'clientUpdatedAt', 'createdAt', 'updatedAt'
         ])
         && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
@@ -71,6 +75,12 @@ service cloud.firestore {
         && (!('oilCurrentOdometer' in data) || (data.oilCurrentOdometer is number && data.oilCurrentOdometer >= 0))
         && (!('oilLastChangeOdometer' in data) || (data.oilLastChangeOdometer is number && data.oilLastChangeOdometer >= 0))
         && (!('oilInterval' in data) || (data.oilInterval is number && data.oilInterval >= 500))
+        && (!('oilLastBrakesOdometer' in data) || (data.oilLastBrakesOdometer is number && data.oilLastBrakesOdometer >= 0))
+        && (!('oilBrakesInterval' in data) || (data.oilBrakesInterval is number && data.oilBrakesInterval >= 500))
+        && (!('oilLastCvtOdometer' in data) || (data.oilLastCvtOdometer is number && data.oilLastCvtOdometer >= 0))
+        && (!('oilCvtInterval' in data) || (data.oilCvtInterval is number && data.oilCvtInterval >= 500))
+        && (!('oilLastTiresOdometer' in data) || (data.oilLastTiresOdometer is number && data.oilLastTiresOdometer >= 0))
+        && (!('oilTiresInterval' in data) || (data.oilTiresInterval is number && data.oilTiresInterval >= 500))
         && (!('posterCarInfo' in data) || (data.posterCarInfo is string && data.posterCarInfo.size() <= 200))
         && (!('posterPhones' in data) || (data.posterPhones is string && data.posterPhones.size() <= 150))
         && (!('posterServiceArea' in data) || (data.posterServiceArea is string && data.posterServiceArea.size() <= 400))
@@ -80,6 +90,11 @@ service cloud.firestore {
         && (!('posterUpdatedAt' in data) || (data.posterUpdatedAt is number && data.posterUpdatedAt >= 0))
         && (!('maneuveringBufferPct' in data) || (data.maneuveringBufferPct is number && data.maneuveringBufferPct >= 0 && data.maneuveringBufferPct <= 100))
         && (!('depreciationPerKm' in data) || (data.depreciationPerKm is number && data.depreciationPerKm >= 0 && data.depreciationPerKm <= 1000))
+        && (!('tierMinBaseRate' in data) || (data.tierMinBaseRate is number && data.tierMinBaseRate >= 0 && data.tierMinBaseRate <= 10000))
+        && (!('tierMinFixedFee' in data) || (data.tierMinFixedFee is number && data.tierMinFixedFee >= 0 && data.tierMinFixedFee <= 100000))
+        && (!('tierMaxBaseRate' in data) || (data.tierMaxBaseRate is number && data.tierMaxBaseRate >= 0 && data.tierMaxBaseRate <= 10000))
+        && (!('tierMaxFixedFee' in data) || (data.tierMaxFixedFee is number && data.tierMaxFixedFee >= 0 && data.tierMaxFixedFee <= 100000))
+        && (!('cityConsumption' in data) || (data.cityConsumption is number && data.cityConsumption >= 0 && data.cityConsumption <= 200))
         && data.clientUpdatedAt is number && data.clientUpdatedAt > 0
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
@@ -93,7 +108,8 @@ service cloud.firestore {
         ])
         && data.keys().hasOnly([
           'id', 'ownerId', 'origin', 'destination', 'distanceKm',
-          'tier', 'price', 'fuelCost', 'routeNote', 'deleted',
+          'tier', 'price', 'fuelCost', 'depreciationCost', 'tollsCost',
+          'waitingHours', 'waitingCost', 'extrasMode', 'routeNote', 'deleted',
           'clientUpdatedAt', 'createdAt', 'updatedAt'
         ])
         && data.id is string && data.id == tripId && isValidId(data.id)
@@ -104,7 +120,65 @@ service cloud.firestore {
         && data.tier is string && data.tier in ['min', 'fair', 'max']
         && data.price is number && data.price >= 0 && data.price <= 1000000
         && data.fuelCost is number && data.fuelCost >= 0 && data.fuelCost <= 500000
+        && (!('depreciationCost' in data) || (data.depreciationCost is number && data.depreciationCost >= 0 && data.depreciationCost <= 500000))
+        && (!('tollsCost' in data) || (data.tollsCost is number && data.tollsCost >= 0 && data.tollsCost <= 100000))
+        && (!('waitingHours' in data) || (data.waitingHours is number && data.waitingHours >= 0 && data.waitingHours <= 200))
+        && (!('waitingCost' in data) || (data.waitingCost is number && data.waitingCost >= 0 && data.waitingCost <= 100000))
+        && (!('extrasMode' in data) || (data.extrasMode is string && data.extrasMode in ['client', 'profit']))
         && (!('routeNote' in data) || (data.routeNote is string && data.routeNote.size() <= 1000))
+        && data.deleted is bool
+        && data.clientUpdatedAt is number && data.clientUpdatedAt > 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReceiptRecord(data, userId, receiptId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'serial', 'clientName', 'origin', 'destination',
+          'pickupSchedule', 'baseFare', 'extrasFare', 'totalAmount', 'tier',
+          'deleted', 'clientUpdatedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'serial', 'clientName', 'origin', 'destination',
+          'pickupSchedule', 'baseFare', 'extrasFare', 'totalAmount', 'tier',
+          'deleted', 'clientUpdatedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == receiptId && isValidId(data.id)
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.serial is string && data.serial.size() >= 1 && data.serial.size() <= 64
+        && data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 160
+        && data.origin is string && data.origin.size() >= 1 && data.origin.size() <= 250
+        && data.destination is string && data.destination.size() >= 1 && data.destination.size() <= 250
+        && data.pickupSchedule is string && data.pickupSchedule.size() <= 120
+        && data.baseFare is number && data.baseFare >= 0 && data.baseFare <= 1000000
+        && data.extrasFare is number && data.extrasFare >= 0 && data.extrasFare <= 500000
+        && data.totalAmount is number && data.totalAmount >= 0 && data.totalAmount <= 1500000
+        && data.tier is string && data.tier in ['min', 'fair', 'max']
+        && data.deleted is bool
+        && data.clientUpdatedAt is number && data.clientUpdatedAt > 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBookingRecord(data, userId, bookingId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'clientName', 'destination', 'dateTime',
+          'agreedFare', 'completed', 'deleted', 'clientUpdatedAt',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'clientName', 'destination', 'dateTime',
+          'agreedFare', 'notes', 'completed', 'deleted', 'clientUpdatedAt',
+          'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == bookingId && isValidId(data.id)
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 160
+        && data.destination is string && data.destination.size() >= 1 && data.destination.size() <= 250
+        && data.dateTime is string && data.dateTime.size() >= 1 && data.dateTime.size() <= 60
+        && data.agreedFare is number && data.agreedFare >= 0 && data.agreedFare <= 1000000
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 300))
+        && data.completed is bool
         && data.deleted is bool
         && data.clientUpdatedAt is number && data.clientUpdatedAt > 0
         && data.createdAt is timestamp
@@ -140,8 +214,11 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'baseRate', 'fixedFee', 'fuelPrice', 'consumption',
           'waitingRate', 'defaultOrigin', 'maneuveringBufferPct',
-          'depreciationPerKm', 'annActive', 'annTitle',
-          'annBody', 'updatedAt'
+          'depreciationPerKm', 'tierMinBaseRate', 'tierMinFixedFee',
+          'tierMaxBaseRate', 'tierMaxFixedFee', 'cityConsumption',
+          'posterCairoPrice', 'posterSphinxPrice', 'posterBorgPrice',
+          'posterCarInfo', 'posterPhones', 'posterServiceArea',
+          'annActive', 'annTitle', 'annBody', 'updatedAt'
         ])
         && data.baseRate is number && data.baseRate >= 0 && data.baseRate <= 10000
         && data.fixedFee is number && data.fixedFee >= 0 && data.fixedFee <= 100000
@@ -151,6 +228,17 @@ service cloud.firestore {
         && data.defaultOrigin is string && data.defaultOrigin.size() <= 200
         && (!('maneuveringBufferPct' in data) || (data.maneuveringBufferPct is number && data.maneuveringBufferPct >= 0 && data.maneuveringBufferPct <= 100))
         && (!('depreciationPerKm' in data) || (data.depreciationPerKm is number && data.depreciationPerKm >= 0 && data.depreciationPerKm <= 1000))
+        && (!('tierMinBaseRate' in data) || (data.tierMinBaseRate is number && data.tierMinBaseRate >= 0 && data.tierMinBaseRate <= 10000))
+        && (!('tierMinFixedFee' in data) || (data.tierMinFixedFee is number && data.tierMinFixedFee >= 0 && data.tierMinFixedFee <= 100000))
+        && (!('tierMaxBaseRate' in data) || (data.tierMaxBaseRate is number && data.tierMaxBaseRate >= 0 && data.tierMaxBaseRate <= 10000))
+        && (!('tierMaxFixedFee' in data) || (data.tierMaxFixedFee is number && data.tierMaxFixedFee >= 0 && data.tierMaxFixedFee <= 100000))
+        && (!('cityConsumption' in data) || (data.cityConsumption is number && data.cityConsumption >= 0 && data.cityConsumption <= 200))
+        && (!('posterCairoPrice' in data) || (data.posterCairoPrice is number && data.posterCairoPrice >= 0 && data.posterCairoPrice <= 1000000))
+        && (!('posterSphinxPrice' in data) || (data.posterSphinxPrice is number && data.posterSphinxPrice >= 0 && data.posterSphinxPrice <= 1000000))
+        && (!('posterBorgPrice' in data) || (data.posterBorgPrice is number && data.posterBorgPrice >= 0 && data.posterBorgPrice <= 1000000))
+        && (!('posterCarInfo' in data) || (data.posterCarInfo is string && data.posterCarInfo.size() <= 200))
+        && (!('posterPhones' in data) || (data.posterPhones is string && data.posterPhones.size() <= 150))
+        && (!('posterServiceArea' in data) || (data.posterServiceArea is string && data.posterServiceArea.size() <= 400))
         && data.annActive is bool
         && (!('annTitle' in data) || (data.annTitle is string && data.annTitle.size() <= 200))
         && (!('annBody' in data) || (data.annBody is string && data.annBody.size() <= 1000))
@@ -202,10 +290,14 @@ service cloud.firestore {
               'email', 'displayName', 'baseRate', 'fixedFee',
               'fuelPrice', 'consumption', 'waitingRate', 'defaultOrigin',
               'defaultOriginLat', 'defaultOriginLon', 'oilCurrentOdometer',
-              'oilLastChangeOdometer', 'oilInterval', 'posterCarInfo',
+              'oilLastChangeOdometer', 'oilInterval', 'oilLastBrakesOdometer',
+              'oilBrakesInterval', 'oilLastCvtOdometer', 'oilCvtInterval',
+              'oilLastTiresOdometer', 'oilTiresInterval', 'posterCarInfo',
               'posterPhones', 'posterServiceArea', 'posterCairoPrice',
               'posterSphinxPrice', 'posterBorgPrice', 'posterUpdatedAt',
               'maneuveringBufferPct', 'depreciationPerKm',
+              'tierMinBaseRate', 'tierMinFixedFee', 'tierMaxBaseRate',
+              'tierMaxFixedFee', 'cityConsumption',
               'clientUpdatedAt', 'updatedAt'
             ])
           )
@@ -237,12 +329,83 @@ service cloud.firestore {
               isOwner(userId)
               && incoming().diff(existing()).affectedKeys().hasOnly([
                 'origin', 'destination', 'distanceKm', 'tier', 'price',
-                'fuelCost', 'routeNote', 'deleted', 'clientUpdatedAt', 'updatedAt'
+                'fuelCost', 'depreciationCost', 'tollsCost', 'waitingHours',
+                'waitingCost', 'extrasMode', 'routeNote', 'deleted',
+                'clientUpdatedAt', 'updatedAt'
               ])
             )
           );
 
         allow delete: if isValidId(userId) && isValidId(tripId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Isolated Receipts Subcollection
+      match /receipts/{receiptId} {
+        allow get: if isValidId(userId) && isValidId(receiptId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId)
+          && ((isVerifiedUser() && resource.data.ownerId == request.auth.uid) || isAdmin());
+
+        allow create: if isValidId(userId) && isValidId(receiptId)
+          && isOwner(userId)
+          && isValidReceiptRecord(incoming(), userId, receiptId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId) && isValidId(receiptId)
+          && isValidReceiptRecord(incoming(), userId, receiptId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin()
+            || (
+              isOwner(userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'serial', 'clientName', 'origin', 'destination',
+                'pickupSchedule', 'baseFare', 'extrasFare', 'totalAmount',
+                'tier', 'deleted', 'clientUpdatedAt', 'updatedAt'
+              ])
+            )
+          );
+
+        allow delete: if isValidId(userId) && isValidId(receiptId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Isolated Upcoming Bookings Subcollection
+      match /bookings/{bookingId} {
+        allow get: if isValidId(userId) && isValidId(bookingId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId)
+          && ((isVerifiedUser() && resource.data.ownerId == request.auth.uid) || isAdmin());
+
+        allow create: if isValidId(userId) && isValidId(bookingId)
+          && isOwner(userId)
+          && isValidBookingRecord(incoming(), userId, bookingId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId) && isValidId(bookingId)
+          && isValidBookingRecord(incoming(), userId, bookingId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin()
+            || (
+              isOwner(userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'clientName', 'destination', 'dateTime', 'agreedFare',
+                'notes', 'completed', 'deleted', 'clientUpdatedAt', 'updatedAt'
+              ])
+            )
+          );
+
+        allow delete: if isValidId(userId) && isValidId(bookingId) && (isOwner(userId) || isAdmin());
       }
 
       // Isolated Fuel Logs Subcollection
