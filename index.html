@@ -699,224 +699,444 @@
     </section>
 
     <!-- ==================== TAB 2: محفظة السيارة ==================== -->
-    <section id="tab-wallet" class="tab-panel space-y-5">
-      <!-- Top Vehicle Efficiency KPIs -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="cockpit-card p-3.5">
-          <p class="text-xs text-gray-400">معدل الاستهلاك الفعلي</p>
-          <p id="kpi-consumption" class="text-xl font-extrabold text-emerald-400 tabular-nums mt-1">— <span class="text-xs font-normal text-gray-400">لتر/100كم</span></p>
+    <section id="tab-wallet" class="tab-panel space-y-4">
+      <!-- Top Read-Only Executive Summary Bar (ZERO exposed input fields) -->
+      <div id="wallet-exec-summary" class="grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="الملخص التنفيذي السريع للسيارة">
+        <div class="cockpit-card p-3.5 border-amber-500/25">
+          <p class="text-[11px] font-bold text-gray-400">📍 العداد الحالي</p>
+          <p id="wallet-sum-odo" class="text-lg sm:text-xl font-extrabold text-amber-300 tabular-nums mt-1">58,000 <span class="text-xs font-normal text-gray-400">كم</span></p>
         </div>
-        <div class="cockpit-card p-3.5">
-          <p class="text-xs text-gray-400">صافي تكلفة الكيلومتر</p>
-          <p id="kpi-cost-per-km" class="text-xl font-extrabold text-amber-400 tabular-nums mt-1">— <span class="text-xs font-normal text-gray-400">ج.م/كم</span></p>
+        <div class="cockpit-card p-3.5 border-emerald-500/25">
+          <p class="text-[11px] font-bold text-gray-400">🛢️ متبقي الزيت</p>
+          <p id="wallet-sum-oil" class="text-lg sm:text-xl font-extrabold text-emerald-400 tabular-nums mt-1">2,000 <span class="text-xs font-normal text-gray-400">كم</span></p>
         </div>
-        <div class="cockpit-card p-3.5">
-          <p class="text-xs text-gray-400">إجمالي مصروفات الوقود</p>
-          <p id="kpi-total-fuel" class="text-xl font-extrabold text-white tabular-nums mt-1">0 <span class="text-xs font-normal text-gray-400">ج.م</span></p>
+        <div class="cockpit-card p-3.5 border-sky-500/25">
+          <p class="text-[11px] font-bold text-gray-400">⛽ استهلاك البنزين</p>
+          <p id="wallet-sum-cons" class="text-lg sm:text-xl font-extrabold text-sky-300 tabular-nums mt-1">— <span class="text-xs font-normal text-gray-400">لتر/100كم</span></p>
         </div>
-        <div class="cockpit-card p-3.5">
-          <p class="text-xs text-gray-400">أحدث قراءة عداد</p>
-          <p id="kpi-latest-odo" class="text-xl font-extrabold text-gray-100 tabular-nums mt-1">58,000 <span class="text-xs font-normal text-gray-400">كم</span></p>
+        <div class="cockpit-card p-3.5 border-purple-500/25">
+          <p class="text-[11px] font-bold text-gray-400">💰 حصالة الصيانة</p>
+          <p id="wallet-sum-piggy" class="text-lg sm:text-xl font-extrabold text-purple-300 tabular-nums mt-1">0 <span class="text-xs font-normal text-gray-400">ج.م</span></p>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Left Column: Oil Tracker + Add Fuel Log -->
-        <div class="lg:col-span-5 space-y-4">
-          <!-- Smart Vehicle Maintenance & Oil Tracker (4 Periodic Systems) -->
-          <div class="cockpit-card p-4 sm:p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 class="text-base font-bold text-amber-300">🔧 عدّاد الصيانة الدورية للسيارة</h2>
-                <p class="text-xs text-gray-400 mt-0.5">تحديث تلقائي مع كل مشوار محفوظ (ذهاب وعودة) وتنبيهات ذكية للزيت والفرامل والفتيس والكاوتش</p>
-              </div>
-              <span id="badge-wallet-maint" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-            </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Primary Column: Odometer, Fuel Refill Tracker, Vehicle Identity, Urgent Watchlist, Piggybank -->
+        <div class="lg:col-span-6 space-y-4">
 
-            <!-- Current Odometer Card with Dedicated Save -->
-            <div class="p-3 rounded-xl bg-[#0C121E] border border-amber-500/25 flex items-end gap-2.5">
-              <div class="flex-1 min-w-0">
-                <label for="oil-current-odo" class="block text-xs font-bold text-amber-300 mb-1">قراءة العداد الحالية الإجمالية (كم)</label>
-                <input id="oil-current-odo" type="text" inputmode="decimal" class="cockpit-input w-full px-3 text-sm font-extrabold tabular-nums" />
+          <!-- 1. Total Odometer Card (Collapsed & Locked by default) -->
+          <div id="wallet-card-odometer" class="cockpit-card overflow-hidden border-amber-500/25">
+            <button type="button" onclick="window.App.toggleWalletCard('odometer')" class="w-full min-h-[60px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-right hover:bg-white/[0.02] transition-colors">
+              <div class="min-w-0 flex-1">
+                <h2 class="text-sm sm:text-base font-extrabold text-amber-300">📍 قراءة العداد الإجمالية للسيارة</h2>
+                <p id="wallet-hdr-sub-odometer" class="text-xs text-gray-400 mt-0.5 tabular-nums truncate">العداد الحالي: 58,000 كم · تحديث كافة مؤشرات الصيانة</p>
               </div>
-              <button type="button" onclick="window.App.saveWalletOdometer()" class="min-h-[46px] px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#1F1402] font-extrabold text-xs shrink-0 transition-colors">
-                💾 حفظ
-              </button>
-            </div>
-
-            <!-- Item 1: Engine Oil & Filter (10,000 km) -->
-            <div class="p-3.5 rounded-xl bg-[#0C121E] border border-white/10 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs sm:text-sm font-extrabold text-white">🛢️ تغيير زيت الموتور والفلتر</span>
-                <button type="button" onclick="window.App.resetOilChange()" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-[11px] font-bold text-emerald-300 transition-colors">
-                  🔄 تمت الصيانة (تصفير العداد)
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="wallet-hdr-status-odometer" class="text-[11px] font-bold text-gray-400">🔒 مقفل</span>
+                <svg id="wallet-chevron-odometer" class="w-5 h-5 text-amber-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+            </button>
+            <div id="wallet-body-odometer" class="hidden px-4 sm:px-5 pb-5 pt-3 border-t border-white/[0.06] space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-[#090D16] border border-white/10">
+                <button type="button" id="wallet-lock-btn-odometer" onclick="window.App.toggleWalletCardLock('odometer')" class="min-h-[44px] flex-1 px-3.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                  🔒 مقفل للحماية — اضغط لفتح التعديل
+                </button>
+                <span id="wallet-lock-timer-odometer" class="text-[11px] font-bold text-emerald-300 tabular-nums hidden"></span>
+              </div>
+              <div class="p-3 rounded-xl bg-[#0C121E] border border-amber-500/25 flex items-end gap-2.5">
+                <div class="flex-1 min-w-0">
+                  <label for="oil-current-odo" class="block text-xs font-bold text-amber-300 mb-1">قراءة العداد الحالية الإجمالية (كم)</label>
+                  <input id="oil-current-odo" type="text" inputmode="decimal" class="cockpit-input w-full px-3 text-sm font-extrabold tabular-nums" />
+                </div>
+                <button type="button" onclick="window.App.saveWalletOdometer()" class="wallet-edit-action min-h-[46px] px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#1F1402] font-extrabold text-xs shrink-0 transition-colors">
+                  💾 حفظ
                 </button>
               </div>
-              <div class="flex items-center justify-between text-xs">
-                <span id="oil-used-label" class="text-gray-300 tabular-nums">المقطوع منذ آخر غيار: 8,000 كم</span>
-                <span id="oil-remaining-label" class="font-bold text-amber-400 tabular-nums">متبقي: 2,000 كم</span>
+            </div>
+          </div>
+
+          <!-- 2. Real-World Fuel Refill Tracker (Directly below Total Odometer, Collapsed & Locked by default) -->
+          <div id="wallet-card-fuel" class="cockpit-card overflow-hidden border-emerald-500/25">
+            <button type="button" onclick="window.App.toggleWalletCard('fuel')" class="w-full min-h-[60px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-right hover:bg-white/[0.02] transition-colors">
+              <div class="min-w-0 flex-1">
+                <h2 class="text-sm sm:text-base font-extrabold text-emerald-300">⛽ سجل وحاسبة تفويل البنزين الفعلية</h2>
+                <p id="wallet-hdr-sub-fuel" class="text-xs text-gray-400 mt-0.5 tabular-nums truncate">تسجيل التفويلات ومزامنة العداد التلقائية وحساب الاستهلاك الفعلي</p>
               </div>
-              <div class="w-full h-2.5 rounded-full bg-[#090D16] border border-white/10 overflow-hidden">
-                <div id="oil-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 80%"></div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="wallet-hdr-status-fuel" class="text-[11px] font-bold text-gray-400">🔒 مقفل</span>
+                <svg id="wallet-chevron-fuel" class="w-5 h-5 text-emerald-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </div>
-              <div class="grid grid-cols-12 gap-2 items-end pt-1">
-                <div class="col-span-5">
-                  <label for="oil-last-odo" class="block text-[10px] text-gray-400 mb-1">عند آخر غيار (كم)</label>
-                  <input id="oil-last-odo" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" />
+            </button>
+            <div id="wallet-body-fuel" class="hidden px-4 sm:px-5 pb-5 pt-3 border-t border-white/[0.06] space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-[#090D16] border border-white/10">
+                <button type="button" id="wallet-lock-btn-fuel" onclick="window.App.toggleWalletCardLock('fuel')" class="min-h-[44px] flex-1 px-3.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                  🔒 مقفل للحماية — اضغط لفتح التعديل
+                </button>
+                <span id="wallet-lock-timer-fuel" class="text-[11px] font-bold text-emerald-300 tabular-nums hidden"></span>
+              </div>
+
+              <!-- Fuel Refill Form -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 id="fuel-form-title" class="text-xs sm:text-sm font-extrabold text-white">تسجيل تفويلة بنزين جديدة</h3>
+                  <button id="fuel-cancel-edit-btn" type="button" onclick="window.App.cancelFuelEdit()" class="wallet-edit-action hidden min-h-[34px] px-2.5 rounded-lg bg-white/5 text-xs font-bold text-gray-300 hover:text-white">إلغاء التعديل</button>
                 </div>
-                <div class="col-span-4">
-                  <label for="oil-interval" class="block text-[10px] text-gray-400 mb-1">الدورة (كم)</label>
-                  <input id="oil-interval" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="fuel-odometer" class="block text-xs font-bold text-amber-300 mb-1">قراءة العداد عند التفويل (كم)</label>
+                    <input id="fuel-odometer" type="text" inputmode="decimal" oninput="window.App.updateFuelLivePreview()" class="cockpit-input w-full px-3 text-sm font-extrabold tabular-nums" placeholder="مثال: 59200" />
+                  </div>
+                  <div>
+                    <label for="fuel-amount" class="block text-xs font-bold text-emerald-300 mb-1">المبلغ المدفوع (ج.م)</label>
+                    <input id="fuel-amount" type="text" inputmode="decimal" oninput="window.App.updateFuelLivePreview()" class="cockpit-input w-full px-3 text-sm font-extrabold tabular-nums" placeholder="مثال: 850" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label id="fuel-liters-label" for="fuel-liters" class="block text-xs text-gray-300 mb-1">عدد اللترات (اختياري — يُحسب تلقائياً من سعر اللتر الحالي 24.50 ج.م إذا تُرك فارغاً)</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                      <div class="sm:col-span-8">
+                        <input id="fuel-liters" type="text" inputmode="decimal" oninput="window.App.updateFuelLivePreview()" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" placeholder="اختياري (مثال: 34.7)" />
+                      </div>
+                      <div class="sm:col-span-4">
+                        <input id="fuel-price-input" type="text" inputmode="decimal" oninput="window.App.updateFuelLivePreview()" class="cockpit-input w-full px-3 text-xs font-bold tabular-nums text-sky-300" value="24.50" aria-label="سعر اللتر الحالي (ج.م)" title="سعر اللتر (ج.م)" />
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div class="col-span-3">
-                  <button type="button" onclick="window.App.updateOilSettings()" class="min-h-[38px] w-full rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-[11px] transition-all">
-                    💾 حفظ
+
+                <p id="fuel-live-calc-preview" class="text-[11px] text-sky-300 font-bold tabular-nums hidden"></p>
+
+                <div>
+                  <label for="fuel-note" class="block text-xs text-gray-300 mb-1">ملاحظة (اختياري - اسم المحطة أو نوع البنزين)</label>
+                  <input id="fuel-note" type="text" class="cockpit-input w-full px-3 text-xs sm:text-sm" placeholder="مثال: محطة وطنية - بنزين 92" />
+                </div>
+
+                <button id="fuel-submit-btn" type="button" onclick="window.App.saveFuelLog()" class="wallet-edit-action min-h-[48px] w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#062016] font-extrabold text-sm flex items-center justify-center gap-2 transition-colors shadow-lg shadow-emerald-500/15">
+                  <span id="fuel-submit-text">💾 حفظ التفويلة</span>
+                </button>
+              </div>
+
+              <!-- Real-World Efficiency Analytics Strip -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 border-t border-white/10">
+                <div class="p-2.5 rounded-xl bg-[#0C121E] border border-white/10">
+                  <span class="block text-[10px] text-gray-400">المسافة بين التفويلتين</span>
+                  <p id="fuel-stat-delta" class="text-sm font-extrabold text-white tabular-nums mt-0.5">— <span class="text-[10px] font-normal text-gray-400">كم</span></p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#0C121E] border border-white/10">
+                  <span class="block text-[10px] text-gray-400">معدل الاستهلاك الفعلي</span>
+                  <p id="kpi-consumption" class="text-sm font-extrabold text-emerald-400 tabular-nums mt-0.5">— <span class="text-[10px] font-normal text-gray-400">لتر/100كم</span></p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#0C121E] border border-white/10">
+                  <span class="block text-[10px] text-gray-400">تكلفة الكيلومتر الفعلي</span>
+                  <p id="kpi-cost-per-km" class="text-sm font-extrabold text-amber-400 tabular-nums mt-0.5">— <span class="text-[10px] font-normal text-gray-400">ج.م/كم</span></p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#0C121E] border border-white/10">
+                  <span class="block text-[10px] text-gray-400">إجمالي مصروفات الوقود</span>
+                  <p id="kpi-total-fuel" class="text-sm font-extrabold text-sky-300 tabular-nums mt-0.5">0 <span class="text-[10px] font-normal text-gray-400">ج.م</span></p>
+                  <span id="kpi-latest-odo" class="hidden tabular-nums">58,000 كم</span>
+                </div>
+              </div>
+
+              <!-- Chronological Past Refills List -->
+              <div class="space-y-2.5 pt-2 border-t border-white/10">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="text-xs sm:text-sm font-extrabold text-white">📋 سجل التفويلات السابقة</h4>
+                  <span id="fuel-count-label" class="text-xs text-gray-400 tabular-nums">0 سجل</span>
+                </div>
+                <div id="fuel-logs-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pl-1">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Editable Vehicle Identity Card (Collapsed & Locked by default) -->
+          <div id="wallet-card-identity" class="cockpit-card overflow-hidden border-sky-500/25">
+            <button type="button" onclick="window.App.toggleWalletCard('identity')" class="w-full min-h-[60px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-right hover:bg-white/[0.02] transition-colors">
+              <div class="min-w-0 flex-1">
+                <h2 class="text-sm sm:text-base font-extrabold text-sky-300">🪪 بطاقة هوية السيارة</h2>
+                <p id="wallet-hdr-sub-identity" class="text-xs text-gray-400 mt-0.5 truncate">شيري تيجو 3 (2021) · اللوحة: ل ي س 2467</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="wallet-hdr-status-identity" class="text-[11px] font-bold text-gray-400">🔒 مقفل</span>
+                <svg id="wallet-chevron-identity" class="w-5 h-5 text-sky-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+            </button>
+            <div id="wallet-body-identity" class="hidden px-4 sm:px-5 pb-5 pt-3 border-t border-white/[0.06] space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-[#090D16] border border-white/10">
+                <button type="button" id="wallet-lock-btn-identity" onclick="window.App.toggleWalletCardLock('identity')" class="min-h-[44px] flex-1 px-3.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                  🔒 مقفل للحماية — اضغط لفتح التعديل
+                </button>
+                <span id="wallet-lock-timer-identity" class="text-[11px] font-bold text-emerald-300 tabular-nums hidden"></span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="sm:col-span-2">
+                  <label for="vi-model" class="block text-xs text-gray-300 mb-1">الموديل والفئة</label>
+                  <input id="vi-model" type="text" class="cockpit-input w-full px-3 text-xs sm:text-sm font-bold" />
+                </div>
+                <div>
+                  <label for="vi-plate" class="block text-xs text-amber-300 font-bold mb-1">رقم اللوحة المعدنية</label>
+                  <input id="vi-plate" type="text" class="cockpit-input w-full px-3 text-sm font-extrabold" />
+                </div>
+                <div>
+                  <label for="vi-engine" class="block text-xs text-gray-300 mb-1">رقم الموتور</label>
+                  <input id="vi-engine" type="text" dir="ltr" class="cockpit-input w-full px-3 text-xs sm:text-sm font-mono font-bold text-right" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="vi-vin" class="block text-xs text-gray-300 mb-1">رقم الشاسيه (VIN)</label>
+                  <input id="vi-vin" type="text" dir="ltr" class="cockpit-input w-full px-3 text-xs sm:text-sm font-mono font-bold text-right" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="vi-note" class="block text-xs text-sky-300 font-bold mb-1">ملاحظة نقل الملكية والتراخيص</label>
+                  <input id="vi-note" type="text" class="cockpit-input w-full px-3 text-xs sm:text-sm font-semibold" />
+                </div>
+              </div>
+
+              <button type="button" onclick="window.App.saveVehicleIdentity()" class="wallet-edit-action min-h-[46px] w-full rounded-xl bg-sky-500 hover:bg-sky-400 text-[#061826] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                💾 حفظ بطاقة هوية السيارة وتحديث ترويسة PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Urgent Technical Watchlist (Collapsed & Locked by default) -->
+          <div id="wallet-card-watchlist" class="cockpit-card overflow-hidden border-red-500/25">
+            <button type="button" onclick="window.App.toggleWalletCard('watchlist')" class="w-full min-h-[60px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-right hover:bg-white/[0.02] transition-colors">
+              <div class="min-w-0 flex-1">
+                <h2 class="text-sm sm:text-base font-extrabold text-red-300">🚨 التنبيهات الفنية العاجلة بالعين</h2>
+                <p id="wallet-hdr-sub-watchlist" class="text-xs text-gray-400 mt-0.5 tabular-nums truncate">1 تنبيه فني نشط للمراجعة</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="wallet-hdr-status-watchlist" class="text-[11px] font-bold text-gray-400">🔒 مقفل</span>
+                <svg id="wallet-chevron-watchlist" class="w-5 h-5 text-red-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+            </button>
+            <div id="wallet-body-watchlist" class="hidden px-4 sm:px-5 pb-5 pt-3 border-t border-white/[0.06] space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-[#090D16] border border-white/10">
+                <button type="button" id="wallet-lock-btn-watchlist" onclick="window.App.toggleWalletCardLock('watchlist')" class="min-h-[44px] flex-1 px-3.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                  🔒 مقفل للحماية — اضغط لفتح التعديل
+                </button>
+                <span id="wallet-lock-timer-watchlist" class="text-[11px] font-bold text-emerald-300 tabular-nums hidden"></span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="watchlist-new-text" type="text" class="cockpit-input flex-1 px-3 text-xs sm:text-sm" placeholder="أضف ملاحظة فحص بالعين أو عطل يحتاج متابعة..." />
+                <button type="button" onclick="window.App.addWatchlistAlert()" class="wallet-edit-action min-h-[46px] px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#1F1402] font-extrabold text-xs shrink-0 transition-colors">
+                  + إضافة تنبيه
+                </button>
+              </div>
+
+              <div id="wallet-watchlist-items" class="space-y-2.5">
+                <!-- Populated dynamically by renderWatchlistCard() -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Maintenance Reserve Piggybank (Collapsed & Locked by default) -->
+          <div id="wallet-card-piggybank" class="cockpit-card overflow-hidden border-purple-500/25">
+            <button type="button" onclick="window.App.toggleWalletCard('piggybank')" class="w-full min-h-[60px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-right hover:bg-white/[0.02] transition-colors">
+              <div class="min-w-0 flex-1">
+                <h2 class="text-sm sm:text-base font-extrabold text-purple-300">💰 حصالة ادخار الصيانة من الإهلاك</h2>
+                <p id="wallet-hdr-sub-piggybank" class="text-xs text-gray-400 mt-0.5 tabular-nums truncate">الرصيد المتراكم: 0 ج.م · معدل 1.35 ج.م/كم</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="wallet-hdr-status-piggybank" class="text-[11px] font-bold text-gray-400">🔒 مقفل</span>
+                <svg id="wallet-chevron-piggybank" class="w-5 h-5 text-purple-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+            </button>
+            <div id="wallet-body-piggybank" class="hidden px-4 sm:px-5 pb-5 pt-3 border-t border-white/[0.06] space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-[#090D16] border border-white/10">
+                <button type="button" id="wallet-lock-btn-piggybank" onclick="window.App.toggleWalletCardLock('piggybank')" class="min-h-[44px] flex-1 px-3.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                  🔒 مقفل للحماية — اضغط لفتح التعديل
+                </button>
+                <span id="wallet-lock-timer-piggybank" class="text-[11px] font-bold text-emerald-300 tabular-nums hidden"></span>
+              </div>
+
+              <div class="p-4 rounded-xl bg-[#0C121E] border border-purple-500/30 space-y-2 text-center">
+                <span class="text-xs text-gray-400 block">رصيد حصالة الصيانة المتراكم من المشاوير المحفوظة</span>
+                <p id="piggy-current-balance" class="text-2xl sm:text-3xl font-extrabold text-purple-300 tabular-nums">0 <span class="text-xs font-normal text-gray-400">ج.م</span></p>
+                <p id="piggy-trips-meta" class="text-xs text-gray-300 tabular-nums">0 مشوار · 0 كم فعلي · بمعدل 1.35 ج.م/كم</p>
+                <p id="piggy-reset-meta" class="text-[11px] text-gray-400 tabular-nums"></p>
+              </div>
+
+              <button type="button" onclick="window.App.resetPiggybankAfterMaintenance()" class="wallet-edit-action min-h-[46px] w-full rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-purple-200 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                🔄 تصفير الحصالة بعد الصيانة
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Column: Periodic Maintenance Trackers, Upcoming Bookings, Saved Trips Fuel Breakdown -->
+        <div class="lg:col-span-6 space-y-4">
+
+          <!-- 6. Periodic Maintenance Trackers & Checklists (Collapsed & Locked by default) -->
+          <div id="wallet-card-maint" class="cockpit-card overflow-hidden border-amber-500/25">
+            <button type="button" onclick="window.App.toggleWalletCard('maint')" class="w-full min-h-[60px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-right hover:bg-white/[0.02] transition-colors">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <h2 class="text-sm sm:text-base font-extrabold text-amber-300">🔧 عدّاد وسجل الصيانة الدورية</h2>
+                  <span id="badge-wallet-maint" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+                </div>
+                <p id="wallet-hdr-sub-maint" class="text-xs text-gray-400 mt-0.5 tabular-nums truncate">4 أنظمة وقوائم تفاعلية · سجل PDF و PNG</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="wallet-hdr-status-maint" class="text-[11px] font-bold text-gray-400">🔒 مقفل</span>
+                <svg id="wallet-chevron-maint" class="w-5 h-5 text-amber-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+            </button>
+            <div id="wallet-body-maint" class="hidden px-4 sm:px-5 pb-5 pt-3 border-t border-white/[0.06] space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-[#090D16] border border-white/10">
+                <button type="button" id="wallet-lock-btn-maint" onclick="window.App.toggleWalletCardLock('maint')" class="min-h-[44px] flex-1 px-3.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                  🔒 مقفل للحماية — اضغط لفتح التعديل
+                </button>
+                <span id="wallet-lock-timer-maint" class="text-[11px] font-bold text-emerald-300 tabular-nums hidden"></span>
+              </div>
+
+              <!-- Item 1: Engine Oil & Filter (10,000 km) -->
+              <div class="p-3.5 rounded-xl bg-[#0C121E] border border-white/10 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs sm:text-sm font-extrabold text-white">🛢️ تغيير زيت الموتور والفلتر</span>
+                  <button type="button" onclick="window.App.resetOilChange()" class="wallet-edit-action min-h-[32px] px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-[11px] font-bold text-emerald-300 transition-colors">
+                    🔄 تمت الصيانة (تصفير العداد)
+                  </button>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span id="oil-used-label" class="text-gray-300 tabular-nums">المقطوع منذ آخر غيار: 8,000 كم</span>
+                  <span id="oil-remaining-label" class="font-bold text-amber-400 tabular-nums">متبقي: 2,000 كم</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-[#090D16] border border-white/10 overflow-hidden">
+                  <div id="oil-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 80%"></div>
+                </div>
+                <div class="grid grid-cols-12 gap-2 items-end pt-1">
+                  <div class="col-span-5">
+                    <label for="oil-last-odo" class="block text-[10px] text-gray-400 mb-1">عند آخر غيار (كم)</label>
+                    <input id="oil-last-odo" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" />
+                  </div>
+                  <div class="col-span-4">
+                    <label for="oil-interval" class="block text-[10px] text-gray-400 mb-1">الدورة (كم)</label>
+                    <input id="oil-interval" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" />
+                  </div>
+                  <div class="col-span-3">
+                    <button type="button" onclick="window.App.updateOilSettings()" class="wallet-edit-action min-h-[38px] w-full rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-[11px] transition-all">
+                      💾 حفظ
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Items 2, 3, 4: Brakes, CVT Oil, Tires -->
+              <div id="wallet-extra-maint-list" class="space-y-3">
+                <!-- Populated dynamically by renderMaintenanceTrackers() -->
+              </div>
+
+              <!-- Interactive Maintenance Checklists, Notes & Service History -->
+              <div id="wallet-maint-checklist-root" class="space-y-4 pt-4 border-t border-white/10"></div>
+            </div>
+          </div>
+
+          <!-- 7. Upcoming Bookings Schedule Card (Collapsed & Locked by default) -->
+          <div id="wallet-bookings-card" class="cockpit-card overflow-hidden border-amber-500/20">
+            <button type="button" onclick="window.App.toggleWalletCard('bookings')" class="w-full min-h-[60px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-right hover:bg-white/[0.02] transition-colors">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <h2 class="text-sm sm:text-base font-bold text-amber-300">📅 جدول الحجوزات القادمة</h2>
+                  <span id="badge-wallet-booking" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+                </div>
+                <p id="wallet-hdr-sub-bookings" class="text-xs text-gray-400 mt-0.5 truncate">تسجيل الحجوزات المسبقة وتنبيهك تلقائياً في شاشة الحاسبة</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="wallet-hdr-status-bookings" class="text-[11px] font-bold text-gray-400">🔒 مقفل</span>
+                <svg id="wallet-chevron-bookings" class="w-5 h-5 text-amber-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+            </button>
+            <div id="wallet-body-bookings" class="hidden px-4 sm:px-5 pb-5 pt-3 border-t border-white/[0.06] space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-[#090D16] border border-white/10">
+                <button type="button" id="wallet-lock-btn-bookings" onclick="window.App.toggleWalletCardLock('bookings')" class="min-h-[44px] flex-1 px-3.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                  🔒 مقفل للحماية — اضغط لفتح التعديل
+                </button>
+                <span id="wallet-lock-timer-bookings" class="text-[11px] font-bold text-emerald-300 tabular-nums hidden"></span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="wallet-booking-client" class="block text-xs text-gray-300 mb-1">اسم العميل</label>
+                  <input id="wallet-booking-client" type="text" class="cockpit-input w-full px-3 text-xs font-semibold" placeholder="مثال: أ. كريم محمود" />
+                </div>
+                <div>
+                  <label for="wallet-booking-dest" class="block text-xs text-gray-300 mb-1">الوجهة</label>
+                  <input id="wallet-booking-dest" type="text" class="cockpit-input w-full px-3 text-xs font-semibold" placeholder="مثال: مطار القاهرة الدولي" />
+                </div>
+                <div>
+                  <label for="wallet-booking-datetime" class="block text-xs text-gray-300 mb-1">التاريخ والوقت</label>
+                  <input id="wallet-booking-datetime" type="datetime-local" class="cockpit-input w-full px-3 text-xs font-bold tabular-nums" />
+                </div>
+                <div>
+                  <label for="wallet-booking-fare" class="block text-xs text-gray-300 mb-1">السعر المتفق عليه (ج.م)</label>
+                  <input id="wallet-booking-fare" type="text" inputmode="decimal" class="cockpit-input w-full px-3 text-xs font-bold tabular-nums" placeholder="مثال: 1750" />
+                </div>
+              </div>
+              <button type="button" onclick="window.App.saveBooking('wallet')" class="wallet-edit-action min-h-[42px] w-full rounded-xl bg-amber-500 hover:bg-amber-400 text-[#1F1402] font-extrabold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                💾 حفظ الحجز القادم
+              </button>
+              <div id="wallet-bookings-list" class="space-y-2 max-h-[280px] overflow-y-auto pl-1">
+                <!-- Populated dynamically by renderBookingsLists() -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. Detailed Saved Trips Daily & Monthly Fuel Consumption (Collapsed by default) -->
+          <div id="wallet-trips-fuel-card" class="cockpit-card overflow-hidden border-emerald-500/20">
+            <button type="button" onclick="window.App.toggleWalletCard('tripsFuel')" class="w-full min-h-[60px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-right hover:bg-white/[0.02] transition-colors">
+              <div class="min-w-0 flex-1">
+                <h2 class="text-sm sm:text-base font-bold text-emerald-400">📊 الاستهلاك التفصيلي للبنزين للمشاوير</h2>
+                <p class="text-xs text-gray-400 mt-0.5 truncate">حساب يومي وشهري لاستهلاك البنزين استناداً إلى سجل المشاوير المحفوظة</p>
+              </div>
+              <svg id="wallet-chevron-tripsFuel" class="w-5 h-5 text-emerald-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="wallet-body-tripsFuel" class="hidden px-4 sm:px-5 pb-5 pt-3 border-t border-white/[0.06] space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <select id="wallet-trips-fuel-month-filter" onchange="window.App.setWalletFuelMonthFilter(this.value)" class="cockpit-input px-3 py-1.5 text-xs font-bold min-h-[38px]" aria-label="تصفية حسب الشهر">
+                  <option value="all">كل الشهور</option>
+                </select>
+                <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#090D16] border border-white/10">
+                  <button id="wallet-fuel-mode-daily" type="button" onclick="window.App.setWalletFuelViewMode('daily')" class="min-h-[32px] px-3 rounded-lg text-xs font-extrabold bg-emerald-500 text-[#062016] transition-all whitespace-nowrap">
+                    📆 يومي
+                  </button>
+                  <button id="wallet-fuel-mode-monthly" type="button" onclick="window.App.setWalletFuelViewMode('monthly')" class="min-h-[32px] px-3 rounded-lg text-xs font-bold text-gray-300 hover:text-white transition-all whitespace-nowrap">
+                    🗓️ شهري
                   </button>
                 </div>
               </div>
-            </div>
 
-            <!-- Items 2, 3, 4: Brakes, CVT Oil, Tires -->
-            <div id="wallet-extra-maint-list" class="space-y-3">
-              <!-- Populated dynamically by renderMaintenanceTrackers() -->
-            </div>
+              <!-- 4 Summary Metrics for Saved Trips Fuel -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 space-y-0.5">
+                  <span class="text-[11px] text-gray-400 block">إجمالي اللترات للمشاوير</span>
+                  <div id="wt-fuel-total-liters" class="text-lg font-extrabold text-amber-300 tabular-nums">0 <span class="text-[11px] font-normal text-gray-400">لتر</span></div>
+                  <span id="wt-fuel-avg-liters" class="text-[10px] text-gray-400 tabular-nums block">متوسط: 0 لتر / مشوار</span>
+                </div>
+                <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 space-y-0.5">
+                  <span class="text-[11px] text-gray-400 block">إجمالي تكلفة بنزين المشاوير</span>
+                  <div id="wt-fuel-total-cost" class="text-lg font-extrabold text-sky-300 tabular-nums">0 <span class="text-[11px] font-normal text-gray-400">ج.م</span></div>
+                  <span id="wt-fuel-rev-share" class="text-[10px] text-gray-400 tabular-nums block">نسبة البنزين: 0% من الأجرة</span>
+                </div>
+                <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 space-y-0.5">
+                  <span class="text-[11px] text-gray-400 block">المسافة الفعلية للمشاوير</span>
+                  <div id="wt-fuel-total-effkm" class="text-lg font-extrabold text-emerald-400 tabular-nums">0 <span class="text-[11px] font-normal text-gray-400">كم</span></div>
+                  <span id="wt-fuel-oneway-count" class="text-[10px] text-gray-400 tabular-nums block">0 كم ذهاب · 0 مشوار</span>
+                </div>
+                <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 space-y-0.5">
+                  <span class="text-[11px] text-gray-400 block">تكلفة البنزين الفعلية / كم</span>
+                  <div id="wt-fuel-cost-per-km" class="text-lg font-extrabold text-white tabular-nums">0 <span class="text-[11px] font-normal text-gray-400">ج.م/كم</span></div>
+                  <span id="wt-fuel-liter-price" class="text-[10px] text-gray-400 tabular-nums block">سعر اللتر: 24.50 ج.م</span>
+                </div>
+              </div>
 
-            <!-- Interactive Maintenance Checklists, Notes & Service History -->
-            <div id="wallet-maint-checklist-root" class="space-y-4 pt-4 border-t border-white/10"></div>
-          </div>
-
-          <!-- Upcoming Bookings Schedule Card (Wallet) -->
-          <div id="wallet-bookings-card" class="cockpit-card p-4 sm:p-5 space-y-3.5 border-amber-500/20">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h2 class="text-base font-bold text-amber-300">📅 جدول الحجوزات القادمة</h2>
-                <p class="text-xs text-gray-400 mt-0.5">تسجيل الحجوزات المسبقة وتنبيهك تلقائياً في شاشة الحاسبة</p>
-              </div>
-              <span id="badge-wallet-booking" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label for="wallet-booking-client" class="block text-xs text-gray-300 mb-1">اسم العميل</label>
-                <input id="wallet-booking-client" type="text" class="cockpit-input w-full px-3 text-xs font-semibold" placeholder="مثال: أ. كريم محمود" />
-              </div>
-              <div>
-                <label for="wallet-booking-dest" class="block text-xs text-gray-300 mb-1">الوجهة</label>
-                <input id="wallet-booking-dest" type="text" class="cockpit-input w-full px-3 text-xs font-semibold" placeholder="مثال: مطار القاهرة الدولي" />
-              </div>
-              <div>
-                <label for="wallet-booking-datetime" class="block text-xs text-gray-300 mb-1">التاريخ والوقت</label>
-                <input id="wallet-booking-datetime" type="datetime-local" class="cockpit-input w-full px-3 text-xs font-bold tabular-nums" />
-              </div>
-              <div>
-                <label for="wallet-booking-fare" class="block text-xs text-gray-300 mb-1">السعر المتفق عليه (ج.م)</label>
-                <input id="wallet-booking-fare" type="text" inputmode="decimal" class="cockpit-input w-full px-3 text-xs font-bold tabular-nums" placeholder="مثال: 1750" />
+              <!-- Daily / Monthly Detailed List -->
+              <div id="wallet-trips-fuel-breakdown" class="space-y-3 max-h-[560px] overflow-y-auto pl-1">
+                <!-- Populated dynamically by renderWalletTripsFuelSection() -->
               </div>
             </div>
-            <button type="button" onclick="window.App.saveBooking('wallet')" class="min-h-[42px] w-full rounded-xl bg-amber-500 hover:bg-amber-400 text-[#1F1402] font-extrabold text-xs flex items-center justify-center gap-1.5 transition-colors">
-              💾 حفظ الحجز القادم
-            </button>
-            <div id="wallet-bookings-list" class="space-y-2 max-h-[280px] overflow-y-auto pl-1">
-              <!-- Populated dynamically by renderBookingsLists() -->
-            </div>
           </div>
-
-          <!-- Add/Edit Refuel Log Form -->
-          <div class="cockpit-card p-4 sm:p-5 space-y-3.5">
-            <div class="flex items-center justify-between">
-              <h2 id="fuel-form-title" class="text-base font-bold text-white">تسجيل تفويلة بنزين جديدة</h2>
-              <button id="fuel-cancel-edit-btn" type="button" onclick="window.App.cancelFuelEdit()" class="hidden text-xs text-gray-400 hover:text-white">إلغاء التعديل</button>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label for="fuel-odometer" class="block text-xs text-gray-300 mb-1">قراءة العداد (كم)</label>
-                <input id="fuel-odometer" type="number" min="0" step="1" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" placeholder="مثال: 58420" />
-              </div>
-              <div>
-                <label for="fuel-amount" class="block text-xs text-gray-300 mb-1">المبلغ المدفوع (ج.م)</label>
-                <input id="fuel-amount" type="number" min="1" step="0.5" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" placeholder="مثال: 980" />
-              </div>
-              <div>
-                <label for="fuel-price-input" class="block text-xs text-gray-300 mb-1">سعر اللتر (ج.م)</label>
-                <input id="fuel-price-input" type="number" min="1" step="0.05" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" value="24.50" />
-              </div>
-            </div>
-
-            <div>
-              <label for="fuel-note" class="block text-xs text-gray-300 mb-1">ملاحظة (اختياري - اسم المحطة أو نوع البنزين)</label>
-              <input id="fuel-note" type="text" class="cockpit-input w-full px-3 text-sm" placeholder="مثال: محطة وطنية - بنزين 92" />
-            </div>
-
-            <button id="fuel-submit-btn" type="button" onclick="window.App.saveFuelLog()" class="min-h-[46px] w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#062016] font-extrabold text-sm flex items-center justify-center gap-2 transition-colors">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-              <span id="fuel-submit-text">تسجيل التفويلة وحساب الكفاءة</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Right Column: Fuel Logs History -->
-        <div class="lg:col-span-7">
-          <div class="cockpit-card p-4 sm:p-5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-white">سجل التفويلات واستهلاك الوقود</h3>
-              <span id="fuel-count-label" class="text-xs text-gray-400 tabular-nums">0 سجل</span>
-            </div>
-            <div id="fuel-logs-list" class="space-y-2.5 max-h-[540px] overflow-y-auto pl-1">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Detailed Saved Trips Daily & Monthly Fuel Consumption -->
-      <div id="wallet-trips-fuel-card" class="cockpit-card p-4 sm:p-5 space-y-4 border-emerald-500/20">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-base font-bold text-emerald-400">⛽ الاستهلاك التفصيلي للبنزين للمشاوير المحفوظة</h2>
-            <p class="text-xs text-gray-400 mt-0.5">حساب يومي وشهري لاستهلاك البنزين (باللتر والجنيه) استناداً إلى سجل المشاوير المحفوظة ومسافاتها الفعلية</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <select id="wallet-trips-fuel-month-filter" onchange="window.App.setWalletFuelMonthFilter(this.value)" class="cockpit-input px-3 py-1.5 text-xs font-bold min-h-[38px]" aria-label="تصفية حسب الشهر">
-              <option value="all">كل الشهور</option>
-            </select>
-            <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#090D16] border border-white/10">
-              <button id="wallet-fuel-mode-daily" type="button" onclick="window.App.setWalletFuelViewMode('daily')" class="min-h-[32px] px-3 rounded-lg text-xs font-extrabold bg-emerald-500 text-[#062016] transition-all whitespace-nowrap">
-                📆 يومي
-              </button>
-              <button id="wallet-fuel-mode-monthly" type="button" onclick="window.App.setWalletFuelViewMode('monthly')" class="min-h-[32px] px-3 rounded-lg text-xs font-bold text-gray-300 hover:text-white transition-all whitespace-nowrap">
-                🗓️ شهري
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4 Summary Metrics for Saved Trips Fuel -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 space-y-0.5">
-            <span class="text-[11px] text-gray-400 block">إجمالي اللترات للمشاوير</span>
-            <div id="wt-fuel-total-liters" class="text-lg font-extrabold text-amber-300 tabular-nums">0 <span class="text-[11px] font-normal text-gray-400">لتر</span></div>
-            <span id="wt-fuel-avg-liters" class="text-[10px] text-gray-400 tabular-nums block">متوسط: 0 لتر / مشوار</span>
-          </div>
-          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 space-y-0.5">
-            <span class="text-[11px] text-gray-400 block">إجمالي تكلفة بنزين المشاوير</span>
-            <div id="wt-fuel-total-cost" class="text-lg font-extrabold text-sky-300 tabular-nums">0 <span class="text-[11px] font-normal text-gray-400">ج.م</span></div>
-            <span id="wt-fuel-rev-share" class="text-[10px] text-gray-400 tabular-nums block">نسبة البنزين: 0% من الأجرة</span>
-          </div>
-          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 space-y-0.5">
-            <span class="text-[11px] text-gray-400 block">المسافة الفعلية للمشاوير</span>
-            <div id="wt-fuel-total-effkm" class="text-lg font-extrabold text-emerald-400 tabular-nums">0 <span class="text-[11px] font-normal text-gray-400">كم</span></div>
-            <span id="wt-fuel-oneway-count" class="text-[10px] text-gray-400 tabular-nums block">0 كم ذهاب · 0 مشوار</span>
-          </div>
-          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 space-y-0.5">
-            <span class="text-[11px] text-gray-400 block">تكلفة البنزين الفعلية / كم</span>
-            <div id="wt-fuel-cost-per-km" class="text-lg font-extrabold text-white tabular-nums">0 <span class="text-[11px] font-normal text-gray-400">ج.م/كم</span></div>
-            <span id="wt-fuel-liter-price" class="text-[10px] text-gray-400 tabular-nums block">سعر اللتر: 24.50 ج.م</span>
-          </div>
-        </div>
-
-        <!-- Daily / Monthly Detailed List -->
-        <div id="wallet-trips-fuel-breakdown" class="space-y-3 max-h-[560px] overflow-y-auto pl-1">
-          <!-- Populated dynamically by renderWalletTripsFuelSection() -->
         </div>
       </div>
     </section>
@@ -2388,6 +2608,24 @@
         lastUpdated: 0
       };
 
+      var DEFAULT_VEHICLE_IDENTITY = {
+        modelName: 'شيري تيجو 3 (T11 Facelift 1600 - 2021)',
+        plateNumber: 'ل ي س 2467',
+        vinNumber: 'AEGCB21BTMA118801',
+        engineNumber: 'BPMA00046',
+        ownershipNote: 'موعد نقل الملكية وتحديث اللوحة: شهر 5 القادم',
+        lastUpdated: 0
+      };
+
+      var DEFAULT_WATCHLIST_ITEM = {
+        id: 'watch_chery_waterpump_default',
+        text: '⚠️ تنبيه توكيل شيري: مراجعة طلمبة المياه (يوجد تمليح) ومستوى سائل التبريد قبل السفر الطويل',
+        resolved: false,
+        createdAt: 1735689600000,
+        resolvedAt: 0,
+        lastUpdated: 1735689600000
+      };
+
       var EGYPT_HUBS = [
         { label: 'الحجايزة - السنبلاوين، الدقهلية', lat: 30.8485, lon: 31.6915 },
         { label: 'السنبلاوين، الدقهلية', lat: 30.8780, lon: 31.4720 },
@@ -2541,6 +2779,29 @@
           pdfMode: 'all',
           pdfRecordId: '',
           pdfPageImages: []
+        },
+        walletUi: {
+          expanded: {
+            odometer: false,
+            fuel: false,
+            identity: false,
+            watchlist: false,
+            piggybank: false,
+            maint: false,
+            bookings: false,
+            tripsFuel: false
+          },
+          locked: {
+            odometer: true,
+            fuel: true,
+            identity: true,
+            watchlist: true,
+            piggybank: true,
+            maint: true,
+            bookings: true
+          },
+          timers: {},
+          activityBound: false
         }
       };
 
@@ -2750,6 +3011,14 @@
             lastUpdated: Date.now()
           },
           posterSettings: Object.assign({}, DEFAULT_POSTER_SETTINGS, { lastUpdated: 0 }),
+          vehicleIdentity: Object.assign({}, DEFAULT_VEHICLE_IDENTITY, { lastUpdated: 0 }),
+          piggybank: {
+            resetAt: 0,
+            lastResetAmount: 0,
+            lastUpdated: 0
+          },
+          watchlistSeeded: true,
+          urgentWatchlist: [Object.assign({}, DEFAULT_WATCHLIST_ITEM)],
           quickDestinations: JSON.parse(JSON.stringify(DEFAULT_QUICK_DESTINATIONS)),
           trips: [],
           fuelLogs: [],
@@ -2822,6 +3091,23 @@
             base.posterSettings.carInfo = DEFAULT_POSTER_SETTINGS.carInfo;
           }
         }
+        if (raw.vehicleIdentity && typeof raw.vehicleIdentity === 'object') {
+          base.vehicleIdentity = {
+            modelName: String(raw.vehicleIdentity.modelName || DEFAULT_VEHICLE_IDENTITY.modelName).trim() || DEFAULT_VEHICLE_IDENTITY.modelName,
+            plateNumber: String(raw.vehicleIdentity.plateNumber || DEFAULT_VEHICLE_IDENTITY.plateNumber).trim() || DEFAULT_VEHICLE_IDENTITY.plateNumber,
+            vinNumber: String(raw.vehicleIdentity.vinNumber || DEFAULT_VEHICLE_IDENTITY.vinNumber).trim() || DEFAULT_VEHICLE_IDENTITY.vinNumber,
+            engineNumber: String(raw.vehicleIdentity.engineNumber || DEFAULT_VEHICLE_IDENTITY.engineNumber).trim() || DEFAULT_VEHICLE_IDENTITY.engineNumber,
+            ownershipNote: raw.vehicleIdentity.ownershipNote !== undefined ? String(raw.vehicleIdentity.ownershipNote).trim() : DEFAULT_VEHICLE_IDENTITY.ownershipNote,
+            lastUpdated: Number(raw.vehicleIdentity.lastUpdated) || 0
+          };
+        }
+        if (raw.piggybank && typeof raw.piggybank === 'object') {
+          base.piggybank = {
+            resetAt: Math.max(0, Math.round(Number(raw.piggybank.resetAt) || 0)),
+            lastResetAmount: Math.max(0, Number(raw.piggybank.lastResetAmount) || 0),
+            lastUpdated: Math.max(0, Math.round(Number(raw.piggybank.lastUpdated) || 0))
+          };
+        }
         base.quickDestinations = Array.isArray(raw.quickDestinations) && raw.quickDestinations.length > 0
           ? raw.quickDestinations
           : JSON.parse(JSON.stringify(DEFAULT_QUICK_DESTINATIONS));
@@ -2831,6 +3117,26 @@
         base.bookings = Array.isArray(raw.bookings) ? raw.bookings : [];
         base.maintenanceLogs = Array.isArray(raw.maintenanceLogs) ? raw.maintenanceLogs : [];
         base.deletedIds = (raw.deletedIds && typeof raw.deletedIds === 'object') ? raw.deletedIds : {};
+
+        var hasWatchlistField = Array.isArray(raw.urgentWatchlist);
+        var rawWatchlist = hasWatchlistField ? raw.urgentWatchlist.slice() : [];
+        var isSeeded = !!raw.watchlistSeeded || rawWatchlist.length > 0 || !!(base.deletedIds && base.deletedIds[DEFAULT_WATCHLIST_ITEM.id]);
+        if (!isSeeded && rawWatchlist.length === 0) {
+          rawWatchlist = [Object.assign({}, DEFAULT_WATCHLIST_ITEM)];
+          isSeeded = true;
+        }
+        base.watchlistSeeded = isSeeded;
+        base.urgentWatchlist = rawWatchlist.filter(function (w) { return w && typeof w === 'object' && w.id; }).map(function (w) {
+          return {
+            id: String(w.id),
+            text: String(w.text || '').trim(),
+            resolved: !!w.resolved,
+            createdAt: Number(w.createdAt) || Number(w.lastUpdated) || Date.now(),
+            resolvedAt: Math.max(0, Math.round(Number(w.resolvedAt) || 0)),
+            lastUpdated: Number(w.lastUpdated) || Number(w.createdAt) || Date.now()
+          };
+        }).filter(function (w) { return !!w.text; });
+
         base.lastUpdated = Number(raw.lastUpdated) || Date.now();
         return base;
       }
@@ -3064,6 +3370,7 @@
         var mergedReceipts = mergeRecordsWithTombstones(local.receipts, remote.receipts, mergedDeleted);
         var mergedBookings = mergeRecordsWithTombstones(local.bookings, remote.bookings, mergedDeleted);
         var mergedMaintLogs = mergeRecordsWithTombstones(local.maintenanceLogs, remote.maintenanceLogs, mergedDeleted);
+        var mergedWatchlist = mergeRecordsWithTombstones(local.urgentWatchlist, remote.urgentWatchlist, mergedDeleted);
 
         var mergedSettings = (Number(remote.settings.lastUpdated) || 0) > (Number(local.settings.lastUpdated) || 0)
           ? Object.assign({}, local.settings, remote.settings)
@@ -3087,6 +3394,22 @@
           mergedPoster.receiptAdminLabel = (local.posterSettings && local.posterSettings.receiptAdminLabel) || (remote.posterSettings && remote.posterSettings.receiptAdminLabel) || DEFAULT_POSTER_SETTINGS.receiptAdminLabel;
         }
 
+        var remoteHasVehicle = Boolean(remoteDb && remoteDb.vehicleIdentity && typeof remoteDb.vehicleIdentity === 'object');
+        var remoteVehicleTs = remoteHasVehicle ? (Number(remote.vehicleIdentity.lastUpdated) || 0) : 0;
+        var localVehicleTs = (localDb && localDb.vehicleIdentity) ? (Number(local.vehicleIdentity.lastUpdated) || 0) : 0;
+        var mergedVehicle = (remoteHasVehicle && remoteVehicleTs > localVehicleTs)
+          ? Object.assign({}, local.vehicleIdentity, remote.vehicleIdentity)
+          : Object.assign({}, remote.vehicleIdentity, local.vehicleIdentity);
+
+        var remoteHasPiggy = Boolean(remoteDb && remoteDb.piggybank && typeof remoteDb.piggybank === 'object');
+        var remotePiggyTs = remoteHasPiggy ? (Number(remote.piggybank.lastUpdated) || 0) : 0;
+        var localPiggyTs = (localDb && localDb.piggybank) ? (Number(local.piggybank.lastUpdated) || 0) : 0;
+        var mergedPiggy = (remoteHasPiggy && remotePiggyTs > localPiggyTs)
+          ? Object.assign({}, local.piggybank, remote.piggybank)
+          : Object.assign({}, remote.piggybank, local.piggybank);
+
+        var mergedWatchSeeded = !!(local.watchlistSeeded || remote.watchlistSeeded || mergedWatchlist.length > 0 || mergedDeleted[DEFAULT_WATCHLIST_ITEM.id]);
+
         var localQuick = (local && Array.isArray(local.quickDestinations) && local.quickDestinations.length > 0)
           ? local.quickDestinations
           : JSON.parse(JSON.stringify(DEFAULT_QUICK_DESTINATIONS));
@@ -3103,6 +3426,10 @@
           settings: mergedSettings,
           oilTracker: mergedOil,
           posterSettings: mergedPoster,
+          vehicleIdentity: mergedVehicle,
+          piggybank: mergedPiggy,
+          watchlistSeeded: mergedWatchSeeded,
+          urgentWatchlist: mergedWatchlist,
           quickDestinations: mergedQuick,
           trips: mergedTrips,
           fuelLogs: mergedFuel,
@@ -3113,8 +3440,8 @@
           lastUpdated: Math.max(Number(local.lastUpdated) || 0, Number(remote.lastUpdated) || 0, Date.now())
         };
 
-        var remoteSignature = JSON.stringify({ t: remote.trips, f: remote.fuelLogs, r: remote.receipts, b: remote.bookings, m: remote.maintenanceLogs, s: remote.settings, o: remote.oilTracker, p: remote.posterSettings, q: remote.quickDestinations, d: remote.deletedIds });
-        var mergedSignature = JSON.stringify({ t: merged.trips, f: merged.fuelLogs, r: merged.receipts, b: merged.bookings, m: merged.maintenanceLogs, s: merged.settings, o: merged.oilTracker, p: merged.posterSettings, q: merged.quickDestinations, d: merged.deletedIds });
+        var remoteSignature = JSON.stringify({ t: remote.trips, f: remote.fuelLogs, r: remote.receipts, b: remote.bookings, m: remote.maintenanceLogs, w: remote.urgentWatchlist, s: remote.settings, o: remote.oilTracker, p: remote.posterSettings, v: remote.vehicleIdentity, pg: remote.piggybank, q: remote.quickDestinations, d: remote.deletedIds });
+        var mergedSignature = JSON.stringify({ t: merged.trips, f: merged.fuelLogs, r: merged.receipts, b: merged.bookings, m: merged.maintenanceLogs, w: merged.urgentWatchlist, s: merged.settings, o: merged.oilTracker, p: merged.posterSettings, v: merged.vehicleIdentity, pg: merged.piggybank, q: merged.quickDestinations, d: merged.deletedIds });
 
         return {
           merged: merged,
@@ -5304,9 +5631,11 @@
 
       /* -------------------- Fuel & Vehicle Wallet CRUD -------------------- */
       function computeFuelAnalytics() {
-        // Sort ascending by odometer to compute deltas accurately
-        var sortedAsc = state.db.fuelLogs.slice().sort(function (a, b) {
-          return (Number(a.odometer) || 0) - (Number(b.odometer) || 0);
+        // Sort ascending by odometer (tie-break by createdAt) to compute refill deltas accurately
+        var sortedAsc = (state.db.fuelLogs || []).slice().sort(function (a, b) {
+          var diff = (Number(a.odometer) || 0) - (Number(b.odometer) || 0);
+          if (diff !== 0) return diff;
+          return (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0);
         });
 
         var metricsById = {};
@@ -5314,12 +5643,17 @@
         var totalDist = 0;
         var totalLitersWithDist = 0;
         var totalAmountWithDist = 0;
+        var latestDeltaKm = 0;
+        var latestConsumption = 0;
+        var latestCostPerKm = 0;
 
         for (var i = 0; i < sortedAsc.length; i++) {
           var curr = sortedAsc[i];
           var amount = Number(curr.amount) || 0;
           var pricePerL = Number(curr.literPrice) || Number(state.db.settings.fuelPrice) || 24.5;
-          var liters = pricePerL > 0 ? amount / pricePerL : 0;
+          var manualLiters = Number(curr.liters);
+          var hasManualLiters = Number.isFinite(manualLiters) && manualLiters > 0;
+          var liters = hasManualLiters ? manualLiters : (pricePerL > 0 ? amount / pricePerL : 0);
           totalSpent += amount;
 
           var distanceCovered = 0;
@@ -5336,11 +5670,15 @@
               totalDist += distanceCovered;
               totalLitersWithDist += liters;
               totalAmountWithDist += amount;
+              latestDeltaKm = distanceCovered;
+              latestConsumption = consumptionPer100;
+              latestCostPerKm = costPerKm;
             }
           }
 
           metricsById[curr.id] = {
             liters: liters,
+            hasManualLiters: hasManualLiters,
             distanceCovered: distanceCovered,
             consumptionPer100: consumptionPer100,
             costPerKm: costPerKm
@@ -5356,80 +5694,165 @@
           totalSpent: totalSpent,
           avgConsumption: totalDist > 0 ? (totalLitersWithDist / totalDist) * 100 : 0,
           avgCostPerKm: totalDist > 0 ? totalAmountWithDist / totalDist : 0,
+          latestDeltaKm: latestDeltaKm,
+          latestConsumption: latestConsumption,
+          latestCostPerKm: latestCostPerKm,
           latestOdo: latestOdo
         };
+      }
+
+      function updateFuelLivePreview() {
+        var amountEl = document.getElementById('fuel-amount');
+        var litersEl = document.getElementById('fuel-liters');
+        var priceEl = document.getElementById('fuel-price-input');
+        var previewEl = document.getElementById('fuel-live-calc-preview');
+        if (!previewEl) return;
+
+        var amount = parseLocalizedNumber(amountEl ? amountEl.value : '');
+        var manualLiters = parseLocalizedNumber(litersEl ? litersEl.value : '');
+        var parsedPrice = parseLocalizedNumber(priceEl ? priceEl.value : '');
+        var literPrice = (Number.isFinite(parsedPrice) && parsedPrice > 0)
+          ? parsedPrice
+          : (Number(state.db && state.db.settings && state.db.settings.fuelPrice) || 24.5);
+
+        if (Number.isFinite(manualLiters) && manualLiters > 0 && Number.isFinite(amount) && amount > 0) {
+          var effPrice = amount / manualLiters;
+          previewEl.textContent = 'الكمية المدخلة: ' + formatNum(manualLiters, 2) + ' لتر · متوسط سعر اللتر الفعلي: ' + formatNum(effPrice, 2) + ' ج.م';
+          previewEl.classList.remove('hidden');
+        } else if (Number.isFinite(amount) && amount > 0 && literPrice > 0) {
+          var autoLiters = amount / literPrice;
+          previewEl.textContent = 'سيُحسب تلقائياً: ' + formatNum(autoLiters, 2) + ' لتر (بسعر ' + formatNum(literPrice, 2) + ' ج.م/لتر)';
+          previewEl.classList.remove('hidden');
+        } else {
+          previewEl.textContent = '';
+          previewEl.classList.add('hidden');
+        }
       }
 
       function saveFuelLog() {
         var odoEl = document.getElementById('fuel-odometer');
         var amountEl = document.getElementById('fuel-amount');
+        var litersEl = document.getElementById('fuel-liters');
         var priceEl = document.getElementById('fuel-price-input');
         var noteEl = document.getElementById('fuel-note');
 
         var odo = parseLocalizedNumber(odoEl ? odoEl.value : '');
         var amount = parseLocalizedNumber(amountEl ? amountEl.value : '');
+        var manualLitersRaw = litersEl ? String(litersEl.value || '').trim() : '';
+        var parsedManualLiters = manualLitersRaw ? parseLocalizedNumber(manualLitersRaw) : NaN;
         var parsedLiterPrice = parseLocalizedNumber(priceEl ? priceEl.value : '');
         var literPrice = (Number.isFinite(parsedLiterPrice) && parsedLiterPrice > 0) ? parsedLiterPrice : (Number(state.db.settings.fuelPrice) || 24.5);
         var note = ((noteEl && noteEl.value) || '').trim();
 
         if (!Number.isFinite(odo) || odo <= 0) {
-          showToast('أدخل قراءة العداد الحالية بشكل صحيح', 'warn');
-          odoEl.focus();
+          showToast('أدخل قراءة العداد عند التفويل بشكل صحيح', 'warn');
+          if (odoEl) odoEl.focus();
           return;
         }
         if (!Number.isFinite(amount) || amount <= 0) {
           showToast('أدخل المبلغ المدفوع للتفويلة بشكل صحيح', 'warn');
-          amountEl.focus();
+          if (amountEl) amountEl.focus();
+          return;
+        }
+        if (manualLitersRaw && (!Number.isFinite(parsedManualLiters) || parsedManualLiters <= 0)) {
+          showToast('أدخل عدد اللترات بشكل صحيح أو اتركه فارغاً للحساب التلقائي', 'warn');
+          if (litersEl) litersEl.focus();
           return;
         }
 
+        var hasManualLiters = Number.isFinite(parsedManualLiters) && parsedManualLiters > 0;
+        var roundedManualLiters = hasManualLiters ? Math.round(parsedManualLiters * 100) / 100 : undefined;
         var now = Date.now();
-        if (state.editingFuelId) {
+        var wasEditing = Boolean(state.editingFuelId);
+
+        if (wasEditing) {
           var idx = state.db.fuelLogs.findIndex(function (x) { return x.id === state.editingFuelId; });
           if (idx !== -1) {
-            state.db.fuelLogs[idx].odometer = odo;
+            state.db.fuelLogs[idx].odometer = Math.round(odo);
             state.db.fuelLogs[idx].amount = amount;
             state.db.fuelLogs[idx].literPrice = literPrice;
+            if (hasManualLiters) {
+              state.db.fuelLogs[idx].liters = roundedManualLiters;
+            } else {
+              delete state.db.fuelLogs[idx].liters;
+            }
             state.db.fuelLogs[idx].note = note;
             state.db.fuelLogs[idx].lastUpdated = now;
           }
           cancelFuelEdit();
-          showToast('تم تعديل سجل التفويلة ومزامنته ✓', 'success');
         } else {
-          state.db.fuelLogs.unshift({
+          var newFuelRec = {
             id: generateId('fuel'),
-            odometer: odo,
+            odometer: Math.round(odo),
             amount: amount,
             literPrice: literPrice,
             note: note,
             createdAt: now,
             lastUpdated: now
-          });
-          showToast('تم تسجيل التفويلة بنجاح ✓', 'success');
+          };
+          if (hasManualLiters) {
+            newFuelRec.liters = roundedManualLiters;
+          }
+          state.db.fuelLogs.unshift(newFuelRec);
         }
 
-        if (odo > (Number(state.db.oilTracker.currentOdometer) || 0)) {
-          state.db.oilTracker.currentOdometer = odo;
+        // CRITICAL AUTO-SYNC: Higher refill odometer updates Total Odometer & recalculates all maintenance trackers
+        if (!state.db.oilTracker) state.db.oilTracker = createEmptyDb().oilTracker;
+        var currentTotalOdo = Number(state.db.oilTracker.currentOdometer) || 0;
+        var odoSyncedUp = false;
+        if (Math.round(odo) > currentTotalOdo) {
+          state.db.oilTracker.currentOdometer = Math.round(odo);
           state.db.oilTracker.lastUpdated = now;
+          odoSyncedUp = true;
         }
 
-        odoEl.value = '';
-        amountEl.value = '';
-        noteEl.value = '';
-        priceEl.value = Number(state.db.settings.fuelPrice).toFixed(2);
+        if (odoEl) {
+          delete odoEl.dataset.userEdited;
+          odoEl.value = state.db.oilTracker.currentOdometer;
+        }
+        if (amountEl) amountEl.value = '';
+        if (litersEl) litersEl.value = '';
+        if (noteEl) noteEl.value = '';
+        if (priceEl) priceEl.value = Number(state.db.settings.fuelPrice).toFixed(2);
+        updateFuelLivePreview();
 
         persistLocalAndScheduleSync(false);
         renderWalletView();
+        if (window.App && typeof window.App.updateAdminLauncherCardsSummary === 'function') {
+          window.App.updateAdminLauncherCardsSummary();
+        }
+        if (window.App && typeof window.App.handleWalletCardSaved === 'function') {
+          window.App.handleWalletCardSaved('fuel');
+        }
+
+        if (wasEditing) {
+          showToast(odoSyncedUp ? 'تم تعديل التفويلة وتحديث العداد الإجمالي والصيانة ✓' : 'تم تعديل سجل التفويلة ومزامنته ✓', 'success');
+        } else {
+          showToast(odoSyncedUp ? 'تم حفظ التفويلة وتحديث العداد الإجمالي (' + formatNum(Math.round(odo)) + ' كم) ومؤشرات الصيانة ✓' : 'تم حفظ التفويلة بنجاح ✓', 'success');
+        }
       }
 
       function cancelFuelEdit() {
         state.editingFuelId = null;
-        document.getElementById('fuel-form-title').textContent = 'تسجيل تفويلة بنزين جديدة';
-        document.getElementById('fuel-submit-text').textContent = 'تسجيل التفويلة وحساب الكفاءة';
-        document.getElementById('fuel-cancel-edit-btn').classList.add('hidden');
-        document.getElementById('fuel-odometer').value = '';
-        document.getElementById('fuel-amount').value = '';
-        document.getElementById('fuel-note').value = '';
+        var titleEl = document.getElementById('fuel-form-title');
+        var submitTextEl = document.getElementById('fuel-submit-text');
+        var cancelBtn = document.getElementById('fuel-cancel-edit-btn');
+        var odoEl = document.getElementById('fuel-odometer');
+        var amountEl = document.getElementById('fuel-amount');
+        var litersEl = document.getElementById('fuel-liters');
+        var noteEl = document.getElementById('fuel-note');
+        if (titleEl) titleEl.textContent = 'تسجيل تفويلة بنزين جديدة';
+        if (submitTextEl) submitTextEl.textContent = '💾 حفظ التفويلة';
+        if (cancelBtn) cancelBtn.classList.add('hidden');
+        if (odoEl) {
+          delete odoEl.dataset.userEdited;
+          var curOdo = (state.db && state.db.oilTracker && Number(state.db.oilTracker.currentOdometer)) || 58000;
+          odoEl.value = curOdo;
+        }
+        if (amountEl) amountEl.value = '';
+        if (litersEl) litersEl.value = '';
+        if (noteEl) noteEl.value = '';
+        updateFuelLivePreview();
       }
 
       /* -------------------- Rendering Functions -------------------- */
@@ -5771,9 +6194,14 @@
         var kpiCostKm = document.getElementById('kpi-cost-per-km');
         var kpiTotFuel = document.getElementById('kpi-total-fuel');
         var kpiLatOdo = document.getElementById('kpi-latest-odo');
-        if (kpiCons) kpiCons.innerHTML = (analytics.avgConsumption > 0 ? formatNum(analytics.avgConsumption, 1) : '—') + ' <span class="text-xs font-normal text-gray-400">لتر/100كم</span>';
-        if (kpiCostKm) kpiCostKm.innerHTML = (analytics.avgCostPerKm > 0 ? formatNum(analytics.avgCostPerKm, 2) : '—') + ' <span class="text-xs font-normal text-gray-400">ج.م/كم</span>';
-        if (kpiTotFuel) kpiTotFuel.innerHTML = formatNum(analytics.totalSpent) + ' <span class="text-xs font-normal text-gray-400">ج.م</span>';
+        var fuelStatDelta = document.getElementById('fuel-stat-delta');
+        var displayCons = analytics.latestConsumption > 0 ? analytics.latestConsumption : analytics.avgConsumption;
+        var displayCostKm = analytics.latestCostPerKm > 0 ? analytics.latestCostPerKm : analytics.avgCostPerKm;
+
+        if (fuelStatDelta) fuelStatDelta.innerHTML = (analytics.latestDeltaKm > 0 ? formatNum(analytics.latestDeltaKm) : '—') + ' <span class="text-[10px] font-normal text-gray-400">كم</span>';
+        if (kpiCons) kpiCons.innerHTML = (displayCons > 0 ? formatNum(displayCons, 1) : '—') + ' <span class="text-[10px] font-normal text-gray-400">لتر/100كم</span>';
+        if (kpiCostKm) kpiCostKm.innerHTML = (displayCostKm > 0 ? formatNum(displayCostKm, 2) : '—') + ' <span class="text-[10px] font-normal text-gray-400">ج.م/كم</span>';
+        if (kpiTotFuel) kpiTotFuel.innerHTML = formatNum(analytics.totalSpent) + ' <span class="text-[10px] font-normal text-gray-400">ج.م</span>';
         if (kpiLatOdo) kpiLatOdo.innerHTML = formatNum(analytics.latestOdo) + ' <span class="text-xs font-normal text-gray-400">كم</span>';
 
         // Oil Tracker + Multi-System Maintenance Trackers
@@ -5784,6 +6212,52 @@
         var used = Math.max(0, currOdo - lastOdo);
         var remaining = interval - used;
         var pct = Math.min(100, Math.max(0, (used / interval) * 100));
+
+        // Top Read-Only Executive Summary Bar (ZERO exposed inputs)
+        var sumOdoEl = document.getElementById('wallet-sum-odo');
+        var sumOilEl = document.getElementById('wallet-sum-oil');
+        var sumConsEl = document.getElementById('wallet-sum-cons');
+        if (sumOdoEl) {
+          sumOdoEl.innerHTML = formatNum(currOdo) + ' <span class="text-xs font-normal text-gray-400">كم</span>';
+        }
+        if (sumOilEl) {
+          sumOilEl.classList.remove('text-emerald-400', 'text-amber-300', 'text-red-400');
+          if (remaining <= 0) {
+            sumOilEl.classList.add('text-red-400');
+            sumOilEl.innerHTML = 'متأخر ' + formatNum(Math.abs(remaining)) + ' <span class="text-xs font-normal text-gray-400">كم</span>';
+          } else {
+            sumOilEl.classList.add(pct >= 75 ? 'text-amber-300' : 'text-emerald-400');
+            sumOilEl.innerHTML = formatNum(remaining) + ' <span class="text-xs font-normal text-gray-400">كم</span>';
+          }
+        }
+        if (sumConsEl) {
+          sumConsEl.innerHTML = (displayCons > 0 ? formatNum(displayCons, 1) : '—') + ' <span class="text-xs font-normal text-gray-400">لتر/100كم</span>';
+        }
+
+        // Card header dynamic subtitles
+        var hdrOdoSub = document.getElementById('wallet-hdr-sub-odometer');
+        if (hdrOdoSub) {
+          hdrOdoSub.textContent = 'العداد الحالي: ' + formatNum(currOdo) + ' كم · تحديث كافة مؤشرات الصيانة';
+        }
+        var hdrFuelSub = document.getElementById('wallet-hdr-sub-fuel');
+        if (hdrFuelSub) {
+          var logCount = (state.db.fuelLogs || []).length;
+          hdrFuelSub.textContent = logCount > 0
+            ? (formatNum(logCount) + ' تفويلة · ' + (displayCons > 0 ? (formatNum(displayCons, 1) + ' لتر/100كم') : ('إجمالي ' + formatNum(analytics.totalSpent) + ' ج.م')))
+            : 'تسجيل التفويلات ومزامنة العداد التلقائية وحساب الاستهلاك الفعلي';
+        }
+        var hdrMaintSub = document.getElementById('wallet-hdr-sub-maint');
+        if (hdrMaintSub) {
+          var mCount = (state.db.maintenanceLogs || []).length;
+          hdrMaintSub.textContent = (remaining >= 0 ? ('متبقي للزيت ' + formatNum(remaining) + ' كم') : ('تجاوز الزيت ' + formatNum(Math.abs(remaining)) + ' كم')) + ' · ' + formatNum(mCount) + ' زيارة مسجلة';
+        }
+        var hdrBookSub = document.getElementById('wallet-hdr-sub-bookings');
+        if (hdrBookSub) {
+          var activeBooks = (state.db.bookings || []).filter(function (b) { return !b.completed; }).length;
+          hdrBookSub.textContent = activeBooks > 0
+            ? (formatNum(activeBooks) + ' حجز نشط قادم · مزامنة مع شاشة الحاسبة')
+            : 'تسجيل الحجوزات المسبقة وتنبيهك تلقائياً في شاشة الحاسبة';
+        }
 
         var oilCurEl = document.getElementById('oil-current-odo');
         var oilLastEl = document.getElementById('oil-last-odo');
@@ -5819,15 +6293,27 @@
           window.App.renderMaintenanceTrackers();
         }
 
-        // Fuel Price default in input if untouched
+        // Fuel form defaults & dynamic liter price label
+        var defaultFuelPrice = Number(state.db.settings.fuelPrice) || 24.5;
         var fuelPriceInput = document.getElementById('fuel-price-input');
-        if (!state.editingFuelId && fuelPriceInput) {
-          fuelPriceInput.value = Number(state.db.settings.fuelPrice).toFixed(2);
+        if (!state.editingFuelId && fuelPriceInput && document.activeElement !== fuelPriceInput) {
+          fuelPriceInput.value = defaultFuelPrice.toFixed(2);
         }
+        var fuelLitersLabel = document.getElementById('fuel-liters-label');
+        if (fuelLitersLabel) {
+          fuelLitersLabel.textContent = 'عدد اللترات (اختياري — يُحسب تلقائياً من سعر اللتر الحالي ' + defaultFuelPrice.toFixed(2) + ' ج.م إذا تُرك فارغاً)';
+        }
+        var fuelOdoInput = document.getElementById('fuel-odometer');
+        if (!state.editingFuelId && fuelOdoInput && document.activeElement !== fuelOdoInput && !fuelOdoInput.dataset.userEdited) {
+          fuelOdoInput.value = currOdo;
+        }
+        updateFuelLivePreview();
 
-        // Fuel Logs List
+        // Fuel Logs List (descending chronological / odometer)
         var logs = (state.db.fuelLogs || []).slice().sort(function (a, b) {
-          return (Number(b.odometer) || 0) - (Number(a.odometer) || 0);
+          var diff = (Number(b.odometer) || 0) - (Number(a.odometer) || 0);
+          if (diff !== 0) return diff;
+          return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
         });
         var fuelCountEl = document.getElementById('fuel-count-label');
         if (fuelCountEl) fuelCountEl.textContent = logs.length + ' سجل';
@@ -5838,14 +6324,14 @@
             listEl.innerHTML = '<div class="text-center py-6 text-xs text-gray-500 border border-dashed border-white/10 rounded-xl">لا توجد تفويلات مسجلة بعد. سجل أول تفويلة لحساب الاستهلاك وتكلفة الكيلومتر.</div>';
           } else {
             listEl.innerHTML = logs.map(function (log) {
-              var m = analytics.metricsById[log.id] || { liters: 0, distanceCovered: 0, consumptionPer100: 0, costPerKm: 0 };
+              var m = analytics.metricsById[log.id] || { liters: 0, hasManualLiters: false, distanceCovered: 0, consumptionPer100: 0, costPerKm: 0 };
               return '<div class="p-3.5 rounded-xl bg-[#0C121E] border border-white/[0.08] space-y-2">' +
                 '<div class="flex items-start justify-between gap-2">' +
                   '<div>' +
                     '<div class="flex items-center gap-2 flex-wrap">' +
                       '<span class="text-sm font-extrabold text-white tabular-nums">عداد ' + formatNum(log.odometer) + ' كم</span>' +
                       '<span class="text-xs text-gray-400">·</span>' +
-                      '<span class="text-xs text-amber-400 font-bold tabular-nums">' + formatNum(m.liters, 1) + ' لتر</span>' +
+                      '<span class="text-xs text-amber-400 font-bold tabular-nums">' + formatNum(m.liters, 1) + ' لتر' + (m.hasManualLiters ? ' (يدوي)' : '') + '</span>' +
                     '</div>' +
                     '<p class="text-[11px] text-gray-400 mt-0.5">' + escapeHtml(formatDateAr(log.createdAt)) + (log.note ? ' · ' + escapeHtml(log.note) : '') + '</p>' +
                   '</div>' +
@@ -5855,11 +6341,11 @@
                   '<div class="text-gray-300 tabular-nums">' +
                     (m.distanceCovered > 0
                       ? 'مسافة: <strong>' + formatNum(m.distanceCovered) + ' كم</strong> · استهلاك: <strong class="text-emerald-400">' + formatNum(m.consumptionPer100, 1) + ' لتر/100كم</strong> · <strong class="text-amber-300">' + formatNum(m.costPerKm, 2) + ' ج.م/كم</strong>'
-                      : '<span class="text-gray-500">أول سجل مرجعي لحساب المسافة التالية</span>') +
+                      : '<span class="text-gray-500">نقطة بداية مرجعية لحساب الاستهلاك القادم</span>') +
                   '</div>' +
                   '<div class="flex items-center gap-1 shrink-0">' +
-                    '<button type="button" onclick="window.App.editFuelLog(\'' + escapeHtml(log.id) + '\')" class="min-w-[36px] min-h-[34px] px-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-gray-300">تعديل</button>' +
-                    '<button type="button" onclick="window.App.deleteFuelLog(\'' + escapeHtml(log.id) + '\')" class="min-w-[36px] min-h-[34px] px-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-xs text-red-400">حذف</button>' +
+                    '<button type="button" onclick="window.App.editFuelLog(\'' + escapeHtml(log.id) + '\')" class="wallet-edit-action min-w-[36px] min-h-[34px] px-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-gray-300">تعديل</button>' +
+                    '<button type="button" onclick="window.App.deleteFuelLog(\'' + escapeHtml(log.id) + '\')" class="wallet-edit-action min-w-[36px] min-h-[34px] px-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-xs text-red-400">حذف</button>' +
                   '</div>' +
                 '</div>' +
               '</div>';
@@ -5867,8 +6353,12 @@
           }
         }
 
-        if (window.App && typeof window.App.renderWalletTripsFuelSection === 'function') {
-          window.App.renderWalletTripsFuelSection();
+        if (window.App) {
+          if (typeof window.App.renderVehicleIdentityCard === 'function') window.App.renderVehicleIdentityCard();
+          if (typeof window.App.renderWatchlistCard === 'function') window.App.renderWatchlistCard();
+          if (typeof window.App.renderPiggybankCard === 'function') window.App.renderPiggybankCard();
+          if (typeof window.App.renderWalletTripsFuelSection === 'function') window.App.renderWalletTripsFuelSection();
+          if (typeof window.App.applyAllWalletLocks === 'function') window.App.applyAllWalletLocks();
         }
       }
 
@@ -6523,6 +7013,7 @@
       /* -------------------- Public Controller API -------------------- */
       window.App = {
         switchTab: function (tabName) {
+          var prevTab = state.activeTab;
           state.activeTab = tabName;
           document.querySelectorAll('.tab-panel').forEach(function (el) {
             el.classList.toggle('active', el.id === 'tab-' + tabName);
@@ -6536,6 +7027,11 @@
           });
           if (tabName === 'poster') {
             renderPosterStudioView();
+          }
+          if (prevTab === 'wallet' && tabName !== 'wallet') {
+            window.App.lockAllWalletCards(false);
+          } else if (tabName === 'wallet') {
+            window.App.applyAllWalletLocks();
           }
           window.scrollTo({ top: 0, behavior: 'smooth' });
         },
@@ -7227,19 +7723,44 @@
 
         saveFuelLog: saveFuelLog,
         cancelFuelEdit: cancelFuelEdit,
+        updateFuelLivePreview: updateFuelLivePreview,
 
         editFuelLog: function (id) {
           var log = state.db.fuelLogs.find(function (x) { return x.id === id; });
           if (!log) return;
           state.editingFuelId = id;
-          document.getElementById('fuel-form-title').textContent = 'تعديل سجل التفويلة';
-          document.getElementById('fuel-submit-text').textContent = 'حفظ تعديل التفويلة';
-          document.getElementById('fuel-cancel-edit-btn').classList.remove('hidden');
-          document.getElementById('fuel-odometer').value = log.odometer;
-          document.getElementById('fuel-amount').value = log.amount;
-          document.getElementById('fuel-price-input').value = log.literPrice;
-          document.getElementById('fuel-note').value = log.note || '';
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (!state.walletUi.expanded.fuel) {
+            window.App.toggleWalletCard('fuel', true);
+          }
+          if (state.walletUi.locked.fuel) {
+            state.walletUi.locked.fuel = false;
+            window.App.applyWalletCardLockState('fuel');
+            window.App.resetWalletCardIdleTimer('fuel');
+          }
+          var titleEl = document.getElementById('fuel-form-title');
+          var submitTextEl = document.getElementById('fuel-submit-text');
+          var cancelBtn = document.getElementById('fuel-cancel-edit-btn');
+          var odoEl = document.getElementById('fuel-odometer');
+          var amountEl = document.getElementById('fuel-amount');
+          var litersEl = document.getElementById('fuel-liters');
+          var priceEl = document.getElementById('fuel-price-input');
+          var noteEl = document.getElementById('fuel-note');
+          if (titleEl) titleEl.textContent = 'تعديل سجل التفويلة';
+          if (submitTextEl) submitTextEl.textContent = 'حفظ تعديل التفويلة';
+          if (cancelBtn) cancelBtn.classList.remove('hidden');
+          if (odoEl) {
+            odoEl.dataset.userEdited = '1';
+            odoEl.value = log.odometer;
+          }
+          if (amountEl) amountEl.value = log.amount;
+          if (litersEl) litersEl.value = (Number.isFinite(Number(log.liters)) && Number(log.liters) > 0) ? log.liters : '';
+          if (priceEl) priceEl.value = log.literPrice;
+          if (noteEl) noteEl.value = log.note || '';
+          updateFuelLivePreview();
+          var card = document.getElementById('wallet-card-fuel');
+          if (card && typeof card.scrollIntoView === 'function') {
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         },
 
         deleteFuelLog: function (id) {
@@ -7248,7 +7769,510 @@
           if (state.editingFuelId === id) cancelFuelEdit();
           persistLocalAndScheduleSync(false);
           renderWalletView();
+          window.App.resetWalletCardIdleTimer('fuel');
           showToast('تم حذف التفويلة ومزامنة الحذف ✓', 'success');
+        },
+
+        /* -------------------- Wallet Collapsible Cards, Edit-Lock Shield & Safety Timers -------------------- */
+        _clearWalletCardTimers: function (key) {
+          if (!state.walletUi || !state.walletUi.timers) return;
+          var t = state.walletUi.timers[key];
+          if (!t) return;
+          if (t.collapseTimeout) clearTimeout(t.collapseTimeout);
+          if (t.collapseTick) clearInterval(t.collapseTick);
+          if (t.idleTimeout) clearTimeout(t.idleTimeout);
+          if (t.idleTick) clearInterval(t.idleTick);
+          delete state.walletUi.timers[key];
+        },
+
+        toggleWalletCard: function (key, forceOpen) {
+          if (!state.walletUi) return;
+          var body = document.getElementById('wallet-body-' + key);
+          var chev = document.getElementById('wallet-chevron-' + key);
+          if (!body) return;
+          var currentlyOpen = !body.classList.contains('hidden');
+          var nextOpen = typeof forceOpen === 'boolean' ? forceOpen : !currentlyOpen;
+
+          state.walletUi.expanded[key] = nextOpen;
+          body.classList.toggle('hidden', !nextOpen);
+          if (chev) chev.classList.toggle('rotate-180', nextOpen);
+
+          if (!nextOpen) {
+            window.App._clearWalletCardTimers(key);
+            if (Object.prototype.hasOwnProperty.call(state.walletUi.locked, key)) {
+              state.walletUi.locked[key] = true;
+              window.App.applyWalletCardLockState(key);
+            }
+          } else {
+            if (Object.prototype.hasOwnProperty.call(state.walletUi.locked, key)) {
+              state.walletUi.locked[key] = true;
+              window.App.applyWalletCardLockState(key);
+            }
+            window.App.resetWalletCardIdleTimer(key);
+          }
+        },
+
+        collapseWalletCard: function (key) {
+          window.App.toggleWalletCard(key, false);
+        },
+
+        toggleWalletCardLock: function (key) {
+          if (!state.walletUi || !Object.prototype.hasOwnProperty.call(state.walletUi.locked, key)) return;
+          var wasLocked = !!state.walletUi.locked[key];
+          state.walletUi.locked[key] = !wasLocked;
+          window.App._clearWalletCardTimers(key);
+          window.App.applyWalletCardLockState(key);
+          window.App.resetWalletCardIdleTimer(key);
+        },
+
+        applyWalletCardLockState: function (key) {
+          if (!state.walletUi || !Object.prototype.hasOwnProperty.call(state.walletUi.locked, key)) return;
+          var isLocked = !!state.walletUi.locked[key];
+          var body = document.getElementById('wallet-body-' + key);
+          var lockBtn = document.getElementById('wallet-lock-btn-' + key);
+          var hdrStatus = document.getElementById('wallet-hdr-status-' + key);
+          var timerEl = document.getElementById('wallet-lock-timer-' + key);
+
+          if (lockBtn) {
+            lockBtn.classList.remove(
+              'bg-amber-500/15', 'border-amber-500/35', 'text-amber-300',
+              'bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-300'
+            );
+            if (isLocked) {
+              lockBtn.classList.add('bg-amber-500/15', 'border-amber-500/35', 'text-amber-300');
+              lockBtn.textContent = '🔒 مقفل للحماية — اضغط لفتح التعديل';
+            } else {
+              lockBtn.classList.add('bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-300');
+              lockBtn.textContent = '🔓 التعديل مفتوح — اضغط للقفل';
+            }
+          }
+
+          if (hdrStatus) {
+            hdrStatus.classList.remove('text-gray-400', 'text-emerald-400', 'text-amber-300');
+            if (isLocked) {
+              hdrStatus.classList.add('text-gray-400');
+              hdrStatus.textContent = '🔒 مقفل';
+            } else {
+              hdrStatus.classList.add('text-emerald-400');
+              hdrStatus.textContent = '🔓 مفتوح';
+            }
+          }
+
+          if (timerEl && isLocked && !(state.walletUi.timers[key] && state.walletUi.timers[key].collapseTimeout)) {
+            timerEl.classList.add('hidden');
+            timerEl.textContent = '';
+          }
+
+          if (!body) return;
+
+          body.querySelectorAll('input, textarea, select').forEach(function (el) {
+            el.disabled = isLocked;
+            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+              if (el.type !== 'checkbox' && el.type !== 'radio') {
+                el.readOnly = isLocked;
+              }
+            }
+            el.classList.toggle('opacity-60', isLocked);
+            el.classList.toggle('cursor-not-allowed', isLocked);
+          });
+
+          body.querySelectorAll('button').forEach(function (btn) {
+            if (btn.id === 'wallet-lock-btn-' + key) return;
+            var onclickStr = btn.getAttribute('onclick') || '';
+            var isAlwaysEnabled = (
+              onclickStr.indexOf('toggleMaintPackage') !== -1 ||
+              onclickStr.indexOf('openMaintenancePdfModal') !== -1 ||
+              onclickStr.indexOf('openMaintenanceCardModal') !== -1
+            );
+            if (isAlwaysEnabled) return;
+
+            var isActionBtn = btn.classList.contains('wallet-edit-action') || (
+              key === 'maint' && (
+                onclickStr.indexOf('saveMaintenance') !== -1 ||
+                onclickStr.indexOf('resetMaintenance') !== -1 ||
+                onclickStr.indexOf('deleteMaintenance') !== -1 ||
+                onclickStr.indexOf('resetOilChange') !== -1 ||
+                onclickStr.indexOf('updateOilSettings') !== -1
+              )
+            );
+            if (!isActionBtn) return;
+
+            btn.disabled = isLocked;
+            btn.classList.toggle('opacity-45', isLocked);
+            btn.classList.toggle('cursor-not-allowed', isLocked);
+            btn.classList.toggle('pointer-events-none', isLocked);
+          });
+        },
+
+        applyAllWalletLocks: function () {
+          if (!state.walletUi || !state.walletUi.locked) return;
+          Object.keys(state.walletUi.locked).forEach(function (key) {
+            window.App.applyWalletCardLockState(key);
+          });
+        },
+
+        lockAllWalletCards: function (collapseToo) {
+          if (!state.walletUi || !state.walletUi.locked) return;
+          Object.keys(state.walletUi.locked).forEach(function (key) {
+            window.App._clearWalletCardTimers(key);
+            state.walletUi.locked[key] = true;
+            window.App.applyWalletCardLockState(key);
+            if (collapseToo) {
+              window.App.collapseWalletCard(key);
+            }
+          });
+        },
+
+        resetWalletCardIdleTimer: function (key) {
+          if (!state.walletUi || !state.walletUi.expanded || !state.walletUi.expanded[key]) return;
+          var existing = state.walletUi.timers[key];
+          if (existing && existing.collapseTimeout) {
+            // Post-save 10s collapse countdown is active; keep it running unless user unlocks
+            return;
+          }
+          window.App._clearWalletCardTimers(key);
+          var isUnlocked = Object.prototype.hasOwnProperty.call(state.walletUi.locked, key) && !state.walletUi.locked[key];
+          var timerEl = document.getElementById('wallet-lock-timer-' + key);
+          var deadline = Date.now() + 60000;
+
+          function updateIdleBadge() {
+            if (!timerEl) return;
+            if (!isUnlocked) {
+              timerEl.classList.add('hidden');
+              timerEl.textContent = '';
+              return;
+            }
+            var sec = Math.max(1, Math.ceil((deadline - Date.now()) / 1000));
+            timerEl.classList.remove('hidden', 'text-amber-300');
+            timerEl.classList.add('text-emerald-300');
+            timerEl.textContent = 'إغلاق تلقائي: ' + formatNum(sec) + 'ث';
+          }
+
+          updateIdleBadge();
+          var idleTick = setInterval(updateIdleBadge, 1000);
+          var idleTimeout = setTimeout(function () {
+            window.App.collapseWalletCard(key);
+          }, 60000);
+
+          state.walletUi.timers[key] = {
+            idleTimeout: idleTimeout,
+            idleTick: idleTick
+          };
+        },
+
+        handleWalletCardSaved: function (key) {
+          if (!state.walletUi) return;
+          window.App._clearWalletCardTimers(key);
+          if (Object.prototype.hasOwnProperty.call(state.walletUi.locked, key)) {
+            state.walletUi.locked[key] = true;
+            window.App.applyWalletCardLockState(key);
+          }
+
+          var body = document.getElementById('wallet-body-' + key);
+          if (!body || body.classList.contains('hidden')) return;
+
+          var hdrStatus = document.getElementById('wallet-hdr-status-' + key);
+          if (hdrStatus) {
+            hdrStatus.classList.remove('text-gray-400', 'text-emerald-400');
+            hdrStatus.classList.add('text-amber-300');
+            hdrStatus.textContent = '🔒 تم الحفظ ✓';
+          }
+
+          var timerEl = document.getElementById('wallet-lock-timer-' + key);
+          var deadline = Date.now() + 10000;
+          function updateCollapseBadge() {
+            if (!timerEl) return;
+            var sec = Math.max(1, Math.ceil((deadline - Date.now()) / 1000));
+            timerEl.classList.remove('hidden', 'text-emerald-300');
+            timerEl.classList.add('text-amber-300');
+            timerEl.textContent = '🔒 تم الحفظ — طي خلال ' + formatNum(sec) + 'ث';
+          }
+          updateCollapseBadge();
+
+          var collapseTick = setInterval(updateCollapseBadge, 1000);
+          var collapseTimeout = setTimeout(function () {
+            window.App.collapseWalletCard(key);
+          }, 10000);
+
+          state.walletUi.timers[key] = {
+            collapseTimeout: collapseTimeout,
+            collapseTick: collapseTick
+          };
+        },
+
+        bindWalletActivityListeners: function () {
+          if (!state.walletUi || state.walletUi.activityBound) return;
+          var walletTab = document.getElementById('tab-wallet');
+          if (!walletTab) return;
+          state.walletUi.activityBound = true;
+
+          var cardKeyMap = {
+            'wallet-card-odometer': 'odometer',
+            'wallet-card-fuel': 'fuel',
+            'wallet-card-identity': 'identity',
+            'wallet-card-watchlist': 'watchlist',
+            'wallet-card-piggybank': 'piggybank',
+            'wallet-card-maint': 'maint',
+            'wallet-bookings-card': 'bookings',
+            'wallet-trips-fuel-card': 'tripsFuel'
+          };
+
+          function onWalletInteract(e) {
+            if (e && e.target && e.target.id === 'fuel-odometer' && e.type === 'input') {
+              e.target.dataset.userEdited = '1';
+            }
+            var target = e && e.target;
+            if (!target || typeof target.closest !== 'function') return;
+            var card = target.closest('[id]');
+            while (card && !cardKeyMap[card.id]) {
+              card = card.parentElement ? card.parentElement.closest('[id]') : null;
+            }
+            if (!card || !cardKeyMap[card.id]) return;
+            var key = cardKeyMap[card.id];
+            // Ignore clicks on card toggle header itself (toggleWalletCard manages it)
+            if (target.closest('#wallet-body-' + key)) {
+              window.App.resetWalletCardIdleTimer(key);
+            }
+          }
+
+          ['input', 'change', 'click', 'keydown', 'touchstart'].forEach(function (evtName) {
+            walletTab.addEventListener(evtName, onWalletInteract, { passive: true });
+          });
+        },
+
+        /* -------------------- Vehicle Identity Card -------------------- */
+        renderVehicleIdentityCard: function () {
+          var vi = (state.db && state.db.vehicleIdentity) || DEFAULT_VEHICLE_IDENTITY;
+          var model = vi.modelName || DEFAULT_VEHICLE_IDENTITY.modelName;
+          var plate = vi.plateNumber || DEFAULT_VEHICLE_IDENTITY.plateNumber;
+          var vin = vi.vinNumber || DEFAULT_VEHICLE_IDENTITY.vinNumber;
+          var engine = vi.engineNumber || DEFAULT_VEHICLE_IDENTITY.engineNumber;
+          var note = vi.ownershipNote !== undefined ? vi.ownershipNote : DEFAULT_VEHICLE_IDENTITY.ownershipNote;
+
+          var setIfIdle = function (id, val) {
+            var el = document.getElementById(id);
+            if (el && document.activeElement !== el) el.value = val;
+          };
+          setIfIdle('vi-model', model);
+          setIfIdle('vi-plate', plate);
+          setIfIdle('vi-vin', vin);
+          setIfIdle('vi-engine', engine);
+          setIfIdle('vi-note', note);
+
+          var hdrSub = document.getElementById('wallet-hdr-sub-identity');
+          if (hdrSub) {
+            hdrSub.textContent = model + ' · اللوحة: ' + plate;
+          }
+        },
+
+        saveVehicleIdentity: function () {
+          var getVal = function (id, fallback) {
+            var el = document.getElementById(id);
+            var v = el ? String(el.value || '').trim() : '';
+            return v || fallback;
+          };
+          var noteEl = document.getElementById('vi-note');
+          var noteVal = noteEl ? String(noteEl.value || '').trim().slice(0, 300) : DEFAULT_VEHICLE_IDENTITY.ownershipNote;
+
+          state.db.vehicleIdentity = {
+            modelName: getVal('vi-model', DEFAULT_VEHICLE_IDENTITY.modelName).slice(0, 160),
+            plateNumber: getVal('vi-plate', DEFAULT_VEHICLE_IDENTITY.plateNumber).slice(0, 60),
+            vinNumber: getVal('vi-vin', DEFAULT_VEHICLE_IDENTITY.vinNumber).slice(0, 60),
+            engineNumber: getVal('vi-engine', DEFAULT_VEHICLE_IDENTITY.engineNumber).slice(0, 60),
+            ownershipNote: noteVal,
+            lastUpdated: Date.now()
+          };
+
+          persistLocalAndScheduleSync(false);
+          window.App.renderVehicleIdentityCard();
+          window.App.handleWalletCardSaved('identity');
+          showToast('تم حفظ بطاقة هوية السيارة وتحديث ترويسة PDF ✓', 'success');
+        },
+
+        /* -------------------- Urgent Technical Watchlist -------------------- */
+        renderWatchlistCard: function () {
+          var list = (state.db && Array.isArray(state.db.urgentWatchlist)) ? state.db.urgentWatchlist.slice() : [];
+          list.sort(function (a, b) {
+            if (!!a.resolved !== !!b.resolved) return a.resolved ? 1 : -1;
+            return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+          });
+
+          var activeCount = list.filter(function (x) { return !x.resolved; }).length;
+          var resolvedCount = list.length - activeCount;
+
+          var hdrSub = document.getElementById('wallet-hdr-sub-watchlist');
+          if (hdrSub) {
+            if (activeCount > 0) {
+              hdrSub.textContent = formatNum(activeCount) + ' تنبيه فني نشط للمراجعة' + (resolvedCount > 0 ? (' · ' + formatNum(resolvedCount) + ' تم إصلاحه') : '');
+            } else if (resolvedCount > 0) {
+              hdrSub.textContent = '✓ لا توجد أعطال نشطة · ' + formatNum(resolvedCount) + ' تم إصلاحه وحفظه';
+            } else {
+              hdrSub.textContent = 'لا توجد ملاحظات فنية مسجلة حالياً';
+            }
+          }
+
+          var container = document.getElementById('wallet-watchlist-items');
+          if (!container) return;
+
+          if (list.length === 0) {
+            container.innerHTML = '<div class="text-center py-5 px-3 text-xs text-gray-400 border border-dashed border-white/10 rounded-xl">لا توجد تنبيهات فنية مسجلة حالياً.</div>';
+          } else {
+            container.innerHTML = list.map(function (item) {
+              var isRes = !!item.resolved;
+              return '<div class="p-3 rounded-xl border space-y-2 ' + (isRes ? 'bg-[#0C121E]/70 border-emerald-500/20 opacity-80' : 'bg-red-950/25 border-red-500/35') + '">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<p class="text-xs sm:text-[13px] font-bold leading-relaxed ' + (isRes ? 'line-through text-gray-400' : 'text-red-200') + '">' + escapeHtml(item.text) + '</p>' +
+                '</div>' +
+                '<div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/[0.06] text-[11px]">' +
+                  '<span class="text-gray-400 tabular-nums">' + (isRes && item.resolvedAt ? ('✅ تم الإصلاح: ' + escapeHtml(formatDateAr(item.resolvedAt))) : ('🕒 ' + escapeHtml(formatDateAr(item.createdAt)))) + '</span>' +
+                  '<div class="flex items-center gap-1.5">' +
+                    (isRes
+                      ? '<button type="button" onclick="window.App.reopenWatchlistAlert(\'' + escapeHtml(item.id) + '\')" class="wallet-edit-action min-h-[34px] px-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-300 font-bold transition-colors">إعادة فتح</button>'
+                      : '<button type="button" onclick="window.App.resolveWatchlistAlert(\'' + escapeHtml(item.id) + '\')" class="wallet-edit-action min-h-[34px] px-3 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-extrabold transition-colors">✓ تم الإصلاح والحفظ</button>') +
+                    '<button type="button" onclick="window.App.deleteWatchlistAlert(\'' + escapeHtml(item.id) + '\')" class="wallet-edit-action min-h-[34px] px-2.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-300 font-bold transition-colors">🗑️</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+            }).join('');
+          }
+
+          window.App.applyWalletCardLockState('watchlist');
+        },
+
+        addWatchlistAlert: function () {
+          var input = document.getElementById('watchlist-new-text');
+          var text = input ? String(input.value || '').trim().slice(0, 500) : '';
+          if (!text) {
+            showToast('اكتب نص التنبيه الفني أولاً', 'warn');
+            if (input) input.focus();
+            return;
+          }
+          if (!Array.isArray(state.db.urgentWatchlist)) state.db.urgentWatchlist = [];
+          state.db.watchlistSeeded = true;
+          var now = Date.now();
+          state.db.urgentWatchlist.unshift({
+            id: generateId('watch'),
+            text: text,
+            resolved: false,
+            createdAt: now,
+            resolvedAt: 0,
+            lastUpdated: now
+          });
+          if (input) input.value = '';
+          persistLocalAndScheduleSync(false);
+          window.App.renderWatchlistCard();
+          window.App.handleWalletCardSaved('watchlist');
+          showToast('تمت إضافة التنبيه الفني ومزامنته ✓', 'success');
+        },
+
+        resolveWatchlistAlert: function (id) {
+          if (!Array.isArray(state.db.urgentWatchlist)) return;
+          var item = state.db.urgentWatchlist.find(function (w) { return w.id === id; });
+          if (!item) return;
+          var now = Date.now();
+          item.resolved = true;
+          item.resolvedAt = now;
+          item.lastUpdated = now;
+          state.db.watchlistSeeded = true;
+          persistLocalAndScheduleSync(false);
+          window.App.renderWatchlistCard();
+          window.App.handleWalletCardSaved('watchlist');
+          showToast('تم توثيق الإصلاح وحفظه بنجاح ✓', 'success');
+        },
+
+        reopenWatchlistAlert: function (id) {
+          if (!Array.isArray(state.db.urgentWatchlist)) return;
+          var item = state.db.urgentWatchlist.find(function (w) { return w.id === id; });
+          if (!item) return;
+          item.resolved = false;
+          item.resolvedAt = 0;
+          item.lastUpdated = Date.now();
+          persistLocalAndScheduleSync(false);
+          window.App.renderWatchlistCard();
+          window.App.resetWalletCardIdleTimer('watchlist');
+          showToast('تمت إعادة فتح التنبيه الفني ✓', 'success');
+        },
+
+        deleteWatchlistAlert: function (id) {
+          if (!Array.isArray(state.db.urgentWatchlist)) return;
+          state.db.urgentWatchlist = state.db.urgentWatchlist.filter(function (w) { return w.id !== id; });
+          state.db.deletedIds[id] = Date.now();
+          state.db.watchlistSeeded = true;
+          persistLocalAndScheduleSync(false);
+          window.App.renderWatchlistCard();
+          window.App.resetWalletCardIdleTimer('watchlist');
+          showToast('تم حذف التنبيه ومزامنة الحذف ✓', 'success');
+        },
+
+        /* -------------------- Maintenance Reserve Piggybank (1.35 EGP/km) -------------------- */
+        computePiggybankStats: function () {
+          var s = (state.db && state.db.settings) || DEFAULT_RATES;
+          var depRate = Number.isFinite(Number(s.depreciationPerKm)) ? Number(s.depreciationPerKm) : 1.35;
+          var pg = (state.db && state.db.piggybank) || { resetAt: 0, lastResetAmount: 0, lastUpdated: 0 };
+          var resetAt = Number(pg.resetAt) || 0;
+          var trips = (state.db && Array.isArray(state.db.trips)) ? state.db.trips : [];
+
+          var totalWear = 0;
+          var totalEffKm = 0;
+          var tripCount = 0;
+
+          trips.forEach(function (t) {
+            var ts = Number(t.createdAt) || Number(t.lastUpdated) || 0;
+            if (resetAt > 0 && ts <= resetAt) return;
+            var fin = computeTripFinancials(t);
+            totalWear += fin.wearCost;
+            totalEffKm += fin.effRoundKm;
+            tripCount += 1;
+          });
+
+          return {
+            balance: Math.round(totalWear),
+            tripCount: tripCount,
+            totalEffKm: Math.round(totalEffKm * 10) / 10,
+            depRate: depRate,
+            resetAt: resetAt,
+            lastResetAmount: Number(pg.lastResetAmount) || 0
+          };
+        },
+
+        renderPiggybankCard: function () {
+          var stats = window.App.computePiggybankStats();
+          var sumPiggy = document.getElementById('wallet-sum-piggy');
+          if (sumPiggy) {
+            sumPiggy.innerHTML = formatNum(stats.balance) + ' <span class="text-xs font-normal text-gray-400">ج.م</span>';
+          }
+          var hdrSub = document.getElementById('wallet-hdr-sub-piggybank');
+          if (hdrSub) {
+            hdrSub.textContent = 'الرصيد المتراكم: ' + formatNum(stats.balance) + ' ج.م · معدل ' + formatNum(stats.depRate, 2) + ' ج.م/كم';
+          }
+          var balEl = document.getElementById('piggy-current-balance');
+          if (balEl) {
+            balEl.innerHTML = formatNum(stats.balance) + ' <span class="text-xs font-normal text-gray-400">ج.م</span>';
+          }
+          var metaEl = document.getElementById('piggy-trips-meta');
+          if (metaEl) {
+            metaEl.textContent = formatNum(stats.tripCount) + ' مشوار · ' + formatNum(stats.totalEffKm, 1) + ' كم فعلي · بمعدل ' + formatNum(stats.depRate, 2) + ' ج.م/كم';
+          }
+          var resetEl = document.getElementById('piggy-reset-meta');
+          if (resetEl) {
+            resetEl.textContent = stats.resetAt > 0
+              ? ('آخر تصفير: ' + formatDateAr(stats.resetAt) + (stats.lastResetAmount > 0 ? (' (مبلغ ' + formatNum(stats.lastResetAmount) + ' ج.م)') : ''))
+              : 'تُجمع تلقائياً من إهلاك كل مشوار محفوظ';
+          }
+        },
+
+        resetPiggybankAfterMaintenance: function () {
+          var stats = window.App.computePiggybankStats();
+          var now = Date.now();
+          state.db.piggybank = {
+            resetAt: now,
+            lastResetAmount: stats.balance,
+            lastUpdated: now
+          };
+          persistLocalAndScheduleSync(false);
+          renderWalletView();
+          window.App.handleWalletCardSaved('piggybank');
+          showToast('تم تصفير حصالة الصيانة وبدء دورة ادخار جديدة ✓', 'success');
         },
 
         saveWalletOdometer: function () {
@@ -7259,6 +8283,7 @@
           persistLocalAndScheduleSync(false);
           renderWalletView();
           window.App._showAdminBadge('badge-wallet-maint');
+          window.App.handleWalletCardSaved('odometer');
           showToast('تم حفظ قراءة العداد الحالية (' + formatNum(curr) + ' كم) ✓', 'success');
         },
 
@@ -7274,6 +8299,7 @@
           persistLocalAndScheduleSync(false);
           renderWalletView();
           window.App._showAdminBadge('badge-wallet-maint');
+          window.App.handleWalletCardSaved('maint');
           showToast('تم حفظ بيانات غيار زيت الموتور ✓', 'success');
         },
 
@@ -8547,6 +9573,9 @@
           }
 
           window.App.renderMaintenanceChecklistsAndHistory();
+          if (window.App.applyWalletCardLockState) {
+            window.App.applyWalletCardLockState('maint');
+          }
         },
 
         _getMaintPackages: function () {
@@ -8789,6 +9818,9 @@
           var isTypingAdm = !!(ae && admRoot && admRoot.contains(ae) && (ae.tagName === 'TEXTAREA' || (ae.tagName === 'INPUT' && ae.type !== 'checkbox')));
           if (walletRoot && !isTypingWallet) {
             walletRoot.innerHTML = window.App._buildMaintChecklistAndHistoryHtml('wallet');
+            if (window.App.applyWalletCardLockState) {
+              window.App.applyWalletCardLockState('maint');
+            }
           }
           if (admRoot && !isTypingAdm) {
             admRoot.innerHTML = window.App._buildMaintChecklistAndHistoryHtml('adm');
@@ -8889,6 +9921,7 @@
           window.App.updateAdminLauncherCardsSummary();
           window.App._showAdminBadge('badge-wallet-maint');
           if (scopePrefix === 'adm') window.App._showAdminBadge('badge-adm-odo');
+          if (scopePrefix === 'wallet') window.App.handleWalletCardSaved('maint');
 
           var hasFirebase = Boolean(window.CloudBridge && window.CloudBridge.isSignedIn());
           var hasDriveToken = Boolean(state.session.driveLinked && hasValidMemoryDriveToken());
@@ -8988,8 +10021,9 @@
           ctx.fillText('مِشوارَك برو • مسارك للإنجاز السياحي', W - 82, 152);
 
           ctx.fillStyle = '#A7F3D0';
-          ctx.font = '700 21px Cairo, system-ui, sans-serif';
-          ctx.fillText('السيارة: شيري تيجو 3 موديل 2021  |  المالك: م. محمد حسن', W - 82, 194);
+          ctx.font = '700 18px Cairo, system-ui, sans-serif';
+          var viCard = (state.db && state.db.vehicleIdentity) || DEFAULT_VEHICLE_IDENTITY;
+          ctx.fillText('المركبة: ' + (viCard.modelName || DEFAULT_VEHICLE_IDENTITY.modelName) + '  |  اللوحة: ' + (viCard.plateNumber || DEFAULT_VEHICLE_IDENTITY.plateNumber), W - 82, 194);
 
           // 3 KPI Boxes Row
           var kpiY = 248;
@@ -9306,9 +10340,10 @@
           }
 
           function drawPageHeader(ctx, pageNum) {
-            // Top Navy & Emerald A4 Certificate Header
-            drawRoundRect(ctx, 44, 42, W - 88, 150, 18);
-            var hdrGrad = ctx.createLinearGradient(44, 42, W - 44, 192);
+            // Top Navy & Emerald A4 Certificate Header (includes dynamic Vehicle Identity)
+            var viPdf = (state.db && state.db.vehicleIdentity) || DEFAULT_VEHICLE_IDENTITY;
+            drawRoundRect(ctx, 44, 42, W - 88, 184, 18);
+            var hdrGrad = ctx.createLinearGradient(44, 42, W - 44, 226);
             hdrGrad.addColorStop(0, '#0B253A');
             hdrGrad.addColorStop(1, '#064E3B');
             ctx.fillStyle = hdrGrad;
@@ -9317,25 +10352,30 @@
             ctx.strokeStyle = '#D97706';
             ctx.stroke();
 
-            drawRoyalShieldOnCanvas(ctx, 118, 117, 102);
+            drawRoyalShieldOnCanvas(ctx, 118, 134, 102);
 
             ctx.textAlign = 'right';
             ctx.fillStyle = '#FCD34D';
-            ctx.font = '800 34px Cairo, system-ui, sans-serif';
-            ctx.fillText('شهادة وسجل الصيانة الدورية المعتمد', W - 76, 98);
+            ctx.font = '800 32px Cairo, system-ui, sans-serif';
+            ctx.fillText('شهادة وسجل الصيانة الدورية المعتمد', W - 76, 94);
 
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = '700 22px Cairo, system-ui, sans-serif';
-            ctx.fillText('مِشوارَك برو • مسارك للإنجاز السياحي', W - 76, 138);
+            ctx.font = '700 21px Cairo, system-ui, sans-serif';
+            ctx.fillText('مِشوارَك برو • مسارك للإنجاز السياحي  |  المالك: م. محمد حسن', W - 76, 132);
 
             ctx.fillStyle = '#A7F3D0';
-            ctx.font = '700 18px Cairo, system-ui, sans-serif';
-            ctx.fillText('المركبة: شيري تيجو 3 موديل 2021  |  المالك: م. محمد حسن  |  العداد الحالي: ' + window.App._toArabicDigits(formatNum(currOdo)) + ' كم', W - 76, 174);
+            ctx.font = '700 17px Cairo, system-ui, sans-serif';
+            ctx.fillText('المركبة: ' + (viPdf.modelName || DEFAULT_VEHICLE_IDENTITY.modelName) + '  |  اللوحة: ' + (viPdf.plateNumber || DEFAULT_VEHICLE_IDENTITY.plateNumber) + '  |  العداد: ' + window.App._toArabicDigits(formatNum(currOdo)) + ' كم', W - 76, 170);
+
+            ctx.fillStyle = '#E2E8F0';
+            ctx.font = '600 15px Cairo, system-ui, sans-serif';
+            var vinEngineLine = 'الشاسيه (VIN): ' + (viPdf.vinNumber || DEFAULT_VEHICLE_IDENTITY.vinNumber) + '  |  الموتور: ' + (viPdf.engineNumber || DEFAULT_VEHICLE_IDENTITY.engineNumber) + (viPdf.ownershipNote ? ('  |  ' + viPdf.ownershipNote) : '');
+            ctx.fillText(vinEngineLine, W - 76, 204);
 
             if (pageNum === 1) {
               // 4-system status strip
               var specs = window.App._getMaintSpecs();
-              var sy = 210;
+              var sy = 244;
               var sw = (W - 88 - 36) / 4;
               specs.forEach(function (sp, idx) {
                 var last = Number.isFinite(Number(oil[sp.lastKey])) ? Number(oil[sp.lastKey]) : 0;
@@ -9362,9 +10402,9 @@
                 ctx.font = '800 15px Cairo, system-ui, sans-serif';
                 ctx.fillText(rem >= 0 ? ('متبقي: ' + window.App._toArabicDigits(formatNum(rem)) + ' كم') : ('متأخر: ' + window.App._toArabicDigits(formatNum(Math.abs(rem))) + ' كم'), sx + sw / 2, sy + 80);
               });
-              return 326;
+              return 360;
             }
-            return 216;
+            return 250;
           }
 
           var curPage = createPageCanvas();
@@ -9749,7 +10789,10 @@
           persistLocalAndScheduleSync(false);
           renderWalletView();
           window.App._showAdminBadge('badge-' + scopePrefix + '-maint-' + key);
-          if (scopePrefix === 'wallet') window.App._showAdminBadge('badge-wallet-maint');
+          if (scopePrefix === 'wallet') {
+            window.App._showAdminBadge('badge-wallet-maint');
+            window.App.handleWalletCardSaved('maint');
+          }
           showToast('تم حفظ إعدادات ' + spec.title + ' بنجاح ✓', 'success');
         },
 
@@ -9770,6 +10813,9 @@
           state.db.oilTracker.lastUpdated = Date.now();
           persistLocalAndScheduleSync(false);
           renderWalletView();
+          if (state.activeTab === 'wallet') {
+            window.App.handleWalletCardSaved('maint');
+          }
           showToast('تمت الصيانة وتصفير عداد (' + spec.title + ') عند ' + formatNum(curr) + ' كم ✓', 'success');
         },
 
@@ -10739,6 +11785,7 @@
 
         openBookingsSection: function () {
           window.App.switchTab('wallet');
+          window.App.toggleWalletCard('bookings', true);
           setTimeout(function () {
             var card = document.getElementById('wallet-bookings-card');
             if (card && typeof card.scrollIntoView === 'function') {
@@ -10782,8 +11829,8 @@
                     '</div>' +
                   '</div>' +
                   '<div class="flex items-center gap-1.5 shrink-0">' +
-                    '<button type="button" onclick="window.App.toggleBookingCompleted(\'' + escapeHtml(b.id) + '\')" class="min-h-[32px] px-2.5 rounded-lg ' + (b.completed ? 'bg-white/10 text-gray-300' : 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/35') + ' text-[11px] font-bold transition-all">' + (b.completed ? 'إعادة' : 'تم ✓') + '</button>' +
-                    '<button type="button" onclick="window.App.deleteBooking(\'' + escapeHtml(b.id) + '\')" class="min-h-[32px] px-2 rounded-lg bg-red-500/15 hover:bg-red-500/30 text-red-300 text-[11px] font-bold transition-all">🗑️</button>' +
+                    '<button type="button" onclick="window.App.toggleBookingCompleted(\'' + escapeHtml(b.id) + '\')" class="wallet-edit-action min-h-[32px] px-2.5 rounded-lg ' + (b.completed ? 'bg-white/10 text-gray-300' : 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/35') + ' text-[11px] font-bold transition-all">' + (b.completed ? 'إعادة' : 'تم ✓') + '</button>' +
+                    '<button type="button" onclick="window.App.deleteBooking(\'' + escapeHtml(b.id) + '\')" class="wallet-edit-action min-h-[32px] px-2 rounded-lg bg-red-500/15 hover:bg-red-500/30 text-red-300 text-[11px] font-bold transition-all">🗑️</button>' +
                   '</div>' +
                 '</div>';
               }).join('');
@@ -10793,6 +11840,7 @@
           if (wEl) wEl.innerHTML = html;
           if (aEl) aEl.innerHTML = html;
 
+          window.App.applyWalletCardLockState('bookings');
           window.App.renderUpcomingBookingBanner();
         },
 
@@ -10847,6 +11895,7 @@
           persistLocalAndScheduleSync(false);
           window.App.renderBookingsLists();
           window.App._showAdminBadge('badge-' + prefix + '-booking');
+          if (prefix === 'wallet') window.App.handleWalletCardSaved('bookings');
           showToast('تم حفظ الحجز القادم ومزامنته سحابياً ✓', 'success');
         },
 
@@ -10858,6 +11907,7 @@
           item.lastUpdated = Date.now();
           persistLocalAndScheduleSync(false);
           window.App.renderBookingsLists();
+          window.App.resetWalletCardIdleTimer('bookings');
           showToast(item.completed ? 'تم تحديد الحجز كمنتهي ✓' : 'تمت إعادة الحجز إلى القائمة النشطة ✓', 'success');
         },
 
@@ -10867,6 +11917,7 @@
           state.db.deletedIds[id] = Date.now();
           persistLocalAndScheduleSync(false);
           window.App.renderBookingsLists();
+          window.App.resetWalletCardIdleTimer('bookings');
           showToast('تم حذف الحجز ومزامنة الحذف ✓', 'success');
         },
 
@@ -11319,6 +12370,8 @@
           }
           loadStoredPosterPhoto();
           renderAll();
+          window.App.bindWalletActivityListeners();
+          window.App.applyAllWalletLocks();
           if (document.fonts && document.fonts.ready) {
             document.fonts.ready.then(function () {
               renderPosterCanvas();
@@ -11810,6 +12863,11 @@
         const remoteOil = {};
         let remotePoster = null;
         let remotePosterUpdated = 0;
+        let remoteVehicle = null;
+        let remoteVehicleUpdated = 0;
+        let remotePiggybank = null;
+        let remotePiggyUpdated = 0;
+        let remoteWatchlistSeeded = false;
         let remoteProfile = null;
         if (userSnap && userSnap.exists()) {
           remoteProfile = userSnap.data();
@@ -11855,6 +12913,26 @@
               lastUpdated: remotePosterUpdated
             };
           }
+          remoteVehicleUpdated = Number(remoteProfile.vehicleUpdatedAt) || 0;
+          if (remoteVehicleUpdated > 0 || remoteProfile.vehicleModelName) {
+            remoteVehicle = {
+              modelName: clampStr(remoteProfile.vehicleModelName, 160, 'شيري تيجو 3 (T11 Facelift 1600 - 2021)'),
+              plateNumber: clampStr(remoteProfile.vehiclePlateNumber, 60, 'ل ي س 2467'),
+              vinNumber: clampStr(remoteProfile.vehicleVinNumber, 60, 'AEGCB21BTMA118801'),
+              engineNumber: clampStr(remoteProfile.vehicleEngineNumber, 60, 'BPMA00046'),
+              ownershipNote: remoteProfile.vehicleOwnershipNote !== undefined ? clampStr(remoteProfile.vehicleOwnershipNote, 300, '') : 'موعد نقل الملكية وتحديث اللوحة: شهر 5 القادم',
+              lastUpdated: remoteVehicleUpdated
+            };
+          }
+          remotePiggyUpdated = Number(remoteProfile.piggybankUpdatedAt) || 0;
+          if (remotePiggyUpdated > 0 || remoteProfile.piggybankResetAt !== undefined) {
+            remotePiggybank = {
+              resetAt: Math.max(0, Math.round(Number(remoteProfile.piggybankResetAt) || 0)),
+              lastResetAmount: clampNum(remoteProfile.piggybankLastResetAmount, 0, 5000000, 0),
+              lastUpdated: remotePiggyUpdated
+            };
+          }
+          remoteWatchlistSeeded = Boolean(remoteProfile.watchlistSeeded);
         }
 
         // 2. If parent profile doesn't exist yet, create it BEFORE querying/writing subcollections
@@ -11862,7 +12940,9 @@
           const s = (localDbSnapshot && localDbSnapshot.settings) || {};
           const o = (localDbSnapshot && localDbSnapshot.oilTracker) || {};
           const p = (localDbSnapshot && localDbSnapshot.posterSettings) || {};
-          const clientTs = Math.max(1, Number(s.lastUpdated) || Number(o.lastUpdated) || Date.now());
+          const v = (localDbSnapshot && localDbSnapshot.vehicleIdentity) || {};
+          const pg = (localDbSnapshot && localDbSnapshot.piggybank) || {};
+          const clientTs = Math.max(1, Math.round(Number(s.lastUpdated) || Number(o.lastUpdated) || Date.now()));
           try {
             await setDoc(userRef, {
               ownerId: uid,
@@ -11905,10 +12985,32 @@
                   posterCairoPrice: clampNum(p.cairoAirportPrice, 0, 1000000, 1750),
                   posterSphinxPrice: clampNum(p.sphinxAirportPrice, 0, 1000000, 2250),
                   posterBorgPrice: clampNum(p.borgElArabAirportPrice, 0, 1000000, 2750),
-                  posterUpdatedAt: Number(p.lastUpdated) || Date.now(),
+                  posterUpdatedAt: Math.round(Number(p.lastUpdated) || Date.now()),
                   updatedAt: serverTimestamp()
                 });
               } catch (posterCreateErr) {}
+            }
+            if ((Number(v.lastUpdated) || 0) > 0 || (Number(pg.lastUpdated) || 0) > 0 || Boolean(localDbSnapshot && localDbSnapshot.watchlistSeeded)) {
+              try {
+                const extrasInit = {
+                  watchlistSeeded: Boolean(localDbSnapshot && localDbSnapshot.watchlistSeeded),
+                  updatedAt: serverTimestamp()
+                };
+                if ((Number(v.lastUpdated) || 0) > 0) {
+                  extrasInit.vehicleModelName = clampStr(v.modelName, 160, 'شيري تيجو 3 (T11 Facelift 1600 - 2021)');
+                  extrasInit.vehiclePlateNumber = clampStr(v.plateNumber, 60, 'ل ي س 2467');
+                  extrasInit.vehicleVinNumber = clampStr(v.vinNumber, 60, 'AEGCB21BTMA118801');
+                  extrasInit.vehicleEngineNumber = clampStr(v.engineNumber, 60, 'BPMA00046');
+                  extrasInit.vehicleOwnershipNote = clampStr(v.ownershipNote, 300, '');
+                  extrasInit.vehicleUpdatedAt = Math.round(Number(v.lastUpdated) || Date.now());
+                }
+                if ((Number(pg.lastUpdated) || 0) > 0) {
+                  extrasInit.piggybankResetAt = Math.max(0, Math.round(Number(pg.resetAt) || 0));
+                  extrasInit.piggybankLastResetAmount = clampNum(pg.lastResetAmount, 0, 5000000, 0);
+                  extrasInit.piggybankUpdatedAt = Math.round(Number(pg.lastUpdated) || Date.now());
+                }
+                await updateDoc(userRef, extrasInit);
+              } catch (extrasInitErr) {}
             }
           } catch (err) {
             handleFirestoreError(err, OperationType.CREATE, profilePath);
@@ -11921,11 +13023,13 @@
         const receiptsPath = 'users/' + uid + '/receipts';
         const bookingsPath = 'users/' + uid + '/bookings';
         const maintPath = 'users/' + uid + '/maintenanceLogs';
+        const watchlistPath = 'users/' + uid + '/watchlist';
         let tripsSnap;
         let fuelSnap;
         let receiptsSnap;
         let bookingsSnap;
         let maintSnap;
+        let watchlistSnap;
 
         try {
           tripsSnap = await getDocs(query(collection(db, 'users', uid, 'trips'), where('ownerId', '==', uid), limit(200)));
@@ -11955,6 +13059,12 @@
           maintSnap = await getDocs(query(collection(db, 'users', uid, 'maintenanceLogs'), where('ownerId', '==', uid), limit(200)));
         } catch (err) {
           handleFirestoreError(err, OperationType.LIST, maintPath);
+        }
+
+        try {
+          watchlistSnap = await getDocs(query(collection(db, 'users', uid, 'watchlist'), where('ownerId', '==', uid), limit(200)));
+        } catch (err) {
+          handleFirestoreError(err, OperationType.LIST, watchlistPath);
         }
 
         const remoteTrips = [];
@@ -12001,7 +13111,7 @@
             if (d.deleted) {
               remoteDeletedIds[docSnap.id] = ts;
             } else {
-              remoteFuel.push({
+              const fuelObj = {
                 id: docSnap.id,
                 odometer: Number(d.odometer) || 0,
                 amount: Number(d.amount) || 0,
@@ -12009,7 +13119,11 @@
                 note: d.note || '',
                 createdAt: ts,
                 lastUpdated: ts
-              });
+              };
+              if (Number.isFinite(Number(d.liters)) && Number(d.liters) > 0) {
+                fuelObj.liters = Number(d.liters);
+              }
+              remoteFuel.push(fuelObj);
             }
           });
         }
@@ -12093,6 +13207,28 @@
           });
         }
 
+        const remoteWatchlist = [];
+        const remoteWatchlistMap = new Map();
+        if (watchlistSnap) {
+          watchlistSnap.forEach((docSnap) => {
+            const d = docSnap.data();
+            remoteWatchlistMap.set(docSnap.id, d);
+            const ts = Number(d.clientUpdatedAt) || 1;
+            if (d.deleted) {
+              remoteDeletedIds[docSnap.id] = ts;
+            } else {
+              remoteWatchlist.push({
+                id: docSnap.id,
+                text: d.text || '',
+                resolved: !!d.resolved,
+                resolvedAt: Math.max(0, Math.round(Number(d.resolvedAt) || 0)),
+                createdAt: ts,
+                lastUpdated: ts
+              });
+            }
+          });
+        }
+
         // 4. Two-way merge via App bridge if remote data exists
         let mergedDb = localDbSnapshot;
         if (window.App && window.App._bridge) {
@@ -12103,6 +13239,10 @@
                 settings: remoteSettings,
                 oilTracker: remoteOil,
                 posterSettings: remotePoster,
+                vehicleIdentity: remoteVehicle,
+                piggybank: remotePiggybank,
+                watchlistSeeded: remoteWatchlistSeeded || remoteWatchlist.length > 0,
+                urgentWatchlist: remoteWatchlist,
                 trips: remoteTrips,
                 fuelLogs: remoteFuel,
                 receipts: remoteReceipts,
@@ -12116,13 +13256,17 @@
           if (res && res.merged) mergedDb = res.merged;
         }
 
-        // 5. Push newer local profile settings/oil updates & Ad Studio poster fields to Firestore
+        // 5. Push newer local profile settings/oil updates & Ad Studio / Vehicle / Piggybank fields to Firestore
         const mergedSettings = mergedDb.settings || {};
         const mergedOil = mergedDb.oilTracker || {};
         const mergedPoster = mergedDb.posterSettings || {};
+        const mergedVehicle = mergedDb.vehicleIdentity || {};
+        const mergedPiggy = mergedDb.piggybank || {};
         const localProfileUpdated = Math.max(Number(mergedSettings.lastUpdated) || 0, Number(mergedOil.lastUpdated) || 0, 1);
         const remoteProfileUpdated = remoteProfile ? (Number(remoteProfile.clientUpdatedAt) || 0) : localProfileUpdated;
         const localPosterUpdated = Number(mergedPoster.lastUpdated) || 0;
+        const localVehicleUpdated = Math.round(Number(mergedVehicle.lastUpdated) || 0);
+        const localPiggyUpdated = Math.round(Number(mergedPiggy.lastUpdated) || 0);
 
         if (remoteProfile && localProfileUpdated > remoteProfileUpdated) {
           try {
@@ -12153,7 +13297,7 @@
               oilCvtInterval: clampNum(mergedOil.cvtInterval, 500, 1000000, 40000),
               oilLastTiresOdometer: clampNum(mergedOil.lastTiresOdometer, 0, 10000000, 30000),
               oilTiresInterval: clampNum(mergedOil.tiresInterval, 500, 1000000, 50000),
-              clientUpdatedAt: localProfileUpdated,
+              clientUpdatedAt: Math.round(localProfileUpdated),
               updatedAt: serverTimestamp()
             });
           } catch (err) {
@@ -12170,10 +13314,37 @@
               posterCairoPrice: clampNum(mergedPoster.cairoAirportPrice, 0, 1000000, 1750),
               posterSphinxPrice: clampNum(mergedPoster.sphinxAirportPrice, 0, 1000000, 2250),
               posterBorgPrice: clampNum(mergedPoster.borgElArabAirportPrice, 0, 1000000, 2750),
-              posterUpdatedAt: localPosterUpdated,
+              posterUpdatedAt: Math.round(localPosterUpdated),
               updatedAt: serverTimestamp()
             });
           } catch (posterUpdateErr) {}
+        }
+
+        if (remoteProfile && (
+          (localVehicleUpdated > remoteVehicleUpdated && localVehicleUpdated > 0) ||
+          (localPiggyUpdated > remotePiggyUpdated && localPiggyUpdated > 0) ||
+          (Boolean(mergedDb.watchlistSeeded) && remoteProfile.watchlistSeeded !== true)
+        )) {
+          try {
+            const walletExtrasUpdate = { updatedAt: serverTimestamp() };
+            if (localVehicleUpdated > remoteVehicleUpdated && localVehicleUpdated > 0) {
+              walletExtrasUpdate.vehicleModelName = clampStr(mergedVehicle.modelName, 160, 'شيري تيجو 3 (T11 Facelift 1600 - 2021)');
+              walletExtrasUpdate.vehiclePlateNumber = clampStr(mergedVehicle.plateNumber, 60, 'ل ي س 2467');
+              walletExtrasUpdate.vehicleVinNumber = clampStr(mergedVehicle.vinNumber, 60, 'AEGCB21BTMA118801');
+              walletExtrasUpdate.vehicleEngineNumber = clampStr(mergedVehicle.engineNumber, 60, 'BPMA00046');
+              walletExtrasUpdate.vehicleOwnershipNote = clampStr(mergedVehicle.ownershipNote, 300, '');
+              walletExtrasUpdate.vehicleUpdatedAt = localVehicleUpdated;
+            }
+            if (localPiggyUpdated > remotePiggyUpdated && localPiggyUpdated > 0) {
+              walletExtrasUpdate.piggybankResetAt = Math.max(0, Math.round(Number(mergedPiggy.resetAt) || 0));
+              walletExtrasUpdate.piggybankLastResetAmount = clampNum(mergedPiggy.lastResetAmount, 0, 5000000, 0);
+              walletExtrasUpdate.piggybankUpdatedAt = localPiggyUpdated;
+            }
+            if (Boolean(mergedDb.watchlistSeeded) && remoteProfile.watchlistSeeded !== true) {
+              walletExtrasUpdate.watchlistSeeded = true;
+            }
+            await updateDoc(userRef, walletExtrasUpdate);
+          } catch (walletExtrasErr) {}
         }
 
         // 6. Push active trips & deletion tombstones
@@ -12286,12 +13457,13 @@
         const activeFuel = Array.isArray(mergedDb.fuelLogs) ? mergedDb.fuelLogs : [];
         for (const f of activeFuel) {
           const sid = sanitizeId(f.id);
-          const localTs = Math.max(1, Number(f.lastUpdated) || Number(f.createdAt) || Date.now());
+          const localTs = Math.max(1, Math.round(Number(f.lastUpdated) || Number(f.createdAt) || Date.now()));
           const rem = remoteFuelMap.get(sid);
+          const hasManualLiters = Number.isFinite(Number(f.liters)) && Number(f.liters) > 0;
           if (!rem) {
             const docPath = fuelPath + '/' + sid;
             try {
-              await setDoc(doc(db, 'users', uid, 'fuelLogs', sid), {
+              const fuelCreatePayload = {
                 id: sid,
                 ownerId: uid,
                 odometer: clampNum(f.odometer, 0, 10000000, 0),
@@ -12302,14 +13474,18 @@
                 clientUpdatedAt: localTs,
                 createdAt: serverTimestamp(),
                 updatedAt: serverTimestamp()
-              });
+              };
+              if (hasManualLiters) {
+                fuelCreatePayload.liters = clampNum(f.liters, 0, 2000, 0);
+              }
+              await setDoc(doc(db, 'users', uid, 'fuelLogs', sid), fuelCreatePayload);
             } catch (err) {
               handleFirestoreError(err, OperationType.CREATE, docPath);
             }
           } else if (localTs > (Number(rem.clientUpdatedAt) || 0) || rem.deleted) {
             const docPath = fuelPath + '/' + sid;
             try {
-              await updateDoc(doc(db, 'users', uid, 'fuelLogs', sid), {
+              const fuelUpdatePayload = {
                 odometer: clampNum(f.odometer, 0, 10000000, 0),
                 amount: clampNum(f.amount, 0, 1000000, 0),
                 literPrice: clampNum(f.literPrice, 0, 1000, 24.5),
@@ -12317,7 +13493,11 @@
                 deleted: false,
                 clientUpdatedAt: localTs,
                 updatedAt: serverTimestamp()
-              });
+              };
+              if (hasManualLiters) {
+                fuelUpdatePayload.liters = clampNum(f.liters, 0, 2000, 0);
+              }
+              await updateDoc(doc(db, 'users', uid, 'fuelLogs', sid), fuelUpdatePayload);
             } catch (err) {
               handleFirestoreError(err, OperationType.UPDATE, docPath);
             }
@@ -12562,6 +13742,65 @@
                 nextDueKm: clampNum(remDoc.nextDueKm, 0, 10000000, 0),
                 deleted: true,
                 clientUpdatedAt: delTs,
+                updatedAt: serverTimestamp()
+              });
+            } catch (err) {
+              handleFirestoreError(err, OperationType.UPDATE, docPath);
+            }
+          }
+        }
+
+        // 11. Push active urgentWatchlist & deletion tombstones
+        const activeWatchlist = Array.isArray(mergedDb.urgentWatchlist) ? mergedDb.urgentWatchlist : [];
+        for (const w of activeWatchlist) {
+          const sid = sanitizeId(w.id);
+          const localTs = Math.max(1, Math.round(Number(w.lastUpdated) || Number(w.createdAt) || Date.now()));
+          const rem = remoteWatchlistMap.get(sid);
+          if (!rem) {
+            const docPath = watchlistPath + '/' + sid;
+            try {
+              await setDoc(doc(db, 'users', uid, 'watchlist', sid), {
+                id: sid,
+                ownerId: uid,
+                text: clampStr(w.text, 500, 'تنبيه فني'),
+                resolved: Boolean(w.resolved),
+                resolvedAt: Math.max(0, Math.round(Number(w.resolvedAt) || 0)),
+                deleted: false,
+                clientUpdatedAt: localTs,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+              });
+            } catch (err) {
+              handleFirestoreError(err, OperationType.CREATE, docPath);
+            }
+          } else if (localTs > (Number(rem.clientUpdatedAt) || 0) || rem.deleted) {
+            const docPath = watchlistPath + '/' + sid;
+            try {
+              await updateDoc(doc(db, 'users', uid, 'watchlist', sid), {
+                text: clampStr(w.text, 500, 'تنبيه فني'),
+                resolved: Boolean(w.resolved),
+                resolvedAt: Math.max(0, Math.round(Number(w.resolvedAt) || 0)),
+                deleted: false,
+                clientUpdatedAt: localTs,
+                updatedAt: serverTimestamp()
+              });
+            } catch (err) {
+              handleFirestoreError(err, OperationType.UPDATE, docPath);
+            }
+          }
+        }
+
+        for (const [remId, remDoc] of remoteWatchlistMap.entries()) {
+          const delTs = Math.round(Number(tombstones[remId]) || 0);
+          if (delTs >= (Number(remDoc.clientUpdatedAt) || 0) && !remDoc.deleted) {
+            const docPath = watchlistPath + '/' + remId;
+            try {
+              await updateDoc(doc(db, 'users', uid, 'watchlist', remId), {
+                text: clampStr(remDoc.text, 500, 'تنبيه محذوف'),
+                resolved: Boolean(remDoc.resolved),
+                resolvedAt: Math.max(0, Math.round(Number(remDoc.resolvedAt) || 0)),
+                deleted: true,
+                clientUpdatedAt: Math.max(1, delTs),
                 updatedAt: serverTimestamp()
               });
             } catch (err) {

@@ -40,6 +40,16 @@
         "tierMaxBaseRate": { "type": "number" },
         "tierMaxFixedFee": { "type": "number" },
         "cityConsumption": { "type": "number" },
+        "vehicleModelName": { "type": "string", "maxLength": 160 },
+        "vehiclePlateNumber": { "type": "string", "maxLength": 60 },
+        "vehicleVinNumber": { "type": "string", "maxLength": 80 },
+        "vehicleEngineNumber": { "type": "string", "maxLength": 80 },
+        "vehicleOwnershipNote": { "type": "string", "maxLength": 300 },
+        "vehicleUpdatedAt": { "type": "number" },
+        "piggybankResetAt": { "type": "number" },
+        "piggybankLastResetAmount": { "type": "number" },
+        "piggybankUpdatedAt": { "type": "number" },
+        "watchlistSeeded": { "type": "boolean" },
         "clientUpdatedAt": { "type": "number" },
         "createdAt": { "type": "string", "format": "date-time" },
         "updatedAt": { "type": "string", "format": "date-time" }
@@ -179,6 +189,7 @@
         "odometer": { "type": "number" },
         "amount": { "type": "number" },
         "literPrice": { "type": "number" },
+        "liters": { "type": "number" },
         "note": { "type": "string", "maxLength": 300 },
         "deleted": { "type": "boolean" },
         "clientUpdatedAt": { "type": "number" },
@@ -191,6 +202,32 @@
         "odometer",
         "amount",
         "literPrice",
+        "deleted",
+        "clientUpdatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WatchlistRecord": {
+      "title": "WatchlistRecord",
+      "description": "Urgent technical inspection alert owned by a single driver.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "text": { "type": "string", "maxLength": 400 },
+        "resolved": { "type": "boolean" },
+        "resolvedAt": { "type": "number" },
+        "deleted": { "type": "boolean" },
+        "clientUpdatedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "text",
+        "resolved",
         "deleted",
         "clientUpdatedAt",
         "createdAt",
@@ -289,6 +326,10 @@
     "/users/{userId}/fuelLogs/{fuelId}": {
       "schema": { "$ref": "#/entities/FuelLogRecord" },
       "description": "Driver fuel and odometer logs isolated under each user UID."
+    },
+    "/users/{userId}/watchlist/{watchId}": {
+      "schema": { "$ref": "#/entities/WatchlistRecord" },
+      "description": "Urgent technical inspection alerts isolated under each user UID."
     },
     "/users/{userId}/maintenanceLogs/{maintId}": {
       "schema": { "$ref": "#/entities/MaintenanceLogRecord" },

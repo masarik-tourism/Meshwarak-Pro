@@ -14,5 +14,6 @@ export const DIRTY_DOZEN_CASES = [
   { name: '10_immutable_field_tampering', path: 'users/u1/trips/t1', op: 'update', expect: 'PERMISSION_DENIED' },
   { name: '11_client_forged_timestamp', path: 'users/u1/fuelLogs/f1', op: 'create', expect: 'PERMISSION_DENIED' },
   { name: '12_non_admin_global_config_write', path: 'appConfig/global', op: 'update', expect: 'PERMISSION_DENIED' },
-  { name: '13_maintenance_shadow_field_injection', path: 'users/u1/maintenanceLogs/m1', op: 'create', expect: 'PERMISSION_DENIED' }
+  { name: '13_maintenance_shadow_field_injection', path: 'users/u1/maintenanceLogs/m1', op: 'create', expect: 'PERMISSION_DENIED' },
+  { name: '14_watchlist_shadow_field_injection', path: 'users/u1/watchlist/w1', op: 'create', expect: 'PERMISSION_DENIED' }
 ];
