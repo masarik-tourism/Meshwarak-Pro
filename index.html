@@ -574,7 +574,7 @@
               <button type="button" id="tier-card-min" onclick="window.App.selectTier('min')" class="text-right p-3.5 rounded-xl border border-white/10 bg-[#0C121E] hover:border-white/25 transition-all flex flex-col justify-between gap-2 min-h-[128px]">
                 <div>
                   <span class="text-xs font-bold text-gray-400 block">الحد الأدنى</span>
-                  <span class="text-[11px] text-gray-500">أقل سعر مقبول</span>
+                  <span id="tier-sub-min" class="text-[11px] text-gray-500">خصم 10% وتقريب خمسيني (عتبة > 25ج)</span>
                 </div>
                 <div class="space-y-0.5">
                   <div id="price-min" class="text-xl font-extrabold text-gray-100 tabular-nums">— <span class="text-xs font-normal text-gray-400">ج.م</span></div>
@@ -587,7 +587,7 @@
               <button type="button" id="tier-card-fair" onclick="window.App.selectTier('fair')" class="text-right p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-950/25 transition-all flex flex-col justify-between gap-2 min-h-[128px] shadow-md shadow-emerald-500/10">
                 <div>
                   <span class="text-xs font-extrabold text-emerald-400 block">السعر المعقول ✓</span>
-                  <span class="text-[11px] text-emerald-200/80">التسعيرة العادلة الأساسية</span>
+                  <span id="tier-sub-fair" class="text-[11px] text-emerald-200/80">المعادلة الأساسية المعتمدة</span>
                 </div>
                 <div class="space-y-0.5">
                   <div id="price-fair" class="text-2xl font-extrabold text-white tabular-nums">— <span class="text-xs font-normal text-emerald-300">ج.م</span></div>
@@ -600,7 +600,7 @@
               <button type="button" id="tier-card-max" onclick="window.App.selectTier('max')" class="text-right p-3.5 rounded-xl border border-white/10 bg-[#0C121E] hover:border-amber-500/40 transition-all flex flex-col justify-between gap-2 min-h-[128px]">
                 <div>
                   <span class="text-xs font-bold text-amber-400 block">الحد الأقصى</span>
-                  <span class="text-[11px] text-gray-500">ذروة / زحمة / انتظار</span>
+                  <span id="tier-sub-max" class="text-[11px] text-gray-500">زيادة 15% وتقريب خمسيني (عتبة > 25ج)</span>
                 </div>
                 <div class="space-y-0.5">
                   <div id="price-max" class="text-xl font-extrabold text-amber-300 tabular-nums">— <span class="text-xs font-normal text-amber-400/70">ج.م</span></div>
@@ -963,14 +963,22 @@
             <svg class="w-5 h-5 text-gray-400 accordion-chevron shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div class="accordion-body px-4 sm:px-5 pb-5 pt-2 border-t border-white/[0.06] space-y-3">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3">
               <div>
-                <label for="set-base-rate" class="block text-xs text-gray-300 mb-1">سعر الكم (ج.م)</label>
-                <input id="set-base-rate" type="number" step="0.1" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
+                <label for="set-base-rate" class="block text-xs text-emerald-400 font-bold mb-1">سعر الكم الأساسي (ج.م)</label>
+                <input id="set-base-rate" type="number" step="0.1" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums border-emerald-500/35" />
               </div>
               <div>
-                <label for="set-fixed-fee" class="block text-xs text-gray-300 mb-1">الرسوم الثابتة (ج.م)</label>
-                <input id="set-fixed-fee" type="number" step="5" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
+                <label for="set-fixed-fee" class="block text-xs text-emerald-400 font-bold mb-1">الرسوم الثابتة الأساسية (ج.م)</label>
+                <input id="set-fixed-fee" type="number" step="5" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums border-emerald-500/35" />
+              </div>
+              <div>
+                <label for="set-min-discount-pct" class="block text-xs text-sky-300 font-bold mb-1">خصم الحد الأدنى (%)</label>
+                <input id="set-min-discount-pct" type="number" step="1" min="0" max="90" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums border-sky-500/35" placeholder="10" />
+              </div>
+              <div>
+                <label for="set-max-markup-pct" class="block text-xs text-amber-300 font-bold mb-1">زيادة الحد الأقصى (%)</label>
+                <input id="set-max-markup-pct" type="number" step="1" min="0" max="300" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums border-amber-500/35" placeholder="15" />
               </div>
               <div>
                 <label for="set-fuel-price" class="block text-xs text-gray-300 mb-1">سعر البنزين (ج.م/لتر)</label>
@@ -981,23 +989,23 @@
                 <input id="set-consumption" type="number" step="0.1" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
               </div>
               <div>
-                <label for="set-maneuver-pct" class="block text-xs text-amber-300 font-bold mb-1">نسبة هالك الدوران والزحمة الإضافية (%)</label>
+                <label for="set-maneuver-pct" class="block text-xs text-amber-300 font-bold mb-1">نسبة هالك الدوران والزحمة (%)</label>
                 <input id="set-maneuver-pct" type="number" step="0.5" min="0" max="50" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums border-amber-500/35" placeholder="5" />
               </div>
               <div>
-                <label for="set-depreciation-km" class="block text-xs text-amber-300 font-bold mb-1">معدل إهلاك السيارة والصيانة (ج.م/كم)</label>
+                <label for="set-depreciation-km" class="block text-xs text-amber-300 font-bold mb-1">معدل الإهلاك والصيانة (ج.م/كم)</label>
                 <input id="set-depreciation-km" type="number" step="0.05" min="0" max="50" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums border-amber-500/35" placeholder="1.35" />
               </div>
               <div>
                 <label for="set-waiting-rate" class="block text-xs text-gray-300 mb-1">ساعة الانتظار (ج.م)</label>
                 <input id="set-waiting-rate" type="number" step="10" class="cockpit-input w-full px-3 text-sm font-bold tabular-nums" />
               </div>
-              <div>
+              <div class="col-span-2 sm:col-span-2 lg:col-span-1">
                 <label for="set-default-origin" class="block text-xs text-gray-300 mb-1">نقطة الانطلاق</label>
                 <input id="set-default-origin" type="text" class="cockpit-input w-full px-3 text-xs font-semibold" />
               </div>
             </div>
-            <p class="text-[11px] text-gray-400 leading-relaxed bg-[#0C121E] p-2.5 rounded-lg border border-white/[0.06]"><span class="text-amber-300 font-bold">💡 حساب صافي الربح الحقيقي:</span> يتم احتساب مسافة الذهاب والعودة مضافاً إليها هالك دوران وزحمة (افتراضياً 5%) لتغطية المناورة والتحويلات، وخصم تكلفة استهلاك البنزين الفعلية + معدل إهلاك وصيانة السيارة (زيوت وفلاتر وكاوتش وفرامل وعفشة بمعدل 1.35 ج.م/كم) لترى ما يتبقى في جيبك بالضبط.</p>
+            <p class="text-[11px] text-gray-400 leading-relaxed bg-[#0C121E] p-2.5 rounded-lg border border-white/[0.06]"><span class="text-emerald-400 font-bold">💡 المعادلة الأساسية والتقريب الخمسيني:</span> "السعر المعقول" هو المعادلة الأساسية الموحدة (سعر الكم + الرسوم الثابتة). يُحسب "الحد الأدنى" بخصم النسبة المحددة و"الحد الأقصى" بزيادة النسبة المحددة، مع تطبيق تقريب خمسيني صارم بعتبة 25 ج (الباقي ≤ 25 يُقرب لأسفل، > 25 يُقرب لأعلى — مثال: 1,925 ⬅️ 1,900 ج، 1,926 ⬅️ 1,950 ج).</p>
             <button type="button" onclick="window.App.saveFormulaSettings()" class="min-h-[46px] w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#062016] font-extrabold text-sm transition-colors">
               حفظ المعادلات ومزامنتها فوراً
             </button>
@@ -1351,8 +1359,8 @@
                 <h4 class="text-sm sm:text-base font-extrabold text-amber-300 truncate">معادلات التسعير الثلاثة</h4>
                 <span class="text-[11px] text-amber-400/80 font-bold shrink-0">فتح ←</span>
               </div>
-              <p class="text-[11px] text-gray-400">الأدنى • السعر المعقول • الحد الأقصى</p>
-              <p id="card-sub-pricing" class="text-[11px] font-bold text-emerald-300 tabular-nums truncate pt-0.5">أدنى 11+330 · معقول 12+350 · أقصى 13.5+400</p>
+              <p class="text-[11px] text-gray-400">المعادلة الموحدة • الحد الأدنى (-%) • الحد الأقصى (+%)</p>
+              <p id="card-sub-pricing" class="text-[11px] font-bold text-emerald-300 tabular-nums truncate pt-0.5">أساسي 12+350 · أدنى -10% · أقصى +15%</p>
             </div>
           </button>
 
@@ -1459,41 +1467,19 @@
       <div class="px-4 sm:px-5 py-3.5 bg-[#0C1422] border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
         <h4 class="text-sm sm:text-base font-extrabold text-amber-300 flex items-center gap-2">
           <span>💰</span>
-          <span>معادلات التسعير الثلاثة (الأدنى • المعقول • الأقصى)</span>
+          <span>معادلات التسعير الثلاثة (المعادلة الموحدة + نسب الحدين الأدنى والأقصى)</span>
         </h4>
         <button type="button" onclick="window.App.closeAdminSectionModal('pricing')" class="min-w-[38px] min-h-[38px] rounded-xl bg-white/10 hover:bg-white/20 text-white text-lg font-bold flex items-center justify-center">×</button>
       </div>
       <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <!-- Tier 1: Minimum Tier -->
-          <div class="p-3.5 rounded-xl bg-[#09101C] border border-sky-500/35 space-y-3">
-            <div class="flex items-center justify-between border-b border-sky-500/20 pb-2">
-              <span class="text-xs font-extrabold text-sky-400">الحد الأدنى (Minimum Tier)</span>
-              <span id="badge-tier-min" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-            </div>
-            <div class="space-y-2">
-              <div>
-                <label for="adm-tier-min-rate" class="block text-[11px] text-gray-300 mb-1">سعر الكيلو (ج.م/كم)</label>
-                <input id="adm-tier-min-rate" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="11" oninput="window.App.updateAdminTierPreview()" />
-              </div>
-              <div>
-                <label for="adm-tier-min-fixed" class="block text-[11px] text-gray-300 mb-1">القيمة الثابتة (ج.م)</label>
-                <input id="adm-tier-min-fixed" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="330" oninput="window.App.updateAdminTierPreview()" />
-              </div>
-            </div>
-            <div class="bg-black/30 p-2 rounded-lg border border-sky-500/15 text-[11px] font-mono text-sky-300 leading-tight">
-              <span class="text-gray-400 text-[10px] block">المعاينة الحية:</span>
-              <span id="adm-preview-tier-min">(المسافة × 11 ج.م) + 330 ج.م</span>
-            </div>
-            <button type="button" onclick="window.App.saveAdminTierMin()" id="btn-save-tier-min" class="min-h-[38px] w-full rounded-lg bg-sky-500 hover:bg-sky-400 text-sky-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm">
-              💾 حفظ الحد الأدنى
-            </button>
-          </div>
-
-          <!-- Tier 2: Standard Fair Tier -->
+          <!-- Card 1: Master Base Formula (السعر المعقول) -->
           <div class="p-3.5 rounded-xl bg-emerald-950/20 border-2 border-emerald-500/40 space-y-3">
             <div class="flex items-center justify-between border-b border-emerald-500/25 pb-2">
-              <span class="text-xs font-extrabold text-emerald-400">السعر المعقول (الأساسي)</span>
+              <div>
+                <span class="text-xs font-extrabold text-emerald-400 block">1. السعر المعقول (المعادلة الأساسية)</span>
+                <span class="text-[10px] text-emerald-200/80">المعادلة المرجعية الموحدة لكافة المستويات</span>
+              </div>
               <span id="badge-tier-fair" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
             </div>
             <div class="space-y-2">
@@ -1507,37 +1493,138 @@
               </div>
             </div>
             <div class="bg-black/30 p-2 rounded-lg border border-emerald-500/20 text-[11px] font-mono text-emerald-300 leading-tight">
-              <span class="text-gray-400 text-[10px] block">المعاينة الحية:</span>
+              <span class="text-gray-400 text-[10px] block">المعادلة الأساسية:</span>
               <span id="adm-preview-tier-fair">(المسافة × 12 ج.م) + 350 ج.م</span>
             </div>
-            <button type="button" onclick="window.App.saveAdminTierFair()" id="btn-save-tier-fair" class="min-h-[38px] w-full rounded-lg bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm">
-              💾 حفظ السعر المعقول
+            <button type="button" onclick="window.App.saveAdminBaseFormula()" id="btn-save-tier-fair" class="min-h-[38px] w-full rounded-lg bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm">
+              💾 حفظ المعادلة الأساسية
             </button>
           </div>
 
-          <!-- Tier 3: Peak / Surge Tier -->
+          <!-- Card 2: Minimum Tier % -->
+          <div class="p-3.5 rounded-xl bg-[#09101C] border border-sky-500/35 space-y-3">
+            <div class="flex items-center justify-between border-b border-sky-500/20 pb-2">
+              <div>
+                <span class="text-xs font-extrabold text-sky-400 block">2. نسبة الحد الأدنى (%)</span>
+                <span class="text-[10px] text-gray-400">خصم % + تقريب خمسيني (عتبة 25 ج)</span>
+              </div>
+              <span id="badge-tier-min" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+            </div>
+            <div class="space-y-2">
+              <div>
+                <label for="adm-min-discount-pct" class="block text-[11px] text-gray-300 mb-1">نسبة الخصم من السعر المعقول (%)</label>
+                <input id="adm-min-discount-pct" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="10" oninput="window.App.updateAdminTierPreview()" />
+              </div>
+              <p class="text-[10px] text-gray-400 leading-relaxed bg-black/20 p-2 rounded-lg border border-sky-500/10">
+                يُحسب بنسبة خصم <span id="adm-min-pct-label" class="text-sky-300 font-bold">10%</span> من السعر المعقول، ثم يُطبق التقريب الخمسيني بعتبة 25 ج.
+              </p>
+            </div>
+            <div class="bg-black/30 p-2 rounded-lg border border-sky-500/15 text-[11px] font-mono text-sky-300 leading-tight">
+              <span class="text-gray-400 text-[10px] block">صيغة الحد الأدنى:</span>
+              <span id="adm-preview-tier-min">تقريب_خمسيني(المعقول × 0.90)</span>
+            </div>
+            <button type="button" onclick="window.App.saveAdminMinDiscount()" id="btn-save-tier-min" class="min-h-[38px] w-full rounded-lg bg-sky-500 hover:bg-sky-400 text-sky-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm">
+              💾 حفظ نسبة الحد الأدنى
+            </button>
+          </div>
+
+          <!-- Card 3: Maximum Tier % -->
           <div class="p-3.5 rounded-xl bg-[#19150B] border border-amber-500/35 space-y-3">
             <div class="flex items-center justify-between border-b border-amber-500/25 pb-2">
-              <span class="text-xs font-extrabold text-amber-400">الحد الأقصى (Peak/Surge)</span>
+              <div>
+                <span class="text-xs font-extrabold text-amber-400 block">3. نسبة الحد الأقصى (%)</span>
+                <span class="text-[10px] text-gray-400">زيادة % + تقريب خمسيني (عتبة 25 ج)</span>
+              </div>
               <span id="badge-tier-max" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
             </div>
             <div class="space-y-2">
               <div>
-                <label for="adm-tier-max-rate" class="block text-[11px] text-gray-300 mb-1">سعر الكيلو (ج.م/كم)</label>
-                <input id="adm-tier-max-rate" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="13.5" oninput="window.App.updateAdminTierPreview()" />
+                <label for="adm-max-markup-pct" class="block text-[11px] text-gray-300 mb-1">نسبة الزيادة عن السعر المعقول (%)</label>
+                <input id="adm-max-markup-pct" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="15" oninput="window.App.updateAdminTierPreview()" />
               </div>
-              <div>
-                <label for="adm-tier-max-fixed" class="block text-[11px] text-gray-300 mb-1">القيمة الثابتة (ج.م)</label>
-                <input id="adm-tier-max-fixed" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="400" oninput="window.App.updateAdminTierPreview()" />
-              </div>
+              <p class="text-[10px] text-gray-400 leading-relaxed bg-black/20 p-2 rounded-lg border border-amber-500/10">
+                يُحسب بنسبة زيادة <span id="adm-max-pct-label" class="text-amber-300 font-bold">15%</span> فوق السعر المعقول، ثم يُطبق التقريب الخمسيني بعتبة 25 ج.
+              </p>
             </div>
             <div class="bg-black/30 p-2 rounded-lg border border-amber-500/20 text-[11px] font-mono text-amber-300 leading-tight">
-              <span class="text-gray-400 text-[10px] block">المعاينة الحية:</span>
-              <span id="adm-preview-tier-max">(المسافة × 13.5 ج.م) + 400 ج.م</span>
+              <span class="text-gray-400 text-[10px] block">صيغة الحد الأقصى:</span>
+              <span id="adm-preview-tier-max">تقريب_خمسيني(المعقول × 1.15)</span>
             </div>
-            <button type="button" onclick="window.App.saveAdminTierMax()" id="btn-save-tier-max" class="min-h-[38px] w-full rounded-lg bg-amber-500 hover:bg-amber-400 text-amber-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm">
-              💾 حفظ الحد الأقصى
+            <button type="button" onclick="window.App.saveAdminMaxMarkup()" id="btn-save-tier-max" class="min-h-[38px] w-full rounded-lg bg-amber-500 hover:bg-amber-400 text-amber-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm">
+              💾 حفظ نسبة الحد الأقصى
             </button>
+          </div>
+        </div>
+
+        <!-- Section 4: Live Example Calculation Box -->
+        <div class="p-4 rounded-xl bg-gradient-to-br from-[#0B1524] via-[#0E1B2E] to-[#0A181E] border-2 border-emerald-500/35 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="text-base">🧮</span>
+              <div>
+                <h5 class="text-xs sm:text-sm font-extrabold text-emerald-300">معاينة حية فورية لمحرك التسعير وقاعدة التقريب الخمسيني</h5>
+                <p class="text-[11px] text-gray-400">تطبيق حي فوري للمعادلة الأساسية ونسب الخصم/الزيادة وعتبة الـ 25 جنيه</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label for="adm-preview-sample-km" class="text-xs text-gray-300 whitespace-nowrap font-bold">مسافة المعاينة:</label>
+              <div class="relative w-24">
+                <input id="adm-preview-sample-km" type="number" step="0.5" min="1" max="2000" value="100" class="cockpit-input w-full px-2 py-1 text-xs font-extrabold tabular-nums pl-6" oninput="window.App.updateAdminTierPreview()" />
+                <span class="absolute left-2 top-1.5 text-[10px] text-gray-400 pointer-events-none">كم</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Test Distance Buttons -->
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span class="text-gray-400 text-[10px]">مسافات سريعة للاختبار:</span>
+            <button type="button" onclick="document.getElementById('adm-preview-sample-km').value=35; window.App.updateAdminTierPreview();" class="px-2 py-0.5 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300">35 كم (المنصورة)</button>
+            <button type="button" onclick="document.getElementById('adm-preview-sample-km').value=100; window.App.updateAdminTierPreview();" class="px-2 py-0.5 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300">100 كم</button>
+            <button type="button" onclick="document.getElementById('adm-preview-sample-km').value=109; window.App.updateAdminTierPreview();" class="px-2 py-0.5 rounded-md bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300">109 كم (مطار القاهرة)</button>
+            <button type="button" onclick="document.getElementById('adm-preview-sample-km').value=149.1; window.App.updateAdminTierPreview();" class="px-2 py-0.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300" title="اختبار عتبة 25 ج (تقريب لأسفل)">149.1 كم (عتبة ≤ 25ج)</button>
+            <button type="button" onclick="document.getElementById('adm-preview-sample-km').value=149.2; window.App.updateAdminTierPreview();" class="px-2 py-0.5 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300" title="اختبار عتبة 26 ج (تقريب لأعلى)">149.2 كم (عتبة > 25ج)</button>
+          </div>
+
+          <!-- 3 Columns Result Preview -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+            <!-- Fair Preview -->
+            <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-right space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-emerald-300">السعر المعقول (الأساسي)</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">بدون خصم/زيادة</span>
+              </div>
+              <div id="adm-calc-fair-value" class="text-xl font-extrabold text-white tabular-nums">1,550 <span class="text-xs font-normal text-emerald-300">ج.م</span></div>
+              <div id="adm-calc-fair-math" class="text-[11px] text-emerald-200/80 font-mono">(100 × 12) + 350 = 1,550 ج.م</div>
+            </div>
+
+            <!-- Min Preview -->
+            <div class="p-3 rounded-xl bg-[#09101C] border border-sky-500/30 text-right space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-sky-300">الحد الأدنى (<span id="adm-calc-min-pct">10%</span>-)</span>
+                <span id="adm-calc-min-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 tabular-nums">باقي 45 > 25 ⬅️ لأعلى</span>
+              </div>
+              <div id="adm-calc-min-value" class="text-xl font-extrabold text-gray-100 tabular-nums">1,400 <span class="text-xs font-normal text-gray-400">ج.م</span></div>
+              <div id="adm-calc-min-math" class="text-[11px] text-gray-300 tabular-nums font-mono">1,550 × 0.90 = 1,395 ج ⬅️ 1,400 ج</div>
+            </div>
+
+            <!-- Max Preview -->
+            <div class="p-3 rounded-xl bg-[#19150B] border border-amber-500/30 text-right space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-amber-300">الحد الأقصى (<span id="adm-calc-max-pct">15%</span>+)</span>
+                <span id="adm-calc-max-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 tabular-nums">باقي 32.5 > 25 ⬅️ لأعلى</span>
+              </div>
+              <div id="adm-calc-max-value" class="text-xl font-extrabold text-amber-300 tabular-nums">1,800 <span class="text-xs font-normal text-amber-400/80">ج.م</span></div>
+              <div id="adm-calc-max-math" class="text-[11px] text-amber-200/80 tabular-nums font-mono">1,550 × 1.15 = 1,782.5 ج ⬅️ 1,800 ج</div>
+            </div>
+          </div>
+
+          <!-- Strict Rounding Rule Callout Banner -->
+          <div class="p-2.5 rounded-lg bg-black/40 border border-white/10 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-gray-300">
+            <div class="flex items-start sm:items-center gap-2">
+              <span class="text-amber-400 font-extrabold text-sm shrink-0">💡</span>
+              <span class="leading-relaxed"><strong>قاعدة التقريب الخمسيني الصارمة (عتبة 25 ج.م):</strong> إذا كان باقي القسمة على 50 أكبر من 25 ج.م (من 26 إلى 49.9 ج) يُقرب لأعلى للمضاعف التالي، وإذا كان 25 ج.م أو أقل (من 0 إلى 25 ج) يُقرب لأسفل للمضاعف الحالي.</span>
+            </div>
+            <span class="px-2 py-1 rounded bg-amber-400/15 border border-amber-400/30 text-amber-300 font-bold text-[11px] whitespace-nowrap shrink-0">1925 ⬅️ 1900 | 1926 ⬅️ 1950</span>
           </div>
         </div>
       </div>
@@ -2202,6 +2289,8 @@
       var DEFAULT_RATES = {
         baseRate: 12,
         fixedFee: 350,
+        minDiscountPercent: 10,
+        maxMarkupPercent: 15,
         tierMinBaseRate: 11,
         tierMinFixedFee: 330,
         tierMaxBaseRate: 13.5,
@@ -2414,6 +2503,18 @@
         return Number(cleaned);
       }
 
+      function round50Strict25(val) {
+        var v = Math.max(0, Number(val) || 0);
+        if (v <= 0) return 0;
+        var clean = Math.round(v * 1e4) / 1e4;
+        var rem = clean % 50;
+        if (rem > 25) {
+          return Math.floor(clean / 50) * 50 + 50;
+        }
+        return Math.floor(clean / 50) * 50;
+      }
+      window.round50Strict25 = round50Strict25;
+
       function parsePosterPriceInput(raw, fallbackVal) {
         var normalized = normalizeArabicEnglishDigits(raw).replace(/[,\u066C\u066B\sج\.م]/g, '').trim();
         if (!normalized) return fallbackVal;
@@ -2543,6 +2644,8 @@
           settings: {
             baseRate: Number(defs.baseRate) || 12,
             fixedFee: Number(defs.fixedFee) || 350,
+            minDiscountPercent: Number.isFinite(Number(defs.minDiscountPercent)) ? Number(defs.minDiscountPercent) : 10,
+            maxMarkupPercent: Number.isFinite(Number(defs.maxMarkupPercent)) ? Number(defs.maxMarkupPercent) : 15,
             tierMinBaseRate: Number.isFinite(Number(defs.tierMinBaseRate)) ? Number(defs.tierMinBaseRate) : 11,
             tierMinFixedFee: Number.isFinite(Number(defs.tierMinFixedFee)) ? Number(defs.tierMinFixedFee) : 330,
             tierMaxBaseRate: Number.isFinite(Number(defs.tierMaxBaseRate)) ? Number(defs.tierMaxBaseRate) : 13.5,
@@ -2589,6 +2692,8 @@
         base.ownerEmail = raw.ownerEmail || base.ownerEmail;
         if (raw.settings && typeof raw.settings === 'object') {
           base.settings = Object.assign({}, base.settings, raw.settings);
+          base.settings.minDiscountPercent = Number.isFinite(Number(base.settings.minDiscountPercent)) ? Number(base.settings.minDiscountPercent) : 10;
+          base.settings.maxMarkupPercent = Number.isFinite(Number(base.settings.maxMarkupPercent)) ? Number(base.settings.maxMarkupPercent) : 15;
           base.settings.maneuveringBufferPct = Number.isFinite(Number(base.settings.maneuveringBufferPct)) ? Number(base.settings.maneuveringBufferPct) : 5;
           base.settings.depreciationPerKm = Number.isFinite(Number(base.settings.depreciationPerKm)) ? Number(base.settings.depreciationPerKm) : 1.35;
           base.settings.tierMinBaseRate = Number.isFinite(Number(base.settings.tierMinBaseRate)) ? Number(base.settings.tierMinBaseRate) : 11;
@@ -4725,6 +4830,8 @@
         var d = Number(distanceKm) || 0;
         var base = Number(s.baseRate) || 12;
         var fixed = Number(s.fixedFee) || 350;
+        var minDisc = Number.isFinite(Number(s.minDiscountPercent)) ? Number(s.minDiscountPercent) : 10;
+        var maxMarkup = Number.isFinite(Number(s.maxMarkupPercent)) ? Number(s.maxMarkupPercent) : 15;
         var fuelP = Number(s.fuelPrice) || 24.5;
         var cons = Number(s.consumption) || 9.5;
         var cityCons = Number.isFinite(Number(s.cityConsumption)) ? Number(s.cityConsumption) : 11.0;
@@ -4733,23 +4840,19 @@
         var bufferPct = Number.isFinite(Number(s.maneuveringBufferPct)) ? Number(s.maneuveringBufferPct) : 5;
         var depRate = Number.isFinite(Number(s.depreciationPerKm)) ? Number(s.depreciationPerKm) : 1.35;
 
-        var minBase = Number.isFinite(Number(s.tierMinBaseRate)) ? Number(s.tierMinBaseRate) : (base - 1);
-        var minFixed = Number.isFinite(Number(s.tierMinFixedFee)) ? Number(s.tierMinFixedFee) : (fixed - 20);
-        var fairBase = base;
-        var fairFixed = fixed;
-        var maxBase = Number.isFinite(Number(s.tierMaxBaseRate)) ? Number(s.tierMaxBaseRate) : (base + 1.5);
-        var maxFixed = Number.isFinite(Number(s.tierMaxFixedFee)) ? Number(s.tierMaxFixedFee) : (fixed + 50);
-
         if (d <= 0) {
           state.calc.prices = { min: 0, fair: 0, max: 0 };
           state.calc.fuelCost = 0;
           state.calc.depreciationCost = 0;
           state.calc.effectiveRoundTripKm = 0;
         } else {
+          var basePrice = (d * base) + fixed;
+          var rawMin = basePrice * (1 - (minDisc / 100));
+          var rawMax = basePrice * (1 + (maxMarkup / 100));
           state.calc.prices = {
-            min: Math.round((d * minBase) + minFixed),
-            fair: Math.round((d * fairBase) + fairFixed),
-            max: Math.round((d * maxBase) + maxFixed)
+            min: round50Strict25(rawMin),
+            fair: Math.round(basePrice),
+            max: round50Strict25(rawMax)
           };
           // Effective round-trip distance with smart 5% maneuvering/wear buffer
           var effRoundKm = (d * 2) * (1 + (bufferPct / 100));
@@ -5333,8 +5436,17 @@
 
       function renderPricingCards() {
         var s = state.db.settings;
-        document.getElementById('pricing-formula-summary').textContent =
-          'المعادلة: ' + formatNum(s.baseRate, 2) + ' ج.م/كم + ' + formatNum(s.fixedFee, 0) + ' ج.م ثابت';
+        var minDisc = Number.isFinite(Number(s.minDiscountPercent)) ? Number(s.minDiscountPercent) : 10;
+        var maxMarkup = Number.isFinite(Number(s.maxMarkupPercent)) ? Number(s.maxMarkupPercent) : 15;
+        var formulaSummaryEl = document.getElementById('pricing-formula-summary');
+        if (formulaSummaryEl) {
+          formulaSummaryEl.textContent =
+            'المعادلة الأساسية: ' + formatNum(s.baseRate, 2) + ' ج.م/كم + ' + formatNum(s.fixedFee, 0) + ' ج.م ثابت (أدنى -' + minDisc + '% · أقصى +' + maxMarkup + '%)';
+        }
+        var subMinEl = document.getElementById('tier-sub-min');
+        if (subMinEl) subMinEl.textContent = 'خصم ' + minDisc + '% وتقريب خمسيني (عتبة > 25ج)';
+        var subMaxEl = document.getElementById('tier-sub-max');
+        if (subMaxEl) subMaxEl.textContent = 'زيادة ' + maxMarkup + '% وتقريب خمسيني (عتبة > 25ج)';
         document.getElementById('waiting-policy-text').textContent =
           'سياسة الانتظار: الساعة الأولى مجاناً، ثم ' + formatNum(s.waitingRate, 0) + ' ج.م / ساعة';
 
@@ -5686,6 +5798,10 @@
         var s = state.db.settings;
         document.getElementById('set-base-rate').value = s.baseRate;
         document.getElementById('set-fixed-fee').value = s.fixedFee;
+        var minDiscEl = document.getElementById('set-min-discount-pct');
+        if (minDiscEl) minDiscEl.value = Number.isFinite(Number(s.minDiscountPercent)) ? s.minDiscountPercent : 10;
+        var maxMarkupEl = document.getElementById('set-max-markup-pct');
+        if (maxMarkupEl) maxMarkupEl.value = Number.isFinite(Number(s.maxMarkupPercent)) ? s.maxMarkupPercent : 15;
         document.getElementById('set-fuel-price').value = s.fuelPrice;
         document.getElementById('set-consumption').value = s.consumption;
         document.getElementById('set-waiting-rate').value = s.waitingRate;
@@ -7087,9 +7203,15 @@
             return;
           }
           var factor = 1 + (pct / 100);
-          var newBase = (Number(state.db.settings.baseRate) * factor).toFixed(2);
+          var newBase = Number((Number(state.db.settings.baseRate) * factor).toFixed(2));
           var newFixed = Math.round(Number(state.db.settings.fixedFee) * factor);
-          previewEl.textContent = 'المعاينة: سعر الكيلومتر سيصبح ' + newBase + ' ج.م، والرسوم الثابتة ' + formatNum(newFixed) + ' ج.م.';
+          var minDisc = Number.isFinite(Number(state.db.settings.minDiscountPercent)) ? Number(state.db.settings.minDiscountPercent) : 10;
+          var maxMarkup = Number.isFinite(Number(state.db.settings.maxMarkupPercent)) ? Number(state.db.settings.maxMarkupPercent) : 15;
+          var sampleBase = (100 * newBase) + newFixed;
+          var sampleFair = Math.round(sampleBase);
+          var sampleMin = round50Strict25(sampleBase * (1 - minDisc / 100));
+          var sampleMax = round50Strict25(sampleBase * (1 + maxMarkup / 100));
+          previewEl.textContent = 'المعاينة لمشوار 100 كم: السعر المعقول ' + formatNum(sampleFair) + ' ج.م (' + newBase + ' ج/كم + ' + formatNum(newFixed) + ' ج)، الحد الأدنى (-' + minDisc + '%): ' + formatNum(sampleMin) + ' ج.م، الحد الأقصى (+' + maxMarkup + '%): ' + formatNum(sampleMax) + ' ج.م.';
         },
 
         applyInflation: function () {
@@ -7106,18 +7228,22 @@
           if (infEl) infEl.value = '';
           persistLocalAndScheduleSync(false);
           renderAll();
-          showToast('تمت زيادة المعادلات بنسبة ' + pct + '% والمزامنة فوراً ✓', 'success');
+          showToast('تمت زيادة المعادلة الأساسية بنسبة ' + pct + '% وتحديث كافة المستويات تلقائياً ✓', 'success');
         },
 
         saveFormulaSettings: function () {
           var s = state.db.settings;
           var vBase = parseLocalizedNumber((document.getElementById('set-base-rate') || {}).value);
           var vFixed = parseLocalizedNumber((document.getElementById('set-fixed-fee') || {}).value);
+          var vMinDisc = parseLocalizedNumber((document.getElementById('set-min-discount-pct') || {}).value);
+          var vMaxMarkup = parseLocalizedNumber((document.getElementById('set-max-markup-pct') || {}).value);
           var vFuel = parseLocalizedNumber((document.getElementById('set-fuel-price') || {}).value);
           var vCons = parseLocalizedNumber((document.getElementById('set-consumption') || {}).value);
           var vWait = parseLocalizedNumber((document.getElementById('set-waiting-rate') || {}).value);
           s.baseRate = (Number.isFinite(vBase) && vBase > 0) ? vBase : 12;
           s.fixedFee = (Number.isFinite(vFixed) && vFixed >= 0) ? vFixed : 350;
+          s.minDiscountPercent = (Number.isFinite(vMinDisc) && vMinDisc >= 0 && vMinDisc <= 90) ? vMinDisc : 10;
+          s.maxMarkupPercent = (Number.isFinite(vMaxMarkup) && vMaxMarkup >= 0 && vMaxMarkup <= 300) ? vMaxMarkup : 15;
           s.fuelPrice = (Number.isFinite(vFuel) && vFuel > 0) ? vFuel : 24.5;
           s.consumption = (Number.isFinite(vCons) && vCons > 0) ? vCons : 9.5;
           s.waitingRate = (Number.isFinite(vWait) && vWait >= 0) ? vWait : 100;
@@ -7131,7 +7257,7 @@
           if (calcOriginEl) calcOriginEl.value = s.defaultOrigin;
           persistLocalAndScheduleSync(false);
           renderAll();
-          showToast('تم حفظ المعادلات ومزامنتها ✓', 'success');
+          showToast('تم حفظ المعادلات ومزامنتها بنجاح وتحديث المستويات الثلاثة ✓', 'success');
         },
 
         saveApiSettings: function () {
@@ -7311,13 +7437,11 @@
             if (el) el.textContent = val;
           };
 
-          var minR = Number.isFinite(Number(s.tierMinBaseRate)) ? Number(s.tierMinBaseRate) : 11;
-          var minF = Number.isFinite(Number(s.tierMinFixedFee)) ? Number(s.tierMinFixedFee) : 330;
-          var fairR = Number(s.baseRate) || 12;
-          var fairF = Number(s.fixedFee) || 350;
-          var maxR = Number.isFinite(Number(s.tierMaxBaseRate)) ? Number(s.tierMaxBaseRate) : 13.5;
-          var maxF = Number.isFinite(Number(s.tierMaxFixedFee)) ? Number(s.tierMaxFixedFee) : 400;
-          setTxt('card-sub-pricing', 'أدنى ' + minR + '+' + Math.round(minF) + ' · معقول ' + fairR + '+' + Math.round(fairF) + ' · أقصى ' + maxR + '+' + Math.round(maxF));
+          var baseR = Number(s.baseRate) || 12;
+          var baseF = Number(s.fixedFee) || 350;
+          var minP = Number.isFinite(Number(s.minDiscountPercent)) ? Number(s.minDiscountPercent) : 10;
+          var maxP = Number.isFinite(Number(s.maxMarkupPercent)) ? Number(s.maxMarkupPercent) : 15;
+          setTxt('card-sub-pricing', 'أساسي ' + baseR + '+' + Math.round(baseF) + ' · أدنى -' + minP + '% · أقصى +' + maxP + '%');
 
           var fuelP = Number(s.fuelPrice) || 24.5;
           var depR = Number.isFinite(Number(s.depreciationPerKm)) ? Number(s.depreciationPerKm) : 1.35;
@@ -7537,18 +7661,61 @@
         },
 
         updateAdminTierPreview: function () {
-          var minR = normalizeArabicEnglishDigits((document.getElementById('adm-tier-min-rate') || {}).value || '') || '11';
-          var minF = normalizeArabicEnglishDigits((document.getElementById('adm-tier-min-fixed') || {}).value || '') || '330';
-          var fairR = normalizeArabicEnglishDigits((document.getElementById('adm-base-rate') || {}).value || '') || '12';
-          var fairF = normalizeArabicEnglishDigits((document.getElementById('adm-fixed-fee') || {}).value || '') || '350';
-          var maxR = normalizeArabicEnglishDigits((document.getElementById('adm-tier-max-rate') || {}).value || '') || '13.5';
-          var maxF = normalizeArabicEnglishDigits((document.getElementById('adm-tier-max-fixed') || {}).value || '') || '400';
-          var elMin = document.getElementById('adm-preview-tier-min');
+          var baseR = window.App._parseAdminNumber('adm-base-rate', 0, 10000, 12, true);
+          var baseF = window.App._parseAdminNumber('adm-fixed-fee', 0, 100000, 350, true);
+          var minP = window.App._parseAdminNumber('adm-min-discount-pct', 0, 90, 10, true);
+          var maxP = window.App._parseAdminNumber('adm-max-markup-pct', 0, 300, 15, true);
+
+          var sampleKmInput = document.getElementById('adm-preview-sample-km');
+          var sampleKm = (sampleKmInput && Number(sampleKmInput.value) > 0) ? Number(sampleKmInput.value) : 100;
+
           var elFair = document.getElementById('adm-preview-tier-fair');
+          var elMin = document.getElementById('adm-preview-tier-min');
           var elMax = document.getElementById('adm-preview-tier-max');
-          if (elMin) elMin.textContent = '(المسافة × ' + minR + ' ج.م) + ' + minF + ' ج.م';
-          if (elFair) elFair.textContent = '(المسافة × ' + fairR + ' ج.م) + ' + fairF + ' ج.م';
-          if (elMax) elMax.textContent = '(المسافة × ' + maxR + ' ج.م) + ' + maxF + ' ج.م';
+          if (elFair) elFair.textContent = '(المسافة × ' + baseR + ' ج.م) + ' + baseF + ' ج.م';
+          if (elMin) elMin.textContent = 'تقريب_خمسيني(المعقول × ' + ((100 - minP) / 100).toFixed(2) + ')';
+          if (elMax) elMax.textContent = 'تقريب_خمسيني(المعقول × ' + ((100 + maxP) / 100).toFixed(2) + ')';
+
+          var minLbl = document.getElementById('adm-min-pct-label');
+          if (minLbl) minLbl.textContent = minP + '%';
+          var maxLbl = document.getElementById('adm-max-pct-label');
+          if (maxLbl) maxLbl.textContent = maxP + '%';
+
+          // Live Calculation for Sample Distance
+          var sampleBasePrice = (sampleKm * baseR) + baseF;
+          var rawMin = sampleBasePrice * (1 - (minP / 100));
+          var roundMin = round50Strict25(rawMin);
+          var rawMax = sampleBasePrice * (1 + (maxP / 100));
+          var roundMax = round50Strict25(rawMax);
+
+          var fairValEl = document.getElementById('adm-calc-fair-value');
+          var fairMathEl = document.getElementById('adm-calc-fair-math');
+          if (fairValEl) fairValEl.innerHTML = formatNum(Math.round(sampleBasePrice)) + ' <span class="text-xs font-normal text-emerald-300">ج.م</span>';
+          if (fairMathEl) fairMathEl.textContent = '(' + formatNum(sampleKm, 1) + ' × ' + baseR + ') + ' + formatNum(baseF) + ' = ' + formatNum(Math.round(sampleBasePrice)) + ' ج.م';
+
+          var minPctEl = document.getElementById('adm-calc-min-pct');
+          var minValEl = document.getElementById('adm-calc-min-value');
+          var minMathEl = document.getElementById('adm-calc-min-math');
+          var minBadgeEl = document.getElementById('adm-calc-min-badge');
+          if (minPctEl) minPctEl.textContent = minP + '%';
+          if (minValEl) minValEl.innerHTML = formatNum(roundMin) + ' <span class="text-xs font-normal text-gray-400">ج.م</span>';
+          if (minMathEl) minMathEl.textContent = formatNum(Math.round(sampleBasePrice)) + ' × ' + ((100 - minP) / 100).toFixed(2) + ' = ' + formatNum(rawMin, 1) + ' ج ⬅️ ' + formatNum(roundMin) + ' ج';
+          if (minBadgeEl) {
+            var remMin = Math.round((rawMin % 50) * 10) / 10;
+            minBadgeEl.textContent = 'باقي ' + remMin + (remMin > 25 ? ' > 25 ⬅️ لأعلى' : ' ≤ 25 ⬅️ لأسفل');
+          }
+
+          var maxPctEl = document.getElementById('adm-calc-max-pct');
+          var maxValEl = document.getElementById('adm-calc-max-value');
+          var maxMathEl = document.getElementById('adm-calc-max-math');
+          var maxBadgeEl = document.getElementById('adm-calc-max-badge');
+          if (maxPctEl) maxPctEl.textContent = maxP + '%';
+          if (maxValEl) maxValEl.innerHTML = formatNum(roundMax) + ' <span class="text-xs font-normal text-amber-400/80">ج.م</span>';
+          if (maxMathEl) maxMathEl.textContent = formatNum(Math.round(sampleBasePrice)) + ' × ' + ((100 + maxP) / 100).toFixed(2) + ' = ' + formatNum(rawMax, 1) + ' ج ⬅️ ' + formatNum(roundMax) + ' ج';
+          if (maxBadgeEl) {
+            var remMax = Math.round((rawMax % 50) * 10) / 10;
+            maxBadgeEl.textContent = 'باقي ' + remMax + (remMax > 25 ? ' > 25 ⬅️ لأعلى' : ' ≤ 25 ⬅️ لأسفل');
+          }
         },
 
         renderAdminShortcutsList: function () {
@@ -7658,31 +7825,53 @@
           await window.App._commitAdminSave({ applySettings: false, toastMsg: 'تمت إضافة الاختصار الجديد للواجهة ✓' });
         },
 
-        saveAdminTierMin: async function () {
-          var rate = window.App._parseAdminNumber('adm-tier-min-rate', 0, 10000, 11, true);
-          var fixed = window.App._parseAdminNumber('adm-tier-min-fixed', 0, 100000, 330, true);
-          state.globalConfig.defaults.tierMinBaseRate = rate;
-          state.globalConfig.defaults.tierMinFixedFee = fixed;
-          window.App.updateAdminTierPreview();
-          await window.App._commitAdminSave({ badgeId: 'badge-tier-min', toastMsg: 'تم حفظ معادلة الحد الأدنى بنجاح ✓' });
-        },
-
-        saveAdminTierFair: async function () {
+        saveAdminBaseFormula: async function () {
           var rate = window.App._parseAdminNumber('adm-base-rate', 0, 10000, 12, true);
           var fixed = window.App._parseAdminNumber('adm-fixed-fee', 0, 100000, 350, true);
           state.globalConfig.defaults.baseRate = rate;
           state.globalConfig.defaults.fixedFee = fixed;
+          var minDisc = state.globalConfig.defaults.minDiscountPercent || 10;
+          var maxMarkup = state.globalConfig.defaults.maxMarkupPercent || 15;
+          state.globalConfig.defaults.tierMinBaseRate = Math.round(rate * (1 - minDisc / 100) * 100) / 100;
+          state.globalConfig.defaults.tierMinFixedFee = Math.round(fixed * (1 - minDisc / 100));
+          state.globalConfig.defaults.tierMaxBaseRate = Math.round(rate * (1 + maxMarkup / 100) * 100) / 100;
+          state.globalConfig.defaults.tierMaxFixedFee = Math.round(fixed * (1 + maxMarkup / 100));
           window.App.updateAdminTierPreview();
-          await window.App._commitAdminSave({ badgeId: 'badge-tier-fair', toastMsg: 'تم حفظ معادلة السعر المعقول بنجاح ✓' });
+          await window.App._commitAdminSave({ badgeId: 'badge-tier-fair', toastMsg: 'تم حفظ المعادلة الأساسية بنجاح وتحديث كافة المستويات ✓' });
+        },
+
+        saveAdminTierFair: async function () {
+          await window.App.saveAdminBaseFormula();
+        },
+
+        saveAdminMinDiscount: async function () {
+          var pct = window.App._parseAdminNumber('adm-min-discount-pct', 0, 90, 10, true);
+          state.globalConfig.defaults.minDiscountPercent = pct;
+          var rate = state.globalConfig.defaults.baseRate || 12;
+          var fixed = state.globalConfig.defaults.fixedFee || 350;
+          state.globalConfig.defaults.tierMinBaseRate = Math.round(rate * (1 - pct / 100) * 100) / 100;
+          state.globalConfig.defaults.tierMinFixedFee = Math.round(fixed * (1 - pct / 100));
+          window.App.updateAdminTierPreview();
+          await window.App._commitAdminSave({ badgeId: 'badge-tier-min', toastMsg: 'تم حفظ نسبة خصم الحد الأدنى (' + pct + '%) بنجاح ✓' });
+        },
+
+        saveAdminTierMin: async function () {
+          await window.App.saveAdminMinDiscount();
+        },
+
+        saveAdminMaxMarkup: async function () {
+          var pct = window.App._parseAdminNumber('adm-max-markup-pct', 0, 300, 15, true);
+          state.globalConfig.defaults.maxMarkupPercent = pct;
+          var rate = state.globalConfig.defaults.baseRate || 12;
+          var fixed = state.globalConfig.defaults.fixedFee || 350;
+          state.globalConfig.defaults.tierMaxBaseRate = Math.round(rate * (1 + pct / 100) * 100) / 100;
+          state.globalConfig.defaults.tierMaxFixedFee = Math.round(fixed * (1 + pct / 100));
+          window.App.updateAdminTierPreview();
+          await window.App._commitAdminSave({ badgeId: 'badge-tier-max', toastMsg: 'تم حفظ نسبة زيادة الحد الأقصى (' + pct + '%) بنجاح ✓' });
         },
 
         saveAdminTierMax: async function () {
-          var rate = window.App._parseAdminNumber('adm-tier-max-rate', 0, 10000, 13.5, true);
-          var fixed = window.App._parseAdminNumber('adm-tier-max-fixed', 0, 100000, 400, true);
-          state.globalConfig.defaults.tierMaxBaseRate = rate;
-          state.globalConfig.defaults.tierMaxFixedFee = fixed;
-          window.App.updateAdminTierPreview();
-          await window.App._commitAdminSave({ badgeId: 'badge-tier-max', toastMsg: 'تم حفظ معادلة الحد الأقصى بنجاح ✓' });
+          await window.App.saveAdminMaxMarkup();
         },
 
         saveAdminFuelPrice: async function () {
@@ -7788,25 +7977,28 @@
           var factor = 1 + (pct / 100);
           var defs = (state.globalConfig && state.globalConfig.defaults) || DEFAULT_RATES;
           var s = (state.db && state.db.settings) || defs;
-          var minR = Number.isFinite(Number(s.tierMinBaseRate)) ? Number(s.tierMinBaseRate) : 11;
-          var minF = Number.isFinite(Number(s.tierMinFixedFee)) ? Number(s.tierMinFixedFee) : 330;
           var fairR = Number(s.baseRate) || 12;
           var fairF = Number(s.fixedFee) || 350;
-          var maxR = Number.isFinite(Number(s.tierMaxBaseRate)) ? Number(s.tierMaxBaseRate) : 13.5;
-          var maxF = Number.isFinite(Number(s.tierMaxFixedFee)) ? Number(s.tierMaxFixedFee) : 400;
+          var minDisc = Number.isFinite(Number(s.minDiscountPercent)) ? Number(s.minDiscountPercent) : 10;
+          var maxMarkup = Number.isFinite(Number(s.maxMarkupPercent)) ? Number(s.maxMarkupPercent) : 15;
 
-          var nMinR = Math.round(minR * factor * 100) / 100;
-          var nMinF = Math.round(minF * factor);
           var nFairR = Math.round(fairR * factor * 100) / 100;
           var nFairF = Math.round(fairF * factor);
-          var nMaxR = Math.round(maxR * factor * 100) / 100;
-          var nMaxF = Math.round(maxF * factor);
+
+          var newSampleBase = 100 * nFairR + nFairF;
+          var newSampleFair = Math.round(newSampleBase);
+          var newSampleMin = round50Strict25(newSampleBase * (1 - minDisc / 100));
+          var newSampleMax = round50Strict25(newSampleBase * (1 + maxMarkup / 100));
 
           previewEl.innerHTML =
             '<div class="font-bold text-emerald-300 mb-1">معاينة التعديل بنسبة (' + escapeHtml(String(pct)) + '%):</div>' +
-            '<div class="tabular-nums">• <span class="text-sky-300 font-bold">الحد الأدنى:</span> (' + minR + ' + ' + minF + ') ⬅️ <strong class="text-white">' + nMinR + ' ج/كم + ' + formatNum(nMinF) + ' ج.م</strong></div>' +
-            '<div class="tabular-nums">• <span class="text-emerald-300 font-bold">السعر المعقول:</span> (' + fairR + ' + ' + fairF + ') ⬅️ <strong class="text-white">' + nFairR + ' ج/كم + ' + formatNum(nFairF) + ' ج.م</strong></div>' +
-            '<div class="tabular-nums">• <span class="text-amber-300 font-bold">الحد الأقصى:</span> (' + maxR + ' + ' + maxF + ') ⬅️ <strong class="text-white">' + nMaxR + ' ج/كم + ' + formatNum(nMaxF) + ' ج.م</strong></div>';
+            '<div class="tabular-nums">• <span class="text-emerald-300 font-bold">المعادلة الأساسية (المعقول):</span> (' + fairR + ' + ' + fairF + ') ⬅️ <strong class="text-white">' + nFairR + ' ج/كم + ' + formatNum(nFairF) + ' ج.م</strong></div>' +
+            '<div class="tabular-nums text-xs text-gray-300 mt-1">تجربة مشوار 100 كم بعد الزيادة والتقريب الخمسيني (عتبة > 25ج):</div>' +
+            '<div class="flex flex-wrap items-center gap-2 mt-1 tabular-nums text-xs">' +
+              '<span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">الحد الأدنى (-' + minDisc + '%): <strong>' + formatNum(newSampleMin) + ' ج.م</strong></span>' +
+              '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">السعر المعقول: <strong>' + formatNum(newSampleFair) + ' ج.م</strong></span>' +
+              '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">الحد الأقصى (+' + maxMarkup + '%): <strong>' + formatNum(newSampleMax) + ' ج.م</strong></span>' +
+            '</div>';
         },
 
         applyAdminInflation: async function () {
@@ -7820,26 +8012,31 @@
           var defs = state.globalConfig.defaults || Object.assign({}, DEFAULT_RATES);
           var s = (state.db && state.db.settings) || defs;
 
-          var curMinR = Number.isFinite(Number(s.tierMinBaseRate)) ? Number(s.tierMinBaseRate) : (Number(defs.tierMinBaseRate) || 11);
-          var curMinF = Number.isFinite(Number(s.tierMinFixedFee)) ? Number(s.tierMinFixedFee) : (Number(defs.tierMinFixedFee) || 330);
           var curFairR = Number(s.baseRate) || Number(defs.baseRate) || 12;
           var curFairF = Number(s.fixedFee) || Number(defs.fixedFee) || 350;
-          var curMaxR = Number.isFinite(Number(s.tierMaxBaseRate)) ? Number(s.tierMaxBaseRate) : (Number(defs.tierMaxBaseRate) || 13.5);
-          var curMaxF = Number.isFinite(Number(s.tierMaxFixedFee)) ? Number(s.tierMaxFixedFee) : (Number(defs.tierMaxFixedFee) || 400);
+          var minDisc = Number.isFinite(Number(s.minDiscountPercent)) ? Number(s.minDiscountPercent) : 10;
+          var maxMarkup = Number.isFinite(Number(s.maxMarkupPercent)) ? Number(s.maxMarkupPercent) : 15;
 
-          defs.tierMinBaseRate = Math.max(1, Math.round(curMinR * factor * 100) / 100);
-          defs.tierMinFixedFee = Math.max(0, Math.round(curMinF * factor));
-          defs.baseRate = Math.max(1, Math.round(curFairR * factor * 100) / 100);
-          defs.fixedFee = Math.max(0, Math.round(curFairF * factor));
-          defs.tierMaxBaseRate = Math.max(1, Math.round(curMaxR * factor * 100) / 100);
-          defs.tierMaxFixedFee = Math.max(0, Math.round(curMaxF * factor));
+          var newFairR = Math.max(1, Math.round(curFairR * factor * 100) / 100);
+          var newFairF = Math.max(0, Math.round(curFairF * factor));
+
+          defs.baseRate = newFairR;
+          defs.fixedFee = newFairF;
+          defs.minDiscountPercent = minDisc;
+          defs.maxMarkupPercent = maxMarkup;
+          defs.tierMinBaseRate = Math.max(1, Math.round(newFairR * (1 - minDisc / 100) * 100) / 100);
+          defs.tierMinFixedFee = Math.max(0, Math.round(newFairF * (1 - minDisc / 100)));
+          defs.tierMaxBaseRate = Math.max(1, Math.round(newFairR * (1 + maxMarkup / 100) * 100) / 100);
+          defs.tierMaxFixedFee = Math.max(0, Math.round(newFairF * (1 + maxMarkup / 100)));
           state.globalConfig.defaults = defs;
 
           if (state.db && state.db.settings) {
-            state.db.settings.tierMinBaseRate = defs.tierMinBaseRate;
-            state.db.settings.tierMinFixedFee = defs.tierMinFixedFee;
             state.db.settings.baseRate = defs.baseRate;
             state.db.settings.fixedFee = defs.fixedFee;
+            state.db.settings.minDiscountPercent = defs.minDiscountPercent;
+            state.db.settings.maxMarkupPercent = defs.maxMarkupPercent;
+            state.db.settings.tierMinBaseRate = defs.tierMinBaseRate;
+            state.db.settings.tierMinFixedFee = defs.tierMinFixedFee;
             state.db.settings.tierMaxBaseRate = defs.tierMaxBaseRate;
             state.db.settings.tierMaxFixedFee = defs.tierMaxFixedFee;
             state.db.settings.lastUpdated = Date.now();
@@ -7851,7 +8048,7 @@
           await window.App._commitAdminSave({
             applySettings: true,
             badgeId: 'badge-adm-inflation',
-            toastMsg: 'تم تطبيق زيادة (' + pct + '%) على كافة المعادلات الثلاثة ومزامنتها ✓'
+            toastMsg: 'تم تطبيق زيادة (' + pct + '%) على المعادلة الأساسية والنسب ومزامنتها ✓'
           });
         },
 
@@ -7893,12 +8090,14 @@
 
         saveAllAdminAndSyncCloud: async function () {
           var s = state.globalConfig.defaults || Object.assign({}, DEFAULT_RATES);
-          s.tierMinBaseRate = window.App._parseAdminNumber('adm-tier-min-rate', 0, 10000, 11, true);
-          s.tierMinFixedFee = window.App._parseAdminNumber('adm-tier-min-fixed', 0, 100000, 330, true);
           s.baseRate = window.App._parseAdminNumber('adm-base-rate', 0, 10000, 12, true);
           s.fixedFee = window.App._parseAdminNumber('adm-fixed-fee', 0, 100000, 350, true);
-          s.tierMaxBaseRate = window.App._parseAdminNumber('adm-tier-max-rate', 0, 10000, 13.5, true);
-          s.tierMaxFixedFee = window.App._parseAdminNumber('adm-tier-max-fixed', 0, 100000, 400, true);
+          s.minDiscountPercent = window.App._parseAdminNumber('adm-min-discount-pct', 0, 90, 10, true);
+          s.maxMarkupPercent = window.App._parseAdminNumber('adm-max-markup-pct', 0, 300, 15, true);
+          s.tierMinBaseRate = Math.round(s.baseRate * (1 - s.minDiscountPercent / 100) * 100) / 100;
+          s.tierMinFixedFee = Math.round(s.fixedFee * (1 - s.minDiscountPercent / 100));
+          s.tierMaxBaseRate = Math.round(s.baseRate * (1 + s.maxMarkupPercent / 100) * 100) / 100;
+          s.tierMaxFixedFee = Math.round(s.fixedFee * (1 + s.maxMarkupPercent / 100));
           s.fuelPrice = window.App._parseAdminNumber('adm-fuel-price', 0, 1000, 24.5, false);
           s.consumption = window.App._parseAdminNumber('adm-consumption', 0, 200, 9.5, false);
           s.cityConsumption = window.App._parseAdminNumber('adm-city-consumption', 0, 200, 11.0, false);
@@ -7993,12 +8192,10 @@
             var el = document.getElementById(id);
             if (el) el.value = (v !== undefined && v !== null) ? String(v) : '';
           };
-          setVal('adm-tier-min-rate', Number.isFinite(Number(s.tierMinBaseRate)) ? s.tierMinBaseRate : (Number.isFinite(Number(defs.tierMinBaseRate)) ? defs.tierMinBaseRate : 11));
-          setVal('adm-tier-min-fixed', Number.isFinite(Number(s.tierMinFixedFee)) ? s.tierMinFixedFee : (Number.isFinite(Number(defs.tierMinFixedFee)) ? defs.tierMinFixedFee : 330));
           setVal('adm-base-rate', Number.isFinite(Number(s.baseRate)) ? s.baseRate : defs.baseRate);
           setVal('adm-fixed-fee', Number.isFinite(Number(s.fixedFee)) ? s.fixedFee : defs.fixedFee);
-          setVal('adm-tier-max-rate', Number.isFinite(Number(s.tierMaxBaseRate)) ? s.tierMaxBaseRate : (Number.isFinite(Number(defs.tierMaxBaseRate)) ? defs.tierMaxBaseRate : 13.5));
-          setVal('adm-tier-max-fixed', Number.isFinite(Number(s.tierMaxFixedFee)) ? s.tierMaxFixedFee : (Number.isFinite(Number(defs.tierMaxFixedFee)) ? defs.tierMaxFixedFee : 400));
+          setVal('adm-min-discount-pct', Number.isFinite(Number(s.minDiscountPercent)) ? s.minDiscountPercent : (Number.isFinite(Number(defs.minDiscountPercent)) ? defs.minDiscountPercent : 10));
+          setVal('adm-max-markup-pct', Number.isFinite(Number(s.maxMarkupPercent)) ? s.maxMarkupPercent : (Number.isFinite(Number(defs.maxMarkupPercent)) ? defs.maxMarkupPercent : 15));
 
           setVal('adm-fuel-price', Number.isFinite(Number(s.fuelPrice)) ? s.fuelPrice : defs.fuelPrice);
           setVal('adm-consumption', Number.isFinite(Number(s.consumption)) ? s.consumption : (defs.consumption || 9.5));
@@ -8336,12 +8533,14 @@
             return b.net - a.net;
           }).slice(0, 3);
 
-          var minR = Number.isFinite(Number(s.tierMinBaseRate)) ? Number(s.tierMinBaseRate) : 11;
-          var minF = Number.isFinite(Number(s.tierMinFixedFee)) ? Number(s.tierMinFixedFee) : 330;
           var fairR = Number(s.baseRate) || 12;
           var fairF = Number(s.fixedFee) || 350;
-          var maxR = Number.isFinite(Number(s.tierMaxBaseRate)) ? Number(s.tierMaxBaseRate) : 13.5;
-          var maxF = Number.isFinite(Number(s.tierMaxFixedFee)) ? Number(s.tierMaxFixedFee) : 400;
+          var minDiscPct = Number.isFinite(Number(s.minDiscountPercent)) ? Number(s.minDiscountPercent) : 10;
+          var maxMarkupPct = Number.isFinite(Number(s.maxMarkupPercent)) ? Number(s.maxMarkupPercent) : 15;
+          var minR = Math.round(fairR * (1 - minDiscPct / 100) * 100) / 100;
+          var minF = Math.round(fairF * (1 - minDiscPct / 100));
+          var maxR = Math.round(fairR * (1 + maxMarkupPct / 100) * 100) / 100;
+          var maxF = Math.round(fairF * (1 + maxMarkupPct / 100));
           var fuelP = Number(s.fuelPrice) || 24.5;
           var cons = Number(s.consumption) || 9.5;
           var depRate = Number.isFinite(Number(s.depreciationPerKm)) ? Number(s.depreciationPerKm) : 1.35;
@@ -9979,13 +10178,28 @@
             },
             onGlobalConfigLoaded: function (cfg) {
               if (!cfg) return;
+              var baseR = Number(cfg.baseRate) || DEFAULT_RATES.baseRate;
+              var baseF = Number(cfg.fixedFee) || DEFAULT_RATES.fixedFee;
+              var minDisc = Number.isFinite(Number(cfg.minDiscountPercent))
+                ? Number(cfg.minDiscountPercent)
+                : (Number.isFinite(Number(cfg.tierMinBaseRate)) && baseR > 0
+                    ? Math.max(0, Math.min(90, Math.round((1 - (Number(cfg.tierMinBaseRate) / baseR)) * 100)))
+                    : (DEFAULT_RATES.minDiscountPercent || 10));
+              var maxMarkup = Number.isFinite(Number(cfg.maxMarkupPercent))
+                ? Number(cfg.maxMarkupPercent)
+                : (Number.isFinite(Number(cfg.tierMaxBaseRate)) && baseR > 0
+                    ? Math.max(0, Math.min(200, Math.round(((Number(cfg.tierMaxBaseRate) / baseR) - 1) * 100)))
+                    : (DEFAULT_RATES.maxMarkupPercent || 15));
+
               state.globalConfig.defaults = {
-                baseRate: Number(cfg.baseRate) || DEFAULT_RATES.baseRate,
-                fixedFee: Number(cfg.fixedFee) || DEFAULT_RATES.fixedFee,
-                tierMinBaseRate: Number.isFinite(Number(cfg.tierMinBaseRate)) ? Number(cfg.tierMinBaseRate) : DEFAULT_RATES.tierMinBaseRate,
-                tierMinFixedFee: Number.isFinite(Number(cfg.tierMinFixedFee)) ? Number(cfg.tierMinFixedFee) : DEFAULT_RATES.tierMinFixedFee,
-                tierMaxBaseRate: Number.isFinite(Number(cfg.tierMaxBaseRate)) ? Number(cfg.tierMaxBaseRate) : DEFAULT_RATES.tierMaxBaseRate,
-                tierMaxFixedFee: Number.isFinite(Number(cfg.tierMaxFixedFee)) ? Number(cfg.tierMaxFixedFee) : DEFAULT_RATES.tierMaxFixedFee,
+                baseRate: baseR,
+                fixedFee: baseF,
+                minDiscountPercent: minDisc,
+                maxMarkupPercent: maxMarkup,
+                tierMinBaseRate: Math.round(baseR * (1 - minDisc / 100) * 100) / 100,
+                tierMinFixedFee: Math.round(baseF * (1 - minDisc / 100)),
+                tierMaxBaseRate: Math.round(baseR * (1 + maxMarkup / 100) * 100) / 100,
+                tierMaxFixedFee: Math.round(baseF * (1 + maxMarkup / 100)),
                 fuelPrice: Number(cfg.fuelPrice) || DEFAULT_RATES.fuelPrice,
                 consumption: Number(cfg.consumption) || DEFAULT_RATES.consumption,
                 cityConsumption: Number.isFinite(Number(cfg.cityConsumption)) ? Number(cfg.cityConsumption) : DEFAULT_RATES.cityConsumption,
