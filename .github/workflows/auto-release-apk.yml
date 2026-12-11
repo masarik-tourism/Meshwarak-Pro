@@ -65,8 +65,25 @@ jobs:
           npx cap add android
 
           mkdir -p assets
-          node -e 'const fs=require("fs"), sharp=require("sharp"); const html=fs.readFileSync("www/index.html","utf8"); const m=html.match(/id="app-favicon"[^>]*href="data:image\/svg\+xml,([^"]+)"/); if(!m) throw new Error("SVG favicon missing"); const svg=decodeURIComponent(m[1]); sharp(Buffer.from(svg)).resize(1024,1024).png().toFile("assets/icon.png").then(()=>console.log("Generated 1024x1024 assets/icon.png"));'
-          npx @capacitor/assets generate --android --iconBackgroundColor '#090D16' --iconBackgroundColorDark '#090D16' --splashBackgroundColor '#090D16' --splashBackgroundColorDark '#090D16'
+          if [ -f "$WORK_DIR/assets/icon.png" ]; then
+            cp "$WORK_DIR/assets/icon.png" assets/icon.png
+            echo "Copied repository 1024x1024 assets/icon.png"
+          else
+            node -e '
+              (async () => {
+                const fs = require("fs"), sharp = require("sharp");
+                const html = fs.readFileSync("www/index.html", "utf8");
+                const m = html.match(/id="app-favicon"[^>]*href="data:image\/svg\+xml,([^"]+)"/);
+                if (!m) throw new Error("SVG favicon missing");
+                const fgSvg = decodeURIComponent(m[1]);
+                const bgSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#0F172A"/></svg>`;
+                const fgBuf = await sharp(Buffer.from(fgSvg)).resize(798, 798).png().toBuffer();
+                await sharp(Buffer.from(bgSvg)).composite([{ input: fgBuf, top: 113, left: 113 }]).resize(1024, 1024).png().toFile("assets/icon.png");
+                console.log("Generated 1024x1024 assets/icon.png");
+              })().catch(err => { console.error(err); process.exit(1); });
+            '
+          fi
+          npx @capacitor/assets generate --android --iconBackgroundColor '#0F172A' --iconBackgroundColorDark '#0F172A' --splashBackgroundColor '#0F172A' --splashBackgroundColorDark '#0F172A'
 
           node -e 'const fs=require("fs"); const p="android/app/src/main/AndroidManifest.xml"; let xml=fs.readFileSync(p,"utf8"); const perms=["<uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\" />","<uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" />","<uses-feature android:name=\"android.hardware.location.gps\" android:required=\"false\" />","<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" android:maxSdkVersion=\"29\" />","<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\" android:maxSdkVersion=\"32\" />"]; const missing=perms.filter(x=>!xml.includes(x)); if(missing.length){ xml=xml.replace(/<application\b/, missing.join("\n    ")+"\n\n    <application"); fs.writeFileSync(p,xml,"utf8"); } console.log("Injected GPS & Storage permissions into AndroidManifest.xml");'
 
