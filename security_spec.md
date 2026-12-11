@@ -2,9 +2,9 @@
 
 ## 1. Data Invariants
 1. Every driver profile (`/users/{userId}`) belongs strictly to `userId == request.auth.uid` with `email_verified == true`, and `ownerId` is immutable after creation.
-2. Every trip (`/users/{userId}/trips/{tripId}`) and fuel log (`/users/{userId}/fuelLogs/{fuelId}`) cannot exist without a valid parent `/users/{userId}` document and matching `ownerId == userId == request.auth.uid`.
-3. Every document ID (`userId`, `tripId`, `fuelId`, `configId`) must match `^[a-zA-Z0-9_\-]+$` and be at most 128 characters.
-4. Every string field enforces strict `.size()` bounds and every document enforces strict `hasAll` / `hasOnly` key allowlists to block shadow/ghost fields.
+2. Every trip (`/users/{userId}/trips/{tripId}`), fuel log (`/users/{userId}/fuelLogs/{fuelId}`), receipt, booking, and maintenance log (`/users/{userId}/maintenanceLogs/{maintId}`) cannot exist without a valid parent `/users/{userId}` document and matching `ownerId == userId == request.auth.uid`.
+3. Every document ID (`userId`, `tripId`, `fuelId`, `maintId`, `configId`) must match `^[a-zA-Z0-9_\-]+$` and be at most 128 characters.
+4. Every string field enforces strict `.size()` bounds, arrays enforce `.size()` and element type checks, and every document enforces strict `hasAll` / `hasOnly` key allowlists to block shadow/ghost fields.
 5. Temporal integrity: `createdAt` and `updatedAt` must equal `request.time`, and `createdAt` and `ownerId` are immutable on updates.
 6. Only the verified General Managers (`angel.science0@gmail.com` or `sabeeluk.lilssafar@gmail.com` with `email_verified == true` or `/admins/{uid}`) may write to `/appConfig/{configId}`.
 

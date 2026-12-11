@@ -207,6 +207,35 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidMaintenanceLogRecord(data, userId, maintId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'odometer', 'items',
+          'deleted', 'clientUpdatedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'odometer', 'items', 'packageKeys',
+          'oilType', 'cost', 'notes', 'nextDueKm',
+          'deleted', 'clientUpdatedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == maintId && isValidId(data.id)
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.odometer is number && data.odometer >= 0 && data.odometer <= 10000000
+        && data.items is list && data.items.size() <= 30
+        && (data.items.size() == 0 || (data.items[0] is string && data.items[0].size() <= 200))
+        && (!('packageKeys' in data) || (
+          data.packageKeys is list && data.packageKeys.size() <= 10
+          && (data.packageKeys.size() == 0 || (data.packageKeys[0] is string && data.packageKeys[0].size() <= 40))
+        ))
+        && (!('oilType' in data) || (data.oilType is string && data.oilType.size() <= 200))
+        && (!('cost' in data) || (data.cost is number && data.cost >= 0 && data.cost <= 1000000))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1500))
+        && (!('nextDueKm' in data) || (data.nextDueKm is number && data.nextDueKm >= 0 && data.nextDueKm <= 10000000))
+        && data.deleted is bool
+        && data.clientUpdatedAt is number && data.clientUpdatedAt > 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
     function isValidGlobalConfig(data) {
       return data.keys().hasAll([
           'baseRate', 'fixedFee', 'fuelPrice', 'consumption',
@@ -442,6 +471,41 @@ service cloud.firestore {
           );
 
         allow delete: if isValidId(userId) && isValidId(fuelId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Isolated Vehicle Maintenance Logs Subcollection
+      match /maintenanceLogs/{maintId} {
+        allow get: if isValidId(userId) && isValidId(maintId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId)
+          && ((isVerifiedUser() && resource.data.ownerId == request.auth.uid) || isAdmin());
+
+        allow create: if isValidId(userId) && isValidId(maintId)
+          && isOwner(userId)
+          && isValidMaintenanceLogRecord(incoming(), userId, maintId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId) && isValidId(maintId)
+          && isValidMaintenanceLogRecord(incoming(), userId, maintId)
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin()
+            || (
+              isOwner(userId)
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'odometer', 'items', 'packageKeys', 'oilType',
+                'cost', 'notes', 'nextDueKm',
+                'deleted', 'clientUpdatedAt', 'updatedAt'
+              ])
+            )
+          );
+
+        allow delete: if isValidId(userId) && isValidId(maintId) && (isOwner(userId) || isAdmin());
       }
     }
   }

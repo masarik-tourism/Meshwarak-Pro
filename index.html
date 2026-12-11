@@ -780,6 +780,9 @@
             <div id="wallet-extra-maint-list" class="space-y-3">
               <!-- Populated dynamically by renderMaintenanceTrackers() -->
             </div>
+
+            <!-- Interactive Maintenance Checklists, Notes & Service History -->
+            <div id="wallet-maint-checklist-root" class="space-y-4 pt-4 border-t border-white/10"></div>
           </div>
 
           <!-- Upcoming Bookings Schedule Card (Wallet) -->
@@ -1961,6 +1964,8 @@
         </div>
         <p class="text-[11px] text-gray-400">تتم إضافة مسافة الذهاب والعودة تلقائياً لهذا العداد عند حفظ أي مشوار في السجل، مع مؤشر ألوان ذكي (أخضر ⬅️ أصفر ⬅️ أحمر).</p>
         <div id="adm-maint-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <!-- Interactive Maintenance Checklists, Notes & Service History -->
+        <div id="adm-maint-checklist-root" class="space-y-4 pt-4 border-t border-white/10"></div>
       </div>
       <div class="px-4 py-3 bg-[#0C121E] border-t border-white/10 flex justify-end shrink-0">
         <button type="button" onclick="window.App.closeAdminSectionModal('maintenance')" class="min-h-[38px] px-4 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-gray-200">إغلاق النافذة</button>
@@ -2247,6 +2252,62 @@
     </div>
   </div>
 
+  <!-- Maintenance Card PNG Preview Modal (1080x1350) -->
+  <div id="maint-card-modal" class="hidden fixed inset-0 z-[9998] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4" onclick="if(event.target===this)window.App.closeModal('maint-card-modal')">
+    <div class="w-full max-w-2xl max-h-[92dvh] bg-[#111827] border border-emerald-500/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-4 sm:px-5 py-3.5 bg-gradient-to-l from-[#0B1E36] to-[#064E3B]/70 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-lg">🖼️</span>
+          <div class="min-w-0">
+            <h3 class="text-sm sm:text-base font-extrabold text-amber-300 truncate">بطاقة صيانة السيارة الرسمية — شيري تيجو 3 (2021)</h3>
+            <p class="text-[11px] text-gray-300 truncate">جاهزة للحفظ في المعرض أو المشاركة عبر واتساب</p>
+          </div>
+        </div>
+        <button type="button" onclick="window.App.closeModal('maint-card-modal')" class="min-w-[38px] min-h-[38px] rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center">×</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <div class="bg-[#090D16] p-2.5 sm:p-4 rounded-2xl border border-white/10">
+          <canvas id="maint-card-canvas" width="1080" height="1350" class="w-full max-w-[460px] h-auto mx-auto rounded-2xl shadow-2xl bg-[#0B111E] block"></canvas>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" onclick="window.App.downloadMaintenanceCardPng()" class="min-h-[46px] px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#1F1402] text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-lg transition-all">
+            📥 حفظ الصورة في المعرض
+          </button>
+          <button type="button" onclick="window.App.shareMaintenanceCardWhatsApp()" class="min-h-[46px] px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#062016] text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-lg transition-all">
+            📲 مشاركة الصورة على واتساب
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Maintenance Official A4 PDF Export Modal -->
+  <div id="maint-pdf-modal" class="hidden fixed inset-0 z-[9998] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4" onclick="if(event.target===this)window.App.closeModal('maint-pdf-modal')">
+    <div class="w-full max-w-3xl max-h-[92dvh] bg-[#111827] border border-amber-500/40 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-4 sm:px-5 py-3.5 bg-gradient-to-l from-[#0D2A3C] to-[#0B1F19] border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-lg">📄</span>
+          <div class="min-w-0">
+            <h3 class="text-sm sm:text-base font-extrabold text-amber-300 truncate">شهادة وسجل الصيانة المعتمد (A4 PDF)</h3>
+            <p id="maint-pdf-subtitle" class="text-[11px] text-gray-300 truncate">Meshwarak-Maintenance-Record.pdf</p>
+          </div>
+        </div>
+        <button type="button" onclick="window.App.closeModal('maint-pdf-modal')" class="min-w-[38px] min-h-[38px] rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center">×</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <div id="maint-pdf-preview-pages" class="space-y-4 bg-[#090D16] p-3 sm:p-4 rounded-2xl border border-white/10"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" onclick="window.App.downloadMaintenancePdf()" class="min-h-[46px] px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#1F1402] text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-lg transition-all">
+            📥 حفظ ملف PDF في الجهاز
+          </button>
+          <button type="button" onclick="window.App.shareMaintenancePdfWhatsApp()" class="min-h-[46px] px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#062016] text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-lg transition-all">
+            📲 مشاركة ملف PDF على واتساب
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- iOS Safari Install Guide Modal -->
   <div id="ios-install-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-[#111827] border border-white/10 rounded-2xl p-5 space-y-4">
@@ -2467,7 +2528,20 @@
         adminKpiFilter: 'all',
         adminAiReportLoading: false,
         walletFuelViewMode: 'daily', // 'daily' | 'monthly'
-        walletFuelMonth: 'all'
+        walletFuelMonth: 'all',
+        maintDraft: {
+          expanded: { cvt: false, oil: true, brakes: false, tires: false },
+          checked: {},
+          oilType: '',
+          cost: '',
+          notes: ''
+        },
+        maintExport: {
+          activeCardRecordId: '',
+          pdfMode: 'all',
+          pdfRecordId: '',
+          pdfPageImages: []
+        }
       };
 
       /* -------------------- Utilities -------------------- */
@@ -2681,6 +2755,7 @@
           fuelLogs: [],
           receipts: [],
           bookings: [],
+          maintenanceLogs: [],
           deletedIds: {},
           lastUpdated: Date.now()
         };
@@ -2754,6 +2829,7 @@
         base.fuelLogs = Array.isArray(raw.fuelLogs) ? raw.fuelLogs : [];
         base.receipts = Array.isArray(raw.receipts) ? raw.receipts : [];
         base.bookings = Array.isArray(raw.bookings) ? raw.bookings : [];
+        base.maintenanceLogs = Array.isArray(raw.maintenanceLogs) ? raw.maintenanceLogs : [];
         base.deletedIds = (raw.deletedIds && typeof raw.deletedIds === 'object') ? raw.deletedIds : {};
         base.lastUpdated = Number(raw.lastUpdated) || Date.now();
         return base;
@@ -2987,6 +3063,7 @@
         var mergedFuel = mergeRecordsWithTombstones(local.fuelLogs, remote.fuelLogs, mergedDeleted);
         var mergedReceipts = mergeRecordsWithTombstones(local.receipts, remote.receipts, mergedDeleted);
         var mergedBookings = mergeRecordsWithTombstones(local.bookings, remote.bookings, mergedDeleted);
+        var mergedMaintLogs = mergeRecordsWithTombstones(local.maintenanceLogs, remote.maintenanceLogs, mergedDeleted);
 
         var mergedSettings = (Number(remote.settings.lastUpdated) || 0) > (Number(local.settings.lastUpdated) || 0)
           ? Object.assign({}, local.settings, remote.settings)
@@ -3031,12 +3108,13 @@
           fuelLogs: mergedFuel,
           receipts: mergedReceipts,
           bookings: mergedBookings,
+          maintenanceLogs: mergedMaintLogs,
           deletedIds: mergedDeleted,
           lastUpdated: Math.max(Number(local.lastUpdated) || 0, Number(remote.lastUpdated) || 0, Date.now())
         };
 
-        var remoteSignature = JSON.stringify({ t: remote.trips, f: remote.fuelLogs, r: remote.receipts, b: remote.bookings, s: remote.settings, o: remote.oilTracker, p: remote.posterSettings, q: remote.quickDestinations, d: remote.deletedIds });
-        var mergedSignature = JSON.stringify({ t: merged.trips, f: merged.fuelLogs, r: merged.receipts, b: merged.bookings, s: merged.settings, o: merged.oilTracker, p: merged.posterSettings, q: merged.quickDestinations, d: merged.deletedIds });
+        var remoteSignature = JSON.stringify({ t: remote.trips, f: remote.fuelLogs, r: remote.receipts, b: remote.bookings, m: remote.maintenanceLogs, s: remote.settings, o: remote.oilTracker, p: remote.posterSettings, q: remote.quickDestinations, d: remote.deletedIds });
+        var mergedSignature = JSON.stringify({ t: merged.trips, f: merged.fuelLogs, r: merged.receipts, b: merged.bookings, m: merged.maintenanceLogs, s: merged.settings, o: merged.oilTracker, p: merged.posterSettings, q: merged.quickDestinations, d: merged.deletedIds });
 
         return {
           merged: merged,
@@ -5848,6 +5926,22 @@
         return lines;
       }
 
+      function wrapMultilineCanvasText(ctx, text, maxWidth) {
+        var paras = String(text || '').split(/\r?\n/);
+        var allLines = [];
+        paras.forEach(function (p) {
+          var trimmed = p.trim();
+          if (!trimmed) {
+            if (allLines.length > 0) allLines.push('');
+            return;
+          }
+          wrapCanvasLines(ctx, trimmed, maxWidth).forEach(function (l) {
+            allLines.push(l);
+          });
+        });
+        return allLines.length > 0 ? allLines : [''];
+      }
+
       function drawRoyalShieldOnCanvas(ctx, cx, cy, size) {
         ctx.save();
         ctx.translate(cx - size / 2, cy - size / 2);
@@ -8451,6 +8545,1182 @@
               return window.App._buildMaintCardHtml(sp, currOdo, 'adm');
             }).join('');
           }
+
+          window.App.renderMaintenanceChecklistsAndHistory();
+        },
+
+        _getMaintPackages: function () {
+          return [
+            {
+              key: 'cvt',
+              icon: '⚙️',
+              title: 'باقة صيانة الفتيس (CVT)',
+              intervalText: 'المعدل القياسي كل 40,000 كم',
+              specKey: 'cvt',
+              items: [
+                { id: 'cvt_oil', label: 'تغيير زيت الفتيس (CVT)' },
+                { id: 'cvt_filter', label: 'تغيير فلتر زيت الفتيس' },
+                { id: 'cvt_pan', label: 'تنظيف الكارتيرة والمغناطيس وتغيير الجوان' }
+              ]
+            },
+            {
+              key: 'oil',
+              icon: '🛢️',
+              title: 'باقة غيار زيت الموتور والفلاتر',
+              intervalText: 'المعدل القياسي كل 10,000 كم',
+              specKey: 'oil',
+              items: [
+                { id: 'eng_oil', label: 'تغيير زيت الموتور (10,000 كم)' },
+                { id: 'eng_oil_filter', label: 'تغيير فلتر الزيت' },
+                { id: 'eng_air_filter', label: 'تغيير فلتر الهواء' },
+                { id: 'eng_cabin_filter', label: 'تغيير فلتر التكييف (الكابينة)' },
+                { id: 'eng_fuel_filter', label: 'تغيير فلتر البنزين (كل 20,000 كم)' }
+              ]
+            },
+            {
+              key: 'brakes',
+              icon: '🛑',
+              title: 'باقة فحص وتنظيف الفرامل والعفشة',
+              intervalText: 'المعدل القياسي كل 15,000 كم',
+              specKey: 'brakes',
+              items: [
+                { id: 'brk_clean', label: 'فك وتنظيف تيل الفرامل والطنابير للأربع عجلات' },
+                { id: 'brk_pins', label: 'فحص وتشحيم مسامير الكاليبر' },
+                { id: 'brk_align', label: 'ضبط زوايا وترصيص العجل' },
+                { id: 'brk_fluids', label: 'فحص سائل الفرامل ومياه التبريد والسيور' }
+              ]
+            },
+            {
+              key: 'tires',
+              icon: '🛞',
+              title: 'باقة البوجيهات والبطارية والكاوتش',
+              intervalText: 'المعدل القياسي كل 40,000 – 50,000 كم',
+              specKey: 'tires',
+              items: [
+                { id: 'sparks_40k', label: 'تغيير البوجيهات (كل 40,000 كم)' },
+                { id: 'tires_50k', label: 'فحص وتبديل الكاوتش (كل 50,000 كم)' }
+              ]
+            }
+          ];
+        },
+
+        toggleMaintPackage: function (pkgKey) {
+          if (!state.maintDraft) state.maintDraft = { expanded: {}, checked: {}, oilType: '', cost: '', notes: '' };
+          state.maintDraft.expanded[pkgKey] = !state.maintDraft.expanded[pkgKey];
+          window.App.renderMaintenanceChecklistsAndHistory();
+        },
+
+        toggleMaintChecklistItem: function (itemId, checked) {
+          if (!state.maintDraft) state.maintDraft = { expanded: {}, checked: {}, oilType: '', cost: '', notes: '' };
+          if (checked) {
+            state.maintDraft.checked[itemId] = true;
+          } else {
+            delete state.maintDraft.checked[itemId];
+          }
+          window.App.renderMaintenanceChecklistsAndHistory();
+        },
+
+        syncMaintDraftInput: function (field, value, sourceScope) {
+          if (!state.maintDraft) state.maintDraft = { expanded: {}, checked: {}, oilType: '', cost: '', notes: '' };
+          state.maintDraft[field] = value;
+          var otherScope = sourceScope === 'adm' ? 'wallet' : 'adm';
+          var otherEl = document.getElementById(otherScope + '-maint-draft-' + field);
+          if (otherEl && document.activeElement !== otherEl) {
+            otherEl.value = value;
+          }
+        },
+
+        _buildMaintChecklistAndHistoryHtml: function (scopePrefix) {
+          var packages = window.App._getMaintPackages();
+          var draft = state.maintDraft || { expanded: {}, checked: {}, oilType: '', cost: '', notes: '' };
+          var oil = (state.db && state.db.oilTracker) || createEmptyDb().oilTracker;
+          var currOdo = Number(oil.currentOdometer) || 58000;
+          var specs = window.App._getMaintSpecs();
+          var specMap = {};
+          specs.forEach(function (sp) { specMap[sp.key] = sp; });
+
+          var checkedCountTotal = Object.keys(draft.checked || {}).filter(function (k) { return !!draft.checked[k]; }).length;
+
+          var packagesHtml = packages.map(function (pkg) {
+            var isOpen = !!(draft.expanded && draft.expanded[pkg.key]);
+            var pkgCheckedCount = pkg.items.filter(function (it) { return !!(draft.checked && draft.checked[it.id]); }).length;
+            var sp = specMap[pkg.specKey];
+            var remKm = sp
+              ? ((Math.max(500, Number(oil[sp.intervalKey]) || sp.defaultInterval)) - Math.max(0, currOdo - (Number(oil[sp.lastKey]) || 0)))
+              : 0;
+            var remLabel = sp
+              ? (remKm >= 0 ? ('متبقي ' + formatNum(remKm) + ' كم') : ('متأخر ' + formatNum(Math.abs(remKm)) + ' كم'))
+              : '';
+
+            var itemsHtml = pkg.items.map(function (it) {
+              var isChecked = !!(draft.checked && draft.checked[it.id]);
+              var cbId = scopePrefix + '-cb-' + it.id;
+              return '<label for="' + cbId + '" class="flex items-center gap-3 px-3 py-2.5 min-h-[44px] rounded-xl border transition-colors cursor-pointer ' +
+                (isChecked ? 'bg-emerald-950/50 border-emerald-500/45 text-emerald-100' : 'bg-[#090D16]/80 border-white/[0.07] hover:border-white/20 text-gray-200') + '">' +
+                '<input id="' + cbId + '" type="checkbox" ' + (isChecked ? 'checked ' : '') + 'onchange="window.App.toggleMaintChecklistItem(\'' + it.id + '\', this.checked)" class="w-5 h-5 accent-emerald-500 rounded shrink-0 cursor-pointer" />' +
+                '<span class="text-xs sm:text-[13px] font-semibold leading-snug">' + escapeHtml(it.label) + '</span>' +
+              '</label>';
+            }).join('');
+
+            return '<div class="rounded-xl bg-[#0C121E] border ' + (pkgCheckedCount > 0 ? 'border-emerald-500/45' : 'border-white/10') + ' overflow-hidden">' +
+              '<button type="button" onclick="window.App.toggleMaintPackage(\'' + pkg.key + '\')" class="w-full min-h-[52px] px-3.5 py-2.5 flex items-center justify-between gap-2 text-right hover:bg-white/[0.02] transition-colors">' +
+                '<div class="min-w-0 flex-1">' +
+                  '<div class="flex flex-wrap items-center gap-1.5">' +
+                    '<span class="text-xs sm:text-sm font-extrabold text-white">' + pkg.icon + ' ' + escapeHtml(pkg.title) + '</span>' +
+                    (pkgCheckedCount > 0 ? '<span class="text-[11px] font-extrabold text-emerald-400">· ' + formatNum(pkgCheckedCount) + ' محدد ✓</span>' : '') +
+                  '</div>' +
+                  '<p class="text-[11px] text-gray-400 mt-0.5 tabular-nums">' + escapeHtml(pkg.intervalText) + (remLabel ? (' · ' + remLabel) : '') + '</p>' +
+                '</div>' +
+                '<svg class="w-4 h-4 text-amber-400 shrink-0 transition-transform duration-200 ' + (isOpen ? 'rotate-180' : '') + '" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>' +
+              '</button>' +
+              (isOpen ? ('<div class="px-3 pb-3 pt-1 border-t border-white/[0.06] space-y-2">' + itemsHtml + '</div>') : '') +
+            '</div>';
+          }).join('');
+
+          var oilTypeId = scopePrefix + '-maint-draft-oilType';
+          var costId = scopePrefix + '-maint-draft-cost';
+          var notesId = scopePrefix + '-maint-draft-notes';
+
+          var logs = (state.db && Array.isArray(state.db.maintenanceLogs))
+            ? state.db.maintenanceLogs.slice().sort(function (a, b) {
+                return (Number(b.createdAt) || Number(b.lastUpdated) || 0) - (Number(a.createdAt) || Number(a.lastUpdated) || 0);
+              })
+            : [];
+
+          var totalCost = logs.reduce(function (acc, r) { return acc + (Number(r.cost) || 0); }, 0);
+
+          var historyHtml = '';
+          if (logs.length === 0) {
+            historyHtml = '<div class="text-center py-5 px-3 text-xs text-gray-400 border border-dashed border-white/10 rounded-xl">' +
+              'لا توجد زيارات صيانة مسجلة بعد. حدد البنود المنفذة وأضف نوع الزيت أو ملاحظات الورشة ثم اضغط "حفظ الصيانة وتحديث العداد".' +
+            '</div>';
+          } else {
+            historyHtml = logs.map(function (rec) {
+              var items = Array.isArray(rec.items) ? rec.items : [];
+              var recCost = Number(rec.cost) || 0;
+              var itemsMarkup = items.length > 0
+                ? '<ul class="space-y-1 text-xs text-gray-200">' + items.map(function (lbl) {
+                    return '<li class="flex items-start gap-1.5"><span class="text-emerald-400 font-bold shrink-0">✓</span><span>' + escapeHtml(lbl) + '</span></li>';
+                  }).join('') + '</ul>'
+                : '<p class="text-xs text-gray-400">صيانة / فحص دوري مسجل</p>';
+
+              return '<div class="p-3.5 rounded-xl bg-[#0C121E] border border-white/10 space-y-2.5">' +
+                '<div class="flex flex-wrap items-start justify-between gap-2">' +
+                  '<div class="min-w-0">' +
+                    '<div class="flex flex-wrap items-center gap-2 text-xs font-extrabold text-white tabular-nums">' +
+                      '<span>🔧 عداد ' + formatNum(rec.odometer) + ' كم</span>' +
+                      (recCost > 0 ? ('<span class="text-gray-500">·</span><span class="text-amber-300">' + formatNum(recCost) + ' ج.م</span>') : '') +
+                    '</div>' +
+                    '<p class="text-[11px] text-gray-400 mt-0.5 tabular-nums">' + escapeHtml(formatDateAr(rec.createdAt)) +
+                      (Number(rec.nextDueKm) > 0 ? (' · الصيانة القادمة عند ' + formatNum(rec.nextDueKm) + ' كم') : '') +
+                    '</p>' +
+                  '</div>' +
+                  '<button type="button" onclick="window.App.deleteMaintenanceLog(\'' + escapeHtml(rec.id) + '\')" class="min-h-[34px] px-2.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-[11px] font-bold text-red-400 shrink-0 transition-colors">حذف</button>' +
+                '</div>' +
+                itemsMarkup +
+                (rec.oilType ? ('<div class="text-xs text-sky-300 bg-sky-950/30 border border-sky-500/20 rounded-lg px-2.5 py-1.5"><strong class="text-sky-200">الزيت / القطع:</strong> ' + escapeHtml(rec.oilType) + '</div>') : '') +
+                (rec.notes ? ('<div class="text-xs text-gray-300 bg-[#090D16] border border-white/[0.07] rounded-lg px-2.5 py-2 leading-relaxed whitespace-pre-line"><strong class="text-amber-300">هوامش الصيانة:</strong> ' + escapeHtml(rec.notes) + '</div>') : '') +
+                '<div class="grid grid-cols-2 gap-2 pt-1">' +
+                  '<button type="button" onclick="window.App.openMaintenancePdfModal(\'single\', \'' + escapeHtml(rec.id) + '\')" class="min-h-[40px] px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-[11px] sm:text-xs font-extrabold text-amber-300 flex items-center justify-center gap-1.5 transition-colors">' +
+                    '📄 تصدير / مشاركة PDF' +
+                  '</button>' +
+                  '<button type="button" onclick="window.App.openMaintenanceCardModal(\'' + escapeHtml(rec.id) + '\')" class="min-h-[40px] px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-[11px] sm:text-xs font-extrabold text-emerald-300 flex items-center justify-center gap-1.5 transition-colors">' +
+                    '🖼️ حفظ / مشاركة صورة (PNG)' +
+                  '</button>' +
+                '</div>' +
+              '</div>';
+            }).join('');
+          }
+
+          return '<div class="space-y-3">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<div>' +
+                '<h3 class="text-sm sm:text-base font-extrabold text-emerald-300">☑️ باقات وقوائم الصيانة الدورية (شيري تيجو 3 - 2021)</h3>' +
+                '<p class="text-[11px] text-gray-400 mt-0.5">اختر البنود المنفذة لتصفير عدادها تلقائياً وتوثيقها في السجل السحابي</p>' +
+              '</div>' +
+              (checkedCountTotal > 0 ? ('<span class="text-xs font-extrabold text-emerald-300 tabular-nums">' + formatNum(checkedCountTotal) + ' بند محدد</span>') : '') +
+            '</div>' +
+            '<div class="space-y-2.5">' + packagesHtml + '</div>' +
+          '</div>' +
+          '<div class="p-3.5 rounded-xl bg-[#09101C] border border-amber-500/30 space-y-3">' +
+            '<h4 class="text-xs sm:text-sm font-extrabold text-amber-300">📝 نوع الزيت وهوامش الصيانة</h4>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">' +
+              '<div class="sm:col-span-8">' +
+                '<label for="' + oilTypeId + '" class="block text-[11px] font-bold text-gray-300 mb-1">نوع الزيت / اللزوجة / ماركة القطع:</label>' +
+                '<input id="' + oilTypeId + '" type="text" value="' + escapeHtml(draft.oilType || '') + '" oninput="window.App.syncMaintDraftInput(\'oilType\', this.value, \'' + scopePrefix + '\')" class="cockpit-input w-full px-3 text-xs font-semibold" placeholder="مثال: زيت شيل 5W-30 تخليقي بالكامل أو زيت فتيس CVT الأصلي" />' +
+              '</div>' +
+              '<div class="sm:col-span-4">' +
+                '<label for="' + costId + '" class="block text-[11px] font-bold text-gray-300 mb-1">تكلفة الصيانة الإجمالية (ج.م):</label>' +
+                '<input id="' + costId + '" type="text" inputmode="decimal" value="' + escapeHtml(draft.cost || '') + '" oninput="window.App.syncMaintDraftInput(\'cost\', this.value, \'' + scopePrefix + '\')" class="cockpit-input w-full px-3 text-xs font-bold tabular-nums" placeholder="اختياري (مثال: 2850)" />' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<label for="' + notesId + '" class="block text-[11px] font-bold text-gray-300 mb-1">هوامش وملاحظات تفصيلية لما تم بالسيارة:</label>' +
+              '<textarea id="' + notesId + '" rows="3" oninput="window.App.syncMaintDraftInput(\'notes\', this.value, \'' + scopePrefix + '\')" class="cockpit-input w-full p-3 text-xs leading-relaxed" placeholder="اكتب ملاحظات الميكانيكي، حالة التيل والعفشة، أو أي توصيات للغيار القادم...">' + escapeHtml(draft.notes || '') + '</textarea>' +
+            '</div>' +
+            '<button type="button" onclick="window.App.saveMaintenanceVisit(\'' + scopePrefix + '\')" class="min-h-[48px] w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-[#062016] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/15 transition-all">' +
+              '💾 حفظ الصيانة وتحديث العداد' +
+            '</button>' +
+          '</div>' +
+          '<div class="space-y-3 pt-2 border-t border-white/10">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<div>' +
+                '<h4 class="text-sm font-extrabold text-white">📋 سجل الصيانات السابقة</h4>' +
+                '<p class="text-[11px] text-gray-400 tabular-nums">' + formatNum(logs.length) + ' زيارة مسجلة' + (totalCost > 0 ? (' · إجمالي التكاليف: ' + formatNum(totalCost) + ' ج.م') : '') + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+              '<button type="button" onclick="window.App.openMaintenancePdfModal(\'all\')" class="min-h-[42px] px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-xs font-extrabold text-amber-300 flex items-center justify-center gap-1.5 transition-colors">' +
+                '📄 تصدير / مشاركة السجل كملف PDF' +
+              '</button>' +
+              '<button type="button" onclick="window.App.openMaintenanceCardModal()" class="min-h-[42px] px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-xs font-extrabold text-emerald-300 flex items-center justify-center gap-1.5 transition-colors">' +
+                '🖼️ حفظ / مشاركة آخر صيانة كصورة (PNG)' +
+              '</button>' +
+            '</div>' +
+            '<div class="space-y-2.5 max-h-[420px] overflow-y-auto pl-1">' + historyHtml + '</div>' +
+          '</div>';
+        },
+
+        renderMaintenanceChecklistsAndHistory: function () {
+          var ae = document.activeElement;
+          var walletRoot = document.getElementById('wallet-maint-checklist-root');
+          var admRoot = document.getElementById('adm-maint-checklist-root');
+          var isTypingWallet = !!(ae && walletRoot && walletRoot.contains(ae) && (ae.tagName === 'TEXTAREA' || (ae.tagName === 'INPUT' && ae.type !== 'checkbox')));
+          var isTypingAdm = !!(ae && admRoot && admRoot.contains(ae) && (ae.tagName === 'TEXTAREA' || (ae.tagName === 'INPUT' && ae.type !== 'checkbox')));
+          if (walletRoot && !isTypingWallet) {
+            walletRoot.innerHTML = window.App._buildMaintChecklistAndHistoryHtml('wallet');
+          }
+          if (admRoot && !isTypingAdm) {
+            admRoot.innerHTML = window.App._buildMaintChecklistAndHistoryHtml('adm');
+          }
+        },
+
+        saveMaintenanceVisit: async function (scopePrefix) {
+          if (!state.db.oilTracker) state.db.oilTracker = createEmptyDb().oilTracker;
+          if (!Array.isArray(state.db.maintenanceLogs)) state.db.maintenanceLogs = [];
+
+          var curr = Number(state.db.oilTracker.currentOdometer) || 58000;
+          var odoInputId = scopePrefix === 'adm' ? 'adm-maint-current-odo' : 'oil-current-odo';
+          var odoEl = document.getElementById(odoInputId);
+          if (odoEl && normalizeArabicEnglishDigits(odoEl.value).trim()) {
+            curr = window.App._parseAdminNumber(odoInputId, 0, 10000000, curr, true);
+          } else {
+            var altId = scopePrefix === 'adm' ? 'oil-current-odo' : 'adm-maint-current-odo';
+            var altEl = document.getElementById(altId);
+            if (altEl && normalizeArabicEnglishDigits(altEl.value).trim()) {
+              curr = window.App._parseAdminNumber(altId, 0, 10000000, curr, true);
+            }
+          }
+          curr = Math.round(curr);
+
+          var draft = state.maintDraft || { expanded: {}, checked: {}, oilType: '', cost: '', notes: '' };
+          var oilTypeEl = document.getElementById(scopePrefix + '-maint-draft-oilType');
+          var costEl = document.getElementById(scopePrefix + '-maint-draft-cost');
+          var notesEl = document.getElementById(scopePrefix + '-maint-draft-notes');
+
+          var oilTypeVal = ((oilTypeEl ? oilTypeEl.value : draft.oilType) || '').trim().slice(0, 200);
+          var rawCostStr = ((costEl ? costEl.value : draft.cost) || '').trim();
+          var parsedCost = rawCostStr ? parseLocalizedNumber(rawCostStr) : 0;
+          var costVal = (Number.isFinite(parsedCost) && parsedCost >= 0) ? Math.min(1000000, Math.round(parsedCost * 100) / 100) : 0;
+          var notesVal = ((notesEl ? notesEl.value : draft.notes) || '').trim().slice(0, 1500);
+
+          var packages = window.App._getMaintPackages();
+          var checkedLabels = [];
+          var touchedSpecKeys = [];
+          packages.forEach(function (pkg) {
+            var pkgHasAny = false;
+            pkg.items.forEach(function (it) {
+              if (draft.checked && draft.checked[it.id]) {
+                checkedLabels.push(it.label);
+                pkgHasAny = true;
+              }
+            });
+            if (pkgHasAny && touchedSpecKeys.indexOf(pkg.specKey) === -1) {
+              touchedSpecKeys.push(pkg.specKey);
+            }
+          });
+
+          if (checkedLabels.length === 0 && !oilTypeVal && !notesVal) {
+            showToast('يرجى تحديد بند صيانة واحد على الأقل أو كتابة نوع الزيت / الملاحظات', 'warn');
+            return;
+          }
+
+          var nowTs = Date.now();
+          state.db.oilTracker.currentOdometer = curr;
+          var specs = window.App._getMaintSpecs();
+          touchedSpecKeys.forEach(function (sk) {
+            var sp = specs.find(function (x) { return x.key === sk; });
+            if (sp) {
+              state.db.oilTracker[sp.lastKey] = curr;
+            }
+          });
+          state.db.oilTracker.lastUpdated = nowTs;
+
+          var primarySpec = specs.find(function (x) { return x.key === (touchedSpecKeys[0] || 'oil'); }) || specs[0];
+          var primaryInt = Math.max(500, Number(state.db.oilTracker[primarySpec.intervalKey]) || primarySpec.defaultInterval);
+          var nextDueKm = curr + primaryInt;
+
+          var newRec = {
+            id: generateId('mnt'),
+            odometer: curr,
+            items: checkedLabels.slice(0, 30),
+            packageKeys: touchedSpecKeys.slice(0, 10),
+            oilType: oilTypeVal,
+            cost: costVal,
+            notes: notesVal,
+            nextDueKm: nextDueKm,
+            createdAt: nowTs,
+            lastUpdated: nowTs
+          };
+
+          state.db.maintenanceLogs.unshift(newRec);
+          state.maintDraft.checked = {};
+          state.maintDraft.oilType = '';
+          state.maintDraft.cost = '';
+          state.maintDraft.notes = '';
+
+          // Clear DOM focus before re-render so inputs reset cleanly
+          if (document.activeElement && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+          }
+
+          persistLocalAndScheduleSync(true);
+          renderWalletView();
+          window.App.updateAdminLauncherCardsSummary();
+          window.App._showAdminBadge('badge-wallet-maint');
+          if (scopePrefix === 'adm') window.App._showAdminBadge('badge-adm-odo');
+
+          var hasFirebase = Boolean(window.CloudBridge && window.CloudBridge.isSignedIn());
+          var hasDriveToken = Boolean(state.session.driveLinked && hasValidMemoryDriveToken());
+          if ((hasFirebase || hasDriveToken) && navigator.onLine) {
+            syncAllCloudTargets(false);
+          }
+
+          showToast('تم حفظ الصيانة وتحديث العداد (' + formatNum(curr) + ' كم) ✓', 'success');
+        },
+
+        deleteMaintenanceLog: function (id) {
+          if (!Array.isArray(state.db.maintenanceLogs)) state.db.maintenanceLogs = [];
+          state.db.maintenanceLogs = state.db.maintenanceLogs.filter(function (x) { return x.id !== id; });
+          state.db.deletedIds[id] = Date.now();
+          persistLocalAndScheduleSync(false);
+          renderWalletView();
+          window.App.updateAdminLauncherCardsSummary();
+          showToast('تم حذف سجل الصيانة ومزامنة الحذف ✓', 'success');
+        },
+
+        _getMaintRecordForExport: function (recordId) {
+          var logs = (state.db && Array.isArray(state.db.maintenanceLogs))
+            ? state.db.maintenanceLogs.slice().sort(function (a, b) {
+                return (Number(b.createdAt) || Number(b.lastUpdated) || 0) - (Number(a.createdAt) || Number(a.lastUpdated) || 0);
+              })
+            : [];
+          if (recordId) {
+            var found = logs.find(function (x) { return x.id === recordId; });
+            if (found) return found;
+          }
+          if (logs.length > 0) return logs[0];
+          var oil = (state.db && state.db.oilTracker) || createEmptyDb().oilTracker;
+          var currOdo = Number(oil.currentOdometer) || 58000;
+          var oilInt = Math.max(500, Number(oil.oilInterval) || 10000);
+          return {
+            id: 'status_snapshot',
+            odometer: currOdo,
+            items: ['حالة الصيانة الدورية الحالية للسيارة (بدون زيارات مسجلة بعد)'],
+            packageKeys: ['oil'],
+            oilType: 'حسب المواصفة القياسية لشيري تيجو 3 (5W-30 / CVT)',
+            cost: 0,
+            notes: 'متبقي لغيار الزيت: ' + formatNum(Math.max(0, oilInt - Math.max(0, currOdo - (Number(oil.lastOilChangeOdometer) || 0)))) + ' كم',
+            nextDueKm: (Number(oil.lastOilChangeOdometer) || currOdo) + oilInt,
+            createdAt: Date.now()
+          };
+        },
+
+        renderMaintenanceCardCanvas: function (recordId) {
+          var canvas = document.getElementById('maint-card-canvas');
+          if (!canvas) return;
+          var ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          var rec = window.App._getMaintRecordForExport(recordId);
+          var W = 1080;
+          var H = 1350;
+          canvas.width = W;
+          canvas.height = H;
+
+          ctx.save();
+          ctx.direction = 'rtl';
+
+          // Background gradient (Royal Navy + Deep Emerald)
+          var bgGrad = ctx.createLinearGradient(0, 0, W, H);
+          bgGrad.addColorStop(0, '#090F1D');
+          bgGrad.addColorStop(0.5, '#0D1729');
+          bgGrad.addColorStop(1, '#071B16');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, W, H);
+
+          // Outer Gold Border Frame
+          drawRoundRect(ctx, 26, 26, W - 52, H - 52, 28);
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+          ctx.stroke();
+
+          // Top Brand Header Banner
+          drawRoundRect(ctx, 48, 48, W - 96, 174, 22);
+          var hdrGrad = ctx.createLinearGradient(48, 48, W - 48, 222);
+          hdrGrad.addColorStop(0, '#0B253A');
+          hdrGrad.addColorStop(1, '#064E3B');
+          ctx.fillStyle = hdrGrad;
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.7)';
+          ctx.stroke();
+
+          drawRoyalShieldOnCanvas(ctx, 134, 135, 116);
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#FCD34D';
+          ctx.font = '800 38px Cairo, system-ui, sans-serif';
+          ctx.fillText('بطاقة صيانة السيارة المعتمدة', W - 82, 108);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 24px Cairo, system-ui, sans-serif';
+          ctx.fillText('مِشوارَك برو • مسارك للإنجاز السياحي', W - 82, 152);
+
+          ctx.fillStyle = '#A7F3D0';
+          ctx.font = '700 21px Cairo, system-ui, sans-serif';
+          ctx.fillText('السيارة: شيري تيجو 3 موديل 2021  |  المالك: م. محمد حسن', W - 82, 194);
+
+          // 3 KPI Boxes Row
+          var kpiY = 248;
+          var kpiH = 128;
+          var boxW = (W - 96 - 32) / 3;
+          var dateStr = window.App._toArabicDigits(formatDateAr(rec.createdAt));
+          var odoStr = window.App._toArabicDigits(formatNum(rec.odometer)) + ' كم';
+          var nextStr = Number(rec.nextDueKm) > 0 ? (window.App._toArabicDigits(formatNum(rec.nextDueKm)) + ' كم') : 'حسب الجدول';
+
+          var kpis = [
+            { title: 'تاريخ الصيانة', val: dateStr, color: '#FDE68A', border: 'rgba(245,158,11,0.45)', font: '700 20px Cairo, system-ui, sans-serif' },
+            { title: 'قراءة العداد الحالية', val: odoStr, color: '#6EE7B7', border: 'rgba(16,185,129,0.5)', font: '800 30px Cairo, system-ui, sans-serif' },
+            { title: 'الصيانة القادمة عند', val: nextStr, color: '#7DD3FC', border: 'rgba(56,189,248,0.45)', font: '800 28px Cairo, system-ui, sans-serif' }
+          ];
+
+          kpis.forEach(function (k, idx) {
+            var bx = W - 48 - boxW - idx * (boxW + 16);
+            drawRoundRect(ctx, bx, kpiY, boxW, kpiH, 18);
+            ctx.fillStyle = '#0F182A';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = k.border;
+            ctx.stroke();
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '700 19px Cairo, system-ui, sans-serif';
+            ctx.fillText(k.title, bx + boxW / 2, kpiY + 42);
+
+            ctx.fillStyle = k.color;
+            ctx.font = k.font;
+            var kLines = wrapCanvasLines(ctx, k.val, boxW - 24);
+            ctx.fillText(kLines[0] || k.val, bx + boxW / 2, kpiY + 90);
+          });
+
+          // Box 1: Checked Parts / Services List
+          var partsY = 402;
+          var partsH = 420;
+          drawRoundRect(ctx, 48, partsY, W - 96, partsH, 20);
+          ctx.fillStyle = '#111B2E';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.38)';
+          ctx.stroke();
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#34D399';
+          ctx.font = '800 26px Cairo, system-ui, sans-serif';
+          ctx.fillText('✓ بنود الصيانة وقطع الغيار المنفذة', W - 80, partsY + 48);
+
+          if (Number(rec.cost) > 0) {
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#FCD34D';
+            ctx.font = '800 24px Cairo, system-ui, sans-serif';
+            ctx.fillText('التكلفة: ' + window.App._toArabicDigits(formatNum(rec.cost)) + ' ج.م', 80, partsY + 48);
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(76, partsY + 68);
+          ctx.lineTo(W - 76, partsY + 68);
+          ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          var itemsList = Array.isArray(rec.items) && rec.items.length > 0
+            ? rec.items
+            : ['صيانة وفحص دوري عام للسيارة'];
+          ctx.textAlign = 'right';
+          ctx.font = '700 23px Cairo, system-ui, sans-serif';
+          var cursorY = partsY + 110;
+          var maxItemsY = partsY + partsH - 26;
+          for (var i = 0; i < itemsList.length; i++) {
+            if (cursorY > maxItemsY) {
+              ctx.fillStyle = '#94A3B8';
+              ctx.fillText('• ومزيد من البنود الموثقة في سجل PDF...', W - 84, maxItemsY);
+              break;
+            }
+            var itemLines = wrapCanvasLines(ctx, '✓  ' + itemsList[i], W - 168);
+            for (var j = 0; j < itemLines.length; j++) {
+              if (cursorY > maxItemsY) break;
+              ctx.fillStyle = j === 0 ? '#F8FAFC' : '#CBD5E1';
+              ctx.fillText(itemLines[j], W - 84, cursorY);
+              cursorY += 34;
+            }
+            cursorY += 6;
+          }
+
+          // Box 2: Oil Type & Parts Specification
+          var oilY = partsY + partsH + 22;
+          var oilH = 148;
+          drawRoundRect(ctx, 48, oilY, W - 96, oilH, 20);
+          ctx.fillStyle = '#0E1C2F';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+          ctx.stroke();
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#7DD3FC';
+          ctx.font = '800 23px Cairo, system-ui, sans-serif';
+          ctx.fillText('🛢️ نوع الزيت / اللزوجة / ماركة القطع:', W - 80, oilY + 44);
+
+          ctx.fillStyle = '#F1F5F9';
+          ctx.font = '700 22px Cairo, system-ui, sans-serif';
+          var oilText = rec.oilType ? rec.oilType : 'حسب المواصفة القياسية الموصى بها لسيارة شيري تيجو 3';
+          var oilLines = wrapCanvasLines(ctx, oilText, W - 164).slice(0, 2);
+          oilLines.forEach(function (ln, idx) {
+            ctx.fillText(ln, W - 80, oilY + 86 + idx * 34);
+          });
+
+          // Box 3: Workshop Notes
+          var notesY = oilY + oilH + 22;
+          var notesH = 228;
+          drawRoundRect(ctx, 48, notesY, W - 96, notesH, 20);
+          ctx.fillStyle = '#111827';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
+          ctx.stroke();
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#FCD34D';
+          ctx.font = '800 23px Cairo, system-ui, sans-serif';
+          ctx.fillText('📝 هوامش وملاحظات الورشة التفصيلية:', W - 80, notesY + 44);
+
+          ctx.fillStyle = '#E2E8F0';
+          ctx.font = '600 21px Cairo, system-ui, sans-serif';
+          var notesText = rec.notes ? rec.notes : 'تم الفحص الشامل والتأكد من جاهزية السيارة للتشغيل السياحي والرحلات الطويلة.';
+          var nLines = wrapMultilineCanvasText(ctx, notesText, W - 164).slice(0, 4);
+          nLines.forEach(function (ln, idx) {
+            ctx.fillText(ln, W - 80, notesY + 88 + idx * 34);
+          });
+
+          // Footer Bar
+          var footY = H - 102;
+          drawRoundRect(ctx, 48, footY, W - 96, 62, 16);
+          ctx.fillStyle = 'rgba(6, 78, 59, 0.45)';
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#E2E8F0';
+          ctx.font = '700 20px Cairo, system-ui, sans-serif';
+          ctx.fillText('موثّق إلكترونياً — مِشوارَك برو • مسارك للإنجاز السياحي • إدارة م. محمد حسن', W / 2, footY + 39);
+
+          ctx.restore();
+        },
+
+        openMaintenanceCardModal: function (recordId) {
+          var rec = window.App._getMaintRecordForExport(recordId);
+          state.maintExport.activeCardRecordId = rec.id;
+          openModal('maint-card-modal');
+          window.App.renderMaintenanceCardCanvas(rec.id);
+        },
+
+        downloadMaintenanceCardPng: async function () {
+          var recId = state.maintExport && state.maintExport.activeCardRecordId;
+          window.App.renderMaintenanceCardCanvas(recId);
+          var canvas = document.getElementById('maint-card-canvas');
+          if (!canvas) return;
+          var rec = window.App._getMaintRecordForExport(recId);
+          var fileName = 'Meshwarak-Maintenance-' + (Number(rec.odometer) || 0) + 'km.png';
+
+          try {
+            var isNativeApk = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+            var fsPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem;
+            if (isNativeApk && fsPlugin && typeof fsPlugin.writeFile === 'function') {
+              var dataUrl = canvas.toDataURL('image/png');
+              var base64Data = dataUrl.indexOf(',') !== -1 ? dataUrl.split(',')[1] : dataUrl;
+              var savedPathLabel = 'Pictures/' + fileName;
+              try {
+                if (typeof fsPlugin.requestPermissions === 'function') {
+                  try { await fsPlugin.requestPermissions(); } catch (permErr) {}
+                }
+                await fsPlugin.writeFile({
+                  path: 'Pictures/' + fileName,
+                  data: base64Data,
+                  directory: 'EXTERNAL_STORAGE',
+                  recursive: true
+                });
+              } catch (picErr) {
+                try {
+                  savedPathLabel = 'Download/' + fileName;
+                  await fsPlugin.writeFile({
+                    path: 'Download/' + fileName,
+                    data: base64Data,
+                    directory: 'EXTERNAL_STORAGE',
+                    recursive: true
+                  });
+                } catch (dlErr) {
+                  savedPathLabel = 'Documents/' + fileName;
+                  await fsPlugin.writeFile({
+                    path: fileName,
+                    data: base64Data,
+                    directory: 'DOCUMENTS',
+                    recursive: true
+                  });
+                }
+              }
+              showToast('تم حفظ بطاقة الصيانة في المعرض (' + savedPathLabel + ') ✓', 'success');
+              return;
+            }
+
+            var triggerDl = function (hrefUrl) {
+              var a = document.createElement('a');
+              a.href = hrefUrl;
+              a.download = fileName;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+            };
+            if (canvas.toBlob) {
+              canvas.toBlob(function (blob) {
+                if (!blob) {
+                  triggerDl(canvas.toDataURL('image/png'));
+                } else {
+                  var url = URL.createObjectURL(blob);
+                  triggerDl(url);
+                  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+                }
+                showToast('تم حفظ بطاقة الصيانة (' + fileName + ') ✓', 'success');
+              }, 'image/png');
+            } else {
+              triggerDl(canvas.toDataURL('image/png'));
+              showToast('تم حفظ بطاقة الصيانة (' + fileName + ') ✓', 'success');
+            }
+          } catch (err) {
+            showToast('تعذر حفظ بطاقة الصيانة على هذا الجهاز', 'error');
+          }
+        },
+
+        shareMaintenanceCardWhatsApp: async function () {
+          var recId = state.maintExport && state.maintExport.activeCardRecordId;
+          window.App.renderMaintenanceCardCanvas(recId);
+          var canvas = document.getElementById('maint-card-canvas');
+          if (!canvas) return;
+          var rec = window.App._getMaintRecordForExport(recId);
+          var fileName = 'Meshwarak-Maintenance-' + (Number(rec.odometer) || 0) + 'km.png';
+
+          try {
+            var isNativeApk = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+            var fsPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem;
+            var sharePlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
+            if (isNativeApk && fsPlugin && sharePlugin && typeof fsPlugin.writeFile === 'function' && typeof fsPlugin.getUri === 'function' && typeof sharePlugin.share === 'function') {
+              var dataUrl = canvas.toDataURL('image/png');
+              var base64Data = dataUrl.indexOf(',') !== -1 ? dataUrl.split(',')[1] : dataUrl;
+              await fsPlugin.writeFile({ path: fileName, data: base64Data, directory: 'CACHE' });
+              var uriRes = await fsPlugin.getUri({ path: fileName, directory: 'CACHE' });
+              await sharePlugin.share({
+                title: 'بطاقة صيانة شيري تيجو 3 - مِشوارَك برو',
+                text: 'سجل الصيانة عند عداد ' + formatNum(rec.odometer) + ' كم',
+                files: [uriRes.uri]
+              });
+              return;
+            }
+          } catch (nativeErr) {
+            if (nativeErr && /cancel/i.test(String(nativeErr.message || nativeErr))) return;
+            await window.App.downloadMaintenanceCardPng();
+            return;
+          }
+
+          if (canvas.toBlob && navigator.share && typeof File !== 'undefined') {
+            canvas.toBlob(function (blob) {
+              if (!blob) {
+                window.App.downloadMaintenanceCardPng();
+                return;
+              }
+              var file = new File([blob], fileName, { type: 'image/png' });
+              var canShareFiles = !navigator.canShare || navigator.canShare({ files: [file] });
+              if (canShareFiles) {
+                navigator.share({
+                  title: 'بطاقة صيانة شيري تيجو 3 - مِشوارَك برو',
+                  files: [file]
+                }).catch(function (err) {
+                  if (!err || err.name !== 'AbortError') {
+                    window.App.downloadMaintenanceCardPng();
+                  }
+                });
+              } else {
+                window.App.downloadMaintenanceCardPng();
+              }
+            }, 'image/png');
+          } else {
+            await window.App.downloadMaintenanceCardPng();
+          }
+        },
+
+        _renderMaintenancePdfPages: function (mode, recordId) {
+          var W = 1240;
+          var H = 1754;
+          var oil = (state.db && state.db.oilTracker) || createEmptyDb().oilTracker;
+          var currOdo = Number(oil.currentOdometer) || 58000;
+          var allLogs = (state.db && Array.isArray(state.db.maintenanceLogs))
+            ? state.db.maintenanceLogs.slice().sort(function (a, b) {
+                return (Number(b.createdAt) || Number(b.lastUpdated) || 0) - (Number(a.createdAt) || Number(a.lastUpdated) || 0);
+              })
+            : [];
+          var records = mode === 'single'
+            ? [window.App._getMaintRecordForExport(recordId)]
+            : allLogs;
+
+          var pages = [];
+          function createPageCanvas() {
+            var c = document.createElement('canvas');
+            c.width = W;
+            c.height = H;
+            var ctx = c.getContext('2d');
+            ctx.direction = 'rtl';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, W, H);
+            return { canvas: c, ctx: ctx };
+          }
+
+          function drawPageHeader(ctx, pageNum) {
+            // Top Navy & Emerald A4 Certificate Header
+            drawRoundRect(ctx, 44, 42, W - 88, 150, 18);
+            var hdrGrad = ctx.createLinearGradient(44, 42, W - 44, 192);
+            hdrGrad.addColorStop(0, '#0B253A');
+            hdrGrad.addColorStop(1, '#064E3B');
+            ctx.fillStyle = hdrGrad;
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#D97706';
+            ctx.stroke();
+
+            drawRoyalShieldOnCanvas(ctx, 118, 117, 102);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#FCD34D';
+            ctx.font = '800 34px Cairo, system-ui, sans-serif';
+            ctx.fillText('شهادة وسجل الصيانة الدورية المعتمد', W - 76, 98);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '700 22px Cairo, system-ui, sans-serif';
+            ctx.fillText('مِشوارَك برو • مسارك للإنجاز السياحي', W - 76, 138);
+
+            ctx.fillStyle = '#A7F3D0';
+            ctx.font = '700 18px Cairo, system-ui, sans-serif';
+            ctx.fillText('المركبة: شيري تيجو 3 موديل 2021  |  المالك: م. محمد حسن  |  العداد الحالي: ' + window.App._toArabicDigits(formatNum(currOdo)) + ' كم', W - 76, 174);
+
+            if (pageNum === 1) {
+              // 4-system status strip
+              var specs = window.App._getMaintSpecs();
+              var sy = 210;
+              var sw = (W - 88 - 36) / 4;
+              specs.forEach(function (sp, idx) {
+                var last = Number.isFinite(Number(oil[sp.lastKey])) ? Number(oil[sp.lastKey]) : 0;
+                var interval = Math.max(500, Number(oil[sp.intervalKey]) || sp.defaultInterval);
+                var rem = interval - Math.max(0, currOdo - last);
+                var sx = W - 44 - sw - idx * (sw + 12);
+                drawRoundRect(ctx, sx, sy, sw, 92, 12);
+                ctx.fillStyle = '#F8FAFC';
+                ctx.fill();
+                ctx.lineWidth = 1.6;
+                ctx.strokeStyle = rem <= 0 ? '#EF4444' : (rem <= interval * 0.25 ? '#F59E0B' : '#10B981');
+                ctx.stroke();
+
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#0F172A';
+                ctx.font = '800 16px Cairo, system-ui, sans-serif';
+                ctx.fillText(sp.title, sx + sw / 2, sy + 30);
+
+                ctx.fillStyle = '#475569';
+                ctx.font = '600 15px Cairo, system-ui, sans-serif';
+                ctx.fillText('آخر صيانة: ' + window.App._toArabicDigits(formatNum(last)) + ' كم', sx + sw / 2, sy + 56);
+
+                ctx.fillStyle = rem <= 0 ? '#DC2626' : (rem <= interval * 0.25 ? '#B45309' : '#047857');
+                ctx.font = '800 15px Cairo, system-ui, sans-serif';
+                ctx.fillText(rem >= 0 ? ('متبقي: ' + window.App._toArabicDigits(formatNum(rem)) + ' كم') : ('متأخر: ' + window.App._toArabicDigits(formatNum(Math.abs(rem))) + ' كم'), sx + sw / 2, sy + 80);
+              });
+              return 326;
+            }
+            return 216;
+          }
+
+          var curPage = createPageCanvas();
+          pages.push(curPage);
+          var y = drawPageHeader(curPage.ctx, 1);
+
+          curPage.ctx.textAlign = 'right';
+          curPage.ctx.fillStyle = '#0F172A';
+          curPage.ctx.font = '800 24px Cairo, system-ui, sans-serif';
+          curPage.ctx.fillText(mode === 'single' ? 'تفاصيل زيارة الصيانة الموثقة:' : ('الجدول الزمني لسجل الصيانات (' + window.App._toArabicDigits(String(records.length)) + ' زيارة):'), W - 52, y + 26);
+          y += 48;
+
+          if (records.length === 0) {
+            drawRoundRect(curPage.ctx, 44, y, W - 88, 120, 14);
+            curPage.ctx.fillStyle = '#F8FAFC';
+            curPage.ctx.fill();
+            curPage.ctx.strokeStyle = '#CBD5E1';
+            curPage.ctx.lineWidth = 1.5;
+            curPage.ctx.stroke();
+            curPage.ctx.textAlign = 'center';
+            curPage.ctx.fillStyle = '#475569';
+            curPage.ctx.font = '700 22px Cairo, system-ui, sans-serif';
+            curPage.ctx.fillText('لا توجد زيارات صيانة مسجلة بعد في السجل التاريخي.', W / 2, y + 68);
+          } else {
+            records.forEach(function (rec, idx) {
+              var ctxMeasure = curPage.ctx;
+              var items = Array.isArray(rec.items) && rec.items.length > 0 ? rec.items : ['صيانة وفحص دوري مسجل'];
+              ctxMeasure.font = '600 19px Cairo, system-ui, sans-serif';
+              var wrappedItemLines = [];
+              items.forEach(function (it) {
+                wrapCanvasLines(ctxMeasure, '✓ ' + it, W - 150).forEach(function (l) { wrappedItemLines.push(l); });
+              });
+              var oilLines = rec.oilType ? wrapCanvasLines(ctxMeasure, 'الزيت / القطع: ' + rec.oilType, W - 150) : [];
+              var noteLines = rec.notes ? wrapMultilineCanvasText(ctxMeasure, 'هوامش وملاحظات: ' + rec.notes, W - 150) : [];
+
+              var cardH = 82 + wrappedItemLines.length * 28 + (oilLines.length > 0 ? (oilLines.length * 28 + 12) : 0) + (noteLines.length > 0 ? (noteLines.length * 28 + 16) : 0) + 22;
+
+              if (y + cardH > H - 104) {
+                curPage = createPageCanvas();
+                pages.push(curPage);
+                y = drawPageHeader(curPage.ctx, pages.length);
+              }
+
+              var ctx = curPage.ctx;
+              drawRoundRect(ctx, 44, y, W - 88, cardH, 14);
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fill();
+              ctx.lineWidth = 1.6;
+              ctx.strokeStyle = '#CBD5E1';
+              ctx.stroke();
+
+              // Card top header strip
+              ctx.save();
+              drawRoundRect(ctx, 44, y, W - 88, cardH, 14);
+              ctx.clip();
+              ctx.fillStyle = '#F1F5F9';
+              ctx.fillRect(44, y, W - 88, 56);
+              ctx.restore();
+
+              drawRoundRect(ctx, 44, y, W - 88, cardH, 14);
+              ctx.lineWidth = 1.6;
+              ctx.strokeStyle = '#CBD5E1';
+              ctx.stroke();
+
+              ctx.textAlign = 'right';
+              ctx.fillStyle = '#0F172A';
+              ctx.font = '800 21px Cairo, system-ui, sans-serif';
+              ctx.fillText('#' + window.App._toArabicDigits(String(idx + 1)) + '  |  التاريخ: ' + window.App._toArabicDigits(formatDateAr(rec.createdAt)) + '  |  العداد: ' + window.App._toArabicDigits(formatNum(rec.odometer)) + ' كم', W - 68, y + 36);
+
+              ctx.textAlign = 'left';
+              ctx.fillStyle = '#065F46';
+              ctx.font = '800 21px Cairo, system-ui, sans-serif';
+              var rightHeader = Number(rec.cost) > 0 ? ('التكلفة: ' + window.App._toArabicDigits(formatNum(rec.cost)) + ' ج.م') : (Number(rec.nextDueKm) > 0 ? ('القادمة: ' + window.App._toArabicDigits(formatNum(rec.nextDueKm)) + ' كم') : '');
+              if (rightHeader) ctx.fillText(rightHeader, 68, y + 36);
+
+              var innerY = y + 86;
+              ctx.textAlign = 'right';
+              ctx.fillStyle = '#1E293B';
+              ctx.font = '600 19px Cairo, system-ui, sans-serif';
+              wrappedItemLines.forEach(function (ln) {
+                ctx.fillText(ln, W - 72, innerY);
+                innerY += 28;
+              });
+
+              if (oilLines.length > 0) {
+                innerY += 8;
+                ctx.fillStyle = '#0369A1';
+                ctx.font = '700 19px Cairo, system-ui, sans-serif';
+                oilLines.forEach(function (ln) {
+                  ctx.fillText(ln, W - 72, innerY);
+                  innerY += 28;
+                });
+              }
+
+              if (noteLines.length > 0) {
+                innerY += 10;
+                ctx.fillStyle = '#78350F';
+                ctx.font = '600 19px Cairo, system-ui, sans-serif';
+                noteLines.forEach(function (ln) {
+                  ctx.fillText(ln, W - 72, innerY);
+                  innerY += 28;
+                });
+              }
+
+              y += cardH + 20;
+            });
+          }
+
+          // Footer on every page
+          var totalPages = pages.length;
+          pages.forEach(function (p, i) {
+            var pCtx = p.ctx;
+            pCtx.beginPath();
+            pCtx.moveTo(44, H - 76);
+            pCtx.lineTo(W - 44, H - 76);
+            pCtx.strokeStyle = '#CBD5E1';
+            pCtx.lineWidth = 1.5;
+            pCtx.stroke();
+
+            pCtx.textAlign = 'right';
+            pCtx.fillStyle = '#475569';
+            pCtx.font = '700 16px Cairo, system-ui, sans-serif';
+            pCtx.fillText('مِشوارَك برو • مسارك للإنجاز السياحي — شيري تيجو 3 موديل 2021 (إدارة م. محمد حسن)', W - 48, H - 42);
+
+            pCtx.textAlign = 'left';
+            pCtx.fillText('صفحة ' + window.App._toArabicDigits(String(i + 1)) + ' من ' + window.App._toArabicDigits(String(totalPages)), 48, H - 42);
+          });
+
+          return pages.map(function (p) { return p.canvas; });
+        },
+
+        _buildPdfUint8ArrayFromCanvases: function (canvases) {
+          var enc = new TextEncoder();
+          var chunks = [];
+          var byteLen = 0;
+          var offsets = [0];
+
+          function pushBytes(u8) {
+            chunks.push(u8);
+            byteLen += u8.length;
+          }
+          function pushStr(s) {
+            pushBytes(enc.encode(s));
+          }
+          function base64ToUint8(b64) {
+            var bin = atob(b64);
+            var out = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+            return out;
+          }
+
+          pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+
+          var pageCount = canvases.length;
+          var pageObjNums = [];
+          for (var i = 0; i < pageCount; i++) {
+            pageObjNums.push((3 + i * 3) + ' 0 R');
+          }
+
+          // Obj 1: Catalog
+          offsets[1] = byteLen;
+          pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+          // Obj 2: Pages
+          offsets[2] = byteLen;
+          pushStr('2 0 obj\n<< /Type /Pages /Kids [' + pageObjNums.join(' ') + '] /Count ' + pageCount + ' >>\nendobj\n');
+
+          for (var p = 0; p < pageCount; p++) {
+            var canvas = canvases[p];
+            var jpgDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+            var b64 = jpgDataUrl.indexOf(',') !== -1 ? jpgDataUrl.split(',')[1] : jpgDataUrl;
+            var jpgBytes = base64ToUint8(b64);
+
+            var pageObjId = 3 + p * 3;
+            var contentObjId = pageObjId + 1;
+            var imgObjId = pageObjId + 2;
+
+            offsets[pageObjId] = byteLen;
+            pushStr(
+              pageObjId + ' 0 obj\n' +
+              '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] ' +
+              '/Resources << /XObject << /Im0 ' + imgObjId + ' 0 R >> >> ' +
+              '/Contents ' + contentObjId + ' 0 R >>\nendobj\n'
+            );
+
+            var streamCmd = 'q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n';
+            offsets[contentObjId] = byteLen;
+            pushStr(
+              contentObjId + ' 0 obj\n<< /Length ' + streamCmd.length + ' >>\nstream\n' +
+              streamCmd + 'endstream\nendobj\n'
+            );
+
+            offsets[imgObjId] = byteLen;
+            pushStr(
+              imgObjId + ' 0 obj\n' +
+              '<< /Type /XObject /Subtype /Image /Width ' + canvas.width + ' /Height ' + canvas.height +
+              ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpgBytes.length + ' >>\nstream\n'
+            );
+            pushBytes(jpgBytes);
+            pushStr('\nendstream\nendobj\n');
+          }
+
+          var xrefPos = byteLen;
+          var totalObjs = 3 + pageCount * 3;
+          pushStr('xref\n0 ' + totalObjs + '\n');
+          pushStr('0000000000 65535 f \n');
+          for (var oid = 1; oid < totalObjs; oid++) {
+            var offStr = String(offsets[oid] || 0);
+            while (offStr.length < 10) offStr = '0' + offStr;
+            pushStr(offStr + ' 00000 n \n');
+          }
+          pushStr('trailer\n<< /Size ' + totalObjs + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF');
+
+          var finalPdf = new Uint8Array(byteLen);
+          var pos = 0;
+          chunks.forEach(function (c) {
+            finalPdf.set(c, pos);
+            pos += c.length;
+          });
+          return finalPdf;
+        },
+
+        _uint8ToBase64: function (u8) {
+          var binary = '';
+          var chunkSize = 0x4000;
+          for (var i = 0; i < u8.length; i += chunkSize) {
+            var sub = u8.subarray(i, i + chunkSize);
+            binary += String.fromCharCode.apply(null, sub);
+          }
+          return btoa(binary);
+        },
+
+        openMaintenancePdfModal: function (mode, recordId) {
+          var pdfMode = mode === 'single' ? 'single' : 'all';
+          state.maintExport.pdfMode = pdfMode;
+          state.maintExport.pdfRecordId = recordId || '';
+
+          var pageCanvases = window.App._renderMaintenancePdfPages(pdfMode, recordId);
+          state.maintExport.pdfCanvases = pageCanvases;
+
+          var previewWrap = document.getElementById('maint-pdf-preview-pages');
+          if (previewWrap) {
+            previewWrap.innerHTML = '';
+            pageCanvases.forEach(function (c, idx) {
+              c.className = 'w-full max-w-[540px] h-auto mx-auto rounded-xl shadow-2xl bg-white block';
+              var lbl = document.createElement('div');
+              lbl.className = 'text-[11px] font-bold text-gray-400 text-center';
+              lbl.textContent = 'صفحة ' + formatNum(idx + 1) + ' من ' + formatNum(pageCanvases.length);
+              previewWrap.appendChild(lbl);
+              previewWrap.appendChild(c);
+            });
+          }
+
+          var subEl = document.getElementById('maint-pdf-subtitle');
+          if (subEl) {
+            subEl.textContent = 'Meshwarak-Maintenance-Record.pdf · ' + formatNum(pageCanvases.length) + ' صفحة (A4)';
+          }
+          openModal('maint-pdf-modal');
+        },
+
+        downloadMaintenancePdf: async function () {
+          var canvases = (state.maintExport && Array.isArray(state.maintExport.pdfCanvases) && state.maintExport.pdfCanvases.length > 0)
+            ? state.maintExport.pdfCanvases
+            : window.App._renderMaintenancePdfPages(state.maintExport.pdfMode || 'all', state.maintExport.pdfRecordId);
+          var pdfBytes = window.App._buildPdfUint8ArrayFromCanvases(canvases);
+          var fileName = 'Meshwarak-Maintenance-Record.pdf';
+
+          try {
+            var isNativeApk = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+            var fsPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem;
+            if (isNativeApk && fsPlugin && typeof fsPlugin.writeFile === 'function') {
+              var base64Pdf = window.App._uint8ToBase64(pdfBytes);
+              var savedPathLabel = 'Download/' + fileName;
+              try {
+                if (typeof fsPlugin.requestPermissions === 'function') {
+                  try { await fsPlugin.requestPermissions(); } catch (permErr) {}
+                }
+                await fsPlugin.writeFile({
+                  path: 'Download/' + fileName,
+                  data: base64Pdf,
+                  directory: 'EXTERNAL_STORAGE',
+                  recursive: true
+                });
+              } catch (dlErr) {
+                savedPathLabel = 'Documents/' + fileName;
+                await fsPlugin.writeFile({
+                  path: fileName,
+                  data: base64Pdf,
+                  directory: 'DOCUMENTS',
+                  recursive: true
+                });
+              }
+              showToast('تم حفظ ملف الصيانة PDF في الجهاز (' + savedPathLabel + ') ✓', 'success');
+              return;
+            }
+
+            var blob = new Blob([pdfBytes], { type: 'application/pdf' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+            showToast('تم تحميل ملف الصيانة (' + fileName + ') ✓', 'success');
+          } catch (err) {
+            showToast('تعذر حفظ ملف PDF على هذا الجهاز', 'error');
+          }
+        },
+
+        shareMaintenancePdfWhatsApp: async function () {
+          var canvases = (state.maintExport && Array.isArray(state.maintExport.pdfCanvases) && state.maintExport.pdfCanvases.length > 0)
+            ? state.maintExport.pdfCanvases
+            : window.App._renderMaintenancePdfPages(state.maintExport.pdfMode || 'all', state.maintExport.pdfRecordId);
+          var pdfBytes = window.App._buildPdfUint8ArrayFromCanvases(canvases);
+          var fileName = 'Meshwarak-Maintenance-Record.pdf';
+
+          try {
+            var isNativeApk = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+            var fsPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem;
+            var sharePlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
+            if (isNativeApk && fsPlugin && sharePlugin && typeof fsPlugin.writeFile === 'function' && typeof fsPlugin.getUri === 'function' && typeof sharePlugin.share === 'function') {
+              var base64Pdf = window.App._uint8ToBase64(pdfBytes);
+              await fsPlugin.writeFile({ path: fileName, data: base64Pdf, directory: 'CACHE' });
+              var uriRes = await fsPlugin.getUri({ path: fileName, directory: 'CACHE' });
+              await sharePlugin.share({
+                title: 'سجل الصيانة المعتمد — شيري تيجو 3 (مِشوارَك برو)',
+                text: 'ملف سجل الصيانة الدورية المعتمد (Meshwarak-Maintenance-Record.pdf)',
+                files: [uriRes.uri]
+              });
+              return;
+            }
+          } catch (nativeErr) {
+            if (nativeErr && /cancel/i.test(String(nativeErr.message || nativeErr))) return;
+            await window.App.downloadMaintenancePdf();
+            return;
+          }
+
+          var blob = new Blob([pdfBytes], { type: 'application/pdf' });
+          if (navigator.share && typeof File !== 'undefined') {
+            var file = new File([blob], fileName, { type: 'application/pdf' });
+            var canShareFiles = !navigator.canShare || navigator.canShare({ files: [file] });
+            if (canShareFiles) {
+              try {
+                await navigator.share({
+                  title: 'سجل الصيانة المعتمد — مِشوارَك برو',
+                  files: [file]
+                });
+                return;
+              } catch (err) {
+                if (err && err.name === 'AbortError') return;
+              }
+            }
+          }
+          await window.App.downloadMaintenancePdf();
         },
 
         saveAdminOdometer: function () {
@@ -10108,6 +11378,16 @@
 
           document.addEventListener('keydown', function (e) {
             if (e.key !== 'Escape') return;
+            var cardModal = document.getElementById('maint-card-modal');
+            if (cardModal && !cardModal.classList.contains('hidden')) {
+              window.App.closeModal('maint-card-modal');
+              return;
+            }
+            var pdfModal = document.getElementById('maint-pdf-modal');
+            if (pdfModal && !pdfModal.classList.contains('hidden')) {
+              window.App.closeModal('maint-pdf-modal');
+              return;
+            }
             var openSub = document.querySelector('.admin-submodal:not(.hidden)');
             if (openSub && openSub.id) {
               var key = openSub.id.replace('admin-submodal-', '');
@@ -10640,10 +11920,12 @@
         const fuelPath = 'users/' + uid + '/fuelLogs';
         const receiptsPath = 'users/' + uid + '/receipts';
         const bookingsPath = 'users/' + uid + '/bookings';
+        const maintPath = 'users/' + uid + '/maintenanceLogs';
         let tripsSnap;
         let fuelSnap;
         let receiptsSnap;
         let bookingsSnap;
+        let maintSnap;
 
         try {
           tripsSnap = await getDocs(query(collection(db, 'users', uid, 'trips'), where('ownerId', '==', uid), limit(200)));
@@ -10667,6 +11949,12 @@
           bookingsSnap = await getDocs(query(collection(db, 'users', uid, 'bookings'), where('ownerId', '==', uid), limit(200)));
         } catch (err) {
           handleFirestoreError(err, OperationType.LIST, bookingsPath);
+        }
+
+        try {
+          maintSnap = await getDocs(query(collection(db, 'users', uid, 'maintenanceLogs'), where('ownerId', '==', uid), limit(200)));
+        } catch (err) {
+          handleFirestoreError(err, OperationType.LIST, maintPath);
         }
 
         const remoteTrips = [];
@@ -10779,6 +12067,32 @@
           });
         }
 
+        const remoteMaintLogs = [];
+        const remoteMaintMap = new Map();
+        if (maintSnap) {
+          maintSnap.forEach((docSnap) => {
+            const d = docSnap.data();
+            remoteMaintMap.set(docSnap.id, d);
+            const ts = Number(d.clientUpdatedAt) || 1;
+            if (d.deleted) {
+              remoteDeletedIds[docSnap.id] = ts;
+            } else {
+              remoteMaintLogs.push({
+                id: docSnap.id,
+                odometer: Number(d.odometer) || 0,
+                items: Array.isArray(d.items) ? d.items : [],
+                packageKeys: Array.isArray(d.packageKeys) ? d.packageKeys : [],
+                oilType: d.oilType || '',
+                cost: Number.isFinite(Number(d.cost)) ? Number(d.cost) : 0,
+                notes: d.notes || '',
+                nextDueKm: Number.isFinite(Number(d.nextDueKm)) ? Number(d.nextDueKm) : 0,
+                createdAt: ts,
+                lastUpdated: ts
+              });
+            }
+          });
+        }
+
         // 4. Two-way merge via App bridge if remote data exists
         let mergedDb = localDbSnapshot;
         if (window.App && window.App._bridge) {
@@ -10793,6 +12107,7 @@
                 fuelLogs: remoteFuel,
                 receipts: remoteReceipts,
                 bookings: remoteBookings,
+                maintenanceLogs: remoteMaintLogs,
                 deletedIds: remoteDeletedIds,
                 lastUpdated: Number(remoteProfile.clientUpdatedAt) || Date.now()
               }
@@ -11165,6 +12480,86 @@
                 agreedFare: clampNum(remDoc.agreedFare, 0, 1000000, 0),
                 notes: clampStr(remDoc.notes, 300, ''),
                 completed: !!remDoc.completed,
+                deleted: true,
+                clientUpdatedAt: delTs,
+                updatedAt: serverTimestamp()
+              });
+            } catch (err) {
+              handleFirestoreError(err, OperationType.UPDATE, docPath);
+            }
+          }
+        }
+
+        // 10. Push active maintenanceLogs & deletion tombstones
+        const activeMaint = Array.isArray(mergedDb.maintenanceLogs) ? mergedDb.maintenanceLogs : [];
+        const sanitizeItemsArr = (arr) => (Array.isArray(arr) ? arr : [])
+          .map((x) => clampStr(x, 200, ''))
+          .filter(Boolean)
+          .slice(0, 30);
+        const sanitizePkgArr = (arr) => (Array.isArray(arr) ? arr : [])
+          .map((x) => clampStr(x, 40, ''))
+          .filter(Boolean)
+          .slice(0, 10);
+
+        for (const m of activeMaint) {
+          const sid = sanitizeId(m.id);
+          const localTs = Math.max(1, Number(m.lastUpdated) || Number(m.createdAt) || Date.now());
+          const rem = remoteMaintMap.get(sid);
+          if (!rem) {
+            const docPath = maintPath + '/' + sid;
+            try {
+              await setDoc(doc(db, 'users', uid, 'maintenanceLogs', sid), {
+                id: sid,
+                ownerId: uid,
+                odometer: clampNum(m.odometer, 0, 10000000, 0),
+                items: sanitizeItemsArr(m.items),
+                packageKeys: sanitizePkgArr(m.packageKeys),
+                oilType: clampStr(m.oilType, 200, ''),
+                cost: clampNum(m.cost, 0, 1000000, 0),
+                notes: clampStr(m.notes, 1500, ''),
+                nextDueKm: clampNum(m.nextDueKm, 0, 10000000, 0),
+                deleted: false,
+                clientUpdatedAt: localTs,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+              });
+            } catch (err) {
+              handleFirestoreError(err, OperationType.CREATE, docPath);
+            }
+          } else if (localTs > (Number(rem.clientUpdatedAt) || 0) || rem.deleted) {
+            const docPath = maintPath + '/' + sid;
+            try {
+              await updateDoc(doc(db, 'users', uid, 'maintenanceLogs', sid), {
+                odometer: clampNum(m.odometer, 0, 10000000, 0),
+                items: sanitizeItemsArr(m.items),
+                packageKeys: sanitizePkgArr(m.packageKeys),
+                oilType: clampStr(m.oilType, 200, ''),
+                cost: clampNum(m.cost, 0, 1000000, 0),
+                notes: clampStr(m.notes, 1500, ''),
+                nextDueKm: clampNum(m.nextDueKm, 0, 10000000, 0),
+                deleted: false,
+                clientUpdatedAt: localTs,
+                updatedAt: serverTimestamp()
+              });
+            } catch (err) {
+              handleFirestoreError(err, OperationType.UPDATE, docPath);
+            }
+          }
+        }
+
+        for (const [remId, remDoc] of remoteMaintMap.entries()) {
+          const delTs = Number(tombstones[remId]) || 0;
+          if (delTs >= (Number(remDoc.clientUpdatedAt) || 0) && !remDoc.deleted) {
+            const docPath = maintPath + '/' + remId;
+            try {
+              await updateDoc(doc(db, 'users', uid, 'maintenanceLogs', remId), {
+                odometer: clampNum(remDoc.odometer, 0, 10000000, 0),
+                items: sanitizeItemsArr(remDoc.items),
+                packageKeys: sanitizePkgArr(remDoc.packageKeys),
+                oilType: clampStr(remDoc.oilType, 200, ''),
+                cost: clampNum(remDoc.cost, 0, 1000000, 0),
+                notes: clampStr(remDoc.notes, 1500, ''),
+                nextDueKm: clampNum(remDoc.nextDueKm, 0, 10000000, 0),
                 deleted: true,
                 clientUpdatedAt: delTs,
                 updatedAt: serverTimestamp()

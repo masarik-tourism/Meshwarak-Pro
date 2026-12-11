@@ -197,6 +197,36 @@
         "updatedAt"
       ]
     },
+    "MaintenanceLogRecord": {
+      "title": "MaintenanceLogRecord",
+      "description": "Completed vehicle periodic maintenance visit with checked items, oil/parts type, cost, and workshop notes owned by a single driver.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "odometer": { "type": "number" },
+        "items": { "type": "array" },
+        "packageKeys": { "type": "array" },
+        "oilType": { "type": "string", "maxLength": 200 },
+        "cost": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "nextDueKm": { "type": "number" },
+        "deleted": { "type": "boolean" },
+        "clientUpdatedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "odometer",
+        "items",
+        "deleted",
+        "clientUpdatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
     "GlobalAppConfig": {
       "title": "GlobalAppConfig",
       "description": "Global default pricing rates and driver announcements managed by the General Manager.",
@@ -259,6 +289,10 @@
     "/users/{userId}/fuelLogs/{fuelId}": {
       "schema": { "$ref": "#/entities/FuelLogRecord" },
       "description": "Driver fuel and odometer logs isolated under each user UID."
+    },
+    "/users/{userId}/maintenanceLogs/{maintId}": {
+      "schema": { "$ref": "#/entities/MaintenanceLogRecord" },
+      "description": "Vehicle periodic maintenance history records isolated under each user UID."
     },
     "/appConfig/{configId}": {
       "schema": { "$ref": "#/entities/GlobalAppConfig" },
