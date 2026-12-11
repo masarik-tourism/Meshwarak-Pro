@@ -1224,7 +1224,7 @@
   <!-- ==================== MODALS ==================== -->
 
   <!-- Toast Notification -->
-  <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] w-[92%] max-w-md pointer-events-none space-y-2"></div>
+  <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-[10000] w-[92%] max-w-md pointer-events-none space-y-2"></div>
 
   <!-- Profile / Google Sign-In Modal -->
   <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
@@ -1284,7 +1284,7 @@
   </div>
 
   <!-- Admin PIN Modal (Backup Secret Unlock) -->
-  <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="admin-pin-modal" class="hidden fixed inset-0 z-[9998] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-[#111827] border border-amber-500/30 rounded-2xl p-5 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-bold text-amber-400">بوابة المدير العام</h3>
@@ -1306,42 +1306,600 @@
     </div>
   </div>
 
-  <!-- General Manager (Admin) Panel Modal -->
-  <div id="admin-panel-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
-    <div class="w-full max-w-4xl max-h-[92dvh] flex flex-col bg-[#0B101B] border-2 border-amber-500/45 ring-1 ring-emerald-500/35 shadow-2xl shadow-emerald-500/10 rounded-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-      
-      <!-- Modal Header (Sticky) -->
-      <div class="px-4 sm:px-6 py-3.5 bg-gradient-to-r from-[#0C121E] via-[#111827] to-[#0C121E] border-b border-emerald-500/25 flex items-center justify-between gap-3 shrink-0">
+  <!-- General Manager Standalone Control Workspace (Full-Screen Sub-App — Clean Launcher Grid Only) -->
+  <div id="admin-panel-modal" class="hidden fixed inset-0 z-[9990] bg-[#070B13] flex flex-col overflow-hidden">
+    <!-- Luxury Dark-Emerald & Gold Top Bar -->
+    <header class="px-4 sm:px-6 py-3.5 bg-gradient-to-l from-[#06241B] via-[#0B1424] to-[#0B101B] border-b-2 border-amber-500/40 shadow-lg shadow-emerald-950/40 flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div class="min-w-0 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500/25 to-emerald-500/20 border border-amber-400/50 flex items-center justify-center text-2xl shrink-0 shadow-inner">👑</div>
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-xl">👑</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-amber-400">لوحة تحكم المدير العام</h3>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 flex items-center gap-1.5">
+            <h3 class="text-base sm:text-lg font-extrabold text-amber-300 truncate">لوحة تحكم المدير العام</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 inline-flex items-center gap-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-              درع أمان نشط • <span id="adm-autolock-timer" class="font-mono text-amber-300 font-bold">03:00</span>
+              درع أمان • <span id="adm-autolock-timer" class="font-mono text-amber-300 font-bold tabular-nums">03:00</span>
             </span>
           </div>
-          <p class="text-xs text-gray-400 mt-0.5">تحكم كامل ومباشر بكافة معدلات التسعير، البنزين، الإهلاك، الاختصارات، والإعلانات</p>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="window.App.lockAdminPanel()" class="min-h-[38px] px-2.5 sm:px-3 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/35 text-[11px] sm:text-xs font-bold text-red-300 flex items-center gap-1.5 transition-colors" title="قفل لوحة التحكم فوراً">
-            <span>🔒 قفل اللوحة الآن</span>
-          </button>
-          <button type="button" onclick="window.App.closeAdminPanel()" class="min-w-[40px] min-h-[40px] rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white flex items-center justify-center text-xl font-bold transition-colors" aria-label="إغلاق">×</button>
+          <p class="text-[11px] sm:text-xs text-gray-300/80 mt-0.5 truncate">مركز القيادة المستقل — اختر أي قسم لفتحه والتعديل بأمان دون لمس خاطئ</p>
         </div>
       </div>
 
-      <!-- Modal Body (Scrollable with KPIs + Accordions) -->
-      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 text-right divide-y divide-white/[0.08]">
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="window.App.lockAdminPanel()" class="min-h-[40px] px-3 sm:px-3.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-xs font-extrabold text-red-300 flex items-center gap-1.5 transition-colors">
+          <span>🔒 قفل اللوحة</span>
+        </button>
+        <button type="button" onclick="window.App.closeAdminPanel()" class="min-h-[40px] px-3.5 sm:px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-extrabold text-white flex items-center gap-1.5 transition-colors">
+          <span>× خروج من لوحة التحكم</span>
+        </button>
+      </div>
+    </header>
 
-        <!-- Top Executive Financial KPI Cards -->
-        <div class="space-y-3 pb-1">
+    <!-- Main Workspace Body: ONLY 2-Column Clean Launcher Grid (ZERO exposed inputs) -->
+    <div class="flex-1 overflow-y-auto px-4 sm:px-6 py-5 sm:py-7 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.09),transparent_55%),radial-gradient(ellipse_at_bottom,rgba(245,158,11,0.06),transparent_60%)]">
+      <div class="max-w-4xl mx-auto space-y-5">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <p class="text-xs text-emerald-300/90 font-bold">🛡️ الشاشة محمية ضد التعديل العشوائي — اضغط على أي بطاقة لفتح نافذة التحكم الخاصة بها</p>
+          <span class="text-[11px] font-bold text-amber-400/90 tabular-nums shrink-0">الإصدار v1.0</span>
+        </div>
+
+        <div id="admin-workspace-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+          <!-- Card 1: 3-Tier Pricing Formulas -->
+          <button type="button" onclick="window.App.openAdminSectionModal('pricing')" class="group text-right p-4 sm:p-5 rounded-2xl bg-[#0C1422] hover:bg-[#101B2E] border-2 border-amber-500/30 hover:border-amber-400 shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">💰</div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm sm:text-base font-extrabold text-amber-300 truncate">معادلات التسعير الثلاثة</h4>
+                <span class="text-[11px] text-amber-400/80 font-bold shrink-0">فتح ←</span>
+              </div>
+              <p class="text-[11px] text-gray-400">الأدنى • السعر المعقول • الحد الأقصى</p>
+              <p id="card-sub-pricing" class="text-[11px] font-bold text-emerald-300 tabular-nums truncate pt-0.5">أدنى 11+330 · معقول 12+350 · أقصى 13.5+400</p>
+            </div>
+          </button>
+
+          <!-- Card 2: Fuel, Depreciation, Maneuvering & Origin -->
+          <button type="button" onclick="window.App.openAdminSectionModal('fuel')" class="group text-right p-4 sm:p-5 rounded-2xl bg-[#0C1422] hover:bg-[#101B2E] border-2 border-sky-500/30 hover:border-sky-400 shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
+            <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/40 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">⛽</div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm sm:text-base font-extrabold text-sky-300 truncate">البنزين والإهلاك والهالك والانتظار</h4>
+                <span class="text-[11px] text-sky-400/80 font-bold shrink-0">فتح ←</span>
+              </div>
+              <p class="text-[11px] text-gray-400">سعر اللتر، الاستهلاك، الإهلاك، هالك الدوران، الانتظار، والانطلاق</p>
+              <p id="card-sub-fuel" class="text-[11px] font-bold text-emerald-300 tabular-nums truncate pt-0.5">بنزين 24.5 ج · إهلاك 1.35 · هالك 5%</p>
+            </div>
+          </button>
+
+          <!-- Card 3: Inflation % Scale Tool -->
+          <button type="button" onclick="window.App.openAdminSectionModal('inflation')" class="group text-right p-4 sm:p-5 rounded-2xl bg-[#0C1422] hover:bg-[#101B2E] border-2 border-emerald-500/30 hover:border-emerald-400 shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">📈</div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm sm:text-base font-extrabold text-emerald-300 truncate">أداة التضخم ورفع الأسعار (%)</h4>
+                <span class="text-[11px] text-emerald-400/80 font-bold shrink-0">فتح ←</span>
+              </div>
+              <p class="text-[11px] text-gray-400">معاينة وتطبيق زيادة مئوية على المعادلات الثلاثة دفعة واحدة</p>
+              <p id="card-sub-inflation" class="text-[11px] font-bold text-amber-300 truncate pt-0.5">تحديث ذكي للحد الأدنى والمعقول والأقصى</p>
+            </div>
+          </button>
+
+          <!-- Card 4: Quick Shortcuts Management -->
+          <button type="button" onclick="window.App.openAdminSectionModal('shortcuts')" class="group text-right p-4 sm:p-5 rounded-2xl bg-[#0C1422] hover:bg-[#101B2E] border-2 border-purple-500/30 hover:border-purple-400 shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-400/40 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">⚡</div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm sm:text-base font-extrabold text-purple-300 truncate">إدارة الاختصارات السريعة</h4>
+                <span class="text-[11px] text-purple-400/80 font-bold shrink-0">فتح ←</span>
+              </div>
+              <p class="text-[11px] text-gray-400">تعديل وحذف وإضافة أزرار الوجهات والمطارات السريعة</p>
+              <p id="card-sub-shortcuts" class="text-[11px] font-bold text-emerald-300 tabular-nums truncate pt-0.5">7 وجهات سريعة مفعّلة</p>
+            </div>
+          </button>
+
+          <!-- Card 5: Ads & Official Receipts Settings -->
+          <button type="button" onclick="window.App.openAdminSectionModal('ads_receipts')" class="group text-right p-4 sm:p-5 rounded-2xl bg-[#0C1422] hover:bg-[#101B2E] border-2 border-amber-500/30 hover:border-amber-400 shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">📢</div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm sm:text-base font-extrabold text-amber-300 truncate">إعدادات الإعلانات وإيصالات ليك وعليك</h4>
+                <span class="text-[11px] text-amber-400/80 font-bold shrink-0">فتح ←</span>
+              </div>
+              <p class="text-[11px] text-gray-400">السيارة، الأرقام، أسعار المطارات، مسمى الإدارة، والتنبيه العام</p>
+              <p id="card-sub-ads" class="text-[11px] font-bold text-emerald-300 truncate pt-0.5">إدارة ليك وعليك • محمد حسن</p>
+            </div>
+          </button>
+
+          <!-- Card 6: Vehicle Maintenance Trackers -->
+          <button type="button" onclick="window.App.openAdminSectionModal('maintenance')" class="group text-right p-4 sm:p-5 rounded-2xl bg-[#0C1422] hover:bg-[#101B2E] border-2 border-teal-500/30 hover:border-teal-400 shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
+            <div class="w-12 h-12 rounded-xl bg-teal-500/15 border border-teal-400/40 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">🔧</div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm sm:text-base font-extrabold text-teal-300 truncate">عدّاد الصيانة الدورية للسيارة</h4>
+                <span class="text-[11px] text-teal-400/80 font-bold shrink-0">فتح ←</span>
+              </div>
+              <p class="text-[11px] text-gray-400">عداد الكيلومترات، زيت الموتور، الفرامل، الفتيس CVT، والكاوتش</p>
+              <p id="card-sub-maint" class="text-[11px] font-bold text-emerald-300 tabular-nums truncate pt-0.5">العداد: 58,000 كم</p>
+            </div>
+          </button>
+
+          <!-- Card 7: Financial KPIs, AI Analyst & Ledger -->
+          <button type="button" onclick="window.App.openAdminSectionModal('analytics')" class="group text-right p-4 sm:p-5 rounded-2xl bg-[#0C1422] hover:bg-[#101B2E] border-2 border-emerald-500/35 hover:border-emerald-400 shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">🤖</div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm sm:text-base font-extrabold text-emerald-300 truncate">الأرباح ومحلل الذكاء الاصطناعي</h4>
+                <span class="text-[11px] text-emerald-400/80 font-bold shrink-0">فتح ←</span>
+              </div>
+              <p class="text-[11px] text-gray-400">ملخص الأرباح، سجل المشاوير، تصدير Excel/واتساب، ومستشار AI</p>
+              <p id="card-sub-analytics" class="text-[11px] font-bold text-amber-300 tabular-nums truncate pt-0.5">0 مشوار · صافي 0 ج.م</p>
+            </div>
+          </button>
+
+          <!-- Card 8: Keys, Cloud Sync, Backups & Bookings -->
+          <button type="button" onclick="window.App.openAdminSectionModal('cloud_keys')" class="group text-right p-4 sm:p-5 rounded-2xl bg-[#0C1422] hover:bg-[#101B2E] border-2 border-indigo-500/30 hover:border-indigo-400 shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-400/40 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">☁️</div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm sm:text-base font-extrabold text-indigo-300 truncate">المفاتيح والمزامنة والنسخ الاحتياطي</h4>
+                <span class="text-[11px] text-indigo-400/80 font-bold shrink-0">فتح ←</span>
+              </div>
+              <p class="text-[11px] text-gray-400">مفتاح Gemini، جوجل درايف، تصدير/استيراد JSON، وجدول الحجوزات</p>
+              <p id="card-sub-cloud" class="text-[11px] font-bold text-emerald-300 truncate pt-0.5">المزامنة السحابية وجدول الحجوزات</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8 ADMIN CENTERED POP-UP SECTION MODALS (z-[9995]) ==================== -->
+
+  <!-- Sub-Modal 1: 3-Tier Pricing Formulas -->
+  <div id="admin-submodal-pricing" class="admin-submodal hidden fixed inset-0 z-[9995] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)window.App.closeAdminSectionModal('pricing')">
+    <div class="w-full max-w-4xl max-h-[88dvh] flex flex-col bg-[#0B101B] border-2 border-amber-500/45 ring-1 ring-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 bg-[#0C1422] border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+        <h4 class="text-sm sm:text-base font-extrabold text-amber-300 flex items-center gap-2">
+          <span>💰</span>
+          <span>معادلات التسعير الثلاثة (الأدنى • المعقول • الأقصى)</span>
+        </h4>
+        <button type="button" onclick="window.App.closeAdminSectionModal('pricing')" class="min-w-[38px] min-h-[38px] rounded-xl bg-white/10 hover:bg-white/20 text-white text-lg font-bold flex items-center justify-center">×</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <!-- Tier 1: Minimum Tier -->
+          <div class="p-3.5 rounded-xl bg-[#09101C] border border-sky-500/35 space-y-3">
+            <div class="flex items-center justify-between border-b border-sky-500/20 pb-2">
+              <span class="text-xs font-extrabold text-sky-400">الحد الأدنى (Minimum Tier)</span>
+              <span id="badge-tier-min" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+            </div>
+            <div class="space-y-2">
+              <div>
+                <label for="adm-tier-min-rate" class="block text-[11px] text-gray-300 mb-1">سعر الكيلو (ج.م/كم)</label>
+                <input id="adm-tier-min-rate" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="11" oninput="window.App.updateAdminTierPreview()" />
+              </div>
+              <div>
+                <label for="adm-tier-min-fixed" class="block text-[11px] text-gray-300 mb-1">القيمة الثابتة (ج.م)</label>
+                <input id="adm-tier-min-fixed" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="330" oninput="window.App.updateAdminTierPreview()" />
+              </div>
+            </div>
+            <div class="bg-black/30 p-2 rounded-lg border border-sky-500/15 text-[11px] font-mono text-sky-300 leading-tight">
+              <span class="text-gray-400 text-[10px] block">المعاينة الحية:</span>
+              <span id="adm-preview-tier-min">(المسافة × 11 ج.م) + 330 ج.م</span>
+            </div>
+            <button type="button" onclick="window.App.saveAdminTierMin()" id="btn-save-tier-min" class="min-h-[38px] w-full rounded-lg bg-sky-500 hover:bg-sky-400 text-sky-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm">
+              💾 حفظ الحد الأدنى
+            </button>
+          </div>
+
+          <!-- Tier 2: Standard Fair Tier -->
+          <div class="p-3.5 rounded-xl bg-emerald-950/20 border-2 border-emerald-500/40 space-y-3">
+            <div class="flex items-center justify-between border-b border-emerald-500/25 pb-2">
+              <span class="text-xs font-extrabold text-emerald-400">السعر المعقول (الأساسي)</span>
+              <span id="badge-tier-fair" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+            </div>
+            <div class="space-y-2">
+              <div>
+                <label for="adm-base-rate" class="block text-[11px] text-gray-300 mb-1">سعر الكيلو الأساسي (ج.م/كم)</label>
+                <input id="adm-base-rate" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums border-emerald-500/40" placeholder="12" oninput="window.App.updateAdminTierPreview()" />
+              </div>
+              <div>
+                <label for="adm-fixed-fee" class="block text-[11px] text-gray-300 mb-1">الرسوم الثابتة الأساسية (ج.م)</label>
+                <input id="adm-fixed-fee" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums border-emerald-500/40" placeholder="350" oninput="window.App.updateAdminTierPreview()" />
+              </div>
+            </div>
+            <div class="bg-black/30 p-2 rounded-lg border border-emerald-500/20 text-[11px] font-mono text-emerald-300 leading-tight">
+              <span class="text-gray-400 text-[10px] block">المعاينة الحية:</span>
+              <span id="adm-preview-tier-fair">(المسافة × 12 ج.م) + 350 ج.م</span>
+            </div>
+            <button type="button" onclick="window.App.saveAdminTierFair()" id="btn-save-tier-fair" class="min-h-[38px] w-full rounded-lg bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm">
+              💾 حفظ السعر المعقول
+            </button>
+          </div>
+
+          <!-- Tier 3: Peak / Surge Tier -->
+          <div class="p-3.5 rounded-xl bg-[#19150B] border border-amber-500/35 space-y-3">
+            <div class="flex items-center justify-between border-b border-amber-500/25 pb-2">
+              <span class="text-xs font-extrabold text-amber-400">الحد الأقصى (Peak/Surge)</span>
+              <span id="badge-tier-max" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+            </div>
+            <div class="space-y-2">
+              <div>
+                <label for="adm-tier-max-rate" class="block text-[11px] text-gray-300 mb-1">سعر الكيلو (ج.م/كم)</label>
+                <input id="adm-tier-max-rate" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="13.5" oninput="window.App.updateAdminTierPreview()" />
+              </div>
+              <div>
+                <label for="adm-tier-max-fixed" class="block text-[11px] text-gray-300 mb-1">القيمة الثابتة (ج.م)</label>
+                <input id="adm-tier-max-fixed" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="400" oninput="window.App.updateAdminTierPreview()" />
+              </div>
+            </div>
+            <div class="bg-black/30 p-2 rounded-lg border border-amber-500/20 text-[11px] font-mono text-amber-300 leading-tight">
+              <span class="text-gray-400 text-[10px] block">المعاينة الحية:</span>
+              <span id="adm-preview-tier-max">(المسافة × 13.5 ج.م) + 400 ج.م</span>
+            </div>
+            <button type="button" onclick="window.App.saveAdminTierMax()" id="btn-save-tier-max" class="min-h-[38px] w-full rounded-lg bg-amber-500 hover:bg-amber-400 text-amber-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm">
+              💾 حفظ الحد الأقصى
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="px-4 py-3 bg-[#0C121E] border-t border-white/10 flex justify-end shrink-0">
+        <button type="button" onclick="window.App.closeAdminSectionModal('pricing')" class="min-h-[38px] px-4 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-gray-200">إغلاق النافذة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-Modal 2: Fuel, Depreciation, Maneuvering, Waiting & Origin -->
+  <div id="admin-submodal-fuel" class="admin-submodal hidden fixed inset-0 z-[9995] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)window.App.closeAdminSectionModal('fuel')">
+    <div class="w-full max-w-3xl max-h-[88dvh] flex flex-col bg-[#0B101B] border-2 border-sky-500/45 ring-1 ring-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 bg-[#0C1422] border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+        <h4 class="text-sm sm:text-base font-extrabold text-sky-300 flex items-center gap-2">
+          <span>⛽</span>
+          <span>البنزين والإهلاك والهالك والانتظار ونقطة الانطلاق</span>
+        </h4>
+        <button type="button" onclick="window.App.closeAdminSectionModal('fuel')" class="min-w-[38px] min-h-[38px] rounded-xl bg-white/10 hover:bg-white/20 text-white text-lg font-bold flex items-center justify-center">×</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Fuel Price -->
+          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-fuel-price" class="text-xs font-bold text-gray-200 truncate">سعر لتر البنزين (ج.م)</label>
+                <span id="badge-fuel-price" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-fuel-price" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="24.50" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminFuelPrice()" id="btn-save-fuel-price" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- Highway Fuel Consumption -->
+          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-consumption" class="text-xs font-bold text-gray-200 truncate">استهلاك السريع (لتر/100كم)</label>
+                <span id="badge-consumption" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-consumption" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="9.5" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminHighwayConsumption()" id="btn-save-consumption" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- City / Traffic Consumption -->
+          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-city-consumption" class="text-xs font-bold text-gray-200 truncate">استهلاك المدن والزحمة (لتر/100كم)</label>
+                <span id="badge-city-consumption" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-city-consumption" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="11.0" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminCityConsumption()" id="btn-save-city-consumption" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- Depreciation per KM -->
+          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-depreciation-km" class="text-xs font-bold text-amber-300 truncate">معدل الإهلاك والصيانة (ج.م/كم)</label>
+                <span id="badge-depreciation-km" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-depreciation-km" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="1.35" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminDepreciation()" id="btn-save-depreciation-km" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- Maneuvering Buffer % -->
+          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-maneuver-pct" class="text-xs font-bold text-amber-300 truncate">نسبة هالك الدوران (%)</label>
+                <span id="badge-maneuver-pct" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-maneuver-pct" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="5" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminManeuvering()" id="btn-save-maneuver-pct" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- Waiting Rate -->
+          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-waiting-rate" class="text-xs font-bold text-gray-200 truncate">ساعة الانتظار بعد الأولى (ج.م)</label>
+                <span id="badge-waiting-rate" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-waiting-rate" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="100" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminWaitingRate()" id="btn-save-waiting-rate" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- Default Origin -->
+          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5 md:col-span-2">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-origin" class="text-xs font-bold text-gray-200 truncate">نقطة الانطلاق الافتراضية</label>
+                <span id="badge-origin" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-origin" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-semibold" placeholder="الحجايزة - السنبلاوين" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminOrigin()" id="btn-save-origin" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+        </div>
+      </div>
+      <div class="px-4 py-3 bg-[#0C121E] border-t border-white/10 flex justify-end shrink-0">
+        <button type="button" onclick="window.App.closeAdminSectionModal('fuel')" class="min-h-[38px] px-4 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-gray-200">إغلاق النافذة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-Modal 3: Inflation Percentage Tool (All 3 Tiers) -->
+  <div id="admin-submodal-inflation" class="admin-submodal hidden fixed inset-0 z-[9995] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)window.App.closeAdminSectionModal('inflation')">
+    <div class="w-full max-w-lg max-h-[88dvh] flex flex-col bg-[#0B101B] border-2 border-emerald-500/45 ring-1 ring-amber-500/30 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 bg-[#0C1422] border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+        <h4 class="text-sm sm:text-base font-extrabold text-emerald-300 flex items-center gap-2">
+          <span>📈</span>
+          <span>أداة التضخم ورفع الأسعار (%)</span>
+        </h4>
+        <button type="button" onclick="window.App.closeAdminSectionModal('inflation')" class="min-w-[38px] min-h-[38px] rounded-xl bg-white/10 hover:bg-white/20 text-white text-lg font-bold flex items-center justify-center">×</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <p class="text-xs text-gray-300">رفع وتحديث جميع معادلات التسعير الثلاثة (سعر الكيلو + الرسوم الثابتة) بنسبة مئوية فورية.</p>
+          <span id="badge-adm-inflation" class="text-[11px] font-bold text-emerald-400 hidden shrink-0">تم الحفظ ✓</span>
+        </div>
+        <div>
+          <label for="adm-inflation-pct" class="block text-xs font-bold text-amber-300 mb-1.5">نسبة الزيادة / التعديل (%)</label>
+          <input id="adm-inflation-pct" type="text" inputmode="decimal" class="cockpit-input w-full px-3 py-2 text-sm font-extrabold tabular-nums text-center" placeholder="مثال: 10 أو 12 (أو -5 للخصم)" oninput="window.App.previewAdminInflation()" />
+        </div>
+        <div id="adm-inflation-preview" class="p-3.5 rounded-xl bg-[#0C121E] border border-white/10 text-xs text-gray-300 space-y-1.5 leading-relaxed">
+          أدخل النسبة المئوية لمعاينة الأسعار الجديدة للمستويات الثلاثة قبل الحفظ والتطبيق.
+        </div>
+        <button type="button" onclick="window.App.applyAdminInflation()" class="min-h-[44px] w-full rounded-xl bg-gradient-to-r from-emerald-500 to-amber-500 hover:from-emerald-400 hover:to-amber-400 text-[#07130E] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition-all">
+          💾 حفظ وتطبيق الزيادة على كل المستويات
+        </button>
+      </div>
+      <div class="px-4 py-3 bg-[#0C121E] border-t border-white/10 flex justify-end shrink-0">
+        <button type="button" onclick="window.App.closeAdminSectionModal('inflation')" class="min-h-[38px] px-4 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-gray-200">إغلاق النافذة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-Modal 4: Quick Destination Shortcuts -->
+  <div id="admin-submodal-shortcuts" class="admin-submodal hidden fixed inset-0 z-[9995] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)window.App.closeAdminSectionModal('shortcuts')">
+    <div class="w-full max-w-4xl max-h-[88dvh] flex flex-col bg-[#0B101B] border-2 border-purple-500/45 ring-1 ring-amber-500/25 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 bg-[#0C1422] border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+        <h4 class="text-sm sm:text-base font-extrabold text-purple-300 flex items-center gap-2">
+          <span>⚡</span>
+          <span>إدارة أزرار الاختصارات السريعة</span>
+        </h4>
+        <button type="button" onclick="window.App.closeAdminSectionModal('shortcuts')" class="min-w-[38px] min-h-[38px] rounded-xl bg-white/10 hover:bg-white/20 text-white text-lg font-bold flex items-center justify-center">×</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+        <p class="text-xs text-gray-400">يمكنك تعديل أي اختصار وحفظه بشكل مستقل، أو حذفه، أو إضافة اختصار جديد ليظهر فوراً في حاسبة المشاوير.</p>
+        <div id="adm-shortcuts-list" class="space-y-2.5"></div>
+        <div class="p-3.5 rounded-xl bg-[#09101C] border border-amber-500/30 space-y-2.5">
+          <span class="text-xs font-extrabold text-amber-300 block">➕ إضافة زر اختصار جديد للوجهات السريعة</span>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+            <div>
+              <label class="block text-gray-400 mb-1">الاسم على الزر (بالإيموجي)</label>
+              <input id="adm-new-sc-short" type="text" class="cockpit-input w-full px-2 py-1.5 text-xs font-bold" placeholder="مثال: ✈️ مطار العاصمة" />
+            </div>
+            <div>
+              <label class="block text-gray-400 mb-1">الاسم الكامل للوجهة</label>
+              <input id="adm-new-sc-name" type="text" class="cockpit-input w-full px-2 py-1.5 text-xs" placeholder="مطار العاصمة الإدارية الدولي" />
+            </div>
+            <div>
+              <label class="block text-gray-400 mb-1">المسافة (كم تقريبي)</label>
+              <input id="adm-new-sc-km" type="text" inputmode="decimal" class="cockpit-input w-full px-2 py-1.5 text-xs font-bold tabular-nums" placeholder="110" />
+            </div>
+            <div>
+              <label class="block text-gray-400 mb-1">خط العرض (Lat)</label>
+              <input id="adm-new-sc-lat" type="text" inputmode="decimal" class="cockpit-input w-full px-2 py-1.5 text-xs font-mono" placeholder="30.0131" />
+            </div>
+            <div>
+              <label class="block text-gray-400 mb-1">خط الطول (Lon)</label>
+              <input id="adm-new-sc-lon" type="text" inputmode="decimal" class="cockpit-input w-full px-2 py-1.5 text-xs font-mono" placeholder="31.7375" />
+            </div>
+          </div>
+          <button type="button" onclick="window.App.addAdminShortcut()" class="min-h-[38px] px-4 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all">
+            💾 حفظ وإضافة الاختصار فوراً للواجهة
+          </button>
+        </div>
+      </div>
+      <div class="px-4 py-3 bg-[#0C121E] border-t border-white/10 flex justify-end shrink-0">
+        <button type="button" onclick="window.App.closeAdminSectionModal('shortcuts')" class="min-h-[38px] px-4 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-gray-200">إغلاق النافذة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-Modal 5: Ads Studio, Receipt Admin Label & Driver Announcements -->
+  <div id="admin-submodal-ads_receipts" class="admin-submodal hidden fixed inset-0 z-[9995] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)window.App.closeAdminSectionModal('ads_receipts')">
+    <div class="w-full max-w-4xl max-h-[88dvh] flex flex-col bg-[#0B101B] border-2 border-amber-500/45 ring-1 ring-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 bg-[#0C1422] border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+        <h4 class="text-sm sm:text-base font-extrabold text-amber-300 flex items-center gap-2">
+          <span>📢</span>
+          <span>إعدادات الإعلانات وإيصالات ليك وعليك والتنبيه العام</span>
+        </h4>
+        <button type="button" onclick="window.App.closeAdminSectionModal('ads_receipts')" class="min-w-[38px] min-h-[38px] rounded-xl bg-white/10 hover:bg-white/20 text-white text-lg font-bold flex items-center justify-center">×</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Car Model -->
+          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-poster-car-info" class="text-xs font-bold text-gray-200 truncate">مسمى ونوع السيارة</label>
+                <span id="badge-poster-car" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-poster-car-info" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-semibold" placeholder="شيري تيجو 3 موديل 2021 - مريحة VIP" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminPosterCarInfo()" id="btn-save-poster-car" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- Phones -->
+          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-poster-phones" class="text-xs font-bold text-gray-200 truncate">أرقام التواصل وفودافون كاش</label>
+                <span id="badge-poster-phones" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-poster-phones" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" dir="ltr" placeholder="01125002428 / 01128440008" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminPosterPhones()" id="btn-save-poster-phones" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- Service Area -->
+          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5 md:col-span-2">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-poster-area" class="text-xs font-bold text-gray-200 truncate">نطاق الخدمة والتغطية</label>
+                <span id="badge-poster-area" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-poster-area" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-semibold" placeholder="من الحجايزة - السنبلاوين - كفر صقر - أبو كبير - الزقازيق" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminPosterArea()" id="btn-save-poster-area" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- Cairo Airport Price -->
+          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-poster-cairo" class="text-xs font-bold text-emerald-400 truncate">سعر مطار القاهرة (ج.م)</label>
+                <span id="badge-poster-cairo" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-poster-cairo" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="1750" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminPosterCairo()" id="btn-save-poster-cairo" class="min-h-[36px] px-3.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- Sphinx Airport Price -->
+          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-poster-sphinx" class="text-xs font-bold text-amber-400 truncate">سعر مطار سفنكس (ج.م)</label>
+                <span id="badge-poster-sphinx" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-poster-sphinx" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="2250" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminPosterSphinx()" id="btn-save-poster-sphinx" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- Borg El Arab Price -->
+          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-poster-borg" class="text-xs font-bold text-purple-400 truncate">سعر مطار برج العرب (ج.م)</label>
+                <span id="badge-poster-borg" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-poster-borg" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="2750" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminPosterBorg()" id="btn-save-poster-borg" class="min-h-[36px] px-3.5 rounded-lg bg-purple-500/20 hover:bg-purple-500 text-purple-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- Official Receipt Admin Name ("ليك وعليك") -->
+          <div class="p-3 rounded-xl bg-[#0D1A28] border border-amber-500/35 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-receipt-admin-label" class="text-xs font-bold text-amber-300 truncate">اسم الإدارة على إيصالات ليك وعليك</label>
+                <span id="badge-receipt-label" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-receipt-admin-label" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold" placeholder="إدارة ليك وعليك • محمد حسن" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminReceiptLabel()" id="btn-save-receipt-label" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+        </div>
+
+        <!-- Driver Announcement Section -->
+        <div class="p-3.5 rounded-xl bg-[#09101C] border border-amber-500/30 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2 text-xs text-amber-300 cursor-pointer">
+              <input id="adm-ann-active" type="checkbox" class="w-4 h-4 accent-amber-500" />
+              <span class="font-bold">تفعيل إعلان/تنبيه أعلى التطبيق للمستخدمين</span>
+            </label>
+            <span id="badge-ann" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+          </div>
+          <input id="adm-ann-title" type="text" class="cockpit-input w-full px-3 py-2 text-xs font-bold" placeholder="عنوان الإعلان (مثال: تحديث تسعيرة البنزين الجديدة لعام 2026)" />
+          <textarea id="adm-ann-body" rows="2" class="cockpit-input w-full p-3 text-xs leading-relaxed" placeholder="نص التنبيه أو التعليمات الإدارية التي تظهر للسائقين..."></textarea>
+          <button type="button" onclick="window.App.saveAdminAnnouncement()" id="btn-save-ann" class="min-h-[40px] px-4 rounded-lg bg-amber-500 hover:bg-amber-400 text-amber-950 font-extrabold text-xs flex items-center gap-1.5 transition-all">
+            💾 حفظ ونشر الإعلان العام
+          </button>
+        </div>
+      </div>
+      <div class="px-4 py-3 bg-[#0C121E] border-t border-white/10 flex justify-end shrink-0">
+        <button type="button" onclick="window.App.closeAdminSectionModal('ads_receipts')" class="min-h-[38px] px-4 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-gray-200">إغلاق النافذة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-Modal 6: Vehicle Maintenance Trackers -->
+  <div id="admin-submodal-maintenance" class="admin-submodal hidden fixed inset-0 z-[9995] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)window.App.closeAdminSectionModal('maintenance')">
+    <div class="w-full max-w-4xl max-h-[88dvh] flex flex-col bg-[#0B101B] border-2 border-teal-500/45 ring-1 ring-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 bg-[#0C1422] border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+        <h4 class="text-sm sm:text-base font-extrabold text-teal-300 flex items-center gap-2">
+          <span>🔧</span>
+          <span>عدّاد الصيانة الدورية للسيارة (الزيت، الفرامل، الفتيس، الكاوتش)</span>
+        </h4>
+        <button type="button" onclick="window.App.closeAdminSectionModal('maintenance')" class="min-w-[38px] min-h-[38px] rounded-xl bg-white/10 hover:bg-white/20 text-white text-lg font-bold flex items-center justify-center">×</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+        <div class="p-3 rounded-xl bg-[#0C121E] border border-amber-500/30 flex flex-wrap items-end justify-between gap-2.5">
+          <div class="flex-1 min-w-[180px]">
+            <div class="flex items-center justify-between mb-1">
+              <label for="adm-maint-current-odo" class="text-xs font-bold text-amber-300">قراءة عداد السيارة الحالية (كم)</label>
+              <span id="badge-adm-odo" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+            </div>
+            <input id="adm-maint-current-odo" type="text" inputmode="decimal" class="cockpit-input w-full px-3 py-1.5 text-sm font-extrabold tabular-nums" placeholder="58000" />
+          </div>
+          <button type="button" onclick="window.App.saveAdminOdometer()" class="min-h-[40px] px-4 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#1F1402] font-extrabold text-xs shrink-0 transition-all">
+            💾 حفظ العداد
+          </button>
+        </div>
+        <p class="text-[11px] text-gray-400">تتم إضافة مسافة الذهاب والعودة تلقائياً لهذا العداد عند حفظ أي مشوار في السجل، مع مؤشر ألوان ذكي (أخضر ⬅️ أصفر ⬅️ أحمر).</p>
+        <div id="adm-maint-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+      <div class="px-4 py-3 bg-[#0C121E] border-t border-white/10 flex justify-end shrink-0">
+        <button type="button" onclick="window.App.closeAdminSectionModal('maintenance')" class="min-h-[38px] px-4 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-gray-200">إغلاق النافذة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-Modal 7: Financial KPIs, AI Business Analyst & Trips Ledger -->
+  <div id="admin-submodal-analytics" class="admin-submodal hidden fixed inset-0 z-[9995] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)window.App.closeAdminSectionModal('analytics')">
+    <div class="w-full max-w-4xl max-h-[88dvh] flex flex-col bg-[#0B101B] border-2 border-emerald-500/45 ring-1 ring-amber-500/30 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 bg-[#0C1422] border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+        <h4 class="text-sm sm:text-base font-extrabold text-emerald-300 flex items-center gap-2">
+          <span>🤖</span>
+          <span>الأرباح ومحلل الذكاء الاصطناعي وسجل المشاوير</span>
+        </h4>
+        <button type="button" onclick="window.App.closeAdminSectionModal('analytics')" class="min-w-[38px] min-h-[38px] rounded-xl bg-white/10 hover:bg-white/20 text-white text-lg font-bold flex items-center justify-center">×</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+        <!-- Executive Financial KPI Cards -->
+        <div class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+              <h5 class="text-sm font-extrabold text-white flex items-center gap-2">
                 <span>📈</span>
-                <span>ملخص الأرباح والمؤشرات المالية التنفيذية</span>
-              </h4>
+                <span>ملخص الأرباح والمؤشرات المالية</span>
+              </h5>
               <p id="adm-kpi-period-summary" class="text-[11px] text-gray-400 mt-0.5 tabular-nums">إجمالي المشاوير المسجلة: 0 مشوار</p>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap" id="adm-kpi-filter-pills">
@@ -1376,551 +1934,137 @@
           </div>
         </div>
 
-        <!-- Accordion 0: AI Business & Pricing Analyst -->
-        <div class="space-y-3 pt-3">
-          <button type="button" onclick="window.App.toggleAdminAccordion('adm-acc-ai-analyst')" class="w-full flex items-center justify-between py-1.5 text-right font-extrabold text-sm sm:text-base text-emerald-300 hover:text-emerald-200 transition-colors">
-            <span class="flex items-center gap-2">
-              <span>🤖</span>
-              <span>محلل الأرباح والتسعير بالذكاء الاصطناعي</span>
-            </span>
-            <span id="icon-adm-acc-ai-analyst" class="text-sm font-extrabold bg-white/5 px-2.5 py-0.5 rounded-md border border-white/10 text-emerald-400">−</span>
-          </button>
-          <div id="adm-acc-ai-analyst" class="space-y-3 pt-1">
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-[#09101C] border border-emerald-500/25">
-              <p class="text-xs text-gray-300 leading-relaxed">
-                تحليل تنفيذي ذكي لسجل مشاويرك، هامش الربح الفعلي، ومدى كفاية التسعيرة الحالية لتغطية البنزين والتضخم وصيانة السيارة (شيري تيجو 3).
-              </p>
-              <button id="adm-run-ai-analyst-btn" type="button" onclick="window.App.runAiBusinessAnalysis()" class="min-h-[42px] px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-amber-500 hover:from-emerald-400 hover:to-amber-400 text-[#061812] font-extrabold text-xs whitespace-nowrap shrink-0 flex items-center justify-center gap-1.5 shadow-md transition-all">
-                ✨ تحليل الأرباح والتسعير بالذكاء الاصطناعي
-              </button>
-            </div>
-            <div id="adm-ai-analysis-result" class="hidden p-4 rounded-xl bg-[#0C121E] border border-emerald-500/35 space-y-3 text-xs leading-relaxed">
-              <!-- Populated dynamically by runAiBusinessAnalysis() -->
-            </div>
+        <!-- AI Business Analyst -->
+        <div class="space-y-3 pt-2 border-t border-white/10">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-[#09101C] border border-emerald-500/25">
+            <p class="text-xs text-gray-300 leading-relaxed">
+              تحليل تنفيذي ذكي لسجل مشاويرك، هامش الربح الفعلي، ومدى كفاية التسعيرة الحالية لتغطية البنزين والتضخم والصيانة.
+            </p>
+            <button id="adm-run-ai-analyst-btn" type="button" onclick="window.App.runAiBusinessAnalysis()" class="min-h-[42px] px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-amber-500 hover:from-emerald-400 hover:to-amber-400 text-[#061812] font-extrabold text-xs whitespace-nowrap shrink-0 flex items-center justify-center gap-1.5 shadow-md transition-all">
+              ✨ تحليل الأرباح والتسعير بالذكاء الاصطناعي
+            </button>
           </div>
+          <div id="adm-ai-analysis-result" class="hidden p-4 rounded-xl bg-[#0C121E] border border-emerald-500/35 space-y-3 text-xs leading-relaxed"></div>
         </div>
 
-        <!-- Accordion 1: All 3 Pricing Tiers -->
-        <div class="space-y-3 pt-3">
-          <button type="button" onclick="window.App.toggleAdminAccordion('adm-acc-pricing')" class="w-full flex items-center justify-between py-1.5 text-right font-extrabold text-sm sm:text-base text-amber-300 hover:text-amber-200 transition-colors">
-            <span class="flex items-center gap-2">
-              <span>💰</span>
-              <span>معادلات التسعير الثلاثة (الحد الأدنى، السعر المعقول، الحد الأقصى)</span>
-            </span>
-            <span id="icon-adm-acc-pricing" class="text-sm font-extrabold bg-white/5 px-2.5 py-0.5 rounded-md border border-white/10 text-amber-400">−</span>
-          </button>
-          <div id="adm-acc-pricing" class="space-y-3 pt-1">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              
-              <!-- Tier 1: Minimum Tier -->
-              <div class="p-3.5 rounded-xl bg-[#09101C] border border-sky-500/35 space-y-3">
-                <div class="flex items-center justify-between border-b border-sky-500/20 pb-2">
-                  <span class="text-xs font-extrabold text-sky-400">الحد الأدنى (Minimum Tier)</span>
-                  <span id="badge-tier-min" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-                </div>
-                <div class="space-y-2">
-                  <div>
-                    <label for="adm-tier-min-rate" class="block text-[11px] text-gray-300 mb-1">سعر الكيلو (ج.م/كم)</label>
-                    <input id="adm-tier-min-rate" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="11" oninput="window.App.updateAdminTierPreview()" />
-                  </div>
-                  <div>
-                    <label for="adm-tier-min-fixed" class="block text-[11px] text-gray-300 mb-1">القيمة الثابتة (ج.م)</label>
-                    <input id="adm-tier-min-fixed" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="330" oninput="window.App.updateAdminTierPreview()" />
-                  </div>
-                </div>
-                <div class="bg-black/30 p-2 rounded-lg border border-sky-500/15 text-[11px] font-mono text-sky-300 leading-tight">
-                  <span class="text-gray-400 text-[10px] block">المعاينة الحية:</span>
-                  <span id="adm-preview-tier-min">(المسافة × 11 ج.م) + 330 ج.م</span>
-                </div>
-                <button type="button" onclick="window.App.saveAdminTierMin()" id="btn-save-tier-min" class="min-h-[36px] w-full rounded-lg bg-sky-500 hover:bg-sky-400 text-sky-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm">
-                  💾 حفظ الحد الأدنى
-                </button>
-              </div>
-
-              <!-- Tier 2: Standard Fair Tier -->
-              <div class="p-3.5 rounded-xl bg-emerald-950/20 border-2 border-emerald-500/40 space-y-3">
-                <div class="flex items-center justify-between border-b border-emerald-500/25 pb-2">
-                  <span class="text-xs font-extrabold text-emerald-400">السعر المعقول (Standard Fair - الأساسي)</span>
-                  <span id="badge-tier-fair" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-                </div>
-                <div class="space-y-2">
-                  <div>
-                    <label for="adm-base-rate" class="block text-[11px] text-gray-300 mb-1">سعر الكيلو الأساسي (ج.م/كم)</label>
-                    <input id="adm-base-rate" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums border-emerald-500/40" placeholder="12" oninput="window.App.updateAdminTierPreview()" />
-                  </div>
-                  <div>
-                    <label for="adm-fixed-fee" class="block text-[11px] text-gray-300 mb-1">الرسوم الثابتة الأساسية (ج.م)</label>
-                    <input id="adm-fixed-fee" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums border-emerald-500/40" placeholder="350" oninput="window.App.updateAdminTierPreview()" />
-                  </div>
-                </div>
-                <div class="bg-black/30 p-2 rounded-lg border border-emerald-500/20 text-[11px] font-mono text-emerald-300 leading-tight">
-                  <span class="text-gray-400 text-[10px] block">المعاينة الحية:</span>
-                  <span id="adm-preview-tier-fair">(المسافة × 12 ج.م) + 350 ج.م</span>
-                </div>
-                <button type="button" onclick="window.App.saveAdminTierFair()" id="btn-save-tier-fair" class="min-h-[36px] w-full rounded-lg bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm">
-                  💾 حفظ السعر المعقول
-                </button>
-              </div>
-
-              <!-- Tier 3: Peak / Surge Tier -->
-              <div class="p-3.5 rounded-xl bg-[#19150B] border border-amber-500/35 space-y-3">
-                <div class="flex items-center justify-between border-b border-amber-500/25 pb-2">
-                  <span class="text-xs font-extrabold text-amber-400">الحد الأقصى (Peak/Surge Tier)</span>
-                  <span id="badge-tier-max" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-                </div>
-                <div class="space-y-2">
-                  <div>
-                    <label for="adm-tier-max-rate" class="block text-[11px] text-gray-300 mb-1">سعر الكيلو (ج.م/كم)</label>
-                    <input id="adm-tier-max-rate" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="13.5" oninput="window.App.updateAdminTierPreview()" />
-                  </div>
-                  <div>
-                    <label for="adm-tier-max-fixed" class="block text-[11px] text-gray-300 mb-1">القيمة الثابتة (ج.م)</label>
-                    <input id="adm-tier-max-fixed" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="400" oninput="window.App.updateAdminTierPreview()" />
-                  </div>
-                </div>
-                <div class="bg-black/30 p-2 rounded-lg border border-amber-500/20 text-[11px] font-mono text-amber-300 leading-tight">
-                  <span class="text-gray-400 text-[10px] block">المعاينة الحية:</span>
-                  <span id="adm-preview-tier-max">(المسافة × 13.5 ج.م) + 400 ج.م</span>
-                </div>
-                <button type="button" onclick="window.App.saveAdminTierMax()" id="btn-save-tier-max" class="min-h-[36px] w-full rounded-lg bg-amber-500 hover:bg-amber-400 text-amber-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm">
-                  💾 حفظ الحد الأقصى
-                </button>
-              </div>
-
-            </div>
-          </div>
-        </div>
-
-        <!-- Accordion 2: Fuel, Depreciation, Waiting, Maneuvering & Origin -->
-        <div class="space-y-3 pt-3">
-          <button type="button" onclick="window.App.toggleAdminAccordion('adm-acc-fuel')" class="w-full flex items-center justify-between py-1.5 text-right font-extrabold text-sm sm:text-base text-amber-300 hover:text-amber-200 transition-colors">
-            <span class="flex items-center gap-2">
-              <span>⛽</span>
-              <span>إعدادات البنزين والإهلاك وهالك الدوران والانتظار (Dedicated Save per Item)</span>
-            </span>
-            <span id="icon-adm-acc-fuel" class="text-sm font-extrabold bg-white/5 px-2.5 py-0.5 rounded-md border border-white/10 text-amber-400">−</span>
-          </button>
-          <div id="adm-acc-fuel" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-            
-            <!-- Fuel Price -->
-            <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between mb-1">
-                  <label for="adm-fuel-price" class="text-xs font-bold text-gray-200 truncate">سعر لتر البنزين (ج.م)</label>
-                  <span id="badge-fuel-price" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-                </div>
-                <input id="adm-fuel-price" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="24.50" />
-              </div>
-              <button type="button" onclick="window.App.saveAdminFuelPrice()" id="btn-save-fuel-price" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">
-                💾 حفظ
+        <!-- Trips Ledger & Reports Export -->
+        <div class="space-y-3 pt-2 border-t border-white/10">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-[#09101C] border border-white/10">
+            <span id="adm-ledger-summary-bar" class="text-xs font-bold text-gray-300 tabular-nums">عدد المشاوير: 0 · صافي الربح: 0 ج.م</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="window.App.exportFinancialReportCsv()" class="min-h-[38px] px-3.5 rounded-lg bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-black border border-sky-500/40 font-extrabold text-xs flex items-center gap-1.5 transition-all">
+                📥 تصدير Excel / CSV
               </button>
-            </div>
-
-            <!-- Highway Fuel Consumption -->
-            <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between mb-1">
-                  <label for="adm-consumption" class="text-xs font-bold text-gray-200 truncate">استهلاك الطريق السريع (لتر/100كم)</label>
-                  <span id="badge-consumption" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-                </div>
-                <input id="adm-consumption" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="9.5" />
-              </div>
-              <button type="button" onclick="window.App.saveAdminHighwayConsumption()" id="btn-save-consumption" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">
-                💾 حفظ
-              </button>
-            </div>
-
-            <!-- City / Traffic Consumption -->
-            <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between mb-1">
-                  <label for="adm-city-consumption" class="text-xs font-bold text-gray-200 truncate">استهلاك المدن والزحمة (لتر/100كم)</label>
-                  <span id="badge-city-consumption" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-                </div>
-                <input id="adm-city-consumption" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="11.0" />
-              </div>
-              <button type="button" onclick="window.App.saveAdminCityConsumption()" id="btn-save-city-consumption" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">
-                💾 حفظ
-              </button>
-            </div>
-
-            <!-- Depreciation per KM -->
-            <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between mb-1">
-                  <label for="adm-depreciation-km" class="text-xs font-bold text-amber-300 truncate">معدل إهلاك السيارة والصيانة (ج.م/كم)</label>
-                  <span id="badge-depreciation-km" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-                </div>
-                <input id="adm-depreciation-km" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="1.35" />
-              </div>
-              <button type="button" onclick="window.App.saveAdminDepreciation()" id="btn-save-depreciation-km" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">
-                💾 حفظ
-              </button>
-            </div>
-
-            <!-- Maneuvering Buffer % -->
-            <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between mb-1">
-                  <label for="adm-maneuver-pct" class="text-xs font-bold text-amber-300 truncate">نسبة هالك الدوران الإضافية (%)</label>
-                  <span id="badge-maneuver-pct" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-                </div>
-                <input id="adm-maneuver-pct" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="5" />
-              </div>
-              <button type="button" onclick="window.App.saveAdminManeuvering()" id="btn-save-maneuver-pct" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">
-                💾 حفظ
-              </button>
-            </div>
-
-            <!-- Waiting Rate -->
-            <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between mb-1">
-                  <label for="adm-waiting-rate" class="text-xs font-bold text-gray-200 truncate">تكلفة ساعة الانتظار بعد الأولى (ج.م)</label>
-                  <span id="badge-waiting-rate" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-                </div>
-                <input id="adm-waiting-rate" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="100" />
-              </div>
-              <button type="button" onclick="window.App.saveAdminWaitingRate()" id="btn-save-waiting-rate" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">
-                💾 حفظ
-              </button>
-            </div>
-
-            <!-- Default Origin -->
-            <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5 md:col-span-2">
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between mb-1">
-                  <label for="adm-origin" class="text-xs font-bold text-gray-200 truncate">نقطة الانطلاق الافتراضية</label>
-                  <span id="badge-origin" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-                </div>
-                <input id="adm-origin" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-semibold" placeholder="الحجايزة - السنبلاوين" />
-              </div>
-              <button type="button" onclick="window.App.saveAdminOrigin()" id="btn-save-origin" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">
-                💾 حفظ
-              </button>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Accordion 3: Quick Destination Shortcuts Management -->
-        <div class="space-y-3 pt-3">
-          <button type="button" onclick="window.App.toggleAdminAccordion('adm-acc-shortcuts')" class="w-full flex items-center justify-between py-1.5 text-right font-extrabold text-sm sm:text-base text-amber-300 hover:text-amber-200 transition-colors">
-            <span class="flex items-center gap-2">
-              <span>⚡</span>
-              <span>إدارة أزرار الاختصارات السريعة (Manage Quick-Destination Shortcuts)</span>
-            </span>
-            <span id="icon-adm-acc-shortcuts" class="text-sm font-extrabold bg-white/5 px-2.5 py-0.5 rounded-md border border-white/10 text-amber-400">−</span>
-          </button>
-          <div id="adm-acc-shortcuts" class="space-y-3 pt-1">
-            <p class="text-xs text-gray-400">يمكنك تعديل أي اختصار وحفظه بشكل مستقل، أو حذفه، أو إضافة اختصار جديد ليظهر فوراً في واجهة حساب المشاوير.</p>
-            
-            <!-- Existing Shortcuts List -->
-            <div id="adm-shortcuts-list" class="space-y-2.5">
-              <!-- Rendered dynamically by window.App.renderAdminShortcutsList() -->
-            </div>
-
-            <!-- Add New Shortcut Card -->
-            <div class="p-3.5 rounded-xl bg-[#09101C] border border-amber-500/30 space-y-2.5">
-              <span class="text-xs font-extrabold text-amber-300 block">➕ إضافة زر اختصار جديد للوجهات السريعة</span>
-              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
-                <div>
-                  <label class="block text-gray-400 mb-1">الاسم على الزر (بالإيموجي)</label>
-                  <input id="adm-new-sc-short" type="text" class="cockpit-input w-full px-2 py-1.5 text-xs font-bold" placeholder="مثال: ✈️ مطار العاصمة" />
-                </div>
-                <div>
-                  <label class="block text-gray-400 mb-1">الاسم الكامل للوجهة</label>
-                  <input id="adm-new-sc-name" type="text" class="cockpit-input w-full px-2 py-1.5 text-xs" placeholder="مطار العاصمة الإدارية الدولي" />
-                </div>
-                <div>
-                  <label class="block text-gray-400 mb-1">المسافة (كم تقريبي)</label>
-                  <input id="adm-new-sc-km" type="text" inputmode="decimal" class="cockpit-input w-full px-2 py-1.5 text-xs font-bold tabular-nums" placeholder="110" />
-                </div>
-                <div>
-                  <label class="block text-gray-400 mb-1">خط العرض (Lat)</label>
-                  <input id="adm-new-sc-lat" type="text" inputmode="decimal" class="cockpit-input w-full px-2 py-1.5 text-xs font-mono" placeholder="30.0131" />
-                </div>
-                <div>
-                  <label class="block text-gray-400 mb-1">خط الطول (Lon)</label>
-                  <input id="adm-new-sc-lon" type="text" inputmode="decimal" class="cockpit-input w-full px-2 py-1.5 text-xs font-mono" placeholder="31.7375" />
-                </div>
-              </div>
-              <button type="button" onclick="window.App.addAdminShortcut()" class="min-h-[34px] px-4 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all">
-                ➕ إضافة الاختصار فوراً للواجهة
+              <button type="button" onclick="window.App.shareFinancialReportWhatsApp()" class="min-h-[38px] px-3.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-black border border-emerald-500/40 font-extrabold text-xs flex items-center gap-1.5 transition-all">
+                📲 إرسال ملخص واتساب
               </button>
             </div>
           </div>
+          <div id="adm-trips-ledger-list" class="space-y-2 max-h-[300px] overflow-y-auto pl-1"></div>
         </div>
+      </div>
+      <div class="px-4 py-3 bg-[#0C121E] border-t border-white/10 flex justify-end shrink-0">
+        <button type="button" onclick="window.App.closeAdminSectionModal('analytics')" class="min-h-[38px] px-4 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-gray-200">إغلاق النافذة</button>
+      </div>
+    </div>
+  </div>
 
-        <!-- Accordion 4: Ad Studio Defaults -->
-        <div class="space-y-3 pt-3">
-          <button type="button" onclick="window.App.toggleAdminAccordion('adm-acc-poster')" class="w-full flex items-center justify-between py-1.5 text-right font-extrabold text-sm sm:text-base text-amber-300 hover:text-amber-200 transition-colors">
-            <span class="flex items-center gap-2">
-              <span>📢</span>
-              <span>إعدادات استوديو الإعلانات (Ad Studio Defaults)</span>
-            </span>
-            <span id="icon-adm-acc-poster" class="text-sm font-extrabold bg-white/5 px-2.5 py-0.5 rounded-md border border-white/10 text-amber-400">−</span>
-          </button>
-          <div id="adm-acc-poster" class="space-y-3 pt-1">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              
-              <!-- Car Model -->
-              <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between mb-1">
-                    <label for="adm-poster-car-info" class="text-xs font-bold text-gray-200 truncate">مسمى ونوع السيارة</label>
-                    <span id="badge-poster-car" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-                  </div>
-                  <input id="adm-poster-car-info" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-semibold" placeholder="شيري تيجو 3 موديل 2021 - مريحة VIP" />
-                </div>
-                <button type="button" onclick="window.App.saveAdminPosterCarInfo()" id="btn-save-poster-car" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">
-                  💾 حفظ
-                </button>
-              </div>
-
-              <!-- Phones -->
-              <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between mb-1">
-                    <label for="adm-poster-phones" class="text-xs font-bold text-gray-200 truncate">أرقام التواصل والواتساب</label>
-                    <span id="badge-poster-phones" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-                  </div>
-                  <input id="adm-poster-phones" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="01125002428 / 01128440008" />
-                </div>
-                <button type="button" onclick="window.App.saveAdminPosterPhones()" id="btn-save-poster-phones" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">
-                  💾 حفظ
-                </button>
-              </div>
-
-              <!-- Service Area -->
-              <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5 md:col-span-2">
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between mb-1">
-                    <label for="adm-poster-area" class="text-xs font-bold text-gray-200 truncate">نطاق الخدمة والتغطية</label>
-                    <span id="badge-poster-area" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-                  </div>
-                  <input id="adm-poster-area" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-semibold" placeholder="من الحجايزة - السنبلاوين - كفر صقر - أبو كبير - الزقازيق" />
-                </div>
-                <button type="button" onclick="window.App.saveAdminPosterArea()" id="btn-save-poster-area" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">
-                  💾 حفظ
-                </button>
-              </div>
-
-              <!-- Cairo Airport Price -->
-              <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between mb-1">
-                    <label for="adm-poster-cairo" class="text-xs font-bold text-emerald-400 truncate">سعر مطار القاهرة (ج.م)</label>
-                    <span id="badge-poster-cairo" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-                  </div>
-                  <input id="adm-poster-cairo" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="1750" />
-                </div>
-                <button type="button" onclick="window.App.saveAdminPosterCairo()" id="btn-save-poster-cairo" class="min-h-[36px] px-3.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">
-                  💾 حفظ
-                </button>
-              </div>
-
-              <!-- Sphinx Airport Price -->
-              <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5">
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between mb-1">
-                    <label for="adm-poster-sphinx" class="text-xs font-bold text-amber-400 truncate">سعر مطار سفنكس (ج.م)</label>
-                    <span id="badge-poster-sphinx" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-                  </div>
-                  <input id="adm-poster-sphinx" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="2250" />
-                </div>
-                <button type="button" onclick="window.App.saveAdminPosterSphinx()" id="btn-save-poster-sphinx" class="min-h-[36px] px-3.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">
-                  💾 حفظ
-                </button>
-              </div>
-
-              <!-- Borg El Arab Price -->
-              <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 flex items-center justify-between gap-2.5 md:col-span-2">
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between mb-1">
-                    <label for="adm-poster-borg" class="text-xs font-bold text-purple-400 truncate">سعر مطار برج العرب (ج.م)</label>
-                    <span id="badge-poster-borg" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-                  </div>
-                  <input id="adm-poster-borg" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="2750" />
-                </div>
-                <button type="button" onclick="window.App.saveAdminPosterBorg()" id="btn-save-poster-borg" class="min-h-[36px] px-3.5 rounded-lg bg-purple-500/20 hover:bg-purple-500 text-purple-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">
-                  💾 حفظ
-                </button>
-              </div>
-
-            </div>
-          </div>
-        </div>
-
-        <!-- Accordion 5: Announcements -->
-        <div class="space-y-3 pt-3">
-          <button type="button" onclick="window.App.toggleAdminAccordion('adm-acc-ann')" class="w-full flex items-center justify-between py-1.5 text-right font-extrabold text-sm sm:text-base text-amber-300 hover:text-amber-200 transition-colors">
-            <span class="flex items-center gap-2">
-              <span>📢</span>
-              <span>إعلانات وتنبيهات السائقين العامة (Driver Announcements)</span>
-            </span>
-            <span id="icon-adm-acc-ann" class="text-sm font-extrabold bg-white/5 px-2.5 py-0.5 rounded-md border border-white/10 text-amber-400">−</span>
-          </button>
-          <div id="adm-acc-ann" class="space-y-3 pt-1">
+  <!-- Sub-Modal 8: API Keys, Cloud Sync, JSON Backups & Bookings -->
+  <div id="admin-submodal-cloud_keys" class="admin-submodal hidden fixed inset-0 z-[9995] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)window.App.closeAdminSectionModal('cloud_keys')">
+    <div class="w-full max-w-4xl max-h-[88dvh] flex flex-col bg-[#0B101B] border-2 border-indigo-500/45 ring-1 ring-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 bg-[#0C1422] border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+        <h4 class="text-sm sm:text-base font-extrabold text-indigo-300 flex items-center gap-2">
+          <span>☁️</span>
+          <span>المفاتيح والمزامنة السحابية والنسخ الاحتياطي</span>
+        </h4>
+        <button type="button" onclick="window.App.closeAdminSectionModal('cloud_keys')" class="min-w-[38px] min-h-[38px] rounded-xl bg-white/10 hover:bg-white/20 text-white text-lg font-bold flex items-center justify-center">×</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+        <!-- Gemini & OAuth Keys -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 space-y-2">
             <div class="flex items-center justify-between">
-              <label class="flex items-center gap-2 text-xs text-amber-300 cursor-pointer">
-                <input id="adm-ann-active" type="checkbox" class="w-4 h-4 accent-amber-500" />
-                <span class="font-bold">تفعيل الإعلان للمستخدمين أعلى التطبيق</span>
-              </label>
-              <span id="badge-ann" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+              <label for="adm-gemini-key" class="text-xs font-bold text-emerald-300">مفتاح Gemini API</label>
+              <span id="badge-adm-gemini" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
             </div>
-            <input id="adm-ann-title" type="text" class="cockpit-input w-full px-3 py-2 text-xs font-bold" placeholder="عنوان الإعلان (مثال: تحديث تسعيرة البنزين الجديدة لعام 2026)" />
-            <textarea id="adm-ann-body" rows="2" class="cockpit-input w-full p-3 text-xs leading-relaxed" placeholder="نص التنبيه أو التعليمات الإدارية التي تظهر للسائقين..."></textarea>
-            <button type="button" onclick="window.App.saveAdminAnnouncement()" id="btn-save-ann" class="min-h-[38px] px-4 rounded-lg bg-amber-500 hover:bg-amber-400 text-amber-950 font-extrabold text-xs flex items-center gap-1.5 transition-all">
-              💾 حفظ ونشر الإعلان العام
+            <div class="flex items-center gap-2">
+              <input id="adm-gemini-key" type="password" class="cockpit-input flex-1 px-2.5 py-1.5 text-xs font-mono" dir="ltr" placeholder="AIzaSy..." />
+              <button type="button" onclick="window.App.toggleSecretVisibility('adm-gemini-key')" class="min-h-[36px] px-2.5 rounded-lg bg-white/5 border border-white/10 text-[11px] text-gray-300">إظهار</button>
+              <button type="button" onclick="window.App.saveAdminGeminiKey()" class="min-h-[36px] px-3 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-[#0C121E] border border-white/10 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="adm-google-client-id" class="text-xs font-bold text-sky-300">Google OAuth Client ID</label>
+              <span id="badge-adm-client-id" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="adm-google-client-id" type="text" class="cockpit-input flex-1 px-2.5 py-1.5 text-xs font-mono" dir="ltr" placeholder="123456-xxx.apps.googleusercontent.com" />
+              <button type="button" onclick="window.App.saveAdminGoogleClientId()" class="min-h-[36px] px-3 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Drive & Firestore Controls -->
+        <div class="p-3.5 rounded-xl bg-[#09101C] border border-white/10 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="adm-cloud-status-strip" class="text-xs font-bold text-gray-300">حالة السحابة: محلي</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="window.App.connectGoogleDrive(true)" class="min-h-[36px] px-3 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/35 text-emerald-300 font-bold text-xs">ربط جوجل درايف</button>
+              <button type="button" onclick="window.App.disconnectGoogleDrive()" class="min-h-[36px] px-3 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-300 font-bold text-xs">فصل درايف</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <button type="button" onclick="window.App.saveAllAdminAndSyncCloud()" class="min-h-[42px] px-3 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-500 hover:from-amber-400 hover:to-emerald-400 text-[#0B101B] font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md">
+              💾 حفظ ومزامنة الكل للسحابة
+            </button>
+            <button type="button" onclick="window.App.exportAdminBackupJson()" class="min-h-[42px] px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-300 font-extrabold text-xs flex items-center justify-center gap-1.5">
+              📥 تصدير JSON كامل
+            </button>
+            <label class="min-h-[42px] px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-gray-200 font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+              <span>📤 استيراد JSON</span>
+              <input type="file" accept=".json,application/json" class="hidden" onchange="window.App.importBackupJSON(event)" />
+            </label>
+            <button type="button" onclick="window.App.restoreFactoryDefaults()" class="min-h-[42px] px-3 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/35 text-red-300 font-extrabold text-xs flex items-center justify-center gap-1.5">
+              🔄 استعادة الافتراضي
             </button>
           </div>
         </div>
 
-        <!-- Accordion 6: Cloud Sync & Backup Controls -->
-        <div class="space-y-3 pt-3">
-          <button type="button" onclick="window.App.toggleAdminAccordion('adm-acc-cloud')" class="w-full flex items-center justify-between py-1.5 text-right font-extrabold text-sm sm:text-base text-amber-300 hover:text-amber-200 transition-colors">
-            <span class="flex items-center gap-2">
-              <span>☁️</span>
-              <span>إدارة السحابة والنسخ الاحتياطي والأمان (Cloud Sync & Backup Controls)</span>
-            </span>
-            <span id="icon-adm-acc-cloud" class="text-sm font-extrabold bg-white/5 px-2.5 py-0.5 rounded-md border border-white/10 text-amber-400">−</span>
-          </button>
-          <div id="adm-acc-cloud" class="space-y-3 pt-1">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <button type="button" onclick="window.App.saveAllAdminAndSyncCloud()" class="min-h-[44px] px-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-500 hover:from-amber-400 hover:to-emerald-400 text-[#0B101B] font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all shadow-md">
-                💾 حفظ ومزامنة الكل للسحابة الآن
-              </button>
-              <button type="button" onclick="window.App.exportAdminBackupJson()" class="min-h-[44px] px-3.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-300 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all">
-                📥 تصدير نسخة احتياطية JSON
-              </button>
-              <button type="button" onclick="window.App.restoreFactoryDefaults()" class="min-h-[44px] px-3.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/35 text-red-300 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all">
-                🔄 استعادة الإعدادات الافتراضية
-              </button>
-            </div>
-            <p class="text-[11px] text-gray-400 leading-relaxed bg-[#0C121E] p-2.5 rounded-lg border border-white/[0.06]">
-              <span class="text-amber-300 font-bold">🔒 حماية البيانات والمزامنة:</span> جميع التعديلات المحفوظة يتم تخزينها محلياً فوراً في المتصفح وترحيلها لحظياً لقاعدة بيانات Firestore السحابية وجوجل درايف. درع الأمان يغلق اللوحة تلقائياً بعد 3 دقائق من عدم النشاط لحماية صلاحيات المدير العام.
-            </p>
+        <!-- Upcoming Bookings Management -->
+        <div class="p-3.5 rounded-xl bg-[#0C121E] border border-amber-500/25 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-amber-300">📅 إدارة جدول الحجوزات القادمة</span>
+            <span id="badge-adm-booking" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
           </div>
-        </div>
-
-        <!-- Accordion 7: Smart Vehicle Maintenance & Oil Tracker -->
-        <div class="space-y-3 pt-3">
-          <button type="button" onclick="window.App.toggleAdminAccordion('adm-acc-maintenance')" class="w-full flex items-center justify-between py-1.5 text-right font-extrabold text-sm sm:text-base text-amber-300 hover:text-amber-200 transition-colors">
-            <span class="flex items-center gap-2">
-              <span>🔧</span>
-              <span>عدّاد الصيانة الدورية للسيارة (الزيت، الفرامل، الفتيس، الكاوتش)</span>
-            </span>
-            <span id="icon-adm-acc-maintenance" class="text-sm font-extrabold bg-white/5 px-2.5 py-0.5 rounded-md border border-white/10 text-amber-400">−</span>
-          </button>
-          <div id="adm-acc-maintenance" class="space-y-3 pt-1">
-            <div class="p-3 rounded-xl bg-[#0C121E] border border-amber-500/30 flex flex-wrap items-end justify-between gap-2.5">
-              <div class="flex-1 min-w-[180px]">
-                <div class="flex items-center justify-between mb-1">
-                  <label for="adm-maint-current-odo" class="text-xs font-bold text-amber-300">قراءة عداد السيارة الحالية (كم)</label>
-                  <span id="badge-adm-odo" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-                </div>
-                <input id="adm-maint-current-odo" type="text" inputmode="decimal" class="cockpit-input w-full px-3 py-1.5 text-sm font-extrabold tabular-nums" placeholder="58000" />
-              </div>
-              <button type="button" onclick="window.App.saveAdminOdometer()" class="min-h-[40px] px-4 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#1F1402] font-extrabold text-xs shrink-0 transition-all">
-                💾 حفظ العداد
-              </button>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end">
+            <div>
+              <label for="adm-booking-client" class="block text-[11px] text-gray-400 mb-1">اسم العميل</label>
+              <input id="adm-booking-client" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-semibold" placeholder="مثال: أ. كريم" />
             </div>
-            <p class="text-[11px] text-gray-400">تتم إضافة مسافة الذهاب والعودة تلقائياً لهذا العداد عند حفظ أي مشوار في السجل، مع مؤشر ألوان ذكي (أخضر ⬅️ أصفر ⬅️ أحمر).</p>
-            <div id="adm-maint-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <!-- Populated dynamically by renderMaintenanceTrackers() -->
+            <div>
+              <label for="adm-booking-dest" class="block text-[11px] text-gray-400 mb-1">الوجهة</label>
+              <input id="adm-booking-dest" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-semibold" placeholder="مطار القاهرة" />
+            </div>
+            <div>
+              <label for="adm-booking-datetime" class="block text-[11px] text-gray-400 mb-1">التاريخ والوقت</label>
+              <input id="adm-booking-datetime" type="datetime-local" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" />
+            </div>
+            <div>
+              <label for="adm-booking-fare" class="block text-[11px] text-gray-400 mb-1">السعر المتفق (ج.م)</label>
+              <input id="adm-booking-fare" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="1750" />
             </div>
           </div>
-        </div>
-
-        <!-- Accordion 8: Complete Trips Ledger & Excel / WhatsApp Report Export -->
-        <div class="space-y-3 pt-3">
-          <button type="button" onclick="window.App.toggleAdminAccordion('adm-acc-ledger')" class="w-full flex items-center justify-between py-1.5 text-right font-extrabold text-sm sm:text-base text-amber-300 hover:text-amber-200 transition-colors">
-            <span class="flex items-center gap-2">
-              <span>📊</span>
-              <span>سجل المشاوير والتقارير المالية (Excel CSV & واتساب)</span>
-            </span>
-            <span id="icon-adm-acc-ledger" class="text-sm font-extrabold bg-white/5 px-2.5 py-0.5 rounded-md border border-white/10 text-amber-400">−</span>
+          <button type="button" onclick="window.App.saveBooking('admin')" class="min-h-[38px] w-full rounded-lg bg-amber-500 hover:bg-amber-400 text-[#1F1402] font-extrabold text-xs transition-all">
+            💾 حفظ الحجز في الجدول
           </button>
-          <div id="adm-acc-ledger" class="space-y-3 pt-1">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-[#09101C] border border-white/10">
-              <span id="adm-ledger-summary-bar" class="text-xs font-bold text-gray-300 tabular-nums">عدد المشاوير: 0 · صافي الربح: 0 ج.م</span>
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onclick="window.App.exportFinancialReportCsv()" class="min-h-[38px] px-3.5 rounded-lg bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-black border border-sky-500/40 font-extrabold text-xs flex items-center gap-1.5 transition-all">
-                  📥 تصدير التقرير المالي (Excel / CSV)
-                </button>
-                <button type="button" onclick="window.App.shareFinancialReportWhatsApp()" class="min-h-[38px] px-3.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-black border border-emerald-500/40 font-extrabold text-xs flex items-center gap-1.5 transition-all">
-                  📲 إرسال ملخص الأرباح على واتساب
-                </button>
-              </div>
-            </div>
-            <div id="adm-trips-ledger-list" class="space-y-2 max-h-[320px] overflow-y-auto pl-1">
-              <!-- Populated dynamically by renderAdminFinancialDashboard() -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Accordion 9: Upcoming Bookings Schedule (Admin) -->
-        <div class="space-y-3 pt-3">
-          <button type="button" onclick="window.App.toggleAdminAccordion('adm-acc-bookings')" class="w-full flex items-center justify-between py-1.5 text-right font-extrabold text-sm sm:text-base text-amber-300 hover:text-amber-200 transition-colors">
-            <span class="flex items-center gap-2">
-              <span>📅</span>
-              <span>جدول الحجوزات القادمة والتنبيهات المسبقة</span>
-            </span>
-            <span id="icon-adm-acc-bookings" class="text-sm font-extrabold bg-white/5 px-2.5 py-0.5 rounded-md border border-white/10 text-amber-400">−</span>
-          </button>
-          <div id="adm-acc-bookings" class="space-y-3 pt-1">
-            <div class="p-3.5 rounded-xl bg-[#0C121E] border border-amber-500/25 space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-amber-300">إضافة حجز جديد في الجدول السحابي</span>
-                <span id="badge-adm-booking" class="text-[11px] font-bold text-emerald-400 hidden">تم الحفظ ✓</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end">
-                <div>
-                  <label for="adm-booking-client" class="block text-[11px] text-gray-400 mb-1">اسم العميل</label>
-                  <input id="adm-booking-client" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-semibold" placeholder="مثال: أ. كريم" />
-                </div>
-                <div>
-                  <label for="adm-booking-dest" class="block text-[11px] text-gray-400 mb-1">الوجهة</label>
-                  <input id="adm-booking-dest" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-semibold" placeholder="مطار القاهرة" />
-                </div>
-                <div>
-                  <label for="adm-booking-datetime" class="block text-[11px] text-gray-400 mb-1">التاريخ والوقت</label>
-                  <input id="adm-booking-datetime" type="datetime-local" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" />
-                </div>
-                <div>
-                  <label for="adm-booking-fare" class="block text-[11px] text-gray-400 mb-1">السعر المتفق (ج.م)</label>
-                  <input id="adm-booking-fare" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" placeholder="1750" />
-                </div>
-              </div>
-              <button type="button" onclick="window.App.saveBooking('admin')" class="min-h-[40px] w-full rounded-lg bg-amber-500 hover:bg-amber-400 text-[#1F1402] font-extrabold text-xs transition-all">
-                💾 حفظ الحجز في الجدول
-              </button>
-            </div>
-            <div id="adm-bookings-list" class="space-y-2 max-h-[260px] overflow-y-auto pl-1">
-              <!-- Populated dynamically by renderBookingsLists() -->
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Modal Footer (Sticky) -->
-      <div class="px-4 sm:px-6 py-3 bg-[#0C121E] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2">
-          <input id="adm-apply-current" type="checkbox" class="w-4 h-4 accent-amber-500 rounded" checked />
-          <label for="adm-apply-current" class="text-xs text-gray-300 font-semibold cursor-pointer">تطبيق التعديلات فوراً على الحساب الحالي مع المزامنة السحابية</label>
-        </div>
-        <div class="flex items-center gap-2 w-full sm:w-auto">
-          <button type="button" onclick="window.App.saveAllAdminAndSyncCloud()" class="min-h-[40px] px-5 flex-1 sm:flex-initial rounded-xl bg-gradient-to-r from-amber-500 to-emerald-500 hover:from-amber-400 hover:to-emerald-400 text-[#0B101B] font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/10 transition-all">
-            💾 حفظ ومزامنة الكل الآن
-          </button>
-          <button type="button" onclick="window.App.closeAdminPanel()" class="min-h-[40px] px-4 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-gray-300 hover:text-white transition-colors">
-            إغلاق
-          </button>
+          <div id="adm-bookings-list" class="space-y-2 max-h-[220px] overflow-y-auto pl-1"></div>
         </div>
       </div>
-
+      <div class="px-4 py-3 bg-[#0C121E] border-t border-white/10 flex justify-end shrink-0">
+        <button type="button" onclick="window.App.closeAdminSectionModal('cloud_keys')" class="min-h-[38px] px-4 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-gray-200">إغلاق النافذة</button>
+      </div>
     </div>
   </div>
 
@@ -2090,6 +2234,7 @@
         cairoAirportPrice: 1750,
         sphinxAirportPrice: 2250,
         borgElArabAirportPrice: 2750,
+        receiptAdminLabel: 'إدارة ليك وعليك • محمد حسن',
         lastUpdated: 0
       };
 
@@ -2491,6 +2636,7 @@
           base.posterSettings.cairoAirportPrice = getSafePosterPriceValue(base.posterSettings.cairoAirportPrice, DEFAULT_POSTER_SETTINGS.cairoAirportPrice);
           base.posterSettings.sphinxAirportPrice = getSafePosterPriceValue(base.posterSettings.sphinxAirportPrice, DEFAULT_POSTER_SETTINGS.sphinxAirportPrice);
           base.posterSettings.borgElArabAirportPrice = getSafePosterPriceValue(base.posterSettings.borgElArabAirportPrice, DEFAULT_POSTER_SETTINGS.borgElArabAirportPrice);
+          base.posterSettings.receiptAdminLabel = String(base.posterSettings.receiptAdminLabel || DEFAULT_POSTER_SETTINGS.receiptAdminLabel).trim() || DEFAULT_POSTER_SETTINGS.receiptAdminLabel;
           base.posterSettings.lastUpdated = Number(raw.posterSettings.lastUpdated) || 0;
           if (base.posterSettings.carInfo === 'شيري تيجو 3 موديل 2021 - مكيفة ومريحة VIP') {
             base.posterSettings.carInfo = DEFAULT_POSTER_SETTINGS.carInfo;
@@ -2755,6 +2901,9 @@
         var mergedPoster = (remoteHasPoster && remotePosterTs > localPosterTs && remotePosterTs > 0)
           ? Object.assign({}, local.posterSettings, remote.posterSettings)
           : Object.assign({}, remote.posterSettings, local.posterSettings);
+        if (!mergedPoster.receiptAdminLabel) {
+          mergedPoster.receiptAdminLabel = (local.posterSettings && local.posterSettings.receiptAdminLabel) || (remote.posterSettings && remote.posterSettings.receiptAdminLabel) || DEFAULT_POSTER_SETTINGS.receiptAdminLabel;
+        }
 
         var localQuick = (local && Array.isArray(local.quickDestinations) && local.quickDestinations.length > 0)
           ? local.quickDestinations
@@ -7119,6 +7268,92 @@
           if (icon) icon.textContent = willHide ? '+' : '−';
         },
 
+        openAdminSectionModal: function (sectionKey) {
+          window.App.closeAllAdminSubModals();
+          window.App.populateAdminInputs();
+          var modalId = 'admin-submodal-' + sectionKey;
+          var el = document.getElementById(modalId);
+          if (!el) return;
+          el.classList.remove('hidden');
+          if (sectionKey === 'inflation') {
+            window.App.previewAdminInflation();
+          } else if (sectionKey === 'analytics') {
+            window.App.renderAdminFinancialDashboard();
+          } else if (sectionKey === 'maintenance') {
+            window.App.renderMaintenanceTrackers();
+          }
+          window.App.resetAdminIdleTimer();
+        },
+
+        closeAdminSectionModal: function (sectionKey) {
+          var el = document.getElementById('admin-submodal-' + sectionKey);
+          if (el) el.classList.add('hidden');
+          window.App.updateAdminLauncherCardsSummary();
+          window.App.resetAdminIdleTimer();
+        },
+
+        closeAllAdminSubModals: function () {
+          document.querySelectorAll('.admin-submodal').forEach(function (m) {
+            m.classList.add('hidden');
+          });
+        },
+
+        updateAdminLauncherCardsSummary: function () {
+          var defs = (state.globalConfig && state.globalConfig.defaults) || DEFAULT_RATES;
+          var s = (state.db && state.db.settings) || defs;
+          var ps = (state.db && state.db.posterSettings) || DEFAULT_POSTER_SETTINGS;
+          var oil = (state.db && state.db.oilTracker) || {};
+          var scList = (state.db && Array.isArray(state.db.quickDestinations)) ? state.db.quickDestinations : DEFAULT_QUICK_DESTINATIONS;
+          var trips = (state.db && Array.isArray(state.db.trips)) ? state.db.trips : [];
+
+          var setTxt = function (id, val) {
+            var el = document.getElementById(id);
+            if (el) el.textContent = val;
+          };
+
+          var minR = Number.isFinite(Number(s.tierMinBaseRate)) ? Number(s.tierMinBaseRate) : 11;
+          var minF = Number.isFinite(Number(s.tierMinFixedFee)) ? Number(s.tierMinFixedFee) : 330;
+          var fairR = Number(s.baseRate) || 12;
+          var fairF = Number(s.fixedFee) || 350;
+          var maxR = Number.isFinite(Number(s.tierMaxBaseRate)) ? Number(s.tierMaxBaseRate) : 13.5;
+          var maxF = Number.isFinite(Number(s.tierMaxFixedFee)) ? Number(s.tierMaxFixedFee) : 400;
+          setTxt('card-sub-pricing', 'أدنى ' + minR + '+' + Math.round(minF) + ' · معقول ' + fairR + '+' + Math.round(fairF) + ' · أقصى ' + maxR + '+' + Math.round(maxF));
+
+          var fuelP = Number(s.fuelPrice) || 24.5;
+          var depR = Number.isFinite(Number(s.depreciationPerKm)) ? Number(s.depreciationPerKm) : 1.35;
+          var manP = Number.isFinite(Number(s.maneuveringBufferPct)) ? Number(s.maneuveringBufferPct) : 5;
+          setTxt('card-sub-fuel', 'بنزين ' + formatNum(fuelP, 1) + ' ج · إهلاك ' + formatNum(depR, 2) + ' · هالك ' + formatNum(manP, 1) + '%');
+
+          setTxt('card-sub-shortcuts', formatNum(scList.length) + ' وجهات سريعة مفعّلة');
+          setTxt('card-sub-ads', String(ps.receiptAdminLabel || DEFAULT_POSTER_SETTINGS.receiptAdminLabel));
+
+          var odo = Number(oil.currentOdometer) || 58000;
+          setTxt('card-sub-maint', 'العداد: ' + formatNum(odo) + ' كم');
+
+          var totalRev = 0, totalFuel = 0, totalWear = 0;
+          trips.forEach(function (t) {
+            var fin = computeTripFinancials(t);
+            totalRev += fin.price;
+            totalFuel += fin.fuelCost;
+            totalWear += fin.wearCost;
+          });
+          var totalNet = totalRev - totalFuel - totalWear;
+          setTxt('card-sub-analytics', formatNum(trips.length) + ' مشوار · صافي ' + formatNum(totalNet) + ' ج.م');
+
+          var hasFb = Boolean(window.CloudBridge && window.CloudBridge.isSignedIn());
+          var hasDr = Boolean(state.session.driveLinked && hasValidMemoryDriveToken());
+          var cloudLabel = (hasFb && hasDr)
+            ? 'متصل بالسحابة + جوجل درايف ✓'
+            : (hasFb ? 'متصل بسحابة Firestore ✓' : (hasDr ? 'متصل بجوجل درايف ✓' : 'حفظ محلي + استيراد/تصدير JSON'));
+          var bookingsCount = (state.db && Array.isArray(state.db.bookings)) ? state.db.bookings.filter(function (b) { return !b.completed; }).length : 0;
+          setTxt('card-sub-cloud', cloudLabel + (bookingsCount > 0 ? (' · ' + bookingsCount + ' حجز قادم') : ''));
+
+          var stripEl = document.getElementById('adm-cloud-status-strip');
+          if (stripEl) {
+            stripEl.textContent = 'حالة السحابة: ' + cloudLabel + (state.session && state.session.email ? (' (' + state.session.email + ')') : '');
+          }
+        },
+
         closeAdminPanel: function () {
           if (state.adminAutoLockTimer) {
             clearTimeout(state.adminAutoLockTimer);
@@ -7128,6 +7363,7 @@
             clearInterval(state.adminCountdownInterval);
             state.adminCountdownInterval = null;
           }
+          window.App.closeAllAdminSubModals();
           closeModal('admin-panel-modal');
         },
 
@@ -7142,6 +7378,7 @@
           }
           state.isAdminUnlocked = false;
           state.adminSessionLocked = true;
+          window.App.closeAllAdminSubModals();
           closeModal('admin-panel-modal');
           renderHeaderAndProfile();
           showToast(
@@ -7252,6 +7489,7 @@
           }
 
           renderAll();
+          window.App.updateAdminLauncherCardsSummary();
 
           if (window.CloudBridge && window.CloudBridge.isSignedInAdmin()) {
             try {
@@ -7527,6 +7765,122 @@
           await window.App._commitAdminSave({ applySettings: false, applyPoster: true, badgeId: 'badge-poster-borg', toastMsg: 'تم حفظ سعر مطار برج العرب ✓' });
         },
 
+        saveAdminReceiptLabel: async function () {
+          var el = document.getElementById('adm-receipt-admin-label');
+          var val = ((el ? el.value : '') || '').trim() || DEFAULT_POSTER_SETTINGS.receiptAdminLabel;
+          if (el) el.value = val;
+          if (!state.db.posterSettings) state.db.posterSettings = Object.assign({}, DEFAULT_POSTER_SETTINGS);
+          state.db.posterSettings.receiptAdminLabel = val;
+          await window.App._commitAdminSave({ applySettings: false, applyPoster: true, badgeId: 'badge-receipt-label', toastMsg: 'تم حفظ اسم الإدارة لإيصالات ليك وعليك ✓' });
+          window.App.renderReceiptCanvas();
+        },
+
+        previewAdminInflation: function () {
+          var inp = document.getElementById('adm-inflation-pct');
+          var previewEl = document.getElementById('adm-inflation-preview');
+          if (!previewEl) return;
+          var raw = inp ? inp.value : '';
+          var pct = parseLocalizedNumber(raw);
+          if (!Number.isFinite(pct) || String(raw || '').trim() === '') {
+            previewEl.innerHTML = 'أدخل النسبة المئوية لمعاينة الأسعار الجديدة للمستويات الثلاثة قبل الحفظ والتطبيق.';
+            return;
+          }
+          var factor = 1 + (pct / 100);
+          var defs = (state.globalConfig && state.globalConfig.defaults) || DEFAULT_RATES;
+          var s = (state.db && state.db.settings) || defs;
+          var minR = Number.isFinite(Number(s.tierMinBaseRate)) ? Number(s.tierMinBaseRate) : 11;
+          var minF = Number.isFinite(Number(s.tierMinFixedFee)) ? Number(s.tierMinFixedFee) : 330;
+          var fairR = Number(s.baseRate) || 12;
+          var fairF = Number(s.fixedFee) || 350;
+          var maxR = Number.isFinite(Number(s.tierMaxBaseRate)) ? Number(s.tierMaxBaseRate) : 13.5;
+          var maxF = Number.isFinite(Number(s.tierMaxFixedFee)) ? Number(s.tierMaxFixedFee) : 400;
+
+          var nMinR = Math.round(minR * factor * 100) / 100;
+          var nMinF = Math.round(minF * factor);
+          var nFairR = Math.round(fairR * factor * 100) / 100;
+          var nFairF = Math.round(fairF * factor);
+          var nMaxR = Math.round(maxR * factor * 100) / 100;
+          var nMaxF = Math.round(maxF * factor);
+
+          previewEl.innerHTML =
+            '<div class="font-bold text-emerald-300 mb-1">معاينة التعديل بنسبة (' + escapeHtml(String(pct)) + '%):</div>' +
+            '<div class="tabular-nums">• <span class="text-sky-300 font-bold">الحد الأدنى:</span> (' + minR + ' + ' + minF + ') ⬅️ <strong class="text-white">' + nMinR + ' ج/كم + ' + formatNum(nMinF) + ' ج.م</strong></div>' +
+            '<div class="tabular-nums">• <span class="text-emerald-300 font-bold">السعر المعقول:</span> (' + fairR + ' + ' + fairF + ') ⬅️ <strong class="text-white">' + nFairR + ' ج/كم + ' + formatNum(nFairF) + ' ج.م</strong></div>' +
+            '<div class="tabular-nums">• <span class="text-amber-300 font-bold">الحد الأقصى:</span> (' + maxR + ' + ' + maxF + ') ⬅️ <strong class="text-white">' + nMaxR + ' ج/كم + ' + formatNum(nMaxF) + ' ج.م</strong></div>';
+        },
+
+        applyAdminInflation: async function () {
+          var inp = document.getElementById('adm-inflation-pct');
+          var pct = parseLocalizedNumber(inp ? inp.value : '');
+          if (!Number.isFinite(pct) || pct === 0 || pct <= -95 || pct > 500) {
+            showToast('أدخل نسبة مئوية صحيحة (مثال: 10 أو 15)', 'warn');
+            return;
+          }
+          var factor = 1 + (pct / 100);
+          var defs = state.globalConfig.defaults || Object.assign({}, DEFAULT_RATES);
+          var s = (state.db && state.db.settings) || defs;
+
+          var curMinR = Number.isFinite(Number(s.tierMinBaseRate)) ? Number(s.tierMinBaseRate) : (Number(defs.tierMinBaseRate) || 11);
+          var curMinF = Number.isFinite(Number(s.tierMinFixedFee)) ? Number(s.tierMinFixedFee) : (Number(defs.tierMinFixedFee) || 330);
+          var curFairR = Number(s.baseRate) || Number(defs.baseRate) || 12;
+          var curFairF = Number(s.fixedFee) || Number(defs.fixedFee) || 350;
+          var curMaxR = Number.isFinite(Number(s.tierMaxBaseRate)) ? Number(s.tierMaxBaseRate) : (Number(defs.tierMaxBaseRate) || 13.5);
+          var curMaxF = Number.isFinite(Number(s.tierMaxFixedFee)) ? Number(s.tierMaxFixedFee) : (Number(defs.tierMaxFixedFee) || 400);
+
+          defs.tierMinBaseRate = Math.max(1, Math.round(curMinR * factor * 100) / 100);
+          defs.tierMinFixedFee = Math.max(0, Math.round(curMinF * factor));
+          defs.baseRate = Math.max(1, Math.round(curFairR * factor * 100) / 100);
+          defs.fixedFee = Math.max(0, Math.round(curFairF * factor));
+          defs.tierMaxBaseRate = Math.max(1, Math.round(curMaxR * factor * 100) / 100);
+          defs.tierMaxFixedFee = Math.max(0, Math.round(curMaxF * factor));
+          state.globalConfig.defaults = defs;
+
+          if (state.db && state.db.settings) {
+            state.db.settings.tierMinBaseRate = defs.tierMinBaseRate;
+            state.db.settings.tierMinFixedFee = defs.tierMinFixedFee;
+            state.db.settings.baseRate = defs.baseRate;
+            state.db.settings.fixedFee = defs.fixedFee;
+            state.db.settings.tierMaxBaseRate = defs.tierMaxBaseRate;
+            state.db.settings.tierMaxFixedFee = defs.tierMaxFixedFee;
+            state.db.settings.lastUpdated = Date.now();
+          }
+
+          if (inp) inp.value = '';
+          window.App.populateAdminInputs();
+          window.App.previewAdminInflation();
+          await window.App._commitAdminSave({
+            applySettings: true,
+            badgeId: 'badge-adm-inflation',
+            toastMsg: 'تم تطبيق زيادة (' + pct + '%) على كافة المعادلات الثلاثة ومزامنتها ✓'
+          });
+        },
+
+        saveAdminGeminiKey: async function () {
+          var el = document.getElementById('adm-gemini-key');
+          var val = ((el ? el.value : '') || '').trim();
+          if (state.db && state.db.settings) {
+            state.db.settings.geminiApiKey = val;
+            state.db.settings.lastUpdated = Date.now();
+          }
+          await window.App._commitAdminSave({ applySettings: false, badgeId: 'badge-adm-gemini', toastMsg: 'تم حفظ مفتاح Gemini API بنجاح ✓' });
+        },
+
+        saveAdminGoogleClientId: async function () {
+          var el = document.getElementById('adm-google-client-id');
+          var val = ((el ? el.value : '') || '').trim();
+          if (val && val.indexOf('.apps.googleusercontent.com') === -1) {
+            showToast('أدخل Google OAuth Client ID صحيح ينتهي بـ .apps.googleusercontent.com', 'warn');
+            return;
+          }
+          var effectiveId = val || GOOGLE_CLIENT_ID;
+          state.globalConfig.googleClientId = effectiveId;
+          if (state.db && state.db.settings) {
+            state.db.settings.googleClientId = effectiveId;
+            state.db.settings.lastUpdated = Date.now();
+          }
+          await window.App._commitAdminSave({ applySettings: false, badgeId: 'badge-adm-client-id', toastMsg: 'تم حفظ Google Client ID بنجاح ✓' });
+        },
+
         saveAdminAnnouncement: async function () {
           state.globalConfig.announcement = {
             active: !!(document.getElementById('adm-ann-active') || {}).checked,
@@ -7564,6 +7918,17 @@
           ps.cairoAirportPrice = Math.round(window.App._parseAdminNumber('adm-poster-cairo', 0, 1000000, DEFAULT_POSTER_SETTINGS.cairoAirportPrice, true));
           ps.sphinxAirportPrice = Math.round(window.App._parseAdminNumber('adm-poster-sphinx', 0, 1000000, DEFAULT_POSTER_SETTINGS.sphinxAirportPrice, true));
           ps.borgElArabAirportPrice = Math.round(window.App._parseAdminNumber('adm-poster-borg', 0, 1000000, DEFAULT_POSTER_SETTINGS.borgElArabAirportPrice, true));
+          ps.receiptAdminLabel = ((document.getElementById('adm-receipt-admin-label') || {}).value || '').trim() || DEFAULT_POSTER_SETTINGS.receiptAdminLabel;
+
+          var admGemEl = document.getElementById('adm-gemini-key');
+          var admCidEl = document.getElementById('adm-google-client-id');
+          if (state.db && state.db.settings) {
+            if (admGemEl) state.db.settings.geminiApiKey = (admGemEl.value || '').trim();
+            if (admCidEl && (admCidEl.value || '').trim().indexOf('.apps.googleusercontent.com') !== -1) {
+              state.db.settings.googleClientId = admCidEl.value.trim();
+              state.globalConfig.googleClientId = state.db.settings.googleClientId;
+            }
+          }
 
           state.globalConfig.announcement = {
             active: !!(document.getElementById('adm-ann-active') || {}).checked,
@@ -7649,6 +8014,10 @@
           setVal('adm-poster-cairo', getSafePosterPriceValue(ps.cairoAirportPrice, DEFAULT_POSTER_SETTINGS.cairoAirportPrice));
           setVal('adm-poster-sphinx', getSafePosterPriceValue(ps.sphinxAirportPrice, DEFAULT_POSTER_SETTINGS.sphinxAirportPrice));
           setVal('adm-poster-borg', getSafePosterPriceValue(ps.borgElArabAirportPrice, DEFAULT_POSTER_SETTINGS.borgElArabAirportPrice));
+          setVal('adm-receipt-admin-label', ps.receiptAdminLabel || DEFAULT_POSTER_SETTINGS.receiptAdminLabel);
+
+          setVal('adm-gemini-key', s.geminiApiKey || '');
+          setVal('adm-google-client-id', s.googleClientId || state.globalConfig.googleClientId || GOOGLE_CLIENT_ID);
 
           var annActiveEl = document.getElementById('adm-ann-active');
           if (annActiveEl) annActiveEl.checked = !!ann.active;
@@ -7660,6 +8029,7 @@
           window.App.renderAdminFinancialDashboard();
           window.App.renderMaintenanceTrackers();
           window.App.renderBookingsLists();
+          window.App.updateAdminLauncherCardsSummary();
         },
 
         setAdminKpiFilter: function (filterKey) {
@@ -7893,6 +8263,7 @@
           state.db.oilTracker.lastUpdated = Date.now();
           persistLocalAndScheduleSync(false);
           renderWalletView();
+          window.App.updateAdminLauncherCardsSummary();
           window.App._showAdminBadge('badge-adm-odo');
           showToast('تم حفظ قراءة عداد السيارة (' + formatNum(curr) + ' كم) ✓', 'success');
         },
@@ -8540,20 +8911,34 @@
           ctx.font = '800 28px Cairo, Tajawal, system-ui, sans-serif';
           ctx.fillText(snap.clientName, 70, 352);
 
+          var psRec = (state.db && state.db.posterSettings) || DEFAULT_POSTER_SETTINGS;
+          var adminLabelRaw = String(psRec.receiptAdminLabel || DEFAULT_POSTER_SETTINGS.receiptAdminLabel).trim() || DEFAULT_POSTER_SETTINGS.receiptAdminLabel;
+          var adminParts = adminLabelRaw.split(/[•|\n\/]+/).map(function (p) { return p.trim(); }).filter(Boolean);
+          var adminLine1 = adminParts[0] || adminLabelRaw;
+          var adminLine2 = adminParts.slice(1).join(' • ');
+
+          var phonesRaw = normalizeArabicEnglishDigits(String(psRec.phones || DEFAULT_POSTER_SETTINGS.phones)).trim();
+          var phoneTokens = phonesRaw.split(/[\/|\n,،\s]+/).filter(function (t) { return /\d{8,}/.test(t); });
+          var receiptPrimaryPhone = (phoneTokens.indexOf('01128440008') !== -1)
+            ? '01128440008'
+            : (phoneTokens[phoneTokens.length - 1] || '01128440008');
+
           ctx.fillStyle = '#1E293B';
           ctx.font = '800 23px Cairo, Tajawal, system-ui, sans-serif';
-          ctx.fillText('إدارة ليك وعليك', 70, 398);
+          ctx.fillText(adminLine1, 70, adminLine2 ? 398 : 408);
 
-          ctx.fillStyle = '#475569';
-          ctx.font = '700 19px Cairo, Tajawal, system-ui, sans-serif';
-          ctx.fillText('محمد حسن', 70, 426);
+          if (adminLine2) {
+            ctx.fillStyle = '#475569';
+            ctx.font = '700 19px Cairo, Tajawal, system-ui, sans-serif';
+            ctx.fillText(adminLine2, 70, 426);
+          }
 
           ctx.save();
           ctx.direction = 'ltr';
           ctx.textAlign = 'left';
           ctx.fillStyle = '#334155';
           ctx.font = '700 21px Cairo, Tajawal, system-ui, sans-serif';
-          ctx.fillText('01128440008', 70, 464);
+          ctx.fillText(receiptPrimaryPhone, 70, 464);
           ctx.restore();
 
           // Box 3: Financial Summary Box
@@ -8642,7 +9027,7 @@
           ctx.textAlign = 'center';
           ctx.fillStyle = '#78350F';
           ctx.font = '700 18px Cairo, Tajawal, system-ui, sans-serif';
-          ctx.fillText('📱 للتسهيل في حالة التحويل عبر فودافون كاش أو إنستاباي: 01128440008 (يُرجى إضافة 1% رسوم السحب النقدي).', W / 2, noteY + 41);
+          ctx.fillText('📱 للتسهيل في حالة التحويل عبر فودافون كاش أو إنستاباي: ' + receiptPrimaryPhone + ' (يُرجى إضافة 1% رسوم السحب النقدي).', W / 2, noteY + 41);
 
           // Line 6: Legal Audit Line
           var auditY = noteY + noteH + 34;
@@ -8806,9 +9191,17 @@
           if (snap.extrasFare > 0) {
             lines.push('• *رسوم الكارتة / الانتظار الإضافي:* ' + formatNum(snap.extrasFare) + ' ج.م');
           }
+          var psCopy = (state.db && state.db.posterSettings) || DEFAULT_POSTER_SETTINGS;
+          var adminLabelCopy = String(psCopy.receiptAdminLabel || DEFAULT_POSTER_SETTINGS.receiptAdminLabel).trim() || DEFAULT_POSTER_SETTINGS.receiptAdminLabel;
+          var phonesCopyRaw = normalizeArabicEnglishDigits(String(psCopy.phones || DEFAULT_POSTER_SETTINGS.phones)).trim();
+          var phoneTokensCopy = phonesCopyRaw.split(/[\/|\n,،\s]+/).filter(function (t) { return /\d{8,}/.test(t); });
+          var receiptCopyPhone = (phoneTokensCopy.indexOf('01128440008') !== -1)
+            ? '01128440008'
+            : (phoneTokensCopy[phoneTokensCopy.length - 1] || '01128440008');
+
           lines.push('• *الإجمالي المستحق / المتفق عليه:* ' + formatNum(snap.totalAmount) + ' ج.م');
-          lines.push('• *الإدارة:* إدارة ليك وعليك (محمد حسن) · 01128440008');
-          lines.push('📱 فودافون كاش / إنستاباي: 01128440008 (يُرجى إضافة 1% رسوم السحب النقدي)');
+          lines.push('• *الإدارة:* ' + adminLabelCopy + ' · ' + receiptCopyPhone);
+          lines.push('📱 فودافون كاش / إنستاباي: ' + receiptCopyPhone + ' (يُرجى إضافة 1% رسوم السحب النقدي)');
           lines.push('جميع الحقوق محفوظة لـ © ليك وعليك ⚖️');
           var text = lines.join('\n');
 
@@ -9334,6 +9727,7 @@
             }, 80);
             return;
           }
+          window.App.closeAllAdminSubModals();
           window.App.populateAdminInputs();
           closeModal('profile-modal');
           openModal('admin-panel-modal');
@@ -9512,6 +9906,20 @@
               }
             });
           }
+
+          document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape') return;
+            var openSub = document.querySelector('.admin-submodal:not(.hidden)');
+            if (openSub && openSub.id) {
+              var key = openSub.id.replace('admin-submodal-', '');
+              window.App.closeAdminSectionModal(key);
+              return;
+            }
+            var admModal = document.getElementById('admin-panel-modal');
+            if (admModal && !admModal.classList.contains('hidden')) {
+              window.App.closeAdminPanel();
+            }
+          });
 
           window.addEventListener('online', function () {
             if ((window.CloudBridge && window.CloudBridge.isSignedIn()) || (state.session.driveLinked && hasValidMemoryDriveToken())) {

@@ -55,7 +55,7 @@ service cloud.firestore {
           'oilBrakesInterval', 'oilLastCvtOdometer', 'oilCvtInterval',
           'oilLastTiresOdometer', 'oilTiresInterval', 'posterCarInfo',
           'posterPhones', 'posterServiceArea', 'posterCairoPrice',
-          'posterSphinxPrice', 'posterBorgPrice', 'posterUpdatedAt',
+          'posterSphinxPrice', 'posterBorgPrice', 'receiptAdminLabel', 'posterUpdatedAt',
           'maneuveringBufferPct', 'depreciationPerKm',
           'tierMinBaseRate', 'tierMinFixedFee', 'tierMaxBaseRate',
           'tierMaxFixedFee', 'cityConsumption',
@@ -87,6 +87,7 @@ service cloud.firestore {
         && (!('posterCairoPrice' in data) || (data.posterCairoPrice is number && data.posterCairoPrice >= 0 && data.posterCairoPrice <= 1000000))
         && (!('posterSphinxPrice' in data) || (data.posterSphinxPrice is number && data.posterSphinxPrice >= 0 && data.posterSphinxPrice <= 1000000))
         && (!('posterBorgPrice' in data) || (data.posterBorgPrice is number && data.posterBorgPrice >= 0 && data.posterBorgPrice <= 1000000))
+        && (!('receiptAdminLabel' in data) || (data.receiptAdminLabel is string && data.receiptAdminLabel.size() <= 160))
         && (!('posterUpdatedAt' in data) || (data.posterUpdatedAt is number && data.posterUpdatedAt >= 0))
         && (!('maneuveringBufferPct' in data) || (data.maneuveringBufferPct is number && data.maneuveringBufferPct >= 0 && data.maneuveringBufferPct <= 100))
         && (!('depreciationPerKm' in data) || (data.depreciationPerKm is number && data.depreciationPerKm >= 0 && data.depreciationPerKm <= 1000))
@@ -217,7 +218,7 @@ service cloud.firestore {
           'depreciationPerKm', 'tierMinBaseRate', 'tierMinFixedFee',
           'tierMaxBaseRate', 'tierMaxFixedFee', 'cityConsumption',
           'posterCairoPrice', 'posterSphinxPrice', 'posterBorgPrice',
-          'posterCarInfo', 'posterPhones', 'posterServiceArea',
+          'posterCarInfo', 'posterPhones', 'posterServiceArea', 'receiptAdminLabel',
           'annActive', 'annTitle', 'annBody', 'updatedAt'
         ])
         && data.baseRate is number && data.baseRate >= 0 && data.baseRate <= 10000
@@ -239,6 +240,7 @@ service cloud.firestore {
         && (!('posterCarInfo' in data) || (data.posterCarInfo is string && data.posterCarInfo.size() <= 200))
         && (!('posterPhones' in data) || (data.posterPhones is string && data.posterPhones.size() <= 150))
         && (!('posterServiceArea' in data) || (data.posterServiceArea is string && data.posterServiceArea.size() <= 400))
+        && (!('receiptAdminLabel' in data) || (data.receiptAdminLabel is string && data.receiptAdminLabel.size() <= 160))
         && data.annActive is bool
         && (!('annTitle' in data) || (data.annTitle is string && data.annTitle.size() <= 200))
         && (!('annBody' in data) || (data.annBody is string && data.annBody.size() <= 1000))
@@ -294,7 +296,7 @@ service cloud.firestore {
               'oilBrakesInterval', 'oilLastCvtOdometer', 'oilCvtInterval',
               'oilLastTiresOdometer', 'oilTiresInterval', 'posterCarInfo',
               'posterPhones', 'posterServiceArea', 'posterCairoPrice',
-              'posterSphinxPrice', 'posterBorgPrice', 'posterUpdatedAt',
+              'posterSphinxPrice', 'posterBorgPrice', 'receiptAdminLabel', 'posterUpdatedAt',
               'maneuveringBufferPct', 'depreciationPerKm',
               'tierMinBaseRate', 'tierMinFixedFee', 'tierMaxBaseRate',
               'tierMaxFixedFee', 'cityConsumption',
