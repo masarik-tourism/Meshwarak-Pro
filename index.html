@@ -6674,98 +6674,105 @@
         ctx.save();
         if ('direction' in ctx) ctx.direction = 'rtl';
 
-        // 1. Deep Obsidian-Slate Charcoal Background
-        var bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-        bgGrad.addColorStop(0, '#070B13');
-        bgGrad.addColorStop(0.5, '#0F172A');
-        bgGrad.addColorStop(1, '#080C14');
-        ctx.fillStyle = bgGrad;
+        // 1. Rich Obsidian-Navy to Metallic Slate Radial Background (#080D18 -> #141E30)
+        ctx.fillStyle = '#080D18';
         ctx.fillRect(0, 0, W, H);
 
-        // Ambient metallic silver radial glows
-        var topGlow = ctx.createRadialGradient(W / 2, 140, 20, W / 2, 140, 520);
-        topGlow.addColorStop(0, 'rgba(203, 213, 225, 0.16)');
+        var radialBg = ctx.createRadialGradient(W / 2, 430, 40, W / 2, 430, 860);
+        radialBg.addColorStop(0, '#141E30');
+        radialBg.addColorStop(0.55, '#0D1524');
+        radialBg.addColorStop(1, '#080D18');
+        ctx.fillStyle = radialBg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Top subtle platinum glow behind header
+        var topGlow = ctx.createRadialGradient(W / 2, 150, 20, W / 2, 150, 520);
+        topGlow.addColorStop(0, 'rgba(203, 213, 225, 0.14)');
         topGlow.addColorStop(1, 'rgba(203, 213, 225, 0)');
         ctx.fillStyle = topGlow;
-        ctx.fillRect(0, 0, W, 650);
+        ctx.fillRect(0, 0, W, 380);
 
-        var botGlow = ctx.createRadialGradient(W / 2, 1180, 20, W / 2, 1180, 480);
-        botGlow.addColorStop(0, 'rgba(148, 163, 184, 0.12)');
-        botGlow.addColorStop(1, 'rgba(148, 163, 184, 0)');
+        // Subtle Silver Radial Spotlight behind the Vehicle Showcase Card
+        var carSpotlight = ctx.createRadialGradient(W / 2, 477, 30, W / 2, 477, 500);
+        carSpotlight.addColorStop(0, 'rgba(226, 232, 240, 0.24)');
+        carSpotlight.addColorStop(0.5, 'rgba(203, 213, 225, 0.10)');
+        carSpotlight.addColorStop(1, 'rgba(203, 213, 225, 0)');
+        ctx.fillStyle = carSpotlight;
+        ctx.fillRect(0, 200, W, 560);
+
+        // Warm champagne-silver lower glow behind airport cards & CTA
+        var botGlow = ctx.createRadialGradient(W / 2, 1080, 30, W / 2, 1080, 560);
+        botGlow.addColorStop(0, 'rgba(229, 211, 163, 0.10)');
+        botGlow.addColorStop(1, 'rgba(229, 211, 163, 0)');
         ctx.fillStyle = botGlow;
-        ctx.fillRect(0, 750, W, 600);
+        ctx.fillRect(0, 740, W, 610);
 
-        // Outer Metallic Platinum-Silver Frame & Inner Steel Hairline Border
+        // Crisp Double Platinum-Silver Borders (#CBD5E1)
         var frameSilver = ctx.createLinearGradient(0, 0, W, H);
         frameSilver.addColorStop(0, '#F8FAFC');
-        frameSilver.addColorStop(0.5, '#CBD5E1');
-        frameSilver.addColorStop(1, '#64748B');
+        frameSilver.addColorStop(0.35, '#CBD5E1');
+        frameSilver.addColorStop(0.7, '#94A3B8');
+        frameSilver.addColorStop(1, '#CBD5E1');
 
         drawRoundRect(ctx, 26, 26, W - 52, H - 52, 34);
-        ctx.lineWidth = 5;
+        ctx.lineWidth = 4.5;
         ctx.strokeStyle = frameSilver;
         ctx.stroke();
 
         drawRoundRect(ctx, 42, 42, W - 84, H - 84, 26);
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = 'rgba(203, 213, 225, 0.32)';
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = 'rgba(203, 213, 225, 0.45)';
         ctx.stroke();
 
-        // 2. Horizontal Poster Header: Top Row (Right Title vs. Left Seal Same Line) + Split Sub-Header Below
-        var topCenterY = 132;
-        var sealSize = 136; // Visual disc radius = 64px
-        drawLuxuryEmblemOnCanvas(ctx, 68 + 64, topCenterY, sealSize, { variant: 'dark' });
+        // 2. Balanced Two-Column Header: Left Stamp (Seal + "مِشوارَك برو") vs. Right Company Title + Subtitle
+        var leftColX = 160;
+        var sealCY = 132;
+        var sealSize = 140; // Visual disc diameter ~132px
+        drawLuxuryEmblemOnCanvas(ctx, leftColX, sealCY, sealSize, { variant: 'dark' });
 
-        ctx.save();
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'center';
         ctx.fillStyle = '#F8FAFC';
-        ctx.font = '800 62px Cairo, system-ui, sans-serif';
-        ctx.fillText('مِشوارَك برو', W - 68, topCenterY);
-        ctx.restore();
+        ctx.font = '800 32px Cairo, system-ui, sans-serif';
+        ctx.fillText('مِشوارَك برو', leftColX, 246);
 
-        // Subtle horizontal platinum hairline separating Top Row and Sub-Header Row
-        ctx.strokeStyle = 'rgba(203, 213, 225, 0.22)';
-        ctx.lineWidth = 1.5;
+        // Subtle vertical metallic divider between Left Stamp Column and Right Title Column
+        var colSepX = 286;
+        var colSepGrad = ctx.createLinearGradient(colSepX, 82, colSepX, 258);
+        colSepGrad.addColorStop(0, 'rgba(203, 213, 225, 0.05)');
+        colSepGrad.addColorStop(0.5, 'rgba(203, 213, 225, 0.38)');
+        colSepGrad.addColorStop(1, 'rgba(203, 213, 225, 0.05)');
+        ctx.strokeStyle = colSepGrad;
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.moveTo(68, 222);
-        ctx.lineTo(W - 68, 222);
+        ctx.moveTo(colSepX, 82);
+        ctx.lineTo(colSepX, 258);
         ctx.stroke();
 
-        // Second Row: Right ("مسارك للإنجاز السياحي") | Divider (|) | Left ("خدمة توصيل المطارات والرحلات الخاصة VIP")
-        var subY = 270;
-        var rightSubText = 'مسارك للإنجاز السياحي';
-        var leftSubText = 'خدمة توصيل المطارات والرحلات الخاصة VIP';
-
-        ctx.font = '800 24px Cairo, system-ui, sans-serif';
-        var rightSubW = ctx.measureText(rightSubText).width;
+        // Right Column (Aligned opposite Left Stamp on same horizontal band)
         ctx.textAlign = 'right';
-        ctx.fillStyle = '#E2E8F0';
-        ctx.fillText(rightSubText, W - 68, subY);
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '800 50px Cairo, system-ui, sans-serif';
+        ctx.fillText('مسارك للإنجاز السياحي', W - 68, 150);
 
-        var vipFontSize = 22;
+        var vipSubText = 'خدمة توصيل المطارات والرحلات الخاصة VIP';
+        var vipFontSize = 26;
         ctx.font = '700 ' + vipFontSize + 'px Cairo, system-ui, sans-serif';
-        var leftSubW = ctx.measureText(leftSubText).width;
-        while (vipFontSize > 16 && (leftSubW + rightSubW) > (W - 136 - 64)) {
+        while (vipFontSize > 17 && ctx.measureText(vipSubText).width > 680) {
           vipFontSize -= 1;
           ctx.font = '700 ' + vipFontSize + 'px Cairo, system-ui, sans-serif';
-          leftSubW = ctx.measureText(leftSubText).width;
         }
-        ctx.textAlign = 'left';
         ctx.fillStyle = '#CBD5E1';
-        ctx.fillText(leftSubText, 68, subY);
+        ctx.fillText(vipSubText, W - 68, 210);
 
-        // Sleek vertical silver divider centered cleanly between Right and Left texts
-        var divX = ((68 + leftSubW) + (W - 68 - rightSubW)) / 2;
-        var sepGrad = ctx.createLinearGradient(divX, subY - 20, divX, subY + 8);
-        sepGrad.addColorStop(0, 'rgba(203, 213, 225, 0.15)');
-        sepGrad.addColorStop(0.5, 'rgba(226, 232, 240, 0.72)');
-        sepGrad.addColorStop(1, 'rgba(203, 213, 225, 0.15)');
-        ctx.strokeStyle = sepGrad;
-        ctx.lineWidth = 2;
+        // Sleek platinum-champagne accent rule beneath Right Column
+        var ruleGrad = ctx.createLinearGradient(W - 68, 240, W - 348, 240);
+        ruleGrad.addColorStop(0, '#E5D3A3');
+        ruleGrad.addColorStop(1, 'rgba(203, 213, 225, 0)');
+        ctx.strokeStyle = ruleGrad;
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.moveTo(divX, subY - 20);
-        ctx.lineTo(divX, subY + 8);
+        ctx.moveTo(W - 68, 240);
+        ctx.lineTo(W - 348, 240);
         ctx.stroke();
 
         ctx.textAlign = 'center';
@@ -6790,31 +6797,31 @@
           ctx.drawImage(img, dx, dy, dw, dh);
 
           var overlayGrad = ctx.createLinearGradient(0, boxY + boxH - 135, 0, boxY + boxH);
-          overlayGrad.addColorStop(0, 'rgba(9, 13, 22, 0)');
-          overlayGrad.addColorStop(1, 'rgba(9, 13, 22, 0.94)');
+          overlayGrad.addColorStop(0, 'rgba(8, 13, 24, 0)');
+          overlayGrad.addColorStop(1, 'rgba(8, 13, 24, 0.94)');
           ctx.fillStyle = overlayGrad;
           ctx.fillRect(boxX, boxY + boxH - 135, boxW, 135);
         } else {
           var carBg = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
-          carBg.addColorStop(0, '#0F172A');
-          carBg.addColorStop(0.5, '#1E293B');
-          carBg.addColorStop(1, '#0B1120');
+          carBg.addColorStop(0, '#0E1729');
+          carBg.addColorStop(0.5, '#1B283E');
+          carBg.addColorStop(1, '#0A101E');
           ctx.fillStyle = carBg;
           ctx.fillRect(boxX, boxY, boxW, boxH);
 
-          // Decorative badge when no custom photo uploaded
-          drawRoundRect(ctx, W / 2 - 190, boxY + 56, 380, 62, 31);
-          ctx.fillStyle = 'rgba(203, 213, 225, 0.14)';
+          // Decorative VIP badge when no custom photo uploaded
+          drawRoundRect(ctx, W / 2 - 195, boxY + 56, 390, 62, 31);
+          ctx.fillStyle = 'rgba(229, 211, 163, 0.14)';
           ctx.fill();
           ctx.lineWidth = 2;
-          ctx.strokeStyle = 'rgba(226, 232, 240, 0.5)';
+          ctx.strokeStyle = 'rgba(229, 211, 163, 0.58)';
           ctx.stroke();
 
-          ctx.fillStyle = '#F8FAFC';
+          ctx.fillStyle = '#F3E5AB';
           ctx.font = '800 28px Cairo, system-ui, sans-serif';
           ctx.fillText('🚘 سيارة VIP مجهزة للسفر', W / 2, boxY + 97);
 
-          ctx.fillStyle = '#CBD5E1';
+          ctx.fillStyle = '#E2E8F0';
           ctx.font = '700 24px Cairo, system-ui, sans-serif';
           ctx.fillText('راحة تامة · صالون واسع · التزام تام بالمواعيد', W / 2, boxY + 175);
         }
@@ -6831,20 +6838,24 @@
 
         drawRoundRect(ctx, boxX, boxY, boxW, boxH, 26);
         ctx.lineWidth = 3;
-        ctx.strokeStyle = 'rgba(203, 213, 225, 0.55)';
+        ctx.strokeStyle = 'rgba(203, 213, 225, 0.65)';
         ctx.stroke();
 
         // 4. Service Area Box
         var areaY = 668;
         var areaH = 116;
         drawRoundRect(ctx, 68, areaY, W - 136, areaH, 22);
-        ctx.fillStyle = '#111827';
+        var areaGrad = ctx.createLinearGradient(68, areaY, W - 68, areaY + areaH);
+        areaGrad.addColorStop(0, '#0D1526');
+        areaGrad.addColorStop(0.5, '#131E33');
+        areaGrad.addColorStop(1, '#0D1526');
+        ctx.fillStyle = areaGrad;
         ctx.fill();
         ctx.lineWidth = 2;
-        ctx.strokeStyle = 'rgba(203, 213, 225, 0.35)';
+        ctx.strokeStyle = 'rgba(203, 213, 225, 0.48)';
         ctx.stroke();
 
-        ctx.fillStyle = '#E2E8F0';
+        ctx.fillStyle = '#E5D3A3';
         ctx.font = '800 24px Cairo, system-ui, sans-serif';
         ctx.fillText('📍 نطاق الانطلاق والاستقبال', W / 2, areaY + 38);
 
@@ -6855,57 +6866,70 @@
           ctx.fillText(ln, W / 2, areaY + 76 + idx * 32);
         });
 
-        // 5. Three Airport Price Cards (RTL: Cairo Right, Sphinx Center, Borg El Arab Left)
+        // 5. Three High-Contrast Slate & Champagne-Gold Airport Price Badges (RTL: Cairo Right, Sphinx Center, Borg El Arab Left)
         var cardY = 810;
         var cardH = 264;
         var gap = 22;
         var totalW = W - 136;
         var cardW = Math.floor((totalW - gap * 2) / 3);
         var cards = [
-          { title: 'مطار القاهرة الدولي', price: cairoP, accent: '#E2E8F0', bg: '#0F172A', tag: 'ذهاب أو استقبال' },
-          { title: 'مطار سفنكس الدولي', price: sphinxP, accent: '#F8FAFC', bg: '#1E293B', tag: 'طريق الضبعة / 6 أكتوبر' },
-          { title: 'مطار برج العرب الدولي', price: borgP, accent: '#CBD5E1', bg: '#111827', tag: 'الإسكندرية والساحل' }
+          { title: 'مطار القاهرة الدولي', price: cairoP, border: '#E5D3A3', titleCol: '#F3E5AB', bgTop: '#131D31', bgBot: '#0A101D', tag: 'ذهاب أو استقبال' },
+          { title: 'مطار سفنكس الدولي', price: sphinxP, border: '#CBD5E1', titleCol: '#F8FAFC', bgTop: '#1A253B', bgBot: '#0D1526', tag: 'طريق الضبعة / 6 أكتوبر' },
+          { title: 'مطار برج العرب الدولي', price: borgP, border: '#E5D3A3', titleCol: '#F3E5AB', bgTop: '#131D31', bgBot: '#0A101D', tag: 'الإسكندرية والساحل' }
         ];
 
         cards.forEach(function (c, i) {
           // Draw right-to-left: index 0 on right, 1 middle, 2 left
           var cx = 68 + (2 - i) * (cardW + gap);
           drawRoundRect(ctx, cx, cardY, cardW, cardH, 24);
-          ctx.fillStyle = c.bg;
+          var cGrad = ctx.createLinearGradient(cx, cardY, cx, cardY + cardH);
+          cGrad.addColorStop(0, c.bgTop);
+          cGrad.addColorStop(1, c.bgBot);
+          ctx.fillStyle = cGrad;
           ctx.fill();
           ctx.lineWidth = 2.5;
-          ctx.strokeStyle = c.accent;
+          ctx.strokeStyle = c.border;
           ctx.stroke();
 
           // Top sleek metallic ribbon
-          drawRoundRect(ctx, cx + 18, cardY + 18, cardW - 36, 44, 12);
-          ctx.fillStyle = 'rgba(203, 213, 225, 0.09)';
+          drawRoundRect(ctx, cx + 16, cardY + 16, cardW - 32, 46, 12);
+          ctx.fillStyle = 'rgba(203, 213, 225, 0.10)';
           ctx.fill();
 
-          ctx.fillStyle = c.accent;
+          ctx.fillStyle = c.titleCol;
           ctx.font = '800 22px Cairo, system-ui, sans-serif';
-          ctx.fillText('✈️ ' + c.title, cx + cardW / 2, cardY + 48);
+          ctx.fillText('✈️ ' + c.title, cx + cardW / 2, cardY + 47);
 
+          // High-contrast crisp white fare figure
           ctx.fillStyle = '#FFFFFF';
-          ctx.font = '800 58px Cairo, system-ui, sans-serif';
-          ctx.fillText(formatNum(c.price), cx + cardW / 2, cardY + 150);
+          ctx.font = '800 60px Cairo, system-ui, sans-serif';
+          ctx.fillText(formatNum(c.price), cx + cardW / 2, cardY + 138);
+
+          // High-contrast Slate & Champagne-Gold Currency Pill
+          drawRoundRect(ctx, cx + 48, cardY + 158, cardW - 96, 38, 19);
+          ctx.fillStyle = 'rgba(229, 211, 163, 0.16)';
+          ctx.fill();
+          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = 'rgba(229, 211, 163, 0.55)';
+          ctx.stroke();
+
+          ctx.fillStyle = '#F3E5AB';
+          ctx.font = '800 21px Cairo, system-ui, sans-serif';
+          ctx.fillText('جنيه مصري', cx + cardW / 2, cardY + 185);
 
           ctx.fillStyle = '#CBD5E1';
-          ctx.font = '800 24px Cairo, system-ui, sans-serif';
-          ctx.fillText('جنيه مصري', cx + cardW / 2, cardY + 188);
-
-          ctx.fillStyle = '#94A3B8';
-          ctx.font = '600 19px Cairo, system-ui, sans-serif';
-          ctx.fillText(c.tag, cx + cardW / 2, cardY + 232);
+          ctx.font = '700 19px Cairo, system-ui, sans-serif';
+          ctx.fillText(c.tag, cx + cardW / 2, cardY + 234);
         });
 
-        // 6. Call-to-Action Brushed Metallic Silver Bar
+        // 6. Call-to-Action Brushed Platinum & Champagne-Silver Bar
         var ctaY = 1102;
         var ctaH = 148;
         var ctaGrad = ctx.createLinearGradient(68, ctaY, W - 68, ctaY + ctaH);
         ctaGrad.addColorStop(0, '#CBD5E1');
-        ctaGrad.addColorStop(0.5, '#F1F5F9');
-        ctaGrad.addColorStop(1, '#94A3B8');
+        ctaGrad.addColorStop(0.35, '#F8FAFC');
+        ctaGrad.addColorStop(0.65, '#EFE2BF');
+        ctaGrad.addColorStop(1, '#CBD5E1');
 
         drawRoundRect(ctx, 68, ctaY, W - 136, ctaH, 26);
         ctx.fillStyle = ctaGrad;
@@ -6917,13 +6941,13 @@
 
         ctx.save();
         if ('direction' in ctx) ctx.direction = 'ltr';
-        ctx.fillStyle = '#090D16';
+        ctx.fillStyle = '#080D18';
         ctx.font = '800 46px Cairo, system-ui, sans-serif';
         ctx.fillText(phones, W / 2, ctaY + 114);
         ctx.restore();
 
         // 7. Official Copyright Footer
-        ctx.fillStyle = '#CBD5E1';
+        ctx.fillStyle = '#E2E8F0';
         ctx.font = '700 23px Cairo, system-ui, sans-serif';
         ctx.fillText('جميع الحقوق محفوظة لـ © مسارك للإنجاز السياحي', W / 2, 1294);
 
