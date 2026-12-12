@@ -6711,21 +6711,43 @@
         ctx.strokeStyle = 'rgba(203, 213, 225, 0.32)';
         ctx.stroke();
 
-        // 2. Top Transparent Metallic Silver Circular Seal + 3-Line Stacked Headline
-        drawLuxuryEmblemOnCanvas(ctx, W / 2, 108, 142, { variant: 'dark' });
+        // 2. Symmetrical Poster Header: Top Seal -> Centered Title -> Split Right|Left Sub-Header
+        drawLuxuryEmblemOnCanvas(ctx, W / 2, 114, 130, { variant: 'dark' });
 
         ctx.textAlign = 'center';
         ctx.fillStyle = '#F8FAFC';
-        ctx.font = '800 48px Cairo, system-ui, sans-serif';
-        ctx.fillText('مِشوارَك برو', W / 2, 204);
+        ctx.font = '800 50px Cairo, system-ui, sans-serif';
+        ctx.fillText('مِشوارَك برو', W / 2, 228);
 
+        var subY = 278;
+        // Center vertical metallic silver separator aligned with logo & title
+        var sepGrad = ctx.createLinearGradient(W / 2, subY - 22, W / 2, subY + 8);
+        sepGrad.addColorStop(0, 'rgba(203, 213, 225, 0.15)');
+        sepGrad.addColorStop(0.5, 'rgba(226, 232, 240, 0.7)');
+        sepGrad.addColorStop(1, 'rgba(203, 213, 225, 0.15)');
+        ctx.strokeStyle = sepGrad;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(W / 2, subY - 22);
+        ctx.lineTo(W / 2, subY + 8);
+        ctx.stroke();
+
+        // Right Side (50% right column centered at x = 776)
+        ctx.textAlign = 'center';
         ctx.fillStyle = '#E2E8F0';
-        ctx.font = '800 30px Cairo, system-ui, sans-serif';
-        ctx.fillText('مسارك للإنجاز السياحي', W / 2, 248);
+        ctx.font = '800 24px Cairo, system-ui, sans-serif';
+        ctx.fillText('مسارك للإنجاز السياحي', 776, subY);
 
+        // Left Side (50% left column centered at x = 300, auto-fitted within 444px)
+        var vipSubText = 'خدمة توصيل المطارات والرحلات الخاصة VIP';
+        var vipFontSize = 21;
+        ctx.font = '700 ' + vipFontSize + 'px Cairo, system-ui, sans-serif';
+        while (vipFontSize > 16 && ctx.measureText(vipSubText).width > 444) {
+          vipFontSize -= 1;
+          ctx.font = '700 ' + vipFontSize + 'px Cairo, system-ui, sans-serif';
+        }
         ctx.fillStyle = '#CBD5E1';
-        ctx.font = '700 24px Cairo, system-ui, sans-serif';
-        ctx.fillText('خدمة توصيل المطارات والرحلات الخاصة VIP', W / 2, 286);
+        ctx.fillText(vipSubText, 300, subY);
 
         // 3. Car Photo Showcase Card
         var boxX = 68;
