@@ -76,14 +76,14 @@ jobs:
                 const m = html.match(/id="app-favicon"[^>]*href="data:image\/svg\+xml,([^"]+)"/);
                 if (!m) throw new Error("SVG favicon missing");
                 const fgSvg = decodeURIComponent(m[1]);
-                const bgSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#0F172A"/></svg>`;
-                const fgBuf = await sharp(Buffer.from(fgSvg)).resize(798, 798).png().toBuffer();
-                await sharp(Buffer.from(bgSvg)).composite([{ input: fgBuf, top: 113, left: 113 }]).resize(1024, 1024).png().toFile("assets/icon.png");
-                console.log("Generated 1024x1024 assets/icon.png");
+                const bgSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs><radialGradient id="pg" cx="50%" cy="50%" r="72%"><stop offset="0%" stop-color="#E2ECE2"/><stop offset="100%" stop-color="#C6D8C8"/></radialGradient></defs><rect width="1024" height="1024" fill="url(#pg)"/><g stroke="#9EB8A2" stroke-width="2" fill="none" opacity="0.35"><path d="M20 130 A110 110 0 0 1 130 20 M20 190 A170 170 0 0 1 190 20 M894 20 A110 110 0 0 1 1004 130 M834 20 A170 170 0 0 1 1004 190 M20 894 A110 110 0 0 1 130 1004 M20 834 A170 170 0 0 1 190 1004 M894 1004 A110 110 0 0 1 1004 894 M834 1004 A170 170 0 0 1 1004 834"/></g></svg>`;
+                const fgBuf = await sharp(Buffer.from(fgSvg)).resize(968, 968).png().toBuffer();
+                await sharp(Buffer.from(bgSvg)).composite([{ input: fgBuf, top: 28, left: 28 }]).resize(1024, 1024).png().toFile("assets/icon.png");
+                console.log("Generated 1024x1024 pistachio-sage assets/icon.png");
               })().catch(err => { console.error(err); process.exit(1); });
             '
           fi
-          npx @capacitor/assets generate --android --iconBackgroundColor '#0F172A' --iconBackgroundColorDark '#0F172A' --splashBackgroundColor '#0F172A' --splashBackgroundColorDark '#0F172A'
+          npx @capacitor/assets generate --android --iconBackgroundColor '#C6D8C8' --iconBackgroundColorDark '#C6D8C8' --splashBackgroundColor '#F3F5F8' --splashBackgroundColorDark '#1B2436'
 
           node -e 'const fs=require("fs"); const p="android/app/src/main/AndroidManifest.xml"; let xml=fs.readFileSync(p,"utf8"); const perms=["<uses-permission android:name=\"android.permission.ACCESS_COARSE_LOCATION\" />","<uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\" />","<uses-feature android:name=\"android.hardware.location.gps\" android:required=\"false\" />","<uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\" android:maxSdkVersion=\"29\" />","<uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\" android:maxSdkVersion=\"32\" />"]; const missing=perms.filter(x=>!xml.includes(x)); if(missing.length){ xml=xml.replace(/<application\b/, missing.join("\n    ")+"\n\n    <application"); fs.writeFileSync(p,xml,"utf8"); } console.log("Injected GPS & Storage permissions into AndroidManifest.xml");'
 
