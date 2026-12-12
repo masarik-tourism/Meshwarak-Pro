@@ -6711,43 +6711,64 @@
         ctx.strokeStyle = 'rgba(203, 213, 225, 0.32)';
         ctx.stroke();
 
-        // 2. Symmetrical Poster Header: Top Seal -> Centered Title -> Split Right|Left Sub-Header
-        drawLuxuryEmblemOnCanvas(ctx, W / 2, 114, 130, { variant: 'dark' });
+        // 2. Horizontal Poster Header: Top Row (Right Title vs. Left Seal Same Line) + Split Sub-Header Below
+        var topCenterY = 132;
+        var sealSize = 136; // Visual disc radius = 64px
+        drawLuxuryEmblemOnCanvas(ctx, 68 + 64, topCenterY, sealSize, { variant: 'dark' });
 
-        ctx.textAlign = 'center';
+        ctx.save();
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
         ctx.fillStyle = '#F8FAFC';
-        ctx.font = '800 50px Cairo, system-ui, sans-serif';
-        ctx.fillText('مِشوارَك برو', W / 2, 228);
+        ctx.font = '800 62px Cairo, system-ui, sans-serif';
+        ctx.fillText('مِشوارَك برو', W - 68, topCenterY);
+        ctx.restore();
 
-        var subY = 278;
-        // Center vertical metallic silver separator aligned with logo & title
-        var sepGrad = ctx.createLinearGradient(W / 2, subY - 22, W / 2, subY + 8);
+        // Subtle horizontal platinum hairline separating Top Row and Sub-Header Row
+        ctx.strokeStyle = 'rgba(203, 213, 225, 0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(68, 222);
+        ctx.lineTo(W - 68, 222);
+        ctx.stroke();
+
+        // Second Row: Right ("مسارك للإنجاز السياحي") | Divider (|) | Left ("خدمة توصيل المطارات والرحلات الخاصة VIP")
+        var subY = 270;
+        var rightSubText = 'مسارك للإنجاز السياحي';
+        var leftSubText = 'خدمة توصيل المطارات والرحلات الخاصة VIP';
+
+        ctx.font = '800 24px Cairo, system-ui, sans-serif';
+        var rightSubW = ctx.measureText(rightSubText).width;
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#E2E8F0';
+        ctx.fillText(rightSubText, W - 68, subY);
+
+        var vipFontSize = 22;
+        ctx.font = '700 ' + vipFontSize + 'px Cairo, system-ui, sans-serif';
+        var leftSubW = ctx.measureText(leftSubText).width;
+        while (vipFontSize > 16 && (leftSubW + rightSubW) > (W - 136 - 64)) {
+          vipFontSize -= 1;
+          ctx.font = '700 ' + vipFontSize + 'px Cairo, system-ui, sans-serif';
+          leftSubW = ctx.measureText(leftSubText).width;
+        }
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#CBD5E1';
+        ctx.fillText(leftSubText, 68, subY);
+
+        // Sleek vertical silver divider centered cleanly between Right and Left texts
+        var divX = ((68 + leftSubW) + (W - 68 - rightSubW)) / 2;
+        var sepGrad = ctx.createLinearGradient(divX, subY - 20, divX, subY + 8);
         sepGrad.addColorStop(0, 'rgba(203, 213, 225, 0.15)');
-        sepGrad.addColorStop(0.5, 'rgba(226, 232, 240, 0.7)');
+        sepGrad.addColorStop(0.5, 'rgba(226, 232, 240, 0.72)');
         sepGrad.addColorStop(1, 'rgba(203, 213, 225, 0.15)');
         ctx.strokeStyle = sepGrad;
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(W / 2, subY - 22);
-        ctx.lineTo(W / 2, subY + 8);
+        ctx.moveTo(divX, subY - 20);
+        ctx.lineTo(divX, subY + 8);
         ctx.stroke();
 
-        // Right Side (50% right column centered at x = 776)
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#E2E8F0';
-        ctx.font = '800 24px Cairo, system-ui, sans-serif';
-        ctx.fillText('مسارك للإنجاز السياحي', 776, subY);
-
-        // Left Side (50% left column centered at x = 300, auto-fitted within 444px)
-        var vipSubText = 'خدمة توصيل المطارات والرحلات الخاصة VIP';
-        var vipFontSize = 21;
-        ctx.font = '700 ' + vipFontSize + 'px Cairo, system-ui, sans-serif';
-        while (vipFontSize > 16 && ctx.measureText(vipSubText).width > 444) {
-          vipFontSize -= 1;
-          ctx.font = '700 ' + vipFontSize + 'px Cairo, system-ui, sans-serif';
-        }
-        ctx.fillStyle = '#CBD5E1';
-        ctx.fillText(vipSubText, 300, subY);
 
         // 3. Car Photo Showcase Card
         var boxX = 68;
