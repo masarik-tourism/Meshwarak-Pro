@@ -57,11 +57,13 @@ service cloud.firestore {
           ])
           && data.keys().hasOnly([
             'baseRate', 'fixedFee', 'fuelPrice', 'consumption',
-            'waitingRate', 'defaultOrigin', 'maneuveringBufferPct',
-            'depreciationPerKm', 'tierMinBaseRate', 'tierMinFixedFee',
+            'waitingRate', 'defaultOrigin', 'defaultOriginLat', 'defaultOriginLon',
+            'maneuveringBufferPct', 'depreciationPerKm', 'tierMinBaseRate', 'tierMinFixedFee',
             'tierMaxBaseRate', 'tierMaxFixedFee', 'cityConsumption',
             'posterCairoPrice', 'posterSphinxPrice', 'posterBorgPrice',
             'posterCarInfo', 'posterPhones', 'posterServiceArea', 'receiptAdminLabel',
+            'brandAppTitle', 'brandSubBrand', 'brandReceiptBrand', 'brandPrimaryPhone', 'brandEwalletNotice',
+            'featNightAdvisor', 'featExtrasBar', 'featUpcomingBanner', 'featIndriveBanner', 'featBackgroundWatermark',
             'annActive', 'annTitle', 'annBody', 'updatedAt'
           ])
           && data.baseRate is number && data.baseRate >= 0 && data.baseRate <= 10000
@@ -70,6 +72,8 @@ service cloud.firestore {
           && data.consumption is number && data.consumption >= 0 && data.consumption <= 200
           && data.waitingRate is number && data.waitingRate >= 0 && data.waitingRate <= 10000
           && data.defaultOrigin is string && data.defaultOrigin.size() <= 200
+          && (!('defaultOriginLat' in data) || (data.defaultOriginLat is number && data.defaultOriginLat >= -90 && data.defaultOriginLat <= 90))
+          && (!('defaultOriginLon' in data) || (data.defaultOriginLon is number && data.defaultOriginLon >= -180 && data.defaultOriginLon <= 180))
           && (!('maneuveringBufferPct' in data) || (data.maneuveringBufferPct is number && data.maneuveringBufferPct >= 0 && data.maneuveringBufferPct <= 100))
           && (!('depreciationPerKm' in data) || (data.depreciationPerKm is number && data.depreciationPerKm >= 0 && data.depreciationPerKm <= 1000))
           && (!('tierMinBaseRate' in data) || (data.tierMinBaseRate is number && data.tierMinBaseRate >= 0 && data.tierMinBaseRate <= 10000))
@@ -84,6 +88,16 @@ service cloud.firestore {
           && (!('posterPhones' in data) || (data.posterPhones is string && data.posterPhones.size() <= 150))
           && (!('posterServiceArea' in data) || (data.posterServiceArea is string && data.posterServiceArea.size() <= 400))
           && (!('receiptAdminLabel' in data) || (data.receiptAdminLabel is string && data.receiptAdminLabel.size() <= 160))
+          && (!('brandAppTitle' in data) || (data.brandAppTitle is string && data.brandAppTitle.size() <= 100))
+          && (!('brandSubBrand' in data) || (data.brandSubBrand is string && data.brandSubBrand.size() <= 160))
+          && (!('brandReceiptBrand' in data) || (data.brandReceiptBrand is string && data.brandReceiptBrand.size() <= 100))
+          && (!('brandPrimaryPhone' in data) || (data.brandPrimaryPhone is string && data.brandPrimaryPhone.size() <= 40))
+          && (!('brandEwalletNotice' in data) || (data.brandEwalletNotice is string && data.brandEwalletNotice.size() <= 300))
+          && (!('featNightAdvisor' in data) || data.featNightAdvisor is bool)
+          && (!('featExtrasBar' in data) || data.featExtrasBar is bool)
+          && (!('featUpcomingBanner' in data) || data.featUpcomingBanner is bool)
+          && (!('featIndriveBanner' in data) || data.featIndriveBanner is bool)
+          && (!('featBackgroundWatermark' in data) || data.featBackgroundWatermark is bool)
           && data.annActive is bool
           && (!('annTitle' in data) || (data.annTitle is string && data.annTitle.size() <= 200))
           && (!('annBody' in data) || (data.annBody is string && data.annBody.size() <= 1000))
@@ -121,6 +135,8 @@ service cloud.firestore {
             'vehicleEngineNumber', 'vehicleOwnershipNote', 'vehicleUpdatedAt',
             'piggybankResetAt', 'piggybankLastResetAmount', 'piggybankUpdatedAt',
             'watchlistSeeded',
+            'brandAppTitle', 'brandSubBrand', 'brandReceiptBrand', 'brandPrimaryPhone', 'brandEwalletNotice', 'brandUpdatedAt',
+            'featNightAdvisor', 'featExtrasBar', 'featUpcomingBanner', 'featIndriveBanner', 'featBackgroundWatermark', 'featUpdatedAt',
             'clientUpdatedAt', 'createdAt', 'updatedAt'
           ])
           && data.ownerId is string && data.ownerId == uid && isValidId(data.ownerId)
@@ -173,7 +189,19 @@ service cloud.firestore {
           && (!('piggybankResetAt' in data) || (data.piggybankResetAt is number && data.piggybankResetAt >= 0))
           && (!('piggybankLastResetAmount' in data) || (data.piggybankLastResetAmount is number && data.piggybankLastResetAmount >= 0 && data.piggybankLastResetAmount <= 10000000))
           && (!('piggybankUpdatedAt' in data) || (data.piggybankUpdatedAt is number && data.piggybankUpdatedAt >= 0))
-          && (!('watchlistSeeded' in data) || (data.watchlistSeeded is bool));
+          && (!('watchlistSeeded' in data) || (data.watchlistSeeded is bool))
+          && (!('brandAppTitle' in data) || (data.brandAppTitle is string && data.brandAppTitle.size() <= 100))
+          && (!('brandSubBrand' in data) || (data.brandSubBrand is string && data.brandSubBrand.size() <= 160))
+          && (!('brandReceiptBrand' in data) || (data.brandReceiptBrand is string && data.brandReceiptBrand.size() <= 100))
+          && (!('brandPrimaryPhone' in data) || (data.brandPrimaryPhone is string && data.brandPrimaryPhone.size() <= 40))
+          && (!('brandEwalletNotice' in data) || (data.brandEwalletNotice is string && data.brandEwalletNotice.size() <= 300))
+          && (!('brandUpdatedAt' in data) || (data.brandUpdatedAt is number && data.brandUpdatedAt >= 0))
+          && (!('featNightAdvisor' in data) || data.featNightAdvisor is bool)
+          && (!('featExtrasBar' in data) || data.featExtrasBar is bool)
+          && (!('featUpcomingBanner' in data) || data.featUpcomingBanner is bool)
+          && (!('featIndriveBanner' in data) || data.featIndriveBanner is bool)
+          && (!('featBackgroundWatermark' in data) || data.featBackgroundWatermark is bool)
+          && (!('featUpdatedAt' in data) || (data.featUpdatedAt is number && data.featUpdatedAt >= 0));
       }
 
       function isValidDriverProfile(data, uid) {
@@ -214,6 +242,8 @@ service cloud.firestore {
               'vehicleEngineNumber', 'vehicleOwnershipNote', 'vehicleUpdatedAt',
               'piggybankResetAt', 'piggybankLastResetAmount', 'piggybankUpdatedAt',
               'watchlistSeeded',
+              'brandAppTitle', 'brandSubBrand', 'brandReceiptBrand', 'brandPrimaryPhone', 'brandEwalletNotice', 'brandUpdatedAt',
+              'featNightAdvisor', 'featExtrasBar', 'featUpcomingBanner', 'featIndriveBanner', 'featBackgroundWatermark', 'featUpdatedAt',
               'clientUpdatedAt', 'updatedAt'
             ])
           )

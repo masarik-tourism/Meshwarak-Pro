@@ -208,7 +208,7 @@
 <body class="antialiased selection:bg-[#1B2436]/15 selection:text-[#1B2436] relative">
 
   <!-- Fixed Subtle Cool-Slate Circular Seal Watermark Background Layer -->
-  <div class="fixed inset-0 pointer-events-none z-0 flex items-center justify-center overflow-hidden select-none" style="opacity: 0.045;" aria-hidden="true">
+  <div id="app-watermark-layer" class="fixed inset-0 pointer-events-none z-0 flex items-center justify-center overflow-hidden select-none" style="opacity: 0.045;" aria-hidden="true">
     <div class="flex flex-col items-center justify-center text-center transform scale-105 sm:scale-125">
       <svg class="w-72 h-72 sm:w-96 sm:h-96" viewBox="0 0 240 240" fill="none">
         <defs>
@@ -244,8 +244,8 @@
           <path d="M 45.8 165.5 Q 48.9 161.5 46.4 157.2 Q 43.3 161.1 45.8 165.5 M 45.8 165.5 Q 43.1 161.2 38.2 162.2 Q 40.9 166.4 45.8 165.5 M 52.4 174.8 Q 54.9 170.4 51.8 166.4 Q 49.3 170.8 52.4 174.8 M 52.4 174.8 Q 49.2 170.9 44.4 172.5 Q 47.6 176.3 52.4 174.8 M 60.1 183.1 Q 62.1 178.5 58.5 174.9 Q 56.5 179.6 60.1 183.1 M 60.1 183.1 Q 56.4 179.7 51.9 181.9 Q 55.6 185.3 60.1 183.1 M 68.9 190.4 Q 70.2 185.5 66.2 182.5 Q 64.8 187.4 68.9 190.4 M 68.9 190.4 Q 64.7 187.5 60.5 190.3 Q 64.7 193.2 68.9 190.4 M 78.5 196.5 Q 79.2 191.5 74.8 189.0 Q 74.1 194.0 78.5 196.5 M 78.5 196.5 Q 74.0 194.1 70.2 197.4 Q 74.7 199.8 78.5 196.5 M 194.2 165.5 Q 196.7 161.1 193.6 157.2 Q 191.1 161.5 194.2 165.5 M 194.2 165.5 Q 199.1 166.4 201.8 162.2 Q 196.9 161.2 194.2 165.5 M 187.6 174.8 Q 190.7 170.8 188.2 166.4 Q 185.1 170.4 187.6 174.8 M 187.6 174.8 Q 192.4 176.3 195.6 172.5 Q 190.8 170.9 187.6 174.8 M 179.9 183.1 Q 183.5 179.6 181.5 174.9 Q 177.9 178.5 179.9 183.1 M 179.9 183.1 Q 184.4 185.3 188.1 181.9 Q 183.6 179.7 179.9 183.1 M 171.1 190.4 Q 175.2 187.4 173.8 182.5 Q 169.8 185.5 171.1 190.4 M 171.1 190.4 Q 175.3 193.2 179.5 190.3 Q 175.3 187.5 171.1 190.4 M 161.5 196.5 Q 165.9 194.0 165.2 189.0 Q 160.8 191.5 161.5 196.5 M 161.5 196.5 Q 165.3 199.8 169.8 197.4 Q 166.0 194.1 161.5 196.5" stroke="#94A3B8" stroke-width="1.2" stroke-linejoin="round" />
         </g>
       </svg>
-      <span class="text-3xl sm:text-4xl font-extrabold text-slate-500 mt-2 tracking-wide font-sans">مِشوارَك برو</span>
-      <span class="text-lg sm:text-xl font-bold text-slate-400 mt-1 font-sans">مسارك للإنجاز السياحي</span>
+      <span id="wm-app-title" class="text-3xl sm:text-4xl font-extrabold text-slate-500 mt-2 tracking-wide font-sans">مِشوارَك برو</span>
+      <span id="wm-sub-brand" class="text-lg sm:text-xl font-bold text-slate-400 mt-1 font-sans">مسارك للإنجاز السياحي</span>
     </div>
   </div>
 
@@ -290,8 +290,8 @@
           </svg>
         </div>
         <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight truncate">مِشوارَك برو</h1>
-          <p class="text-[11px] text-slate-300 font-semibold leading-tight truncate">مسارك للإنجاز السياحي</p>
+          <h1 id="header-app-title" class="text-base sm:text-lg font-extrabold text-white leading-tight truncate">مِشوارَك برو</h1>
+          <p id="header-sub-brand" class="text-[11px] text-slate-300 font-semibold leading-tight truncate">مسارك للإنجاز السياحي</p>
         </div>
       </div>
 
@@ -1396,7 +1396,7 @@
         </div>
       </div>
       <div class="flex items-center justify-center gap-2 text-[11px] text-slate-500">
-        <span>جميع الحقوق محفوظة · مسارك للإنجاز السياحي</span>
+        <span id="footer-company">جميع الحقوق محفوظة · مسارك للإنجاز السياحي</span>
         <span aria-hidden="true">·</span>
         <span class="font-bold text-[#475569] tabular-nums">الإصدار v1.0</span>
       </div>
@@ -1533,19 +1533,19 @@
 
       <div class="flex items-center gap-2 shrink-0">
         <button type="button" onclick="window.App.lockAdminPanel()" class="min-h-[40px] px-3 sm:px-3.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-400/40 text-xs font-extrabold text-red-100 flex items-center gap-1.5 transition-colors">
-          <span>🔒 قفل اللوحة</span>
+          <span>🔒 قفل السيستم</span>
         </button>
         <button type="button" onclick="window.App.closeAdminPanel()" class="min-h-[40px] px-3.5 sm:px-4 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-extrabold text-white flex items-center gap-1.5 transition-colors">
-          <span>× خروج من لوحة التحكم</span>
+          <span>× خروج</span>
         </button>
       </div>
     </header>
 
-    <!-- Main Workspace Body: ONLY 2-Column Clean Launcher Grid (ZERO exposed inputs) -->
+    <!-- Main Workspace Body: ONLY 2-Column Clean Launcher Grid (10 System Modules — ZERO exposed inputs) -->
     <div class="flex-1 overflow-y-auto px-4 sm:px-6 py-5 sm:py-7 bg-[#F3F5F8]">
       <div class="max-w-4xl mx-auto space-y-5">
         <div class="flex items-center justify-between gap-2 px-1">
-          <p class="text-xs text-[#1E293B] font-bold">🛡️ الشاشة محمية ضد التعديل غير المقصود — اضغط على أي بطاقة لفتح نافذة التحكم الخاصة بها</p>
+          <p class="text-xs text-[#1E293B] font-bold">🛡️ نظام الإدارة الكامل — اضغط على أي بطاقة لفتح نافذة التحكم الخاصة بها</p>
           <span class="text-[11px] font-bold text-[#475569] tabular-nums shrink-0">الإصدار v1.0</span>
         </div>
 
@@ -1568,16 +1568,16 @@
             <div class="w-12 h-12 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">⛽</div>
             <div class="flex-1 min-w-0 space-y-1">
               <div class="flex items-center justify-between gap-2">
-                <h4 class="text-sm sm:text-base font-extrabold text-sky-700 truncate">الوقود والإهلاك والهالك والانتظار</h4>
+                <h4 class="text-sm sm:text-base font-extrabold text-sky-700 truncate">الوقود والإهلاك ونقطة الانطلاق</h4>
                 <span class="text-[11px] text-sky-700 font-bold shrink-0">فتح ←</span>
               </div>
-              <p class="text-[11px] text-slate-500">سعر اللتر، الاستهلاك، الإهلاك، هالك الدوران، الانتظار، والانطلاق</p>
+              <p class="text-[11px] text-slate-500">سعر اللتر، الاستهلاك، الإهلاك، هالك الدوران، الانتظار، والإحداثيات</p>
               <p id="card-sub-fuel" class="text-[11px] font-bold text-[#1B2436] tabular-nums truncate pt-0.5">بنزين 24.5 ج · إهلاك 1.35 · هالك 5%</p>
             </div>
           </button>
 
           <!-- Card 3: Inflation % Scale Tool -->
-          <button type="button" onclick="window.App.openAdminSectionModal('inflation')" class="group text-right p-4 sm:p-5 rounded-2xl bg-white hover:bg-[#F8FAFC] border-2 border-slate-200 hover:border-slate-200 shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
+          <button type="button" onclick="window.App.openAdminSectionModal('inflation')" class="group text-right p-4 sm:p-5 rounded-2xl bg-white hover:bg-[#F8FAFC] border-2 border-slate-200 hover:border-slate-300 shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
             <div class="w-12 h-12 rounded-xl bg-[#F8FAFC] border border-slate-300 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">📈</div>
             <div class="flex-1 min-w-0 space-y-1">
               <div class="flex items-center justify-between gap-2">
@@ -1602,7 +1602,33 @@
             </div>
           </button>
 
-          <!-- Card 5: Ads & Official Receipts Settings -->
+          <!-- Card 5: Brand Identity & Official Copy Management (NEW) -->
+          <button type="button" onclick="window.App.openAdminSectionModal('brand')" class="group text-right p-4 sm:p-5 rounded-2xl bg-white hover:bg-[#F8FAFC] border-2 border-slate-200 hover:border-[#1B2436] shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
+            <div class="w-12 h-12 rounded-xl bg-[#FEF9C3] border border-[#FDE68A] flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">🏷️</div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm sm:text-base font-extrabold text-[#1B2436] truncate">الهوية التجارية والنصوص الرسمية</h4>
+                <span class="text-[11px] text-[#475569] font-bold shrink-0">فتح ←</span>
+              </div>
+              <p class="text-[11px] text-slate-500">اسم التطبيق، الشركة، العلامة التجارية للإيصال، الرقم الرئيسي، والتحويل</p>
+              <p id="card-sub-brand" class="text-[11px] font-bold text-[#1B2436] truncate pt-0.5">مِشوارَك برو · ليك وعليك · 01128440008</p>
+            </div>
+          </button>
+
+          <!-- Card 6: App Feature Flags & UI Controls (NEW) -->
+          <button type="button" onclick="window.App.openAdminSectionModal('features')" class="group text-right p-4 sm:p-5 rounded-2xl bg-white hover:bg-[#F8FAFC] border border-slate-200 hover:border-[#1B2436] shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">🎛️</div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm sm:text-base font-extrabold text-[#166534] truncate">تفعيل وتعطيل مزايا التطبيق</h4>
+                <span class="text-[11px] text-[#166534] font-bold shrink-0">فتح ←</span>
+              </div>
+              <p class="text-[11px] text-slate-500">التحكم المباشر في إظهار وإخفاء خصائص الحاسبة والشريط والبانر</p>
+              <p id="card-sub-features" class="text-[11px] font-bold text-[#1B2436] truncate pt-0.5">5 / 5 مزايا مفعّلة حالياً</p>
+            </div>
+          </button>
+
+          <!-- Card 7: Ads & Official Receipts Settings -->
           <button type="button" onclick="window.App.openAdminSectionModal('ads_receipts')" class="group text-right p-4 sm:p-5 rounded-2xl bg-white hover:bg-[#F8FAFC] border-2 border-slate-200 hover:border-slate-300 shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
             <div class="w-12 h-12 rounded-xl bg-[#F8FAFC] border border-slate-300 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">📢</div>
             <div class="flex-1 min-w-0 space-y-1">
@@ -1615,21 +1641,21 @@
             </div>
           </button>
 
-          <!-- Card 6: Vehicle Maintenance Trackers -->
-          <button type="button" onclick="window.App.openAdminSectionModal('maintenance')" class="group text-right p-4 sm:p-5 rounded-2xl bg-white hover:bg-[#F8FAFC] border-2 border-slate-200 hover:border-slate-200 shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
+          <!-- Card 8: Vehicle Maintenance, Identity & Watchlist -->
+          <button type="button" onclick="window.App.openAdminSectionModal('maintenance')" class="group text-right p-4 sm:p-5 rounded-2xl bg-white hover:bg-[#F8FAFC] border-2 border-slate-200 hover:border-slate-300 shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
             <div class="w-12 h-12 rounded-xl bg-[#F8FAFC] border border-slate-300 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">🔧</div>
             <div class="flex-1 min-w-0 space-y-1">
               <div class="flex items-center justify-between gap-2">
-                <h4 class="text-sm sm:text-base font-extrabold text-[#1B2436] truncate">عدّاد الصيانة الدورية للسيارة</h4>
+                <h4 class="text-sm sm:text-base font-extrabold text-[#1B2436] truncate">الصيانة وهوية السيارة والتنبيهات</h4>
                 <span class="text-[11px] text-[#475569] font-bold shrink-0">فتح ←</span>
               </div>
-              <p class="text-[11px] text-slate-500">عداد الكيلومترات، زيت الموتور، الفرامل، الفتيس CVT، والكاوتش</p>
+              <p class="text-[11px] text-slate-500">العداد، الزيوت، الفحص الدوري، بيانات السيارة، وقائمة الأعطال العاجلة</p>
               <p id="card-sub-maint" class="text-[11px] font-bold text-[#1B2436] tabular-nums truncate pt-0.5">العداد: 58,000 كم</p>
             </div>
           </button>
 
-          <!-- Card 7: Financial KPIs, AI Analyst & Ledger -->
-          <button type="button" onclick="window.App.openAdminSectionModal('analytics')" class="group text-right p-4 sm:p-5 rounded-2xl bg-white hover:bg-[#F8FAFC] border-2 border-slate-200 hover:border-slate-200 shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
+          <!-- Card 9: Financial KPIs, AI Analyst & Ledger -->
+          <button type="button" onclick="window.App.openAdminSectionModal('analytics')" class="group text-right p-4 sm:p-5 rounded-2xl bg-white hover:bg-[#F8FAFC] border-2 border-slate-200 hover:border-slate-300 shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
             <div class="w-12 h-12 rounded-xl bg-[#F8FAFC] border border-slate-300 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">🤖</div>
             <div class="flex-1 min-w-0 space-y-1">
               <div class="flex items-center justify-between gap-2">
@@ -1641,7 +1667,7 @@
             </div>
           </button>
 
-          <!-- Card 8: Keys, Cloud Sync, Backups & Bookings -->
+          <!-- Card 10: Keys, Cloud Sync, Backups & Bookings -->
           <button type="button" onclick="window.App.openAdminSectionModal('cloud_keys')" class="group text-right p-4 sm:p-5 rounded-2xl bg-white hover:bg-[#F8FAFC] border border-slate-200 hover:border-[#1B2436] shadow-lg transition-all flex items-start gap-3.5 min-h-[116px]">
             <div class="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">☁️</div>
             <div class="flex-1 min-w-0 space-y-1">
@@ -1649,7 +1675,7 @@
                 <h4 class="text-sm sm:text-base font-extrabold text-indigo-700 truncate">المفاتيح والمزامنة والنسخ الاحتياطي</h4>
                 <span class="text-[11px] text-indigo-700 font-bold shrink-0">فتح ←</span>
               </div>
-              <p class="text-[11px] text-slate-500">مفتاح Gemini، جوجل درايف، تصدير/استيراد JSON، وجدول الحجوزات</p>
+              <p class="text-[11px] text-slate-500">مفتاح Gemini، السحب/الرفع السحابي، JSON، وجدول الحجوزات</p>
               <p id="card-sub-cloud" class="text-[11px] font-bold text-[#1B2436] truncate pt-0.5">المزامنة السحابية وجدول الحجوزات</p>
             </div>
           </button>
@@ -1658,7 +1684,7 @@
     </div>
   </div>
 
-  <!-- ==================== 8 ADMIN CENTERED POP-UP SECTION MODALS (z-[9995]) ==================== -->
+  <!-- ==================== 10 ADMIN CENTERED POP-UP SECTION MODALS (z-[9995]) ==================== -->
 
   <!-- Sub-Modal 1: 3-Tier Pricing Formulas -->
   <div id="admin-submodal-pricing" class="admin-submodal hidden fixed inset-0 z-[9995] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)window.App.closeAdminSectionModal('pricing')">
@@ -1681,14 +1707,26 @@
               </div>
               <span id="badge-tier-fair" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
             </div>
-            <div class="space-y-2">
+            <div class="space-y-2.5">
               <div>
-                <label for="adm-base-rate" class="block text-[11px] text-[#475569] mb-1">سعر الكيلو الأساسي (ج.م/كم)</label>
-                <input id="adm-base-rate" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums border-slate-300" placeholder="12" oninput="window.App.updateAdminTierPreview()" />
+                <div class="flex items-center justify-between mb-1">
+                  <label for="adm-base-rate" class="text-[11px] text-[#475569] font-bold">سعر الكيلو الأساسي (ج.م/كم)</label>
+                  <span id="badge-base-rate" class="text-[10px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input id="adm-base-rate" type="text" inputmode="decimal" class="cockpit-input flex-1 px-2.5 py-1.5 text-xs font-bold tabular-nums border-slate-300" placeholder="12" oninput="window.App.updateAdminTierPreview()" />
+                  <button type="button" onclick="window.App.saveAdminBaseRateOnly()" class="min-h-[36px] px-2.5 rounded-lg bg-white hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-300 font-extrabold text-[11px] shrink-0 transition-all">💾 حفظ</button>
+                </div>
               </div>
               <div>
-                <label for="adm-fixed-fee" class="block text-[11px] text-[#475569] mb-1">الرسوم الثابتة الأساسية (ج.م)</label>
-                <input id="adm-fixed-fee" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums border-slate-300" placeholder="350" oninput="window.App.updateAdminTierPreview()" />
+                <div class="flex items-center justify-between mb-1">
+                  <label for="adm-fixed-fee" class="text-[11px] text-[#475569] font-bold">الرسوم الثابتة الأساسية (ج.م)</label>
+                  <span id="badge-fixed-fee" class="text-[10px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input id="adm-fixed-fee" type="text" inputmode="decimal" class="cockpit-input flex-1 px-2.5 py-1.5 text-xs font-bold tabular-nums border-slate-300" placeholder="350" oninput="window.App.updateAdminTierPreview()" />
+                  <button type="button" onclick="window.App.saveAdminFixedFeeOnly()" class="min-h-[36px] px-2.5 rounded-lg bg-white hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-300 font-extrabold text-[11px] shrink-0 transition-all">💾 حفظ</button>
+                </div>
               </div>
             </div>
             <div class="bg-white p-2 rounded-lg border border-slate-200 text-[11px] font-mono text-[#1B2436] leading-tight">
@@ -1928,6 +1966,30 @@
             </div>
             <button type="button" onclick="window.App.saveAdminOrigin()" id="btn-save-origin" class="min-h-[36px] px-3.5 rounded-lg bg-[#F8FAFC] hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
           </div>
+
+          <!-- Default Origin Latitude -->
+          <div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-origin-lat" class="text-xs font-bold text-[#1E293B] truncate">خط العرض الافتراضي (Lat)</label>
+                <span id="badge-origin-lat" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-origin-lat" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-mono font-bold" dir="ltr" placeholder="30.8485" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminOriginLat()" class="min-h-[36px] px-3.5 rounded-lg bg-[#F8FAFC] hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- Default Origin Longitude -->
+          <div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-origin-lon" class="text-xs font-bold text-[#1E293B] truncate">خط الطول الافتراضي (Lon)</label>
+                <span id="badge-origin-lon" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-origin-lon" type="text" inputmode="decimal" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-mono font-bold" dir="ltr" placeholder="31.6915" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminOriginLon()" class="min-h-[36px] px-3.5 rounded-lg bg-[#F8FAFC] hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
         </div>
       </div>
       <div class="px-4 py-3 bg-[#F8FAFC] border-t border-slate-200 flex justify-end shrink-0">
@@ -2012,6 +2074,192 @@
       </div>
       <div class="px-4 py-3 bg-[#F8FAFC] border-t border-slate-200 flex justify-end shrink-0">
         <button type="button" onclick="window.App.closeAdminSectionModal('shortcuts')" class="min-h-[38px] px-4 rounded-xl bg-[#F8FAFC] hover:bg-slate-200 text-xs font-bold text-[#1E293B]">إغلاق النافذة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-Modal 5: Brand Identity & Official Copy Management (NEW) -->
+  <div id="admin-submodal-brand" class="admin-submodal hidden fixed inset-0 z-[9995] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)window.App.closeAdminSectionModal('brand')">
+    <div class="w-full max-w-4xl max-h-[88dvh] flex flex-col bg-white border-2 border-slate-300 ring-1 ring-slate-200 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 bg-[#1B2436] border-b border-slate-800 text-white flex items-center justify-between gap-2 shrink-0">
+        <h4 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+          <span>🏷️</span>
+          <span>الهوية التجارية والنصوص الرسمية</span>
+        </h4>
+        <button type="button" onclick="window.App.closeAdminSectionModal('brand')" class="min-w-[38px] min-h-[38px] rounded-xl bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center">×</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+        <p class="text-xs text-[#475569]">تعديل الأسماء والعلامات التجارية وأرقام التحويل المعتمدة عبر الهيدر وبوستر الإعلانات وإيصالات ليك وعليك.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- App Title -->
+          <div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-brand-app-title" class="text-xs font-bold text-[#1E293B] truncate">اسم التطبيق الرئيسي</label>
+                <span id="badge-brand-app-title" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-brand-app-title" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold" placeholder="مِشوارَك برو" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminBrandField('appTitle')" class="min-h-[36px] px-3.5 rounded-lg bg-[#F8FAFC] hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- Sub Brand -->
+          <div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-brand-sub-brand" class="text-xs font-bold text-[#1E293B] truncate">الاسم التجاري / الشركة</label>
+                <span id="badge-brand-sub-brand" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-brand-sub-brand" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold" placeholder="مسارك للإنجاز السياحي" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminBrandField('subBrand')" class="min-h-[36px] px-3.5 rounded-lg bg-[#F8FAFC] hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- Receipt Brand -->
+          <div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-brand-receipt-brand" class="text-xs font-bold text-[#1E293B] truncate">عنوان منظومة الإيصالات</label>
+                <span id="badge-brand-receipt-brand" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-brand-receipt-brand" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold" placeholder="ليك وعليك" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminBrandField('receiptHeaderBrand')" class="min-h-[36px] px-3.5 rounded-lg bg-[#F8FAFC] hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- Receipt Admin Label -->
+          <div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between gap-2.5">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-brand-receipt-admin" class="text-xs font-bold text-[#1E293B] truncate">توقيع الإدارة على الإيصالات</label>
+                <span id="badge-brand-receipt-admin" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-brand-receipt-admin" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold" placeholder="إدارة ليك وعليك • محمد حسن" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminBrandField('receiptAdminLabel')" class="min-h-[36px] px-3.5 rounded-lg bg-[#F8FAFC] hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- Primary Official Phone -->
+          <div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between gap-2.5 md:col-span-2">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <label for="adm-brand-primary-phone" class="text-xs font-bold text-[#1E293B] truncate">رقم الهاتف الرسمي للتحويل والإيصال (فودافون كاش / إنستاباي)</label>
+                <span id="badge-brand-primary-phone" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+              </div>
+              <input id="adm-brand-primary-phone" type="text" class="cockpit-input w-full px-2.5 py-1.5 text-xs font-bold tabular-nums" dir="ltr" placeholder="01128440008" />
+            </div>
+            <button type="button" onclick="window.App.saveAdminBrandField('primaryPhone')" class="min-h-[36px] px-3.5 rounded-lg bg-[#F8FAFC] hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+          </div>
+
+          <!-- E-Wallet Transfer Notice -->
+          <div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-2 md:col-span-2">
+            <div class="flex items-center justify-between">
+              <label for="adm-brand-ewallet-notice" class="text-xs font-bold text-[#1E293B]">رسالة التحويل والمحافظ الإلكترونية أسفل الإيصال (يدعم الرمز {phone})</label>
+              <span id="badge-brand-ewallet-notice" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+            </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <textarea id="adm-brand-ewallet-notice" rows="2" class="cockpit-input flex-1 p-2.5 text-xs leading-relaxed" placeholder="📱 للتسهيل في حالة التحويل عبر فودافون كاش أو إنستاباي: {phone} (يُرجى إضافة 1% رسوم السحب النقدي)."></textarea>
+              <button type="button" onclick="window.App.saveAdminBrandField('ewalletNotice')" class="min-h-[40px] px-4 rounded-lg bg-[#F8FAFC] hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-xs shrink-0 transition-all">💾 حفظ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="px-4 py-3 bg-[#F8FAFC] border-t border-slate-200 flex justify-end shrink-0">
+        <button type="button" onclick="window.App.closeAdminSectionModal('brand')" class="min-h-[38px] px-4 rounded-xl bg-[#F8FAFC] hover:bg-slate-200 text-xs font-bold text-[#1E293B]">إغلاق النافذة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-Modal 6: Feature Flags & UI Visibility Controls (NEW) -->
+  <div id="admin-submodal-features" class="admin-submodal hidden fixed inset-0 z-[9995] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)window.App.closeAdminSectionModal('features')">
+    <div class="w-full max-w-3xl max-h-[88dvh] flex flex-col bg-white border-2 border-emerald-200 ring-1 ring-slate-200 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 bg-[#1B2436] border-b border-slate-800 text-white flex items-center justify-between gap-2 shrink-0">
+        <h4 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+          <span>🎛️</span>
+          <span>تفعيل وتعطيل مزايا التطبيق</span>
+        </h4>
+        <button type="button" onclick="window.App.closeAdminSectionModal('features')" class="min-w-[38px] min-h-[38px] rounded-xl bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center">×</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
+        <p class="text-xs text-[#475569]">تحكم مباشر في تشغيل أو إيقاف المزايا المرئية داخل الحاسبة والتطبيق مع حفظ ومزامنة كل ميزة بشكل مستقل.</p>
+
+        <!-- Toggle 1: Night Advisor -->
+        <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between gap-3">
+          <label class="flex items-start gap-2.5 flex-1 min-w-0 cursor-pointer">
+            <input id="adm-feat-night-advisor" type="checkbox" class="w-4 h-4 mt-0.5 accent-[#1B2436] shrink-0" />
+            <div class="min-w-0">
+              <span class="text-xs font-extrabold text-[#1B2436] block">مستشار القيادة الليلية والأمان</span>
+              <span class="text-[11px] text-slate-500">عرض تنبيه القيادة الليلية داخل بطاقات مقارنة المسارات وعرض سعر الواتساب</span>
+            </div>
+          </label>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="badge-feat-night-advisor" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+            <button type="button" onclick="window.App.saveAdminFeatureFlag('nightAdvisor')" class="min-h-[36px] px-3.5 rounded-lg bg-white hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-xs transition-all">💾 حفظ</button>
+          </div>
+        </div>
+
+        <!-- Toggle 2: Extras Bar -->
+        <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between gap-3">
+          <label class="flex items-start gap-2.5 flex-1 min-w-0 cursor-pointer">
+            <input id="adm-feat-extras-bar" type="checkbox" class="w-4 h-4 mt-0.5 accent-[#1B2436] shrink-0" />
+            <div class="min-w-0">
+              <span class="text-xs font-extrabold text-[#1B2436] block">شريط الكارتة والانتظار الإضافي</span>
+              <span class="text-[11px] text-slate-500">إظهار أو إخفاء خانة الكارتة وساعات الانتظار الإضافية في حاسبة المشاوير</span>
+            </div>
+          </label>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="badge-feat-extras-bar" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+            <button type="button" onclick="window.App.saveAdminFeatureFlag('extrasBar')" class="min-h-[36px] px-3.5 rounded-lg bg-white hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-xs transition-all">💾 حفظ</button>
+          </div>
+        </div>
+
+        <!-- Toggle 3: Upcoming Booking Banner -->
+        <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between gap-3">
+          <label class="flex items-start gap-2.5 flex-1 min-w-0 cursor-pointer">
+            <input id="adm-feat-upcoming-banner" type="checkbox" class="w-4 h-4 mt-0.5 accent-[#1B2436] shrink-0" />
+            <div class="min-w-0">
+              <span class="text-xs font-extrabold text-[#1B2436] block">بانر تنبيه الحجوزات القادمة</span>
+              <span class="text-[11px] text-slate-500">عرض التنبيه السريع أعلى الحاسبة عند وجود رحلات محجوزة لليوم أو غداً</span>
+            </div>
+          </label>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="badge-feat-upcoming-banner" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+            <button type="button" onclick="window.App.saveAdminFeatureFlag('upcomingBanner')" class="min-h-[36px] px-3.5 rounded-lg bg-white hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-xs transition-all">💾 حفظ</button>
+          </div>
+        </div>
+
+        <!-- Toggle 4: Incoming Map Intent Banner -->
+        <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between gap-3">
+          <label class="flex items-start gap-2.5 flex-1 min-w-0 cursor-pointer">
+            <input id="adm-feat-indrive-banner" type="checkbox" class="w-4 h-4 mt-0.5 accent-[#1B2436] shrink-0" />
+            <div class="min-w-0">
+              <span class="text-xs font-extrabold text-[#1B2436] block">شريط المعاينة السريعة لروابط الخرائط</span>
+              <span class="text-[11px] text-slate-500">إظهار شريط الأسعار الثلاثة الفوري عند مشاركة رابط موقع جغرافي للتطبيق</span>
+            </div>
+          </label>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="badge-feat-indrive-banner" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+            <button type="button" onclick="window.App.saveAdminFeatureFlag('indriveBanner')" class="min-h-[36px] px-3.5 rounded-lg bg-white hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-xs transition-all">💾 حفظ</button>
+          </div>
+        </div>
+
+        <!-- Toggle 5: Background Watermark -->
+        <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-between gap-3">
+          <label class="flex items-start gap-2.5 flex-1 min-w-0 cursor-pointer">
+            <input id="adm-feat-watermark" type="checkbox" class="w-4 h-4 mt-0.5 accent-[#1B2436] shrink-0" />
+            <div class="min-w-0">
+              <span class="text-xs font-extrabold text-[#1B2436] block">العلامة المائية الخلفية للتطبيق</span>
+              <span class="text-[11px] text-slate-500">إظهار أو إخفاء الختم الدائري المائي الخفيف في خلفية التطبيق</span>
+            </div>
+          </label>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="badge-feat-watermark" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+            <button type="button" onclick="window.App.saveAdminFeatureFlag('backgroundWatermark')" class="min-h-[36px] px-3.5 rounded-lg bg-white hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-xs transition-all">💾 حفظ</button>
+          </div>
+        </div>
+      </div>
+      <div class="px-4 py-3 bg-[#F8FAFC] border-t border-slate-200 flex justify-end shrink-0">
+        <button type="button" onclick="window.App.closeAdminSectionModal('features')" class="min-h-[38px] px-4 rounded-xl bg-[#F8FAFC] hover:bg-slate-200 text-xs font-bold text-[#1E293B]">إغلاق النافذة</button>
       </div>
     </div>
   </div>
@@ -2135,17 +2383,17 @@
     </div>
   </div>
 
-  <!-- Sub-Modal 6: Vehicle Maintenance Trackers -->
+  <!-- Sub-Modal 8: Vehicle Maintenance Trackers, Vehicle Identity & Watchlist -->
   <div id="admin-submodal-maintenance" class="admin-submodal hidden fixed inset-0 z-[9995] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this)window.App.closeAdminSectionModal('maintenance')">
     <div class="w-full max-w-4xl max-h-[88dvh] flex flex-col bg-white border-2 border-slate-300 ring-1 ring-slate-200 rounded-2xl shadow-2xl overflow-hidden">
       <div class="px-4 sm:px-5 py-3.5 bg-[#1B2436] border-b border-slate-800 text-white flex items-center justify-between gap-2 shrink-0">
         <h4 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
           <span>🔧</span>
-          <span>عدّاد الصيانة الدورية للسيارة (الزيت، الفرامل، الفتيس، الكاوتش)</span>
+          <span>عدّاد الصيانة وهوية السيارة والتنبيهات العاجلة</span>
         </h4>
-        <button type="button" onclick="window.App.closeAdminSectionModal('maintenance')" class="min-w-[38px] min-h-[38px] rounded-xl bg-white/15 hover:bg-white/25 text-white text-lg font-bold text-white flex items-center justify-center">×</button>
+        <button type="button" onclick="window.App.closeAdminSectionModal('maintenance')" class="min-w-[38px] min-h-[38px] rounded-xl bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center">×</button>
       </div>
-      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
         <div class="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex flex-wrap items-end justify-between gap-2.5">
           <div class="flex-1 min-w-[180px]">
             <div class="flex items-center justify-between mb-1">
@@ -2160,6 +2408,83 @@
         </div>
         <p class="text-[11px] text-slate-500">تتم إضافة مسافة الذهاب والعودة تلقائياً لهذا العداد عند حفظ أي مشوار في السجل، مع مؤشر ألوان ذكي (أخضر ⬅️ أصفر ⬅️ أحمر).</p>
         <div id="adm-maint-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+        <!-- Editable Vehicle Identity Card inside Admin Maintenance Module -->
+        <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-extrabold text-[#1B2436]">🚘 بطاقة هوية السيارة الرسمية (PDF والبطاقات والمحفظة)</span>
+            <span id="badge-adm-vi-all" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="p-2.5 rounded-lg bg-white border border-slate-200 flex items-end gap-2">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between mb-1">
+                  <label for="adm-vi-model" class="text-[11px] font-bold text-[#475569] truncate">موديل السيارة</label>
+                  <span id="badge-adm-vi-model" class="text-[10px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+                </div>
+                <input id="adm-vi-model" type="text" class="cockpit-input w-full px-2.5 py-1 text-xs font-bold" />
+              </div>
+              <button type="button" onclick="window.App.saveAdminVehicleIdentityField('modelName')" class="min-h-[34px] px-2.5 rounded-lg bg-[#F8FAFC] hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-[11px] shrink-0 transition-all">💾 حفظ</button>
+            </div>
+            <div class="p-2.5 rounded-lg bg-white border border-slate-200 flex items-end gap-2">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between mb-1">
+                  <label for="adm-vi-plate" class="text-[11px] font-bold text-[#475569] truncate">رقم اللوحة</label>
+                  <span id="badge-adm-vi-plate" class="text-[10px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+                </div>
+                <input id="adm-vi-plate" type="text" class="cockpit-input w-full px-2.5 py-1 text-xs font-bold" />
+              </div>
+              <button type="button" onclick="window.App.saveAdminVehicleIdentityField('plateNumber')" class="min-h-[34px] px-2.5 rounded-lg bg-[#F8FAFC] hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-[11px] shrink-0 transition-all">💾 حفظ</button>
+            </div>
+            <div class="p-2.5 rounded-lg bg-white border border-slate-200 flex items-end gap-2">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between mb-1">
+                  <label for="adm-vi-vin" class="text-[11px] font-bold text-[#475569] truncate">رقم الشاسيه (VIN)</label>
+                  <span id="badge-adm-vi-vin" class="text-[10px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+                </div>
+                <input id="adm-vi-vin" type="text" class="cockpit-input w-full px-2.5 py-1 text-xs font-mono font-bold" dir="ltr" />
+              </div>
+              <button type="button" onclick="window.App.saveAdminVehicleIdentityField('vinNumber')" class="min-h-[34px] px-2.5 rounded-lg bg-[#F8FAFC] hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-[11px] shrink-0 transition-all">💾 حفظ</button>
+            </div>
+            <div class="p-2.5 rounded-lg bg-white border border-slate-200 flex items-end gap-2">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between mb-1">
+                  <label for="adm-vi-engine" class="text-[11px] font-bold text-[#475569] truncate">رقم الموتور</label>
+                  <span id="badge-adm-vi-engine" class="text-[10px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+                </div>
+                <input id="adm-vi-engine" type="text" class="cockpit-input w-full px-2.5 py-1 text-xs font-mono font-bold" dir="ltr" />
+              </div>
+              <button type="button" onclick="window.App.saveAdminVehicleIdentityField('engineNumber')" class="min-h-[34px] px-2.5 rounded-lg bg-[#F8FAFC] hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-[11px] shrink-0 transition-all">💾 حفظ</button>
+            </div>
+            <div class="p-2.5 rounded-lg bg-white border border-slate-200 flex items-end gap-2 sm:col-span-2">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between mb-1">
+                  <label for="adm-vi-note" class="text-[11px] font-bold text-[#475569] truncate">ملاحظات الملكية والتجديد</label>
+                  <span id="badge-adm-vi-note" class="text-[10px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+                </div>
+                <input id="adm-vi-note" type="text" class="cockpit-input w-full px-2.5 py-1 text-xs font-semibold" />
+              </div>
+              <button type="button" onclick="window.App.saveAdminVehicleIdentityField('ownershipNote')" class="min-h-[34px] px-2.5 rounded-lg bg-[#F8FAFC] hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-[11px] shrink-0 transition-all">💾 حفظ</button>
+            </div>
+          </div>
+          <button type="button" onclick="window.App.saveAdminVehicleIdentityAll()" class="min-h-[38px] w-full rounded-lg bg-[#1B2436] hover:bg-[#0F172A] text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all">
+            💾 حفظ كامل بطاقة هوية السيارة
+          </button>
+        </div>
+
+        <!-- Urgent Technical Watchlist Manager inside Admin Maintenance Module -->
+        <div class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-extrabold text-[#1B2436]">🚨 إدارة قائمة الملاحظات والأعطال الفنية العاجلة</span>
+            <span id="badge-adm-watchlist" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="adm-watchlist-new-text" type="text" class="cockpit-input flex-1 px-3 py-1.5 text-xs font-semibold" placeholder="أضف تنبيه فني عاجل للسيارة (مثال: فحص طلمبة المياه)..." />
+            <button type="button" onclick="window.App.addAdminWatchlistAlert()" class="min-h-[38px] px-3.5 rounded-lg bg-[#1B2436] hover:bg-[#0F172A] text-white font-extrabold text-xs shrink-0 transition-all">💾 إضافة وحفظ</button>
+          </div>
+          <div id="adm-watchlist-items" class="space-y-2"></div>
+        </div>
+
         <!-- Interactive Maintenance Checklists, Notes & Service History -->
         <div id="adm-maint-checklist-root" class="space-y-4 pt-4 border-t border-slate-200"></div>
       </div>
@@ -2303,9 +2628,12 @@
               <button type="button" onclick="window.App.disconnectGoogleDrive()" class="min-h-[36px] px-3 rounded-lg bg-red-50 hover:bg-red-100 border border-red-300 text-red-700 font-bold text-xs">فصل درايف</button>
             </div>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
             <button type="button" onclick="window.App.saveAllAdminAndSyncCloud()" class="min-h-[42px] px-3 rounded-xl bg-[#1B2436] hover:bg-[#0F172A] text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md">
-              💾 حفظ ومزامنة الكل للسحابة
+              ⬆️ رفع ومزامنة للسحابة
+            </button>
+            <button type="button" onclick="window.App.pullFromCloudNow()" class="min-h-[42px] px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-[#166534] font-extrabold text-xs flex items-center justify-center gap-1.5">
+              ⬇️ سحب وتحديث من السحابة
             </button>
             <button type="button" onclick="window.App.exportAdminBackupJson()" class="min-h-[42px] px-3 rounded-xl bg-sky-50 hover:bg-sky-500/25 border border-sky-200 text-sky-700 font-extrabold text-xs flex items-center justify-center gap-1.5">
               📥 تصدير JSON كامل
@@ -2398,8 +2726,8 @@
         <div class="flex items-center gap-2 min-w-0">
           <span class="text-lg">🧾</span>
           <div class="min-w-0">
-            <h3 class="text-sm sm:text-base font-extrabold text-white truncate">إصدار إيصال رسمي للعميل — ليك وعليك</h3>
-            <p class="text-[11px] text-slate-300 truncate">حفظ سحابي حصري داخل مِشوارَك برو (Google Drive &amp; Firestore)</p>
+            <h3 id="receipt-modal-title" class="text-sm sm:text-base font-extrabold text-white truncate">إصدار إيصال رسمي للعميل — ليك وعليك</h3>
+            <p id="receipt-modal-sub" class="text-[11px] text-slate-300 truncate">حفظ سحابي حصري داخل مِشوارَك برو (Google Drive &amp; Firestore)</p>
           </div>
         </div>
         <button type="button" onclick="window.App.closeModal('receipt-modal')" class="min-w-[38px] min-h-[38px] rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center">✕</button>
@@ -2438,7 +2766,7 @@
             📥 حفظ الإيصال في المعرض
           </button>
           <button type="button" onclick="window.App.copyReceiptSummary()" class="min-h-[46px] px-3.5 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-300 text-[#1B2436] text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all">
-            📋 نسخ ملخص الإيصال لـ ليك وعليك
+            <span id="receipt-copy-btn-label">📋 نسخ ملخص الإيصال لـ ليك وعليك</span>
           </button>
         </div>
 
@@ -2584,6 +2912,25 @@
         lastUpdated: 0
       };
 
+      var DEFAULT_BRAND_CONFIG = {
+        appTitle: 'مِشوارَك برو',
+        subBrand: 'مسارك للإنجاز السياحي',
+        receiptHeaderBrand: 'ليك وعليك',
+        receiptAdminLabel: 'إدارة ليك وعليك • محمد حسن',
+        primaryPhone: '01128440008',
+        ewalletNotice: '📱 للتسهيل في حالة التحويل عبر فودافون كاش أو إنستاباي: {phone} (يُرجى إضافة 1% رسوم السحب النقدي).',
+        lastUpdated: 0
+      };
+
+      var DEFAULT_FEATURE_FLAGS = {
+        nightAdvisor: true,
+        extrasBar: true,
+        upcomingBanner: true,
+        indriveBanner: true,
+        backgroundWatermark: true,
+        lastUpdated: 0
+      };
+
       var DEFAULT_VEHICLE_IDENTITY = {
         modelName: 'شيري تيجو 3 (T11 Facelift 1600 - 2021)',
         plateNumber: 'ل ي س 2467',
@@ -2670,6 +3017,8 @@
         },
         globalConfig: {
           defaults: Object.assign({}, DEFAULT_RATES),
+          brandConfig: Object.assign({}, DEFAULT_BRAND_CONFIG),
+          featureFlags: Object.assign({}, DEFAULT_FEATURE_FLAGS),
           announcement: {
             active: false,
             title: '',
@@ -2987,6 +3336,8 @@
             lastUpdated: Date.now()
           },
           posterSettings: Object.assign({}, DEFAULT_POSTER_SETTINGS, { lastUpdated: 0 }),
+          brandConfig: Object.assign({}, DEFAULT_BRAND_CONFIG, (state.globalConfig && state.globalConfig.brandConfig) ? state.globalConfig.brandConfig : {}, { lastUpdated: 0 }),
+          featureFlags: Object.assign({}, DEFAULT_FEATURE_FLAGS, (state.globalConfig && state.globalConfig.featureFlags) ? state.globalConfig.featureFlags : {}, { lastUpdated: 0 }),
           vehicleIdentity: Object.assign({}, DEFAULT_VEHICLE_IDENTITY, { lastUpdated: 0 }),
           piggybank: {
             resetAt: 0,
@@ -3021,6 +3372,8 @@
           base.settings.tierMaxBaseRate = Number.isFinite(Number(base.settings.tierMaxBaseRate)) ? Number(base.settings.tierMaxBaseRate) : 13.5;
           base.settings.tierMaxFixedFee = Number.isFinite(Number(base.settings.tierMaxFixedFee)) ? Number(base.settings.tierMaxFixedFee) : 400;
           base.settings.cityConsumption = Number.isFinite(Number(base.settings.cityConsumption)) ? Number(base.settings.cityConsumption) : 11.0;
+          base.settings.defaultOriginLat = Number.isFinite(Number(base.settings.defaultOriginLat)) ? Number(base.settings.defaultOriginLat) : 30.8485;
+          base.settings.defaultOriginLon = Number.isFinite(Number(base.settings.defaultOriginLon)) ? Number(base.settings.defaultOriginLon) : 31.6915;
           if (Number(base.settings.consumption) === 8.9) {
             base.settings.consumption = 9.5;
           }
@@ -3066,6 +3419,34 @@
           if (base.posterSettings.carInfo === 'شيري تيجو 3 موديل 2021 - مكيفة ومريحة VIP') {
             base.posterSettings.carInfo = DEFAULT_POSTER_SETTINGS.carInfo;
           }
+        }
+        if (raw.brandConfig && typeof raw.brandConfig === 'object') {
+          base.brandConfig = {
+            appTitle: String(raw.brandConfig.appTitle || base.brandConfig.appTitle || DEFAULT_BRAND_CONFIG.appTitle).trim().slice(0, 100) || DEFAULT_BRAND_CONFIG.appTitle,
+            subBrand: String(raw.brandConfig.subBrand || base.brandConfig.subBrand || DEFAULT_BRAND_CONFIG.subBrand).trim().slice(0, 160) || DEFAULT_BRAND_CONFIG.subBrand,
+            receiptHeaderBrand: String(raw.brandConfig.receiptHeaderBrand || base.brandConfig.receiptHeaderBrand || DEFAULT_BRAND_CONFIG.receiptHeaderBrand).trim().slice(0, 100) || DEFAULT_BRAND_CONFIG.receiptHeaderBrand,
+            receiptAdminLabel: String(raw.brandConfig.receiptAdminLabel || base.posterSettings.receiptAdminLabel || DEFAULT_BRAND_CONFIG.receiptAdminLabel).trim().slice(0, 160) || DEFAULT_BRAND_CONFIG.receiptAdminLabel,
+            primaryPhone: normalizeArabicEnglishDigits(String(raw.brandConfig.primaryPhone || base.brandConfig.primaryPhone || DEFAULT_BRAND_CONFIG.primaryPhone)).trim().slice(0, 40) || DEFAULT_BRAND_CONFIG.primaryPhone,
+            ewalletNotice: String(raw.brandConfig.ewalletNotice || base.brandConfig.ewalletNotice || DEFAULT_BRAND_CONFIG.ewalletNotice).trim().slice(0, 300) || DEFAULT_BRAND_CONFIG.ewalletNotice,
+            lastUpdated: Math.max(0, Math.round(Number(raw.brandConfig.lastUpdated) || 0))
+          };
+          if (base.posterSettings && !raw.posterSettings) {
+            base.posterSettings.receiptAdminLabel = base.brandConfig.receiptAdminLabel;
+          } else if (base.posterSettings && Number(base.posterSettings.lastUpdated || 0) > Number(base.brandConfig.lastUpdated || 0)) {
+            base.brandConfig.receiptAdminLabel = base.posterSettings.receiptAdminLabel;
+          }
+        } else if (base.posterSettings && base.posterSettings.receiptAdminLabel) {
+          base.brandConfig.receiptAdminLabel = base.posterSettings.receiptAdminLabel;
+        }
+        if (raw.featureFlags && typeof raw.featureFlags === 'object') {
+          base.featureFlags = {
+            nightAdvisor: raw.featureFlags.nightAdvisor !== false,
+            extrasBar: raw.featureFlags.extrasBar !== false,
+            upcomingBanner: raw.featureFlags.upcomingBanner !== false,
+            indriveBanner: raw.featureFlags.indriveBanner !== false,
+            backgroundWatermark: raw.featureFlags.backgroundWatermark !== false,
+            lastUpdated: Math.max(0, Math.round(Number(raw.featureFlags.lastUpdated) || 0))
+          };
         }
         if (raw.vehicleIdentity && typeof raw.vehicleIdentity === 'object') {
           base.vehicleIdentity = {
@@ -3360,6 +3741,25 @@
           mergedPoster.receiptAdminLabel = (local.posterSettings && local.posterSettings.receiptAdminLabel) || (remote.posterSettings && remote.posterSettings.receiptAdminLabel) || DEFAULT_POSTER_SETTINGS.receiptAdminLabel;
         }
 
+        var remoteHasBrand = Boolean(remoteDb && remoteDb.brandConfig && typeof remoteDb.brandConfig === 'object');
+        var remoteBrandTs = remoteHasBrand ? (Number(remote.brandConfig.lastUpdated) || 0) : 0;
+        var localBrandTs = (localDb && localDb.brandConfig) ? (Number(local.brandConfig.lastUpdated) || 0) : 0;
+        var mergedBrand = (remoteHasBrand && remoteBrandTs > localBrandTs && remoteBrandTs > 0)
+          ? Object.assign({}, local.brandConfig, remote.brandConfig)
+          : Object.assign({}, remote.brandConfig, local.brandConfig);
+        if (mergedPoster.receiptAdminLabel && Math.max(remotePosterTs, localPosterTs) > Math.max(remoteBrandTs, localBrandTs)) {
+          mergedBrand.receiptAdminLabel = mergedPoster.receiptAdminLabel;
+        } else if (mergedBrand.receiptAdminLabel) {
+          mergedPoster.receiptAdminLabel = mergedBrand.receiptAdminLabel;
+        }
+
+        var remoteHasFeatures = Boolean(remoteDb && remoteDb.featureFlags && typeof remoteDb.featureFlags === 'object');
+        var remoteFeatTs = remoteHasFeatures ? (Number(remote.featureFlags.lastUpdated) || 0) : 0;
+        var localFeatTs = (localDb && localDb.featureFlags) ? (Number(local.featureFlags.lastUpdated) || 0) : 0;
+        var mergedFeatures = (remoteHasFeatures && remoteFeatTs > localFeatTs && remoteFeatTs > 0)
+          ? Object.assign({}, local.featureFlags, remote.featureFlags)
+          : Object.assign({}, remote.featureFlags, local.featureFlags);
+
         var remoteHasVehicle = Boolean(remoteDb && remoteDb.vehicleIdentity && typeof remoteDb.vehicleIdentity === 'object');
         var remoteVehicleTs = remoteHasVehicle ? (Number(remote.vehicleIdentity.lastUpdated) || 0) : 0;
         var localVehicleTs = (localDb && localDb.vehicleIdentity) ? (Number(local.vehicleIdentity.lastUpdated) || 0) : 0;
@@ -3392,6 +3792,8 @@
           settings: mergedSettings,
           oilTracker: mergedOil,
           posterSettings: mergedPoster,
+          brandConfig: mergedBrand,
+          featureFlags: mergedFeatures,
           vehicleIdentity: mergedVehicle,
           piggybank: mergedPiggy,
           watchlistSeeded: mergedWatchSeeded,
@@ -3406,8 +3808,8 @@
           lastUpdated: Math.max(Number(local.lastUpdated) || 0, Number(remote.lastUpdated) || 0, Date.now())
         };
 
-        var remoteSignature = JSON.stringify({ t: remote.trips, f: remote.fuelLogs, r: remote.receipts, b: remote.bookings, m: remote.maintenanceLogs, w: remote.urgentWatchlist, s: remote.settings, o: remote.oilTracker, p: remote.posterSettings, v: remote.vehicleIdentity, pg: remote.piggybank, q: remote.quickDestinations, d: remote.deletedIds });
-        var mergedSignature = JSON.stringify({ t: merged.trips, f: merged.fuelLogs, r: merged.receipts, b: merged.bookings, m: merged.maintenanceLogs, w: merged.urgentWatchlist, s: merged.settings, o: merged.oilTracker, p: merged.posterSettings, v: merged.vehicleIdentity, pg: merged.piggybank, q: merged.quickDestinations, d: merged.deletedIds });
+        var remoteSignature = JSON.stringify({ t: remote.trips, f: remote.fuelLogs, r: remote.receipts, b: remote.bookings, m: remote.maintenanceLogs, w: remote.urgentWatchlist, s: remote.settings, o: remote.oilTracker, p: remote.posterSettings, bc: remote.brandConfig, ff: remote.featureFlags, v: remote.vehicleIdentity, pg: remote.piggybank, q: remote.quickDestinations, d: remote.deletedIds });
+        var mergedSignature = JSON.stringify({ t: merged.trips, f: merged.fuelLogs, r: merged.receipts, b: merged.bookings, m: merged.maintenanceLogs, w: merged.urgentWatchlist, s: merged.settings, o: merged.oilTracker, p: merged.posterSettings, bc: merged.brandConfig, ff: merged.featureFlags, v: merged.vehicleIdentity, pg: merged.piggybank, q: merged.quickDestinations, d: merged.deletedIds });
 
         return {
           merged: merged,
@@ -4980,8 +5382,9 @@
           renderIndriveBanner();
         }
 
+        var ff = getFeatureFlags();
         state.calc.bestRoute = chosen.roadName + ' من ' + originName + ' إلى ' + destName + ' (' + chosen.durationText + ').';
-        state.calc.fuelNote = 'بنزين ذهاب وعودة: ' + formatNum(chosen.roundTripFuelCost) + ' ج.م (' + formatNum(chosen.effectiveConsumption, 1) + ' لتر/100كم) · ' + chosen.wearBadge + ' · ' + chosen.nightAdvisor.badge;
+        state.calc.fuelNote = 'بنزين ذهاب وعودة: ' + formatNum(chosen.roundTripFuelCost) + ' ج.م (' + formatNum(chosen.effectiveConsumption, 1) + ' لتر/100كم) · ' + chosen.wearBadge + (ff.nightAdvisor && chosen.nightAdvisor && chosen.nightAdvisor.badge ? (' · ' + chosen.nightAdvisor.badge) : '');
         renderRouteIntel();
         return built;
       }
@@ -5401,9 +5804,19 @@
       }
 
       function getCalcExtrasSummary() {
+        var waitingRate = Number(state.db && state.db.settings && state.db.settings.waitingRate) || 100;
+        if (!getFeatureFlags().extrasBar) {
+          return {
+            tollsCost: 0,
+            waitingHours: 0,
+            waitingRate: waitingRate,
+            waitingCost: 0,
+            extrasTotal: 0,
+            extrasMode: 'client'
+          };
+        }
         var tolls = Math.max(0, Math.round(Number(state.calc.tollsCost) || 0));
         var waitHrs = Math.max(0, Number(state.calc.waitingHours) || 0);
-        var waitingRate = Number(state.db && state.db.settings && state.db.settings.waitingRate) || 100;
         var waitCost = Math.max(0, Math.round(waitHrs * waitingRate));
         var mode = state.calc.extrasMode === 'profit' ? 'profit' : 'client';
         return {
@@ -5417,6 +5830,8 @@
       }
 
       function buildClientQuoteText() {
+        var bc = getBrandConfig();
+        var ff = getFeatureFlags();
         var origin = (document.getElementById('calc-origin').value || '').trim() || state.db.settings.defaultOrigin;
         var dest = (document.getElementById('calc-destination').value || '').trim() || state.calc.destination || 'الوجهة المحددة';
         var km = Number(state.calc.distanceKm) || 0;
@@ -5434,7 +5849,7 @@
         var selectedRoute = (state.calc.routesComparison || [])[state.calc.selectedRouteIndex] || null;
 
         var lines = [
-          '🚗 *عرض سعر مشوار خاص — مسارك للإنجاز السياحي*',
+          '🚗 *عرض سعر مشوار خاص — ' + bc.subBrand + '*',
           '• *من:* ' + origin,
           '• *إلى:* ' + dest
         ];
@@ -5457,7 +5872,7 @@
         }
         lines.push('• *سياسة الانتظار:* الساعة الأولى مجاناً، ثم ' + formatNum(waitingRate) + ' ج.م لكل ساعة انتظار إضافية.');
 
-        if (selectedRoute && selectedRoute.nightAdvisor && selectedRoute.nightAdvisor.badge) {
+        if (ff.nightAdvisor && selectedRoute && selectedRoute.nightAdvisor && selectedRoute.nightAdvisor.badge) {
           lines.push('• *توصية التوقيت:* ' + selectedRoute.nightAdvisor.badge);
         }
 
@@ -5821,6 +6236,68 @@
         updateFuelLivePreview();
       }
 
+      /* -------------------- Brand Config & Feature Flags Helpers -------------------- */
+      function getBrandConfig() {
+        var g = (state.globalConfig && state.globalConfig.brandConfig) || {};
+        var d = (state.db && state.db.brandConfig) || {};
+        var ps = (state.db && state.db.posterSettings) || {};
+        var dTs = Number(d.lastUpdated) || 0;
+        var gTs = Number(g.lastUpdated) || 0;
+        var src = gTs > dTs ? Object.assign({}, d, g) : Object.assign({}, g, d);
+        var adminLbl = String(src.receiptAdminLabel || ps.receiptAdminLabel || DEFAULT_BRAND_CONFIG.receiptAdminLabel).trim() || DEFAULT_BRAND_CONFIG.receiptAdminLabel;
+        if (ps.receiptAdminLabel && Number(ps.lastUpdated || 0) > Math.max(dTs, gTs)) {
+          adminLbl = String(ps.receiptAdminLabel).trim() || adminLbl;
+        }
+        return {
+          appTitle: String(src.appTitle || DEFAULT_BRAND_CONFIG.appTitle).trim() || DEFAULT_BRAND_CONFIG.appTitle,
+          subBrand: String(src.subBrand || DEFAULT_BRAND_CONFIG.subBrand).trim() || DEFAULT_BRAND_CONFIG.subBrand,
+          receiptHeaderBrand: String(src.receiptHeaderBrand || DEFAULT_BRAND_CONFIG.receiptHeaderBrand).trim() || DEFAULT_BRAND_CONFIG.receiptHeaderBrand,
+          receiptAdminLabel: adminLbl,
+          primaryPhone: normalizeArabicEnglishDigits(String(src.primaryPhone || DEFAULT_BRAND_CONFIG.primaryPhone)).trim() || DEFAULT_BRAND_CONFIG.primaryPhone,
+          ewalletNotice: String(src.ewalletNotice || DEFAULT_BRAND_CONFIG.ewalletNotice).trim() || DEFAULT_BRAND_CONFIG.ewalletNotice,
+          lastUpdated: Math.max(dTs, gTs)
+        };
+      }
+
+      function getFeatureFlags() {
+        var g = (state.globalConfig && state.globalConfig.featureFlags) || {};
+        var d = (state.db && state.db.featureFlags) || {};
+        var dTs = Number(d.lastUpdated) || 0;
+        var gTs = Number(g.lastUpdated) || 0;
+        var src = gTs > dTs ? Object.assign({}, d, g) : Object.assign({}, g, d);
+        return {
+          nightAdvisor: src.nightAdvisor !== false,
+          extrasBar: src.extrasBar !== false,
+          upcomingBanner: src.upcomingBanner !== false,
+          indriveBanner: src.indriveBanner !== false,
+          backgroundWatermark: src.backgroundWatermark !== false,
+          lastUpdated: Math.max(dTs, gTs)
+        };
+      }
+
+      function applyBrandAndFeatureFlagsUI() {
+        var bc = getBrandConfig();
+        var ff = getFeatureFlags();
+        var setTxt = function (id, val) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+        setTxt('header-app-title', bc.appTitle);
+        setTxt('header-sub-brand', bc.subBrand);
+        setTxt('wm-app-title', bc.appTitle);
+        setTxt('wm-sub-brand', bc.subBrand);
+        setTxt('footer-company', 'جميع الحقوق محفوظة · ' + bc.subBrand);
+        setTxt('receipt-modal-title', 'إصدار إيصال رسمي للعميل — ' + bc.receiptHeaderBrand);
+        setTxt('receipt-copy-btn-label', '📋 نسخ ملخص الإيصال لـ ' + bc.receiptHeaderBrand);
+        document.title = bc.appTitle + ' | حاسبة مشاوير السائقين - ' + bc.subBrand;
+
+        var wmEl = document.getElementById('app-watermark-layer');
+        if (wmEl) wmEl.classList.toggle('hidden', !ff.backgroundWatermark);
+
+        var extrasEl = document.getElementById('calc-extras-box');
+        if (extrasEl) extrasEl.classList.toggle('hidden', !ff.extrasBar);
+      }
+
       /* -------------------- Rendering Functions -------------------- */
       function renderHeaderAndProfile() {
         var avatarEl = document.getElementById('profile-avatar');
@@ -5999,7 +6476,7 @@
       function renderIndriveBanner() {
         var banner = document.getElementById('indrive-preview-banner');
         if (!banner) return;
-        if (!state.intentPreview || !state.intentPreview.active) {
+        if (!getFeatureFlags().indriveBanner || !state.intentPreview || !state.intentPreview.active) {
           banner.classList.add('hidden');
           return;
         }
@@ -6074,7 +6551,8 @@
             ? 'bg-[#F8FAFC] text-[#1B2436] border-slate-200'
             : 'bg-[#F8FAFC] text-[#1B2436] border-slate-200';
 
-          var nightBadge = (r.nightAdvisor && r.nightAdvisor.badge) ? r.nightAdvisor.badge : '';
+          var ffRoutes = getFeatureFlags();
+          var nightBadge = (ffRoutes.nightAdvisor && r.nightAdvisor && r.nightAdvisor.badge) ? r.nightAdvisor.badge : '';
           var nightClasses = (r.nightAdvisor && r.nightAdvisor.cssClass) ? r.nightAdvisor.cssClass : 'bg-[#F8FAFC] text-[#475569]';
 
           return '<button type="button" onclick="window.App.selectRouteOption(' + idx + ')" class="text-right p-4 rounded-xl ' + cardBorder + ' transition-all flex flex-col justify-between gap-3 w-full">' +
@@ -6689,6 +7167,7 @@
         var H = 1350;
 
         var ps = (state.db && state.db.posterSettings) ? state.db.posterSettings : DEFAULT_POSTER_SETTINGS;
+        var bc = getBrandConfig();
         var carInfo = String(ps.carInfo || DEFAULT_POSTER_SETTINGS.carInfo).trim();
         var phones = String(ps.phones || DEFAULT_POSTER_SETTINGS.phones).trim();
         var serviceArea = String(ps.serviceArea || DEFAULT_POSTER_SETTINGS.serviceArea).trim();
@@ -6729,7 +7208,7 @@
         ctx.strokeStyle = 'rgba(203, 213, 225, 0.55)';
         ctx.stroke();
 
-        // 2. Balanced Two-Column Header inside Royal Dark Navy Band: Left Stamp (Seal + "مِشوارَك برو") vs. Right Company Title + Subtitle
+        // 2. Balanced Two-Column Header inside Royal Dark Navy Band: Left Stamp (Seal + App Title) vs. Right Company Title + Subtitle
         var leftColX = 160;
         var sealCY = 132;
         var sealSize = 140;
@@ -6738,7 +7217,7 @@
         ctx.textAlign = 'center';
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '800 32px Cairo, system-ui, sans-serif';
-        ctx.fillText('مِشوارَك برو', leftColX, 246);
+        ctx.fillText(bc.appTitle, leftColX, 246);
 
         // Subtle vertical silver divider between Left Stamp Column and Right Title Column
         var colSepX = 286;
@@ -6757,7 +7236,7 @@
         ctx.textAlign = 'right';
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '800 50px Cairo, system-ui, sans-serif';
-        ctx.fillText('مسارك للإنجاز السياحي', W - 68, 148);
+        ctx.fillText(bc.subBrand, W - 68, 148);
 
         var vipSubText = 'خدمة توصيل المطارات والرحلات الخاصة VIP';
         var vipFontSize = 26;
@@ -6950,7 +7429,7 @@
         // 7. Official Copyright Footer
         ctx.fillStyle = '#1E293B';
         ctx.font = '800 23px Cairo, system-ui, sans-serif';
-        ctx.fillText('جميع الحقوق محفوظة لـ © مسارك للإنجاز السياحي', W / 2, 1292);
+        ctx.fillText('جميع الحقوق محفوظة لـ © ' + bc.subBrand, W / 2, 1292);
 
         ctx.restore();
       }
@@ -7017,6 +7496,7 @@
       }
 
       function renderAll() {
+        applyBrandAndFeatureFlagsUI();
         renderHeaderAndProfile();
         renderAnnouncement();
         renderQuickDestinations();
@@ -8292,6 +8772,7 @@
 
           persistLocalAndScheduleSync(false);
           window.App.renderVehicleIdentityCard();
+          if (window.App.renderAdminVehicleIdentityAndWatchlist) window.App.renderAdminVehicleIdentityAndWatchlist();
           window.App.handleWalletCardSaved('identity');
           showToast('تم حفظ بطاقة هوية السيارة وتحديث ترويسة PDF ✓', 'success');
         },
@@ -8348,7 +8829,7 @@
 
         addWatchlistAlert: function () {
           var input = document.getElementById('watchlist-new-text');
-          var text = input ? String(input.value || '').trim().slice(0, 500) : '';
+          var text = input ? String(input.value || '').trim().slice(0, 400) : '';
           if (!text) {
             showToast('اكتب نص التنبيه الفني أولاً', 'warn');
             if (input) input.focus();
@@ -8368,6 +8849,7 @@
           if (input) input.value = '';
           persistLocalAndScheduleSync(false);
           window.App.renderWatchlistCard();
+          if (window.App.renderAdminVehicleIdentityAndWatchlist) window.App.renderAdminVehicleIdentityAndWatchlist();
           window.App.handleWalletCardSaved('watchlist');
           showToast('تمت إضافة التنبيه الفني ومزامنته ✓', 'success');
         },
@@ -8383,6 +8865,7 @@
           state.db.watchlistSeeded = true;
           persistLocalAndScheduleSync(false);
           window.App.renderWatchlistCard();
+          if (window.App.renderAdminVehicleIdentityAndWatchlist) window.App.renderAdminVehicleIdentityAndWatchlist();
           window.App.handleWalletCardSaved('watchlist');
           showToast('تم توثيق الإصلاح وحفظه بنجاح ✓', 'success');
         },
@@ -8396,6 +8879,7 @@
           item.lastUpdated = Date.now();
           persistLocalAndScheduleSync(false);
           window.App.renderWatchlistCard();
+          if (window.App.renderAdminVehicleIdentityAndWatchlist) window.App.renderAdminVehicleIdentityAndWatchlist();
           window.App.resetWalletCardIdleTimer('watchlist');
           showToast('تمت إعادة فتح التنبيه الفني ✓', 'success');
         },
@@ -8407,6 +8891,7 @@
           state.db.watchlistSeeded = true;
           persistLocalAndScheduleSync(false);
           window.App.renderWatchlistCard();
+          if (window.App.renderAdminVehicleIdentityAndWatchlist) window.App.renderAdminVehicleIdentityAndWatchlist();
           window.App.resetWalletCardIdleTimer('watchlist');
           showToast('تم حذف التنبيه ومزامنة الحذف ✓', 'success');
         },
@@ -8734,6 +9219,9 @@
             window.App.renderAdminFinancialDashboard();
           } else if (sectionKey === 'maintenance') {
             window.App.renderMaintenanceTrackers();
+            if (window.App.renderAdminVehicleIdentityAndWatchlist) {
+              window.App.renderAdminVehicleIdentityAndWatchlist();
+            }
           }
           window.App.resetAdminIdleTimer();
         },
@@ -8755,6 +9243,8 @@
           var defs = (state.globalConfig && state.globalConfig.defaults) || DEFAULT_RATES;
           var s = (state.db && state.db.settings) || defs;
           var ps = (state.db && state.db.posterSettings) || DEFAULT_POSTER_SETTINGS;
+          var bc = getBrandConfig();
+          var ff = getFeatureFlags();
           var oil = (state.db && state.db.oilTracker) || {};
           var scList = (state.db && Array.isArray(state.db.quickDestinations)) ? state.db.quickDestinations : DEFAULT_QUICK_DESTINATIONS;
           var trips = (state.db && Array.isArray(state.db.trips)) ? state.db.trips : [];
@@ -8776,7 +9266,12 @@
           setTxt('card-sub-fuel', 'بنزين ' + formatNum(fuelP, 1) + ' ج · إهلاك ' + formatNum(depR, 2) + ' · هالك ' + formatNum(manP, 1) + '%');
 
           setTxt('card-sub-shortcuts', formatNum(scList.length) + ' وجهات سريعة مفعّلة');
-          setTxt('card-sub-ads', String(ps.receiptAdminLabel || DEFAULT_POSTER_SETTINGS.receiptAdminLabel));
+          setTxt('card-sub-brand', bc.appTitle + ' · ' + bc.receiptHeaderBrand + ' · ' + bc.primaryPhone);
+          var activeFeatCount = ['nightAdvisor', 'extrasBar', 'upcomingBanner', 'indriveBanner', 'backgroundWatermark'].filter(function (k) {
+            return ff[k] !== false;
+          }).length;
+          setTxt('card-sub-features', formatNum(activeFeatCount) + ' / 5 مزايا مفعّلة حالياً');
+          setTxt('card-sub-ads', String(ps.receiptAdminLabel || bc.receiptAdminLabel || DEFAULT_POSTER_SETTINGS.receiptAdminLabel));
 
           var odo = Number(oil.currentOdometer) || 58000;
           setTxt('card-sub-maint', 'العداد: ' + formatNum(odo) + ' كم');
@@ -8934,6 +9429,14 @@
             state.db.posterSettings.lastUpdated = Date.now();
           }
 
+          if (opts.applyBrand && state.db && state.db.brandConfig) {
+            state.db.brandConfig.lastUpdated = Date.now();
+          }
+
+          if (opts.applyFeatures && state.db && state.db.featureFlags) {
+            state.db.featureFlags.lastUpdated = Date.now();
+          }
+
           if (state.db) {
             state.db.lastUpdated = Date.now();
             persistLocalAndScheduleSync(false);
@@ -8946,6 +9449,8 @@
             try {
               var defs = state.globalConfig.defaults || DEFAULT_RATES;
               var ps = (state.db && state.db.posterSettings) || DEFAULT_POSTER_SETTINGS;
+              var bc = getBrandConfig();
+              var ff = getFeatureFlags();
               var ann = state.globalConfig.announcement || {};
               await window.CloudBridge.saveGlobalConfigToFirestore({
                 baseRate: defs.baseRate,
@@ -8961,12 +9466,25 @@
                 maneuveringBufferPct: defs.maneuveringBufferPct,
                 depreciationPerKm: defs.depreciationPerKm,
                 defaultOrigin: defs.defaultOrigin,
+                defaultOriginLat: Number.isFinite(Number(defs.defaultOriginLat)) ? Number(defs.defaultOriginLat) : DEFAULT_RATES.defaultOriginLat,
+                defaultOriginLon: Number.isFinite(Number(defs.defaultOriginLon)) ? Number(defs.defaultOriginLon) : DEFAULT_RATES.defaultOriginLon,
                 posterCairoPrice: ps.cairoAirportPrice,
                 posterSphinxPrice: ps.sphinxAirportPrice,
                 posterBorgPrice: ps.borgElArabAirportPrice,
                 posterCarInfo: ps.carInfo,
                 posterPhones: ps.phones,
                 posterServiceArea: ps.serviceArea,
+                receiptAdminLabel: ps.receiptAdminLabel || bc.receiptAdminLabel,
+                brandAppTitle: bc.appTitle,
+                brandSubBrand: bc.subBrand,
+                brandReceiptBrand: bc.receiptHeaderBrand,
+                brandPrimaryPhone: bc.primaryPhone,
+                brandEwalletNotice: bc.ewalletNotice,
+                featNightAdvisor: ff.nightAdvisor !== false,
+                featExtrasBar: ff.extrasBar !== false,
+                featUpcomingBanner: ff.upcomingBanner !== false,
+                featIndriveBanner: ff.indriveBanner !== false,
+                featBackgroundWatermark: ff.backgroundWatermark !== false,
                 annActive: !!ann.active,
                 annTitle: ann.title || '',
                 annBody: ann.body || ''
@@ -9056,7 +9574,7 @@
               '<div class="flex items-center justify-between gap-2">' +
                 '<span class="text-xs font-extrabold text-[#1B2436]">' + escapeHtml(sc.shortName || sc.name || ('اختصار ' + (idx + 1))) + '</span>' +
                 '<div class="flex items-center gap-2">' +
-                  '<span id="badge-sc-' + idx + '" class="text-[11px] font-bold text-[#1B2436] hidden">تم الحفظ ✓</span>' +
+                  '<span id="badge-sc-' + idx + '" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>' +
                   '<button type="button" onclick="window.App.saveAdminShortcut(' + idx + ')" class="min-h-[30px] px-2.5 rounded-lg bg-[#F8FAFC] hover:bg-[#1B2436] text-[#1B2436] hover:text-white border border-slate-200 font-extrabold text-[11px] transition-all">💾 حفظ التعديلات</button>' +
                   '<button type="button" onclick="window.App.deleteAdminShortcut(' + idx + ')" class="min-h-[30px] px-2.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-bold text-[11px] transition-all">🗑️ حذف</button>' +
                 '</div>' +
@@ -9152,6 +9670,34 @@
           await window.App._commitAdminSave({ applySettings: false, toastMsg: 'تمت إضافة الاختصار الجديد للواجهة ✓' });
         },
 
+        saveAdminBaseRateOnly: async function () {
+          var rate = window.App._parseAdminNumber('adm-base-rate', 0, 10000, 12, true);
+          var fixed = Number.isFinite(Number(state.globalConfig.defaults.fixedFee)) ? Number(state.globalConfig.defaults.fixedFee) : 350;
+          state.globalConfig.defaults.baseRate = rate;
+          var minDisc = state.globalConfig.defaults.minDiscountPercent || 10;
+          var maxMarkup = state.globalConfig.defaults.maxMarkupPercent || 15;
+          state.globalConfig.defaults.tierMinBaseRate = Math.round(rate * (1 - minDisc / 100) * 100) / 100;
+          state.globalConfig.defaults.tierMinFixedFee = Math.round(fixed * (1 - minDisc / 100));
+          state.globalConfig.defaults.tierMaxBaseRate = Math.round(rate * (1 + maxMarkup / 100) * 100) / 100;
+          state.globalConfig.defaults.tierMaxFixedFee = Math.round(fixed * (1 + maxMarkup / 100));
+          window.App.updateAdminTierPreview();
+          await window.App._commitAdminSave({ badgeId: 'badge-base-rate', toastMsg: 'تم حفظ سعر الكيلو الأساسي وتحديث كافة المستويات ✓' });
+        },
+
+        saveAdminFixedFeeOnly: async function () {
+          var fixed = window.App._parseAdminNumber('adm-fixed-fee', 0, 100000, 350, true);
+          var rate = Number.isFinite(Number(state.globalConfig.defaults.baseRate)) ? Number(state.globalConfig.defaults.baseRate) : 12;
+          state.globalConfig.defaults.fixedFee = fixed;
+          var minDisc = state.globalConfig.defaults.minDiscountPercent || 10;
+          var maxMarkup = state.globalConfig.defaults.maxMarkupPercent || 15;
+          state.globalConfig.defaults.tierMinBaseRate = Math.round(rate * (1 - minDisc / 100) * 100) / 100;
+          state.globalConfig.defaults.tierMinFixedFee = Math.round(fixed * (1 - minDisc / 100));
+          state.globalConfig.defaults.tierMaxBaseRate = Math.round(rate * (1 + maxMarkup / 100) * 100) / 100;
+          state.globalConfig.defaults.tierMaxFixedFee = Math.round(fixed * (1 + maxMarkup / 100));
+          window.App.updateAdminTierPreview();
+          await window.App._commitAdminSave({ badgeId: 'badge-fixed-fee', toastMsg: 'تم حفظ الرسوم الثابتة الأساسية وتحديث كافة المستويات ✓' });
+        },
+
         saveAdminBaseFormula: async function () {
           var rate = window.App._parseAdminNumber('adm-base-rate', 0, 10000, 12, true);
           var fixed = window.App._parseAdminNumber('adm-fixed-fee', 0, 100000, 350, true);
@@ -9237,6 +9783,121 @@
           await window.App._commitAdminSave({ badgeId: 'badge-origin', toastMsg: 'تم حفظ نقطة الانطلاق الافتراضية ✓' });
         },
 
+        _parseAdminCoord: function (elId, min, max, fallback) {
+          var el = document.getElementById(elId);
+          if (!el) return fallback;
+          var raw = normalizeArabicEnglishDigits(el.value || '')
+            .replace(/[\u066B٫]/g, '.')
+            .replace(/[,،\s]/g, '')
+            .trim();
+          var num = Number(raw);
+          if (!raw || !Number.isFinite(num) || num < min || num > max) {
+            el.value = String(fallback);
+            return fallback;
+          }
+          var rounded = Math.round(num * 1000000) / 1000000;
+          el.value = String(rounded);
+          return rounded;
+        },
+
+        saveAdminOriginLat: async function () {
+          var lat = window.App._parseAdminCoord('adm-origin-lat', -90, 90, DEFAULT_RATES.defaultOriginLat);
+          state.globalConfig.defaults.defaultOriginLat = lat;
+          if (state.db && state.db.settings) {
+            state.db.settings.defaultOriginLat = lat;
+          }
+          if (!state.calc.originCoords) state.calc.originCoords = { lat: lat, lon: DEFAULT_RATES.defaultOriginLon };
+          else state.calc.originCoords.lat = lat;
+          await window.App._commitAdminSave({ badgeId: 'badge-origin-lat', toastMsg: 'تم حفظ خط العرض الافتراضي للانطلاق ✓' });
+        },
+
+        saveAdminOriginLon: async function () {
+          var lon = window.App._parseAdminCoord('adm-origin-lon', -180, 180, DEFAULT_RATES.defaultOriginLon);
+          state.globalConfig.defaults.defaultOriginLon = lon;
+          if (state.db && state.db.settings) {
+            state.db.settings.defaultOriginLon = lon;
+          }
+          if (!state.calc.originCoords) state.calc.originCoords = { lat: DEFAULT_RATES.defaultOriginLat, lon: lon };
+          else state.calc.originCoords.lon = lon;
+          await window.App._commitAdminSave({ badgeId: 'badge-origin-lon', toastMsg: 'تم حفظ خط الطول الافتراضي للانطلاق ✓' });
+        },
+
+        saveAdminBrandField: async function (fieldKey) {
+          var fieldMap = {
+            appTitle: { el: 'adm-brand-app-title', badge: 'badge-brand-app-title', max: 100, msg: 'تم حفظ اسم التطبيق الرئيسي ✓' },
+            subBrand: { el: 'adm-brand-sub-brand', badge: 'badge-brand-sub-brand', max: 160, msg: 'تم حفظ الاسم التجاري / الشركة ✓' },
+            receiptHeaderBrand: { el: 'adm-brand-receipt-brand', badge: 'badge-brand-receipt-brand', max: 100, msg: 'تم حفظ عنوان منظومة الإيصالات ✓' },
+            receiptAdminLabel: { el: 'adm-brand-receipt-admin', badge: 'badge-brand-receipt-admin', max: 160, msg: 'تم حفظ توقيع الإدارة للإيصالات ✓' },
+            primaryPhone: { el: 'adm-brand-primary-phone', badge: 'badge-brand-primary-phone', max: 40, msg: 'تم حفظ رقم الهاتف الرسمي للتحويل والإيصال ✓' },
+            ewalletNotice: { el: 'adm-brand-ewallet-notice', badge: 'badge-brand-ewallet-notice', max: 300, msg: 'تم حفظ رسالة التحويل والمحافظ الإلكترونية ✓' }
+          };
+          var spec = fieldMap[fieldKey];
+          if (!spec) return;
+          var el = document.getElementById(spec.el);
+          var rawVal = el ? String(el.value || '').trim() : '';
+          if (fieldKey === 'primaryPhone') {
+            rawVal = normalizeArabicEnglishDigits(rawVal).trim();
+          }
+          var val = rawVal.slice(0, spec.max) || DEFAULT_BRAND_CONFIG[fieldKey];
+          if (el) el.value = val;
+
+          var nowTs = Date.now();
+          if (!state.globalConfig.brandConfig) state.globalConfig.brandConfig = Object.assign({}, DEFAULT_BRAND_CONFIG);
+          state.globalConfig.brandConfig[fieldKey] = val;
+          state.globalConfig.brandConfig.lastUpdated = nowTs;
+
+          if (!state.db.brandConfig) state.db.brandConfig = Object.assign({}, DEFAULT_BRAND_CONFIG);
+          state.db.brandConfig[fieldKey] = val;
+          state.db.brandConfig.lastUpdated = nowTs;
+
+          if (fieldKey === 'receiptAdminLabel') {
+            if (!state.db.posterSettings) state.db.posterSettings = Object.assign({}, DEFAULT_POSTER_SETTINGS);
+            state.db.posterSettings.receiptAdminLabel = val;
+            var legacyRecLbl = document.getElementById('adm-receipt-admin-label');
+            if (legacyRecLbl) legacyRecLbl.value = val;
+          }
+
+          await window.App._commitAdminSave({
+            applySettings: false,
+            applyBrand: true,
+            applyPoster: fieldKey === 'receiptAdminLabel',
+            badgeId: spec.badge,
+            toastMsg: spec.msg
+          });
+          if (['receiptHeaderBrand', 'receiptAdminLabel', 'primaryPhone', 'ewalletNotice'].indexOf(fieldKey) !== -1) {
+            window.App.renderReceiptCanvas();
+          }
+        },
+
+        saveAdminFeatureFlag: async function (flagKey) {
+          var flagMap = {
+            nightAdvisor: { el: 'adm-feat-night-advisor', badge: 'badge-feat-night-advisor', label: 'تنبيه تسعيرة السفر الليلي' },
+            extrasBar: { el: 'adm-feat-extras-bar', badge: 'badge-feat-extras-bar', label: 'شريط الكارتة وساعات الانتظار' },
+            upcomingBanner: { el: 'adm-feat-upcoming-banner', badge: 'badge-feat-upcoming-banner', label: 'بنر تذكير حجوزات اليوم والغد' },
+            indriveBanner: { el: 'adm-feat-indrive-banner', badge: 'badge-feat-indrive-banner', label: 'بنر معاينة حجز تطبيقات التوصيل' },
+            backgroundWatermark: { el: 'adm-feat-watermark', badge: 'badge-feat-watermark', label: 'العلامة المائية الخلفية' }
+          };
+          var spec = flagMap[flagKey];
+          if (!spec) return;
+          var chk = document.getElementById(spec.el);
+          var enabled = !!(chk && chk.checked);
+          var nowTs = Date.now();
+          if (!state.globalConfig.featureFlags) state.globalConfig.featureFlags = Object.assign({}, DEFAULT_FEATURE_FLAGS);
+          state.globalConfig.featureFlags[flagKey] = enabled;
+          state.globalConfig.featureFlags.lastUpdated = nowTs;
+
+          if (!state.db.featureFlags) state.db.featureFlags = Object.assign({}, DEFAULT_FEATURE_FLAGS);
+          state.db.featureFlags[flagKey] = enabled;
+          state.db.featureFlags.lastUpdated = nowTs;
+
+          await window.App._commitAdminSave({
+            applySettings: false,
+            applyFeatures: true,
+            badgeId: spec.badge,
+            toastMsg: (enabled ? 'تم تفعيل: ' : 'تم تعطيل: ') + spec.label + ' ✓'
+          });
+        },
+
         saveAdminPosterCarInfo: async function () {
           var val = ((document.getElementById('adm-poster-car-info') || {}).value || '').trim() || DEFAULT_POSTER_SETTINGS.carInfo;
           if (!state.db.posterSettings) state.db.posterSettings = Object.assign({}, DEFAULT_POSTER_SETTINGS);
@@ -9283,11 +9944,19 @@
 
         saveAdminReceiptLabel: async function () {
           var el = document.getElementById('adm-receipt-admin-label');
-          var val = ((el ? el.value : '') || '').trim() || DEFAULT_POSTER_SETTINGS.receiptAdminLabel;
+          var val = ((el ? el.value : '') || '').trim().slice(0, 160) || DEFAULT_POSTER_SETTINGS.receiptAdminLabel;
           if (el) el.value = val;
           if (!state.db.posterSettings) state.db.posterSettings = Object.assign({}, DEFAULT_POSTER_SETTINGS);
           state.db.posterSettings.receiptAdminLabel = val;
-          await window.App._commitAdminSave({ applySettings: false, applyPoster: true, badgeId: 'badge-receipt-label', toastMsg: 'تم حفظ اسم الإدارة لإيصالات ليك وعليك ✓' });
+          if (!state.db.brandConfig) state.db.brandConfig = Object.assign({}, DEFAULT_BRAND_CONFIG);
+          state.db.brandConfig.receiptAdminLabel = val;
+          state.db.brandConfig.lastUpdated = Date.now();
+          if (!state.globalConfig.brandConfig) state.globalConfig.brandConfig = Object.assign({}, DEFAULT_BRAND_CONFIG);
+          state.globalConfig.brandConfig.receiptAdminLabel = val;
+          state.globalConfig.brandConfig.lastUpdated = state.db.brandConfig.lastUpdated;
+          var brandAdminEl = document.getElementById('adm-brand-receipt-admin');
+          if (brandAdminEl) brandAdminEl.value = val;
+          await window.App._commitAdminSave({ applySettings: false, applyPoster: true, applyBrand: true, badgeId: 'badge-receipt-label', toastMsg: 'تم حفظ اسم الإدارة لإيصالات ليك وعليك ✓' });
           window.App.renderReceiptCanvas();
         },
 
@@ -9432,7 +10101,10 @@
           s.maneuveringBufferPct = window.App._parseAdminNumber('adm-maneuver-pct', 0, 100, 5, true);
           s.waitingRate = window.App._parseAdminNumber('adm-waiting-rate', 0, 10000, 100, true);
           s.defaultOrigin = ((document.getElementById('adm-origin') || {}).value || '').trim() || DEFAULT_RATES.defaultOrigin;
+          s.defaultOriginLat = window.App._parseAdminCoord('adm-origin-lat', -90, 90, Number.isFinite(Number(s.defaultOriginLat)) ? Number(s.defaultOriginLat) : DEFAULT_RATES.defaultOriginLat);
+          s.defaultOriginLon = window.App._parseAdminCoord('adm-origin-lon', -180, 180, Number.isFinite(Number(s.defaultOriginLon)) ? Number(s.defaultOriginLon) : DEFAULT_RATES.defaultOriginLon);
           state.globalConfig.defaults = s;
+          state.calc.originCoords = { lat: s.defaultOriginLat, lon: s.defaultOriginLon };
 
           if (!state.db.posterSettings) state.db.posterSettings = Object.assign({}, DEFAULT_POSTER_SETTINGS);
           var ps = state.db.posterSettings;
@@ -9444,7 +10116,43 @@
           ps.cairoAirportPrice = Math.round(window.App._parseAdminNumber('adm-poster-cairo', 0, 1000000, DEFAULT_POSTER_SETTINGS.cairoAirportPrice, true));
           ps.sphinxAirportPrice = Math.round(window.App._parseAdminNumber('adm-poster-sphinx', 0, 1000000, DEFAULT_POSTER_SETTINGS.sphinxAirportPrice, true));
           ps.borgElArabAirportPrice = Math.round(window.App._parseAdminNumber('adm-poster-borg', 0, 1000000, DEFAULT_POSTER_SETTINGS.borgElArabAirportPrice, true));
-          ps.receiptAdminLabel = ((document.getElementById('adm-receipt-admin-label') || {}).value || '').trim() || DEFAULT_POSTER_SETTINGS.receiptAdminLabel;
+          var brandRecAdminEl = document.getElementById('adm-brand-receipt-admin');
+          var adsRecAdminEl = document.getElementById('adm-receipt-admin-label');
+          var syncedRecAdmin = ((brandRecAdminEl && brandRecAdminEl.value.trim()) || (adsRecAdminEl && adsRecAdminEl.value.trim()) || DEFAULT_POSTER_SETTINGS.receiptAdminLabel).slice(0, 160);
+          ps.receiptAdminLabel = syncedRecAdmin;
+
+          var nowTsAll = Date.now();
+          var readBrandStr = function (id, maxLen, fb) {
+            var el = document.getElementById(id);
+            return (el ? String(el.value || '').trim() : '').slice(0, maxLen) || fb;
+          };
+          var brandPhoneRaw = normalizeArabicEnglishDigits(readBrandStr('adm-brand-primary-phone', 40, DEFAULT_BRAND_CONFIG.primaryPhone)).trim() || DEFAULT_BRAND_CONFIG.primaryPhone;
+          var nextBrand = {
+            appTitle: readBrandStr('adm-brand-app-title', 100, DEFAULT_BRAND_CONFIG.appTitle),
+            subBrand: readBrandStr('adm-brand-sub-brand', 160, DEFAULT_BRAND_CONFIG.subBrand),
+            receiptHeaderBrand: readBrandStr('adm-brand-receipt-brand', 100, DEFAULT_BRAND_CONFIG.receiptHeaderBrand),
+            receiptAdminLabel: syncedRecAdmin,
+            primaryPhone: brandPhoneRaw,
+            ewalletNotice: readBrandStr('adm-brand-ewallet-notice', 300, DEFAULT_BRAND_CONFIG.ewalletNotice),
+            lastUpdated: nowTsAll
+          };
+          state.globalConfig.brandConfig = Object.assign({}, nextBrand);
+          state.db.brandConfig = Object.assign({}, nextBrand);
+
+          var readFlag = function (id, fb) {
+            var el = document.getElementById(id);
+            return el ? !!el.checked : fb;
+          };
+          var nextFlags = {
+            nightAdvisor: readFlag('adm-feat-night-advisor', true),
+            extrasBar: readFlag('adm-feat-extras-bar', true),
+            upcomingBanner: readFlag('adm-feat-upcoming-banner', true),
+            indriveBanner: readFlag('adm-feat-indrive-banner', true),
+            backgroundWatermark: readFlag('adm-feat-watermark', true),
+            lastUpdated: nowTsAll
+          };
+          state.globalConfig.featureFlags = Object.assign({}, nextFlags);
+          state.db.featureFlags = Object.assign({}, nextFlags);
 
           var admGemEl = document.getElementById('adm-gemini-key');
           var admCidEl = document.getElementById('adm-google-client-id');
@@ -9467,8 +10175,11 @@
           await window.App._commitAdminSave({
             applySettings: true,
             applyPoster: true,
+            applyBrand: true,
+            applyFeatures: true,
             toastMsg: 'تم حفظ ومزامنة كافة الإعدادات للسحابة بنجاح ✓'
           });
+          window.App.renderReceiptCanvas();
         },
 
         exportAdminBackupJson: function () {
@@ -9495,18 +10206,52 @@
         },
 
         restoreFactoryDefaults: async function () {
+          var nowTs = Date.now();
           state.globalConfig.defaults = Object.assign({}, DEFAULT_RATES);
           state.globalConfig.quickDestinations = JSON.parse(JSON.stringify(DEFAULT_QUICK_DESTINATIONS));
+          state.globalConfig.brandConfig = Object.assign({}, DEFAULT_BRAND_CONFIG, { lastUpdated: nowTs });
+          state.globalConfig.featureFlags = Object.assign({}, DEFAULT_FEATURE_FLAGS, { lastUpdated: nowTs });
+          state.calc.originCoords = { lat: DEFAULT_RATES.defaultOriginLat, lon: DEFAULT_RATES.defaultOriginLon };
           if (state.db) {
             state.db.quickDestinations = JSON.parse(JSON.stringify(DEFAULT_QUICK_DESTINATIONS));
-            state.db.posterSettings = Object.assign({}, DEFAULT_POSTER_SETTINGS, { lastUpdated: Date.now() });
+            state.db.posterSettings = Object.assign({}, DEFAULT_POSTER_SETTINGS, { lastUpdated: nowTs });
+            state.db.brandConfig = Object.assign({}, DEFAULT_BRAND_CONFIG, { lastUpdated: nowTs });
+            state.db.featureFlags = Object.assign({}, DEFAULT_FEATURE_FLAGS, { lastUpdated: nowTs });
           }
           window.App.populateAdminInputs();
           await window.App._commitAdminSave({
             applySettings: true,
             applyPoster: true,
+            applyBrand: true,
+            applyFeatures: true,
             toastMsg: 'تمت استعادة الإعدادات الافتراضية ومزامنتها ✓'
           });
+          window.App.renderReceiptCanvas();
+        },
+
+        pullFromCloudNow: async function () {
+          if (!navigator.onLine) {
+            showToast('أنت غير متصل بالإنترنت حالياً', 'warn');
+            return;
+          }
+          var hasFb = Boolean(window.CloudBridge && window.CloudBridge.isSignedIn());
+          var hasDr = Boolean(state.session.driveLinked && hasValidMemoryDriveToken());
+          if (!hasFb && !hasDr) {
+            showToast('سجّل الدخول بحساب جوجل أولاً لسحب البيانات من السحابة', 'warn');
+            return;
+          }
+          showToast('جارٍ سحب أحدث الإعدادات والسجلات من السحابة...', 'info');
+          try {
+            if (window.CloudBridge && typeof window.CloudBridge.loadGlobalConfigFromFirestore === 'function') {
+              await window.CloudBridge.loadGlobalConfigFromFirestore();
+            }
+            await syncAllCloudTargets(true);
+            window.App.populateAdminInputs();
+            renderAll();
+            showToast('تم سحب ومزامنة أحدث البيانات من السحابة بنجاح ✓', 'success');
+          } catch (err) {
+            showToast('تعذر سحب البيانات من السحابة، يرجى التحقق من الاتصال', 'error');
+          }
         },
 
         populateAdminInputs: function () {
@@ -9514,10 +10259,14 @@
           var s = (state.db && state.db.settings) || defs;
           var ann = state.globalConfig.announcement || {};
           var ps = (state.db && state.db.posterSettings) || DEFAULT_POSTER_SETTINGS;
+          var bc = getBrandConfig();
+          var ff = getFeatureFlags();
 
           var setVal = function (id, v) {
             var el = document.getElementById(id);
-            if (el) el.value = (v !== undefined && v !== null) ? String(v) : '';
+            if (el && document.activeElement !== el) {
+              el.value = (v !== undefined && v !== null) ? String(v) : '';
+            }
           };
           setVal('adm-base-rate', Number.isFinite(Number(s.baseRate)) ? s.baseRate : defs.baseRate);
           setVal('adm-fixed-fee', Number.isFinite(Number(s.fixedFee)) ? s.fixedFee : defs.fixedFee);
@@ -9531,6 +10280,25 @@
           setVal('adm-maneuver-pct', Number.isFinite(Number(s.maneuveringBufferPct)) ? s.maneuveringBufferPct : (Number.isFinite(Number(defs.maneuveringBufferPct)) ? defs.maneuveringBufferPct : 5));
           setVal('adm-waiting-rate', Number.isFinite(Number(s.waitingRate)) ? s.waitingRate : defs.waitingRate);
           setVal('adm-origin', s.defaultOrigin || defs.defaultOrigin || DEFAULT_RATES.defaultOrigin);
+          setVal('adm-origin-lat', Number.isFinite(Number(s.defaultOriginLat)) ? s.defaultOriginLat : (Number.isFinite(Number(defs.defaultOriginLat)) ? defs.defaultOriginLat : DEFAULT_RATES.defaultOriginLat));
+          setVal('adm-origin-lon', Number.isFinite(Number(s.defaultOriginLon)) ? s.defaultOriginLon : (Number.isFinite(Number(defs.defaultOriginLon)) ? defs.defaultOriginLon : DEFAULT_RATES.defaultOriginLon));
+
+          setVal('adm-brand-app-title', bc.appTitle);
+          setVal('adm-brand-sub-brand', bc.subBrand);
+          setVal('adm-brand-receipt-brand', bc.receiptHeaderBrand);
+          setVal('adm-brand-receipt-admin', ps.receiptAdminLabel || bc.receiptAdminLabel);
+          setVal('adm-brand-primary-phone', bc.primaryPhone);
+          setVal('adm-brand-ewallet-notice', bc.ewalletNotice);
+
+          var setChk = function (id, val) {
+            var el = document.getElementById(id);
+            if (el) el.checked = !!val;
+          };
+          setChk('adm-feat-night-advisor', ff.nightAdvisor);
+          setChk('adm-feat-extras-bar', ff.extrasBar);
+          setChk('adm-feat-upcoming-banner', ff.upcomingBanner);
+          setChk('adm-feat-indrive-banner', ff.indriveBanner);
+          setChk('adm-feat-watermark', ff.backgroundWatermark);
 
           setVal('adm-poster-car-info', ps.carInfo || DEFAULT_POSTER_SETTINGS.carInfo);
           setVal('adm-poster-phones', ps.phones || DEFAULT_POSTER_SETTINGS.phones);
@@ -9538,7 +10306,7 @@
           setVal('adm-poster-cairo', getSafePosterPriceValue(ps.cairoAirportPrice, DEFAULT_POSTER_SETTINGS.cairoAirportPrice));
           setVal('adm-poster-sphinx', getSafePosterPriceValue(ps.sphinxAirportPrice, DEFAULT_POSTER_SETTINGS.sphinxAirportPrice));
           setVal('adm-poster-borg', getSafePosterPriceValue(ps.borgElArabAirportPrice, DEFAULT_POSTER_SETTINGS.borgElArabAirportPrice));
-          setVal('adm-receipt-admin-label', ps.receiptAdminLabel || DEFAULT_POSTER_SETTINGS.receiptAdminLabel);
+          setVal('adm-receipt-admin-label', ps.receiptAdminLabel || bc.receiptAdminLabel || DEFAULT_POSTER_SETTINGS.receiptAdminLabel);
 
           setVal('adm-gemini-key', s.geminiApiKey || '');
           setVal('adm-google-client-id', s.googleClientId || state.globalConfig.googleClientId || GOOGLE_CLIENT_ID);
@@ -9552,8 +10320,143 @@
           window.App.renderAdminShortcutsList();
           window.App.renderAdminFinancialDashboard();
           window.App.renderMaintenanceTrackers();
+          window.App.renderAdminVehicleIdentityAndWatchlist();
           window.App.renderBookingsLists();
           window.App.updateAdminLauncherCardsSummary();
+        },
+
+        renderAdminVehicleIdentityAndWatchlist: function () {
+          var vi = (state.db && state.db.vehicleIdentity) || DEFAULT_VEHICLE_IDENTITY;
+          var setVi = function (id, val) {
+            var el = document.getElementById(id);
+            if (el && document.activeElement !== el) el.value = val || '';
+          };
+          setVi('adm-vi-model', vi.modelName || DEFAULT_VEHICLE_IDENTITY.modelName);
+          setVi('adm-vi-plate', vi.plateNumber || DEFAULT_VEHICLE_IDENTITY.plateNumber);
+          setVi('adm-vi-vin', vi.vinNumber || DEFAULT_VEHICLE_IDENTITY.vinNumber);
+          setVi('adm-vi-engine', vi.engineNumber || DEFAULT_VEHICLE_IDENTITY.engineNumber);
+          setVi('adm-vi-note', vi.ownershipNote !== undefined ? vi.ownershipNote : DEFAULT_VEHICLE_IDENTITY.ownershipNote);
+
+          var wrap = document.getElementById('adm-watchlist-items');
+          if (!wrap) return;
+          var list = (state.db && Array.isArray(state.db.urgentWatchlist)) ? state.db.urgentWatchlist.slice() : [];
+          list.sort(function (a, b) {
+            if (!!a.resolved !== !!b.resolved) return a.resolved ? 1 : -1;
+            return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+          });
+          if (list.length === 0) {
+            wrap.innerHTML = '<div class="text-center py-4 text-xs text-slate-500 border border-dashed border-slate-200 rounded-xl bg-white">لا توجد تنبيهات فنية مسجلة حالياً.</div>';
+            return;
+          }
+          wrap.innerHTML = list.map(function (item) {
+            var isRes = !!item.resolved;
+            return '<div class="p-2.5 rounded-xl border space-y-1.5 ' + (isRes ? 'bg-[#DCFCE7]/50 border-[#86EFAC]' : 'bg-red-50 border-red-300') + '">' +
+              '<p class="text-xs font-bold leading-relaxed ' + (isRes ? 'line-through text-slate-500' : 'text-red-900') + '">' + escapeHtml(item.text) + '</p>' +
+              '<div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200 text-[11px]">' +
+                '<span class="text-slate-500 tabular-nums">' + (isRes && item.resolvedAt ? ('✅ تم الإصلاح: ' + escapeHtml(formatDateAr(item.resolvedAt))) : ('🕒 ' + escapeHtml(formatDateAr(item.createdAt)))) + '</span>' +
+                '<div class="flex items-center gap-1.5">' +
+                  (isRes
+                    ? '<button type="button" onclick="window.App.reopenAdminWatchlistAlert(\'' + escapeHtml(item.id) + '\')" class="min-h-[30px] px-2.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-[#475569] font-bold">إعادة فتح</button>'
+                    : '<button type="button" onclick="window.App.resolveAdminWatchlistAlert(\'' + escapeHtml(item.id) + '\')" class="min-h-[30px] px-2.5 rounded-lg bg-[#DCFCE7] hover:bg-emerald-200 border border-[#86EFAC] text-[#166534] font-extrabold">✓ تم الإصلاح</button>') +
+                  '<button type="button" onclick="window.App.deleteAdminWatchlistAlert(\'' + escapeHtml(item.id) + '\')" class="min-h-[30px] px-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-bold">🗑️</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        },
+
+        saveAdminVehicleIdentityField: function (fieldKey) {
+          var map = {
+            modelName: { el: 'adm-vi-model', badge: 'badge-adm-vi-model', max: 160 },
+            plateNumber: { el: 'adm-vi-plate', badge: 'badge-adm-vi-plate', max: 60 },
+            vinNumber: { el: 'adm-vi-vin', badge: 'badge-adm-vi-vin', max: 60 },
+            engineNumber: { el: 'adm-vi-engine', badge: 'badge-adm-vi-engine', max: 60 },
+            ownershipNote: { el: 'adm-vi-note', badge: 'badge-adm-vi-note', max: 300 }
+          };
+          var spec = map[fieldKey];
+          if (!spec) return;
+          if (!state.db.vehicleIdentity) state.db.vehicleIdentity = Object.assign({}, DEFAULT_VEHICLE_IDENTITY);
+          var el = document.getElementById(spec.el);
+          var val = el ? String(el.value || '').trim().slice(0, spec.max) : '';
+          if (fieldKey !== 'ownershipNote' && !val) {
+            val = DEFAULT_VEHICLE_IDENTITY[fieldKey];
+          }
+          if (el) el.value = val;
+          state.db.vehicleIdentity[fieldKey] = val;
+          state.db.vehicleIdentity.lastUpdated = Date.now();
+          persistLocalAndScheduleSync(false);
+          window.App.renderVehicleIdentityCard();
+          window.App.renderAdminVehicleIdentityAndWatchlist();
+          window.App._showAdminBadge(spec.badge);
+          showToast('تم حفظ وتحديث بيان هوية السيارة ✓', 'success');
+        },
+
+        saveAdminVehicleIdentityAll: function () {
+          var getViVal = function (id, fb, maxLen) {
+            var el = document.getElementById(id);
+            var v = el ? String(el.value || '').trim().slice(0, maxLen) : '';
+            return v || fb;
+          };
+          var noteEl = document.getElementById('adm-vi-note');
+          var noteVal = noteEl ? String(noteEl.value || '').trim().slice(0, 300) : DEFAULT_VEHICLE_IDENTITY.ownershipNote;
+          state.db.vehicleIdentity = {
+            modelName: getViVal('adm-vi-model', DEFAULT_VEHICLE_IDENTITY.modelName, 160),
+            plateNumber: getViVal('adm-vi-plate', DEFAULT_VEHICLE_IDENTITY.plateNumber, 60),
+            vinNumber: getViVal('adm-vi-vin', DEFAULT_VEHICLE_IDENTITY.vinNumber, 60),
+            engineNumber: getViVal('adm-vi-engine', DEFAULT_VEHICLE_IDENTITY.engineNumber, 60),
+            ownershipNote: noteVal,
+            lastUpdated: Date.now()
+          };
+          persistLocalAndScheduleSync(false);
+          window.App.renderVehicleIdentityCard();
+          window.App.renderAdminVehicleIdentityAndWatchlist();
+          window.App._showAdminBadge('badge-adm-vi-all');
+          showToast('تم حفظ كامل بطاقة هوية السيارة ومزامنتها ✓', 'success');
+        },
+
+        addAdminWatchlistAlert: function () {
+          var input = document.getElementById('adm-watchlist-new-text');
+          var text = input ? String(input.value || '').trim().slice(0, 400) : '';
+          if (!text) {
+            showToast('اكتب نص التنبيه الفني أولاً', 'warn');
+            if (input) input.focus();
+            return;
+          }
+          if (!Array.isArray(state.db.urgentWatchlist)) state.db.urgentWatchlist = [];
+          state.db.watchlistSeeded = true;
+          var now = Date.now();
+          state.db.urgentWatchlist.unshift({
+            id: generateId('watch'),
+            text: text,
+            resolved: false,
+            createdAt: now,
+            resolvedAt: 0,
+            lastUpdated: now
+          });
+          if (input) input.value = '';
+          persistLocalAndScheduleSync(false);
+          window.App.renderWatchlistCard();
+          window.App.renderAdminVehicleIdentityAndWatchlist();
+          window.App._showAdminBadge('badge-adm-watchlist');
+          showToast('تمت إضافة التنبيه الفني ومزامنته ✓', 'success');
+        },
+
+        resolveAdminWatchlistAlert: function (id) {
+          window.App.resolveWatchlistAlert(id);
+          window.App.renderAdminVehicleIdentityAndWatchlist();
+          window.App._showAdminBadge('badge-adm-watchlist');
+        },
+
+        reopenAdminWatchlistAlert: function (id) {
+          window.App.reopenWatchlistAlert(id);
+          window.App.renderAdminVehicleIdentityAndWatchlist();
+          window.App._showAdminBadge('badge-adm-watchlist');
+        },
+
+        deleteAdminWatchlistAlert: function (id) {
+          window.App.deleteWatchlistAlert(id);
+          window.App.renderAdminVehicleIdentityAndWatchlist();
+          window.App._showAdminBadge('badge-adm-watchlist');
         },
 
         setAdminKpiFilter: function (filterKey) {
@@ -9727,7 +10630,7 @@
                 '<span class="text-xs sm:text-sm font-extrabold text-[#1B2436]">' + spec.icon + ' ' + escapeHtml(spec.title) + '</span>' +
                 statusPill +
               '</div>' +
-              '<span id="' + badgeId + '" class="text-[11px] font-bold text-[#1B2436] hidden">تم الحفظ ✓</span>' +
+              '<span id="' + badgeId + '" class="text-[11px] font-bold text-[#166534] hidden">تم الحفظ ✓</span>' +
             '</div>' +
             '<div class="flex items-center justify-between text-xs tabular-nums">' +
               '<span class="text-[#475569]">المقطوع: ' + formatNum(used) + ' كم</span>' +
@@ -10223,9 +11126,10 @@
           ctx.font = '800 38px Cairo, system-ui, sans-serif';
           ctx.fillText('بطاقة صيانة السيارة المعتمدة', W - 82, 108);
 
+          var bcMaint = getBrandConfig();
           ctx.fillStyle = '#E2E8F0';
           ctx.font = '700 24px Cairo, system-ui, sans-serif';
-          ctx.fillText('مِشوارَك برو • مسارك للإنجاز السياحي', W - 82, 152);
+          ctx.fillText(bcMaint.appTitle + ' • ' + bcMaint.subBrand, W - 82, 152);
 
           ctx.fillStyle = '#CBD5E1';
           ctx.font = '700 18px Cairo, system-ui, sans-serif';
@@ -10373,10 +11277,11 @@
           ctx.strokeStyle = 'rgba(203, 213, 225, 0.42)';
           ctx.stroke();
 
+          var bcMaintFoot = getBrandConfig();
           ctx.textAlign = 'center';
           ctx.fillStyle = '#F1F5F9';
           ctx.font = '700 20px Cairo, system-ui, sans-serif';
-          ctx.fillText('موثّق إلكترونياً — مِشوارَك برو • مسارك للإنجاز السياحي • إدارة م. محمد حسن', W / 2, footY + 39);
+          ctx.fillText('موثّق إلكترونياً — ' + bcMaintFoot.appTitle + ' • ' + bcMaintFoot.subBrand, W / 2, footY + 39);
 
           ctx.restore();
         },
@@ -11552,19 +12457,20 @@
           ctx.strokeStyle = '#1E293B';
           ctx.stroke();
 
-          // Right side: Transparent Metallic Silver Circular Seal + "ليك وعليك" + subtitle
+          // Right side: Transparent Metallic Silver Circular Seal + Receipt Brand + subtitle
           drawLuxuryEmblemOnCanvas(ctx, 1005, 79, 86, { variant: 'dark' });
 
+          var bcRec = getBrandConfig();
           ctx.save();
           ctx.direction = 'rtl';
           ctx.textAlign = 'right';
           ctx.fillStyle = '#F8FAFC';
           ctx.font = '800 38px Cairo, Tajawal, system-ui, sans-serif';
-          ctx.fillText('ليك وعليك', 948, 78);
+          ctx.fillText(bcRec.receiptHeaderBrand, 948, 78);
 
           ctx.fillStyle = '#CBD5E1';
           ctx.font = '600 18px Cairo, Tajawal, system-ui, sans-serif';
-          ctx.fillText('مشوارك برو • مسارك للإنجاز السياحي', 948, 112);
+          ctx.fillText(bcRec.appTitle + ' • ' + bcRec.subBrand, 948, 112);
 
           // Left side silver-bordered pill badge
           drawRoundRect(ctx, 44, 52, 412, 52, 26);
@@ -11631,16 +12537,19 @@
           ctx.fillText(snap.clientName, 70, 352);
 
           var psRec = (state.db && state.db.posterSettings) || DEFAULT_POSTER_SETTINGS;
-          var adminLabelRaw = String(psRec.receiptAdminLabel || DEFAULT_POSTER_SETTINGS.receiptAdminLabel).trim() || DEFAULT_POSTER_SETTINGS.receiptAdminLabel;
+          var adminLabelRaw = String(psRec.receiptAdminLabel || bcRec.receiptAdminLabel || DEFAULT_POSTER_SETTINGS.receiptAdminLabel).trim() || DEFAULT_POSTER_SETTINGS.receiptAdminLabel;
           var adminParts = adminLabelRaw.split(/[•|\n\/]+/).map(function (p) { return p.trim(); }).filter(Boolean);
           var adminLine1 = adminParts[0] || adminLabelRaw;
           var adminLine2 = adminParts.slice(1).join(' • ');
 
           var phonesRaw = normalizeArabicEnglishDigits(String(psRec.phones || DEFAULT_POSTER_SETTINGS.phones)).trim();
           var phoneTokens = phonesRaw.split(/[\/|\n,،\s]+/).filter(function (t) { return /\d{8,}/.test(t); });
-          var receiptPrimaryPhone = (phoneTokens.indexOf('01128440008') !== -1)
-            ? '01128440008'
-            : (phoneTokens[phoneTokens.length - 1] || '01128440008');
+          var configuredPhone = normalizeArabicEnglishDigits(String(bcRec.primaryPhone || '')).trim();
+          var receiptPrimaryPhone = (bcRec.lastUpdated > 0 && configuredPhone)
+            ? configuredPhone
+            : ((phoneTokens.indexOf('01128440008') !== -1)
+              ? '01128440008'
+              : (phoneTokens[phoneTokens.length - 1] || configuredPhone || '01128440008'));
 
           ctx.fillStyle = '#1E293B';
           ctx.font = '800 23px Cairo, Tajawal, system-ui, sans-serif';
@@ -11746,13 +12655,14 @@
           ctx.textAlign = 'center';
           ctx.fillStyle = '#1E293B';
           ctx.font = '700 18px Cairo, Tajawal, system-ui, sans-serif';
-          ctx.fillText('📱 للتسهيل في حالة التحويل عبر فودافون كاش أو إنستاباي: ' + receiptPrimaryPhone + ' (يُرجى إضافة 1% رسوم السحب النقدي).', W / 2, noteY + 41);
+          var ewalletMsgCanvas = String(bcRec.ewalletNotice || DEFAULT_BRAND_CONFIG.ewalletNotice).replace(/\{phone\}/g, receiptPrimaryPhone);
+          ctx.fillText(ewalletMsgCanvas, W / 2, noteY + 41);
 
           // Line 6: Legal Audit Line
           var auditY = noteY + noteH + 34;
           ctx.fillStyle = '#64748B';
           ctx.font = '600 16.5px Cairo, Tajawal, system-ui, sans-serif';
-          ctx.fillText('هذا الإيصال صادر إلكترونياً من منظومة مِشوارَك برو وموثق في السجل السحابي غير القابل للتعديل لأغراض التدقيق وحفظ الحقوق.', W / 2, auditY);
+          ctx.fillText('هذا الإيصال صادر إلكترونياً من منظومة ' + bcRec.appTitle + ' وموثق في السجل السحابي غير القابل للتعديل لأغراض التدقيق وحفظ الحقوق.', W / 2, auditY);
 
           // Box 7: Official Copyright Footer
           var footY = H - 120;
@@ -11766,7 +12676,7 @@
 
           ctx.fillStyle = '#0F172A';
           ctx.font = '800 24px Cairo, Tajawal, system-ui, sans-serif';
-          ctx.fillText('جميع الحقوق محفوظة لـ © ليك وعليك ⚖️', W / 2, footY + 50);
+          ctx.fillText('جميع الحقوق محفوظة لـ © ' + bcRec.receiptHeaderBrand + ' ⚖️', W / 2, footY + 50);
           ctx.restore();
         },
 
@@ -11899,8 +12809,9 @@
           window.App.renderReceiptCanvas();
           window.App._commitCurrentReceiptToCloud();
           var snap = window.App._getReceiptDataSnapshot();
+          var bcCopy = getBrandConfig();
           var lines = [
-            '🧾 *إيصال رسمي موثّق — ليك وعليك (مِشوارَك برو)*',
+            '🧾 *إيصال رسمي موثّق — ' + bcCopy.receiptHeaderBrand + ' (' + bcCopy.appTitle + ')*',
             '• *رقم الإيصال:* ' + snap.serial,
             '• *العميل:* ' + snap.clientName,
             '• *المسار:* ' + snap.origin + ' ⬅️ ' + snap.destination,
@@ -11911,22 +12822,25 @@
             lines.push('• *رسوم الكارتة / الانتظار الإضافي:* ' + formatNum(snap.extrasFare) + ' ج.م');
           }
           var psCopy = (state.db && state.db.posterSettings) || DEFAULT_POSTER_SETTINGS;
-          var adminLabelCopy = String(psCopy.receiptAdminLabel || DEFAULT_POSTER_SETTINGS.receiptAdminLabel).trim() || DEFAULT_POSTER_SETTINGS.receiptAdminLabel;
+          var adminLabelCopy = String(psCopy.receiptAdminLabel || bcCopy.receiptAdminLabel || DEFAULT_POSTER_SETTINGS.receiptAdminLabel).trim() || DEFAULT_POSTER_SETTINGS.receiptAdminLabel;
           var phonesCopyRaw = normalizeArabicEnglishDigits(String(psCopy.phones || DEFAULT_POSTER_SETTINGS.phones)).trim();
           var phoneTokensCopy = phonesCopyRaw.split(/[\/|\n,،\s]+/).filter(function (t) { return /\d{8,}/.test(t); });
-          var receiptCopyPhone = (phoneTokensCopy.indexOf('01128440008') !== -1)
-            ? '01128440008'
-            : (phoneTokensCopy[phoneTokensCopy.length - 1] || '01128440008');
+          var configuredCopyPhone = normalizeArabicEnglishDigits(String(bcCopy.primaryPhone || '')).trim();
+          var receiptCopyPhone = (bcCopy.lastUpdated > 0 && configuredCopyPhone)
+            ? configuredCopyPhone
+            : ((phoneTokensCopy.indexOf('01128440008') !== -1)
+              ? '01128440008'
+              : (phoneTokensCopy[phoneTokensCopy.length - 1] || configuredCopyPhone || '01128440008'));
 
           lines.push('• *الإجمالي المستحق / المتفق عليه:* ' + formatNum(snap.totalAmount) + ' ج.م');
           lines.push('• *الإدارة:* ' + adminLabelCopy + ' · ' + receiptCopyPhone);
-          lines.push('📱 فودافون كاش / إنستاباي: ' + receiptCopyPhone + ' (يُرجى إضافة 1% رسوم السحب النقدي)');
-          lines.push('جميع الحقوق محفوظة لـ © ليك وعليك ⚖️');
+          lines.push(String(bcCopy.ewalletNotice || DEFAULT_BRAND_CONFIG.ewalletNotice).replace(/\{phone\}/g, receiptCopyPhone));
+          lines.push('جميع الحقوق محفوظة لـ © ' + bcCopy.receiptHeaderBrand + ' ⚖️');
           var text = lines.join('\n');
 
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(function () {
-              showToast('تم نسخ ملخص الإيصال وحفظه سحابياً لـ ليك وعليك ✓', 'success');
+              showToast('تم نسخ ملخص الإيصال وحفظه سحابياً لـ ' + bcCopy.receiptHeaderBrand + ' ✓', 'success');
             }).catch(function () {
               fallbackCopyText(text);
             });
@@ -11946,6 +12860,11 @@
         renderUpcomingBookingBanner: function () {
           var banner = document.getElementById('upcoming-booking-banner');
           if (!banner) return;
+          if (!getFeatureFlags().upcomingBanner) {
+            banner.classList.add('hidden');
+            state.bannerBookingId = '';
+            return;
+          }
           var list = (state.db && Array.isArray(state.db.bookings)) ? state.db.bookings : [];
           var now = new Date();
           var todayKey = window.App._getLocalDateKey(now);
@@ -12469,10 +13388,11 @@
         },
 
         shareApp: function () {
-          var shareText = 'تطبيق مِشوارَك برو (من مسارك للإنجاز السياحي) لحساب تسعيرة المشاوير بالذكاء الاصطناعي ومحفظة الوقود:\n' + APP_URL;
+          var bcShare = getBrandConfig();
+          var shareText = 'تطبيق ' + bcShare.appTitle + ' (من ' + bcShare.subBrand + ') لحساب تسعيرة المشاوير بالذكاء الاصطناعي ومحفظة الوقود:\n' + APP_URL;
           if (navigator.share) {
             navigator.share({
-              title: 'مِشوارَك برو | مسارك للإنجاز السياحي',
+              title: bcShare.appTitle + ' | ' + bcShare.subBrand,
               text: 'حاسبة المشاوير الذكية للسائقين المحترفين في مصر',
               url: APP_URL
             }).catch(function () {});
@@ -12728,6 +13648,13 @@
                     ? Math.max(0, Math.min(200, Math.round(((Number(cfg.tierMaxBaseRate) / baseR) - 1) * 100)))
                     : (DEFAULT_RATES.maxMarkupPercent || 15));
 
+              var globalLat = Number.isFinite(Number(cfg.defaultOriginLat)) && Number(cfg.defaultOriginLat) >= -90 && Number(cfg.defaultOriginLat) <= 90
+                ? Number(cfg.defaultOriginLat)
+                : DEFAULT_RATES.defaultOriginLat;
+              var globalLon = Number.isFinite(Number(cfg.defaultOriginLon)) && Number(cfg.defaultOriginLon) >= -180 && Number(cfg.defaultOriginLon) <= 180
+                ? Number(cfg.defaultOriginLon)
+                : DEFAULT_RATES.defaultOriginLon;
+
               state.globalConfig.defaults = {
                 baseRate: baseR,
                 fixedFee: baseF,
@@ -12744,18 +13671,52 @@
                 maneuveringBufferPct: Number.isFinite(Number(cfg.maneuveringBufferPct)) ? Number(cfg.maneuveringBufferPct) : DEFAULT_RATES.maneuveringBufferPct,
                 depreciationPerKm: Number.isFinite(Number(cfg.depreciationPerKm)) ? Number(cfg.depreciationPerKm) : DEFAULT_RATES.depreciationPerKm,
                 defaultOrigin: cfg.defaultOrigin || DEFAULT_RATES.defaultOrigin,
-                defaultOriginLat: DEFAULT_RATES.defaultOriginLat,
-                defaultOriginLon: DEFAULT_RATES.defaultOriginLon
+                defaultOriginLat: globalLat,
+                defaultOriginLon: globalLon
               };
+              var nowGlobalTs = Date.now();
+              state.globalConfig.brandConfig = {
+                appTitle: String(cfg.brandAppTitle || DEFAULT_BRAND_CONFIG.appTitle).trim() || DEFAULT_BRAND_CONFIG.appTitle,
+                subBrand: String(cfg.brandSubBrand || DEFAULT_BRAND_CONFIG.subBrand).trim() || DEFAULT_BRAND_CONFIG.subBrand,
+                receiptHeaderBrand: String(cfg.brandReceiptBrand || DEFAULT_BRAND_CONFIG.receiptHeaderBrand).trim() || DEFAULT_BRAND_CONFIG.receiptHeaderBrand,
+                receiptAdminLabel: String(cfg.receiptAdminLabel || DEFAULT_BRAND_CONFIG.receiptAdminLabel).trim() || DEFAULT_BRAND_CONFIG.receiptAdminLabel,
+                primaryPhone: normalizeArabicEnglishDigits(String(cfg.brandPrimaryPhone || DEFAULT_BRAND_CONFIG.primaryPhone)).trim() || DEFAULT_BRAND_CONFIG.primaryPhone,
+                ewalletNotice: String(cfg.brandEwalletNotice || DEFAULT_BRAND_CONFIG.ewalletNotice).trim() || DEFAULT_BRAND_CONFIG.ewalletNotice,
+                lastUpdated: nowGlobalTs
+              };
+              state.globalConfig.featureFlags = {
+                nightAdvisor: cfg.featNightAdvisor !== false,
+                extrasBar: cfg.featExtrasBar !== false,
+                upcomingBanner: cfg.featUpcomingBanner !== false,
+                indriveBanner: cfg.featIndriveBanner !== false,
+                backgroundWatermark: cfg.featBackgroundWatermark !== false,
+                lastUpdated: nowGlobalTs
+              };
+              if (state.db) {
+                if (state.db.settings && !(Number(state.db.settings.lastUpdated) > 0)) {
+                  state.db.settings.defaultOriginLat = globalLat;
+                  state.db.settings.defaultOriginLon = globalLon;
+                  state.calc.originCoords = { lat: globalLat, lon: globalLon };
+                }
+                if (!state.db.brandConfig || !(Number(state.db.brandConfig.lastUpdated) > 0)) {
+                  state.db.brandConfig = Object.assign({}, state.globalConfig.brandConfig, { lastUpdated: 0 });
+                }
+                if (state.db.posterSettings && !(Number(state.db.posterSettings.lastUpdated) > 0) && cfg.receiptAdminLabel) {
+                  state.db.posterSettings.receiptAdminLabel = String(cfg.receiptAdminLabel).trim() || DEFAULT_POSTER_SETTINGS.receiptAdminLabel;
+                }
+                if (!state.db.featureFlags || !(Number(state.db.featureFlags.lastUpdated) > 0)) {
+                  state.db.featureFlags = Object.assign({}, state.globalConfig.featureFlags, { lastUpdated: 0 });
+                }
+              }
               state.globalConfig.announcement = {
                 active: !!cfg.annActive,
                 title: cfg.annTitle || '',
                 body: cfg.annBody || '',
                 dismissedAt: state.globalConfig.announcement ? (state.globalConfig.announcement.dismissedAt || 0) : 0
               };
-              state.globalConfig.lastUpdated = Date.now();
+              state.globalConfig.lastUpdated = nowGlobalTs;
               safeWriteStorage(GLOBAL_CONFIG_KEY, state.globalConfig);
-              renderAnnouncement();
+              renderAll();
             },
             onAuthUser: async function (user, driveAccessToken) {
               if (!user) {
@@ -13026,12 +13987,25 @@
           maneuveringBufferPct: clampNum(cfg.maneuveringBufferPct, 0, 100, 5),
           depreciationPerKm: clampNum(cfg.depreciationPerKm, 0, 1000, 1.35),
           defaultOrigin: clampStr(cfg.defaultOrigin, 200, 'الحجايزة - السنبلاوين'),
+          defaultOriginLat: clampNum(cfg.defaultOriginLat, -90, 90, 30.8485),
+          defaultOriginLon: clampNum(cfg.defaultOriginLon, -180, 180, 31.6915),
           posterCairoPrice: clampNum(cfg.posterCairoPrice, 0, 1000000, 1750),
           posterSphinxPrice: clampNum(cfg.posterSphinxPrice, 0, 1000000, 2250),
           posterBorgPrice: clampNum(cfg.posterBorgPrice, 0, 1000000, 2750),
           posterCarInfo: clampStr(cfg.posterCarInfo, 200, 'شيري تيجو 3 موديل 2021 - مريحة VIP'),
           posterPhones: clampStr(cfg.posterPhones, 150, '01125002428 / 01128440008'),
           posterServiceArea: clampStr(cfg.posterServiceArea, 400, 'من الحجايزة - السنبلاوين - كفر صقر - أبو كبير - الزقازيق'),
+          receiptAdminLabel: clampStr(cfg.receiptAdminLabel, 160, 'إدارة ليك وعليك • محمد حسن'),
+          brandAppTitle: clampStr(cfg.brandAppTitle, 100, 'مِشوارَك برو'),
+          brandSubBrand: clampStr(cfg.brandSubBrand, 160, 'مسارك للإنجاز السياحي'),
+          brandReceiptBrand: clampStr(cfg.brandReceiptBrand, 100, 'ليك وعليك'),
+          brandPrimaryPhone: clampStr(cfg.brandPrimaryPhone, 40, '01128440008'),
+          brandEwalletNotice: clampStr(cfg.brandEwalletNotice, 300, '📱 للتسهيل في حالة التحويل عبر فودافون كاش أو إنستاباي: {phone} (يُرجى إضافة 1% رسوم السحب النقدي).'),
+          featNightAdvisor: cfg.featNightAdvisor !== false,
+          featExtrasBar: cfg.featExtrasBar !== false,
+          featUpcomingBanner: cfg.featUpcomingBanner !== false,
+          featIndriveBanner: cfg.featIndriveBanner !== false,
+          featBackgroundWatermark: cfg.featBackgroundWatermark !== false,
           annActive: Boolean(cfg.annActive),
           annTitle: clampStr(cfg.annTitle, 200, ''),
           annBody: clampStr(cfg.annBody, 1000, ''),
@@ -13067,6 +14041,10 @@
         const remoteOil = {};
         let remotePoster = null;
         let remotePosterUpdated = 0;
+        let remoteBrand = null;
+        let remoteBrandUpdated = 0;
+        let remoteFeatures = null;
+        let remoteFeatUpdated = 0;
         let remoteVehicle = null;
         let remoteVehicleUpdated = 0;
         let remotePiggybank = null;
@@ -13114,7 +14092,31 @@
               cairoAirportPrice: clampNum(remoteProfile.posterCairoPrice, 0, 1000000, 1750),
               sphinxAirportPrice: clampNum(remoteProfile.posterSphinxPrice, 0, 1000000, 2250),
               borgElArabAirportPrice: clampNum(remoteProfile.posterBorgPrice, 0, 1000000, 2750),
+              receiptAdminLabel: clampStr(remoteProfile.receiptAdminLabel, 160, 'إدارة ليك وعليك • محمد حسن'),
               lastUpdated: remotePosterUpdated
+            };
+          }
+          remoteBrandUpdated = Number(remoteProfile.brandUpdatedAt) || 0;
+          if (remoteBrandUpdated > 0 || remoteProfile.brandAppTitle) {
+            remoteBrand = {
+              appTitle: clampStr(remoteProfile.brandAppTitle, 100, 'مِشوارَك برو'),
+              subBrand: clampStr(remoteProfile.brandSubBrand, 160, 'مسارك للإنجاز السياحي'),
+              receiptHeaderBrand: clampStr(remoteProfile.brandReceiptBrand, 100, 'ليك وعليك'),
+              receiptAdminLabel: clampStr(remoteProfile.receiptAdminLabel, 160, 'إدارة ليك وعليك • محمد حسن'),
+              primaryPhone: clampStr(remoteProfile.brandPrimaryPhone, 40, '01128440008'),
+              ewalletNotice: clampStr(remoteProfile.brandEwalletNotice, 300, '📱 للتسهيل في حالة التحويل عبر فودافون كاش أو إنستاباي: {phone} (يُرجى إضافة 1% رسوم السحب النقدي).'),
+              lastUpdated: remoteBrandUpdated
+            };
+          }
+          remoteFeatUpdated = Number(remoteProfile.featUpdatedAt) || 0;
+          if (remoteFeatUpdated > 0 || remoteProfile.featNightAdvisor !== undefined) {
+            remoteFeatures = {
+              nightAdvisor: remoteProfile.featNightAdvisor !== false,
+              extrasBar: remoteProfile.featExtrasBar !== false,
+              upcomingBanner: remoteProfile.featUpcomingBanner !== false,
+              indriveBanner: remoteProfile.featIndriveBanner !== false,
+              backgroundWatermark: remoteProfile.featBackgroundWatermark !== false,
+              lastUpdated: remoteFeatUpdated
             };
           }
           remoteVehicleUpdated = Number(remoteProfile.vehicleUpdatedAt) || 0;
@@ -13146,6 +14148,8 @@
           const p = (localDbSnapshot && localDbSnapshot.posterSettings) || {};
           const v = (localDbSnapshot && localDbSnapshot.vehicleIdentity) || {};
           const pg = (localDbSnapshot && localDbSnapshot.piggybank) || {};
+          const br = (localDbSnapshot && localDbSnapshot.brandConfig) || {};
+          const ff = (localDbSnapshot && localDbSnapshot.featureFlags) || {};
           const clientTs = Math.max(1, Math.round(Number(s.lastUpdated) || Number(o.lastUpdated) || Date.now()));
           try {
             await setDoc(userRef, {
@@ -13165,8 +14169,8 @@
               maneuveringBufferPct: clampNum(s.maneuveringBufferPct, 0, 100, 5),
               depreciationPerKm: clampNum(s.depreciationPerKm, 0, 1000, 1.35),
               defaultOrigin: clampStr(s.defaultOrigin, 200, 'الحجايزة - السنبلاوين'),
-              defaultOriginLat: Number(s.defaultOriginLat) || 30.8485,
-              defaultOriginLon: Number(s.defaultOriginLon) || 31.6915,
+              defaultOriginLat: clampNum(s.defaultOriginLat, -90, 90, 30.8485),
+              defaultOriginLon: clampNum(s.defaultOriginLon, -180, 180, 31.6915),
               oilCurrentOdometer: clampNum(o.currentOdometer, 0, 10000000, 58000),
               oilLastChangeOdometer: clampNum(o.lastOilChangeOdometer, 0, 10000000, 50000),
               oilInterval: clampNum(o.oilInterval, 500, 1000000, 10000),
@@ -13189,12 +14193,13 @@
                   posterCairoPrice: clampNum(p.cairoAirportPrice, 0, 1000000, 1750),
                   posterSphinxPrice: clampNum(p.sphinxAirportPrice, 0, 1000000, 2250),
                   posterBorgPrice: clampNum(p.borgElArabAirportPrice, 0, 1000000, 2750),
+                  receiptAdminLabel: clampStr(p.receiptAdminLabel || br.receiptAdminLabel, 160, 'إدارة ليك وعليك • محمد حسن'),
                   posterUpdatedAt: Math.round(Number(p.lastUpdated) || Date.now()),
                   updatedAt: serverTimestamp()
                 });
               } catch (posterCreateErr) {}
             }
-            if ((Number(v.lastUpdated) || 0) > 0 || (Number(pg.lastUpdated) || 0) > 0 || Boolean(localDbSnapshot && localDbSnapshot.watchlistSeeded)) {
+            if ((Number(v.lastUpdated) || 0) > 0 || (Number(pg.lastUpdated) || 0) > 0 || (Number(br.lastUpdated) || 0) > 0 || (Number(ff.lastUpdated) || 0) > 0 || Boolean(localDbSnapshot && localDbSnapshot.watchlistSeeded)) {
               try {
                 const extrasInit = {
                   watchlistSeeded: Boolean(localDbSnapshot && localDbSnapshot.watchlistSeeded),
@@ -13212,6 +14217,23 @@
                   extrasInit.piggybankResetAt = Math.max(0, Math.round(Number(pg.resetAt) || 0));
                   extrasInit.piggybankLastResetAmount = clampNum(pg.lastResetAmount, 0, 5000000, 0);
                   extrasInit.piggybankUpdatedAt = Math.round(Number(pg.lastUpdated) || Date.now());
+                }
+                if ((Number(br.lastUpdated) || 0) > 0) {
+                  extrasInit.brandAppTitle = clampStr(br.appTitle, 100, 'مِشوارَك برو');
+                  extrasInit.brandSubBrand = clampStr(br.subBrand, 160, 'مسارك للإنجاز السياحي');
+                  extrasInit.brandReceiptBrand = clampStr(br.receiptHeaderBrand, 100, 'ليك وعليك');
+                  extrasInit.receiptAdminLabel = clampStr(br.receiptAdminLabel || p.receiptAdminLabel, 160, 'إدارة ليك وعليك • محمد حسن');
+                  extrasInit.brandPrimaryPhone = clampStr(br.primaryPhone, 40, '01128440008');
+                  extrasInit.brandEwalletNotice = clampStr(br.ewalletNotice, 300, '📱 للتسهيل في حالة التحويل عبر فودافون كاش أو إنستاباي: {phone} (يُرجى إضافة 1% رسوم السحب النقدي).');
+                  extrasInit.brandUpdatedAt = Math.round(Number(br.lastUpdated) || Date.now());
+                }
+                if ((Number(ff.lastUpdated) || 0) > 0) {
+                  extrasInit.featNightAdvisor = ff.nightAdvisor !== false;
+                  extrasInit.featExtrasBar = ff.extrasBar !== false;
+                  extrasInit.featUpcomingBanner = ff.upcomingBanner !== false;
+                  extrasInit.featIndriveBanner = ff.indriveBanner !== false;
+                  extrasInit.featBackgroundWatermark = ff.backgroundWatermark !== false;
+                  extrasInit.featUpdatedAt = Math.round(Number(ff.lastUpdated) || Date.now());
                 }
                 await updateDoc(userRef, extrasInit);
               } catch (extrasInitErr) {}
@@ -13443,6 +14465,8 @@
                 settings: remoteSettings,
                 oilTracker: remoteOil,
                 posterSettings: remotePoster,
+                brandConfig: remoteBrand,
+                featureFlags: remoteFeatures,
                 vehicleIdentity: remoteVehicle,
                 piggybank: remotePiggybank,
                 watchlistSeeded: remoteWatchlistSeeded || remoteWatchlist.length > 0,
@@ -13460,15 +14484,19 @@
           if (res && res.merged) mergedDb = res.merged;
         }
 
-        // 5. Push newer local profile settings/oil updates & Ad Studio / Vehicle / Piggybank fields to Firestore
+        // 5. Push newer local profile settings/oil updates & Ad Studio / Brand / Features / Vehicle / Piggybank fields to Firestore
         const mergedSettings = mergedDb.settings || {};
         const mergedOil = mergedDb.oilTracker || {};
         const mergedPoster = mergedDb.posterSettings || {};
+        const mergedBrand = mergedDb.brandConfig || {};
+        const mergedFeatures = mergedDb.featureFlags || {};
         const mergedVehicle = mergedDb.vehicleIdentity || {};
         const mergedPiggy = mergedDb.piggybank || {};
         const localProfileUpdated = Math.max(Number(mergedSettings.lastUpdated) || 0, Number(mergedOil.lastUpdated) || 0, 1);
         const remoteProfileUpdated = remoteProfile ? (Number(remoteProfile.clientUpdatedAt) || 0) : localProfileUpdated;
         const localPosterUpdated = Number(mergedPoster.lastUpdated) || 0;
+        const localBrandUpdated = Math.round(Number(mergedBrand.lastUpdated) || 0);
+        const localFeatUpdated = Math.round(Number(mergedFeatures.lastUpdated) || 0);
         const localVehicleUpdated = Math.round(Number(mergedVehicle.lastUpdated) || 0);
         const localPiggyUpdated = Math.round(Number(mergedPiggy.lastUpdated) || 0);
 
@@ -13490,8 +14518,8 @@
               maneuveringBufferPct: clampNum(mergedSettings.maneuveringBufferPct, 0, 100, 5),
               depreciationPerKm: clampNum(mergedSettings.depreciationPerKm, 0, 1000, 1.35),
               defaultOrigin: clampStr(mergedSettings.defaultOrigin, 200, 'الحجايزة - السنبلاوين'),
-              defaultOriginLat: Number(mergedSettings.defaultOriginLat) || 30.8485,
-              defaultOriginLon: Number(mergedSettings.defaultOriginLon) || 31.6915,
+              defaultOriginLat: clampNum(mergedSettings.defaultOriginLat, -90, 90, 30.8485),
+              defaultOriginLon: clampNum(mergedSettings.defaultOriginLon, -180, 180, 31.6915),
               oilCurrentOdometer: clampNum(mergedOil.currentOdometer, 0, 10000000, 58000),
               oilLastChangeOdometer: clampNum(mergedOil.lastOilChangeOdometer, 0, 10000000, 50000),
               oilInterval: clampNum(mergedOil.oilInterval, 500, 1000000, 10000),
@@ -13518,6 +14546,7 @@
               posterCairoPrice: clampNum(mergedPoster.cairoAirportPrice, 0, 1000000, 1750),
               posterSphinxPrice: clampNum(mergedPoster.sphinxAirportPrice, 0, 1000000, 2250),
               posterBorgPrice: clampNum(mergedPoster.borgElArabAirportPrice, 0, 1000000, 2750),
+              receiptAdminLabel: clampStr(mergedPoster.receiptAdminLabel || mergedBrand.receiptAdminLabel, 160, 'إدارة ليك وعليك • محمد حسن'),
               posterUpdatedAt: Math.round(localPosterUpdated),
               updatedAt: serverTimestamp()
             });
@@ -13527,6 +14556,8 @@
         if (remoteProfile && (
           (localVehicleUpdated > remoteVehicleUpdated && localVehicleUpdated > 0) ||
           (localPiggyUpdated > remotePiggyUpdated && localPiggyUpdated > 0) ||
+          (localBrandUpdated > remoteBrandUpdated && localBrandUpdated > 0) ||
+          (localFeatUpdated > remoteFeatUpdated && localFeatUpdated > 0) ||
           (Boolean(mergedDb.watchlistSeeded) && remoteProfile.watchlistSeeded !== true)
         )) {
           try {
@@ -13543,6 +14574,23 @@
               walletExtrasUpdate.piggybankResetAt = Math.max(0, Math.round(Number(mergedPiggy.resetAt) || 0));
               walletExtrasUpdate.piggybankLastResetAmount = clampNum(mergedPiggy.lastResetAmount, 0, 5000000, 0);
               walletExtrasUpdate.piggybankUpdatedAt = localPiggyUpdated;
+            }
+            if (localBrandUpdated > remoteBrandUpdated && localBrandUpdated > 0) {
+              walletExtrasUpdate.brandAppTitle = clampStr(mergedBrand.appTitle, 100, 'مِشوارَك برو');
+              walletExtrasUpdate.brandSubBrand = clampStr(mergedBrand.subBrand, 160, 'مسارك للإنجاز السياحي');
+              walletExtrasUpdate.brandReceiptBrand = clampStr(mergedBrand.receiptHeaderBrand, 100, 'ليك وعليك');
+              walletExtrasUpdate.receiptAdminLabel = clampStr(mergedBrand.receiptAdminLabel || mergedPoster.receiptAdminLabel, 160, 'إدارة ليك وعليك • محمد حسن');
+              walletExtrasUpdate.brandPrimaryPhone = clampStr(mergedBrand.primaryPhone, 40, '01128440008');
+              walletExtrasUpdate.brandEwalletNotice = clampStr(mergedBrand.ewalletNotice, 300, '📱 للتسهيل في حالة التحويل عبر فودافون كاش أو إنستاباي: {phone} (يُرجى إضافة 1% رسوم السحب النقدي).');
+              walletExtrasUpdate.brandUpdatedAt = localBrandUpdated;
+            }
+            if (localFeatUpdated > remoteFeatUpdated && localFeatUpdated > 0) {
+              walletExtrasUpdate.featNightAdvisor = mergedFeatures.nightAdvisor !== false;
+              walletExtrasUpdate.featExtrasBar = mergedFeatures.extrasBar !== false;
+              walletExtrasUpdate.featUpcomingBanner = mergedFeatures.upcomingBanner !== false;
+              walletExtrasUpdate.featIndriveBanner = mergedFeatures.indriveBanner !== false;
+              walletExtrasUpdate.featBackgroundWatermark = mergedFeatures.backgroundWatermark !== false;
+              walletExtrasUpdate.featUpdatedAt = localFeatUpdated;
             }
             if (Boolean(mergedDb.watchlistSeeded) && remoteProfile.watchlistSeeded !== true) {
               walletExtrasUpdate.watchlistSeeded = true;
@@ -13966,7 +15014,7 @@
               await setDoc(doc(db, 'users', uid, 'watchlist', sid), {
                 id: sid,
                 ownerId: uid,
-                text: clampStr(w.text, 500, 'تنبيه فني'),
+                text: clampStr(w.text, 400, 'تنبيه فني'),
                 resolved: Boolean(w.resolved),
                 resolvedAt: Math.max(0, Math.round(Number(w.resolvedAt) || 0)),
                 deleted: false,
@@ -13981,7 +15029,7 @@
             const docPath = watchlistPath + '/' + sid;
             try {
               await updateDoc(doc(db, 'users', uid, 'watchlist', sid), {
-                text: clampStr(w.text, 500, 'تنبيه فني'),
+                text: clampStr(w.text, 400, 'تنبيه فني'),
                 resolved: Boolean(w.resolved),
                 resolvedAt: Math.max(0, Math.round(Number(w.resolvedAt) || 0)),
                 deleted: false,
@@ -14000,7 +15048,7 @@
             const docPath = watchlistPath + '/' + remId;
             try {
               await updateDoc(doc(db, 'users', uid, 'watchlist', remId), {
-                text: clampStr(remDoc.text, 500, 'تنبيه محذوف'),
+                text: clampStr(remDoc.text, 400, 'تنبيه محذوف'),
                 resolved: Boolean(remDoc.resolved),
                 resolvedAt: Math.max(0, Math.round(Number(remDoc.resolvedAt) || 0)),
                 deleted: true,
@@ -14053,6 +15101,7 @@
       syncUserToFirestore: async (localDbSnapshot) => {
         return await syncUserToFirestore(localDbSnapshot);
       },
+      loadGlobalConfigFromFirestore: loadGlobalConfigFromFirestore,
       saveGlobalConfigToFirestore: saveGlobalConfigToFirestore
     };
 
